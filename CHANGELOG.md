@@ -2,6 +2,12 @@
 
 ## 0.3.0 — 2026-11-29
 
+### Phase 7 (host/lab; FW unchanged)
+
+- CW loopback characterization: `tools/cw_loopback.py` → stable BB peak lock + relative TX→RX frequency mapping FACT
+- Evidence `docs/evidence/phase7/cw-loopback/`, report `docs/PHASE7-CW-LOOPBACK.md`
+- Absolute RF Hz and dBm still UNKNOWN; polar/raw-IQ/BLE still HYPOTHESIS
+
 ### Phase 6 (host/lab; FW unchanged)
 
 - External SoftAP RF loopback against `.88` CAP16/IQTX (`lab/softap-rf-source/`, `tools/iq_loopback_gate.py`)
