@@ -1,0 +1,438 @@
+{
+  "phase": 11,
+  "tests": {
+    "A_hard_reset": {
+      "pass": true,
+      "reset_log": "esptool chip_id rc=0 Hz\nMAC:                68:b6:b3:2b:c5:68\n\nUploading stub flasher...\nRunning stub flasher...\n\u001b[1A\u001b[2K\u001b[1A\u001b[2KStub flasher running.\n\nMAC:                68:b6:b3:2b:c5:68\n\nHard resetting via RTS pin...\n",
+      "result": {
+        "nco_clear": true,
+        "peek_before": "NCO 2003a020 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2001953.125,
+        "error_hz": 1953.125,
+        "lock": true,
+        "rms": 72.64017379269417,
+        "abs_peak_hz": 2001953.125,
+        "payload_sha256": "221cf6250bb7fbf045b27d85466bb383aeacf02839ce9dbb5124686a92c28e0c",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 1,
+        "cw_contaminated": false
+      },
+      "classification": "FACT \u2014 MCU hard reset via esptool RTS (not PSU power-cycle)"
+    },
+    "B_power_cycle": {
+      "pass": null,
+      "status": "UNKNOWN",
+      "note": "No automated PSU power-cycle in this lab. Do not equate Test A RTS reset with cold power cycle."
+    },
+    "C_multi_burst": {
+      "pass": true,
+      "n_lock": 5,
+      "reps": [
+        {
+          "nco_clear": true,
+          "peek_before": "NCO 20036000 00000000 00000000",
+          "peek_after": "NCO 20036000 00000000 00000000",
+          "load": {
+            "n": 4096,
+            "crc32": "7dff4b83",
+            "reply": "LOADED 4096",
+            "ready": "READY 16384"
+          },
+          "hold_reply": "HOLD 350 nco=1 play=80081000",
+          "measured_hz": 2001953.125,
+          "error_hz": 1953.125,
+          "lock": true,
+          "rms": 72.05429403625088,
+          "abs_peak_hz": 2001953.125,
+          "payload_sha256": "6f5465b5bffe69ba5ce3d3dbfcb4e599102441385cbb55ad58281a06a067d5de",
+          "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+          "attempt": 0,
+          "cw_contaminated": false
+        },
+        {
+          "nco_clear": true,
+          "peek_before": "NCO 20036000 00000000 00000000",
+          "peek_after": "NCO 20036000 00000000 00000000",
+          "load": {
+            "n": 4096,
+            "crc32": "7dff4b83",
+            "reply": "LOADED 4096",
+            "ready": "READY 16384"
+          },
+          "hold_reply": "HOLD 350 nco=1 play=80081000",
+          "measured_hz": 2001953.125,
+          "error_hz": 1953.125,
+          "lock": true,
+          "rms": 69.6514804964802,
+          "abs_peak_hz": 2001953.125,
+          "payload_sha256": "1f4e23007a3440e57c8db9dcf46a64011300fa960530f6864cdcea4d39c57235",
+          "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+          "attempt": 0,
+          "cw_contaminated": false
+        },
+        {
+          "nco_clear": true,
+          "peek_before": "NCO 20036000 00000000 00000000",
+          "peek_after": "NCO 20036000 00000000 00000000",
+          "load": {
+            "n": 4096,
+            "crc32": "7dff4b83",
+            "reply": "LOADED 4096",
+            "ready": "READY 16384"
+          },
+          "hold_reply": "HOLD 350 nco=1 play=80081000",
+          "measured_hz": 1992187.5,
+          "error_hz": -7812.5,
+          "lock": true,
+          "rms": 70.76997185258466,
+          "abs_peak_hz": 1992187.5,
+          "payload_sha256": "561e71a2872da5efe9caddb9244997850c74a933c0ab10b237e9c54c48d252d5",
+          "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+          "attempt": 1,
+          "cw_contaminated": false
+        },
+        {
+          "nco_clear": true,
+          "peek_before": "NCO 20036000 00000000 00000000",
+          "peek_after": "NCO 20036000 00000000 00000000",
+          "load": {
+            "n": 4096,
+            "crc32": "7dff4b83",
+            "reply": "LOADED 4096",
+            "ready": "READY 16384"
+          },
+          "hold_reply": "HOLD 350 nco=1 play=80081000",
+          "measured_hz": 2001953.125,
+          "error_hz": 1953.125,
+          "lock": true,
+          "rms": 73.7373656749391,
+          "abs_peak_hz": 2001953.125,
+          "payload_sha256": "2fe78c9ae918eef3cd1f64909c9a3f93dcb8ba146bd2ee59c4d2130b1ea621d6",
+          "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+          "attempt": 2,
+          "cw_contaminated": false
+        },
+        {
+          "nco_clear": true,
+          "peek_before": "NCO 20036000 00000000 00000000",
+          "peek_after": "NCO 20036000 00000000 00000000",
+          "load": {
+            "n": 4096,
+            "crc32": "7dff4b83",
+            "reply": "LOADED 4096",
+            "ready": "READY 16384"
+          },
+          "hold_reply": "HOLD 350 nco=1 play=80081000",
+          "measured_hz": 1992187.5,
+          "error_hz": -7812.5,
+          "lock": true,
+          "rms": 70.120173595886,
+          "abs_peak_hz": 1992187.5,
+          "payload_sha256": "d1172feccdf011df4425a1b24eb569e5f23e7e0e26649f3512a8a81bc88a74a9",
+          "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+          "attempt": 2,
+          "cw_contaminated": false
+        }
+      ]
+    },
+    "D_stop_restart": {
+      "pass": true,
+      "first": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2001953.125,
+        "error_hz": 1953.125,
+        "lock": true,
+        "rms": 69.88842688109429,
+        "abs_peak_hz": 2001953.125,
+        "payload_sha256": "ad60d99844ec21bc7f0fab42925d90eb173668065de973a78e508336bfd7b157",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 1,
+        "cw_contaminated": false
+      },
+      "second": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 1992187.5,
+        "error_hz": -7812.5,
+        "lock": true,
+        "rms": 71.21126962689965,
+        "abs_peak_hz": 1992187.5,
+        "payload_sha256": "db32948b15f5b596176e0de8f0f2054a77761f6e48ea8168e391e2fabe71bdec",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 3,
+        "cw_contaminated": false
+      },
+      "note": "PASS if second TX after STOP locks; first may be CW-contaminated"
+    },
+    "E_nco_change": {
+      "pass": true,
+      "nco_on": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2001953.125,
+        "error_hz": 1953.125,
+        "lock": true,
+        "rms": 72.59904922409237,
+        "abs_peak_hz": 2001953.125,
+        "payload_sha256": "de056d7925d09e7481268292d26672b6827fe79ae1bf5166e816e21d5a512e30",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 0,
+        "cw_contaminated": false
+      },
+      "nco_off": {
+        "nco_clear": false,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=0 play=80081000",
+        "measured_hz": null,
+        "error_hz": null,
+        "lock": false,
+        "rms": 115.0628946557599,
+        "abs_peak_hz": -224609.375,
+        "payload_sha256": "1a24eec858971d0b680943f5abbc274250824ad87dbbeb40e1a1b59a01820260",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 0,
+        "cw_contaminated": false
+      },
+      "nco_on_again": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2001953.125,
+        "error_hz": 1953.125,
+        "lock": true,
+        "rms": 67.85564763537096,
+        "abs_peak_hz": 2001953.125,
+        "payload_sha256": "1e8a0ec095efab021f6f061889406e63eb012a2a0530c9d514d9bc6c4f0327cd",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 0,
+        "cw_contaminated": false
+      },
+      "note": "Expect OFF no digital lock; at least final ON locks (first ON may CW-bleed after prior activity)"
+    },
+    "F_iq_change": {
+      "pass": true,
+      "f_a": 2000000.0,
+      "f_b": 3000000.0,
+      "a": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2001953.125,
+        "error_hz": 1953.125,
+        "lock": true,
+        "rms": 71.80618733813307,
+        "abs_peak_hz": 2001953.125,
+        "payload_sha256": "cf75119169253f61a067b2b890fb7602020d0a9183449176932e03f17c97d959",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 0,
+        "cw_contaminated": false
+      },
+      "b": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "fef32af5",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2998046.875,
+        "error_hz": -1953.125,
+        "lock": true,
+        "rms": 71.1535025339692,
+        "abs_peak_hz": 2998046.875,
+        "payload_sha256": "73eb58b516c1a74c8e172877c17fc52284de07d4e0f628298167ca786a8ce7d8",
+        "vector_sha256": "38a03f239e3be2a929cf6601648a0de66600b36d6fa896ea685f5252302c4a73",
+        "attempt": 0,
+        "cw_contaminated": false
+      }
+    },
+    "G_same_iq_nco_ab": {
+      "pass": true,
+      "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+      "nco_off": {
+        "nco_clear": false,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=0 play=80081000",
+        "measured_hz": null,
+        "error_hz": null,
+        "lock": false,
+        "rms": 110.87001413447952,
+        "abs_peak_hz": 0.0,
+        "payload_sha256": "3d821143f860793bdfa74bf940f9a49ca541ceb2c44d2c59b12f5fd0218869b4",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 0,
+        "cw_contaminated": false
+      },
+      "nco_on": {
+        "nco_clear": true,
+        "peek_before": "NCO 20036000 00000000 00000000",
+        "peek_after": "NCO 20036000 00000000 00000000",
+        "load": {
+          "n": 4096,
+          "crc32": "7dff4b83",
+          "reply": "LOADED 4096",
+          "ready": "READY 16384"
+        },
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "measured_hz": 2001953.125,
+        "error_hz": 1953.125,
+        "lock": true,
+        "rms": 72.4810378960745,
+        "abs_peak_hz": 2001953.125,
+        "payload_sha256": "3e1718de3188bd76fab05a9b9cc271bf04f178d0892305ef14cb99e3fadc40b9",
+        "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+        "attempt": 0,
+        "cw_contaminated": false
+      }
+    }
+  },
+  "notes": {
+    "power_cycle": "UNKNOWN without PSU cut \u2014 Test B uses esptool RTS hard reset as RESET proxy only"
+  },
+  "baselines": {
+    "off": {
+      "complex_rms": 7.882127231115976,
+      "dc_dbfs": 0.0,
+      "dc_mag": 1.2649336916616785,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -7919921.875,
+      "top_nondc_peak_dbfs": -1.131032353116816,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -7919921.875,
+        "tone_dbfs": -1.131032353116816,
+        "image_freq_hz": 7919921.875,
+        "image_dbfs": -24.04810694718364,
+        "image_rejection_db": 22.917074594066825
+      },
+      "sha256": "1cfaf5dca678efab648140b411d1095850d47a73934b1bf576e4b75de190861b"
+    },
+    "tol_hz": 50000.0,
+    "bin_hz": 9765.625
+  },
+  "dependency_matrix": [
+    {
+      "item": "IQ buffer @0x3fcd0000",
+      "required": "YES",
+      "class": "FACT \u2014 Source+Lab"
+    },
+    {
+      "item": "OWNER grant |4",
+      "required": "YES",
+      "class": "FACT \u2014 Source"
+    },
+    {
+      "item": "PLAY 0x60033d64 + BIT31",
+      "required": "YES",
+      "class": "FACT \u2014 Source+Lab"
+    },
+    {
+      "item": "PLAY BIT19 loop",
+      "required": "YES (current path)",
+      "class": "FACT \u2014 Source always sets; not A/B-omitted"
+    },
+    {
+      "item": "NCO bit18 clear \u00d73",
+      "required": "YES for IQ\u2192RF",
+      "class": "FACT \u2014 Phase9/11 A/B"
+    },
+    {
+      "item": "esp_phy_wifi_tx_tone prep",
+      "required": "YES (current path)",
+      "class": "FACT \u2014 Source; omit=UNKNOWN untested"
+    },
+    {
+      "item": "rom_pbus / force_txon / dac_rate",
+      "required": "YES (current path)",
+      "class": "FACT \u2014 Source; omit=UNKNOWN"
+    },
+    {
+      "item": "WiFi init/start/stop/deinit once",
+      "required": "YES (current init)",
+      "class": "FACT \u2014 Source; alternate PHY bring-up UNKNOWN"
+    },
+    {
+      "item": "FreeRTOS",
+      "required": "YES for harness delay/UART",
+      "class": "FACT \u2014 lab uses vTaskDelay; TX MMIO itself not RTOS"
+    },
+    {
+      "item": "GDMA",
+      "required": "NO on this path",
+      "class": "FACT \u2014 Source (CPU copy + PLAY, no GDMA)"
+    },
+    {
+      "item": "Continuous DMA refill",
+      "required": "N/A / NOT present",
+      "class": "FACT \u2014 Source; Phase10 retrigger only"
+    }
+  ],
+  "verdict": "PASS",
+  "n_pass": 6
+}

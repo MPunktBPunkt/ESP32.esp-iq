@@ -1,0 +1,31 @@
+RX CFG 
+=== Test A: hard reset → TX ===
+  esptool chip_id rc=0 Hz
+MAC:                68:b6:b3:2b:c5:68
+
+Uploading stub flasher...
+Running stub flasher...
+[1A[2K[1A[2KStub flasher running.
+
+MAC:                68:b6:b3:2b:c5:68
+
+Hard resetting via RTS pin...
+
+ INFO NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000
+  lock True meas 2001953.125 rms 72.64017379269417
+=== Test C: multi-burst same boot ===
+  C0 lock=True meas=2001953.125
+  C1 lock=True meas=2001953.125
+  C2 lock=True meas=1992187.5
+  C3 lock=True meas=2001953.125
+  C4 lock=True meas=1992187.5
+=== Test D: stop then TX ===
+  STOP STOPPED
+  D True 2001953.125 1992187.5
+=== Test E: NCO change ===
+  E True
+=== Test F: IQ change ===
+  F True 2001953.125 2998046.875
+=== Test G: same IQ, NCO A/B ===
+  G True
+VERDICT PASS n_pass 6

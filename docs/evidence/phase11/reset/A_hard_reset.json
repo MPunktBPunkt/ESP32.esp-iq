@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "reset_log": "esptool chip_id rc=0 Hz\nMAC:                68:b6:b3:2b:c5:68\n\nUploading stub flasher...\nRunning stub flasher...\n\u001b[1A\u001b[2K\u001b[1A\u001b[2KStub flasher running.\n\nMAC:                68:b6:b3:2b:c5:68\n\nHard resetting via RTS pin...\n",
+  "result": {
+    "nco_clear": true,
+    "peek_before": "NCO 2003a020 00000000 00000000",
+    "peek_after": "NCO 20036000 00000000 00000000",
+    "load": {
+      "n": 4096,
+      "crc32": "7dff4b83",
+      "reply": "LOADED 4096",
+      "ready": "READY 16384"
+    },
+    "hold_reply": "HOLD 350 nco=1 play=80081000",
+    "measured_hz": 2001953.125,
+    "error_hz": 1953.125,
+    "lock": true,
+    "rms": 72.64017379269417,
+    "abs_peak_hz": 2001953.125,
+    "payload_sha256": "221cf6250bb7fbf045b27d85466bb383aeacf02839ce9dbb5124686a92c28e0c",
+    "vector_sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+    "attempt": 1,
+    "cw_contaminated": false
+  },
+  "classification": "FACT \u2014 MCU hard reset via esptool RTS (not PSU power-cycle)"
+}
