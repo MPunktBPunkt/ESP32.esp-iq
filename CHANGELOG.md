@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-11-29
+
+### Phase 5
+
+- `IqRemoteTcp`: IQTX v1 TCP server (port 8745) for finished CAP16 bursts
+- Host: `tools/iqtx_proto.py`, `iqtx_recv.py`, `iq_remote_gate.py`
+- Remote gates PASS on `.88` (10× sequence, bit-identity, waterfall)
+- CAP16 dump/pack path unchanged; RF generator reference remains UNKNOWN
+- `docs/PHASE5-RF-REMOTE.md`, `docs/IQTX-TRANSPORT.md`
+
 ## 0.2.0-hostviz — 2026-11-29
 
 ### Phase 3

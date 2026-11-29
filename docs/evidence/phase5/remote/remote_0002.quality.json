@@ -1,0 +1,95 @@
+{
+  "entry": {
+    "seq": 1,
+    "capture_id": 2,
+    "samples": 4096,
+    "payload_crc32": "733103e2",
+    "payload_sha256": "8ee67066597ed9c132628907809e5c348bf2f84d4715c1da82d60b6f9896f4d7",
+    "top_peak_hz": 5996093.75,
+    "complex_rms": 17.30680891341974,
+    "iqcap": "docs/evidence/phase5/remote/remote_0002.iqcap"
+  },
+  "characterization": {
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "fft_size": 4096,
+    "window": "hann",
+    "bin_resolution_hz": 19531.25,
+    "i": {
+      "min": -53,
+      "max": 35,
+      "mean": -2.342529296875,
+      "stdev": 12.22734304014602,
+      "rms": 12.449713303049393,
+      "ac_rms": 12.22734304014602
+    },
+    "q": {
+      "min": -41,
+      "max": 37,
+      "mean": 0.5419921875,
+      "stdev": 12.00985086944001,
+      "rms": 12.022074423222476,
+      "ac_rms": 12.00985086944001
+    },
+    "dc_offset": {
+      "i_mean": -2.342529296875,
+      "q_mean": 0.5419921875,
+      "complex_dc_mag": 2.404412410138643
+    },
+    "iq_amplitude_ratio_rms": 1.0355711389542612,
+    "iq_amplitude_ratio_ac_rms": 1.0181094813807752,
+    "complex_rms": 17.30680891341974,
+    "peak_magnitude": 54.57105459856901,
+    "phase": {
+      "mean_delta_rad": -0.04409760921503022,
+      "stdev_delta_rad": 0.7001197063854642
+    },
+    "spectrum": {
+      "dc_dbfs": -1.2748099753465614,
+      "dominant_peaks": [
+        {
+          "freq_hz": 5996093.75,
+          "dbfs": 0.0,
+          "bin": 2355
+        },
+        {
+          "freq_hz": 6015625.0,
+          "dbfs": -1.6662580312630961,
+          "bin": 2356
+        },
+        {
+          "freq_hz": 6035156.25,
+          "dbfs": -2.6718345419718084,
+          "bin": 2357
+        },
+        {
+          "freq_hz": -9804687.5,
+          "dbfs": -3.7266008454693993,
+          "bin": 1546
+        },
+        {
+          "freq_hz": 3378906.25,
+          "dbfs": -3.7596115841549897,
+          "bin": 2221
+        }
+      ],
+      "pos_energy_frac": 0.46644205078745055,
+      "neg_energy_frac": 0.5335579492125495,
+      "occupied_bins_above_median_plus_6db": 1457,
+      "noise_floor_median_dbfs": -45.81829030561707
+    },
+    "image": {
+      "tone_freq_hz": 5996093.75,
+      "tone_dbfs": 0.0,
+      "image_freq_hz": -5996093.75,
+      "image_dbfs": -25.47727174364214,
+      "image_rejection_db": 25.47727174364214
+    },
+    "baseband_axis_hz": [
+      -40000000.0,
+      0.0,
+      39980468.75
+    ],
+    "payload_sha256": "8ee67066597ed9c132628907809e5c348bf2f84d4715c1da82d60b6f9896f4d7"
+  }
+}

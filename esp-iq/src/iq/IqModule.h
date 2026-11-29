@@ -8,6 +8,7 @@
 #include "../core/BaseModule.h"
 #include "../core/WebSend.h"
 #include "IqCaptureController.h"
+#include "IqRemoteTcp.h"
 
 class IqModule : public BaseModule {
 public:
@@ -37,5 +38,6 @@ private:
 
     WebServer* server_ = nullptr;
     IqCaptureController ctrl_;
+    IqRemoteTcp remote_;
     bool begun_ = false;
 };

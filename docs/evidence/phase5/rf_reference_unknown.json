@@ -1,0 +1,23 @@
+{
+  "phase": 5,
+  "audit": "A-2026-125",
+  "gate": "RF_REFERENCE",
+  "status": "UNKNOWN",
+  "date": "2026-11-29",
+  "lab_equipment_available": {
+    "rf_signal_generator": false,
+    "spectrum_analyzer_for_this_run": false,
+    "conducted_rf_path": false,
+    "second_board_wifi_tone_tx_ready": false
+  },
+  "attempted": false,
+  "absolute_rf_frequency": "UNKNOWN",
+  "dbm_calibration": "UNKNOWN",
+  "notes": [
+    "No controllable RF generator or SA comparison was available in this session.",
+    "Per Phase-5 brief: document UNKNOWN and continue with remote IQ.",
+    "Do not promote ambient ~6 MHz baseband peaks to absolute RF FACT.",
+    "set_chanfreq WiFi-channel path remains FACT as code; LO↔bin mapping unproven."
+  ],
+  "priors": ["A-2026-121", "A-2026-124", "A-2026-125", "PHASE4-IQ-QUALITY.md"]
+}

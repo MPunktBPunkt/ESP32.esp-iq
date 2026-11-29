@@ -12,7 +12,7 @@
 
 static const char PANEL_HTML[] PROGMEM =
     "<div class=\"card\"><h3>IQ Module</h3>"
-    "<p>Phase 2 — CAP16 snapshot capture (ESP-SDR adapter).</p>"
+    "<p>Phase 5 — CAP16 snapshot + remote IQTX TCP (no bulk HTTP IQ).</p>"
     "<table>"
     "<tr><td>Supported</td><td id=\"iq-tgt\">-</td></tr>"
     "<tr><td>Last CRC</td><td class=\"mono\" id=\"iq-crc\">-</td></tr>"
@@ -49,13 +49,15 @@ void IqModule::begin() {
     begun_ = true;
     ctrl_.begin();
     IqSerialLab::begin(&ctrl_);
+    remote_.begin(&ctrl_, IqRemoteTcp::kDefaultPort);
     DiagLog::printf("[IQ] module enabled\n");
-    DiagLog::printf("[IQ] module initialized (phase2, CAP16)\n");
+    DiagLog::printf("[IQ] module initialized (phase5, CAP16+IQTX)\n");
     DiagLog::printf("[IQ] targetSupported=%d\n", ESPHUB_IQ_TARGET_SUPPORTED ? 1 : 0);
 }
 
 void IqModule::loop() {
     IqSerialLab::loop();
+    remote_.loop();
 }
 
 void IqModule::appendStatusJson(String& json) {
@@ -67,7 +69,7 @@ void IqModule::appendStatusJson(String& json) {
     json += ctrl_.supported() ? "true" : "false";
     json += ",\"iqCapturing\":";
     json += ctrl_.busy() ? "true" : "false";
-    json += ",\"iqPhase\":\"2-cap16\"";
+    json += ",\"iqPhase\":\"5-remote-iqtx\"";
     json += ",\"iqBegun\":";
     json += begun_ ? "true" : "false";
     json += ",\"iqSamples\":";
@@ -82,7 +84,12 @@ void IqModule::appendStatusJson(String& json) {
     json += String(r.captureId);
     json += ",\"iqPin\":\"";
     json += EspSdrCaptureAdapter::upstreamPin();
-    json += "\"";
+    json += "\",\"iqRemoteTcpPort\":";
+    json += String(remote_.port());
+    json += ",\"iqRemoteListening\":";
+    json += remote_.listening() ? "true" : "false";
+    json += ",\"iqRemoteFramesSent\":";
+    json += String(remote_.framesSent());
 }
 
 void IqModule::registerRoutes(WebServer& server) {
@@ -114,7 +121,7 @@ void IqModule::handleApiStatus() {
     body += "\"enabled\":true,";
     body += "\"targetSupported\":";
     body += ctrl_.supported() ? "true" : "false";
-    body += ",\"phase\":\"2-cap16\",";
+    body += ",\"phase\":\"5-remote-iqtx\",";
     body += "\"begun\":";
     body += begun_ ? "true" : "false";
     body += ",\"cfgSamples\":";
@@ -139,7 +146,15 @@ void IqModule::handleApiStatus() {
     body += EspSdrCaptureAdapter::upstreamPin();
     body += "\",\"fw\":\"";
     body += FW_VERSION;
-    body += "\"}";
+    body += "\",\"remoteTcpPort\":";
+    body += String(remote_.port());
+    body += ",\"remoteListening\":";
+    body += remote_.listening() ? "true" : "false";
+    body += ",\"remoteFramesSent\":";
+    body += String(remote_.framesSent());
+    body += ",\"remoteRejects\":";
+    body += String(remote_.rejects());
+    body += "}";
     server_->sendHeader(F("Access-Control-Allow-Origin"), F("*"));
     server_->send(200, F("application/json"), body);
 }

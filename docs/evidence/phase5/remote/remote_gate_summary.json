@@ -1,0 +1,202 @@
+{
+  "ok": true,
+  "host": "192.168.178.88",
+  "port": 8745,
+  "gates": {
+    "ping": {
+      "ok": true,
+      "response": "PONG"
+    },
+    "http_status": {
+      "ok": true,
+      "status": {
+        "module": "iq",
+        "enabled": true,
+        "targetSupported": true,
+        "phase": "5-remote-iqtx",
+        "begun": true,
+        "cfgSamples": 4096,
+        "cfgRate": 0,
+        "cfgFreqMhz": 2442,
+        "lastId": 11,
+        "samples": 4096,
+        "crc": "9effb96a",
+        "crcValid": true,
+        "durationUs": 56,
+        "error": "ok",
+        "pin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+        "fw": "0.3.0",
+        "remoteTcpPort": 8745,
+        "remoteListening": true,
+        "remoteFramesSent": 12,
+        "remoteRejects": 0
+      }
+    },
+    "sequence": {
+      "ok": true,
+      "requested": 10,
+      "got": 10,
+      "unique_ids": true,
+      "ids": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "notes": [],
+      "captures": [
+        {
+          "seq": 0,
+          "capture_id": 12,
+          "samples": 4096,
+          "payload_crc32": "88b6d30f",
+          "payload_sha256": "7074d9f54a879ba87b780a4e2776a3ab407f272f450297c802078eb899829a42",
+          "top_peak_hz": -8046875.0,
+          "complex_rms": 16.863197550898377,
+          "iqcap": "docs/evidence/phase5/remote/remote_0012.iqcap"
+        },
+        {
+          "seq": 1,
+          "capture_id": 13,
+          "samples": 4096,
+          "payload_crc32": "c64a6fb0",
+          "payload_sha256": "9154d39c32366b36241df28d1a834d4b2484c77ea4b153fe12921472a069e380",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 23.51228173908532,
+          "iqcap": "docs/evidence/phase5/remote/remote_0013.iqcap"
+        },
+        {
+          "seq": 2,
+          "capture_id": 14,
+          "samples": 4096,
+          "payload_crc32": "7e3b2f1a",
+          "payload_sha256": "b7dd037d64c5103cba54909ff6e3ecdd27a57308d2786adc4dd1557225418e91",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 17.038953246440197,
+          "iqcap": "docs/evidence/phase5/remote/remote_0014.iqcap"
+        },
+        {
+          "seq": 3,
+          "capture_id": 15,
+          "samples": 4096,
+          "payload_crc32": "ceb96ac6",
+          "payload_sha256": "f1bdd6d9686447d8ddf251644c6e5a35e5ee15e3c48689e92e1cccf1ff6dbcd1",
+          "top_peak_hz": 6015625.0,
+          "complex_rms": 6.6920253380422885,
+          "iqcap": "docs/evidence/phase5/remote/remote_0015.iqcap"
+        },
+        {
+          "seq": 4,
+          "capture_id": 16,
+          "samples": 4096,
+          "payload_crc32": "d5a39bac",
+          "payload_sha256": "e105b89fd3d848a7ea67c087ab8dd1b9a9226bdbe4947a35b1278bb8a74240b1",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 17.27908835937967,
+          "iqcap": "docs/evidence/phase5/remote/remote_0016.iqcap"
+        },
+        {
+          "seq": 5,
+          "capture_id": 17,
+          "samples": 4096,
+          "payload_crc32": "b7928bc0",
+          "payload_sha256": "07f53dfcbcbac16e5f22eb5b2104bbac2360c4427dede970cd0ec0de39c42f2f",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 7.566243907977062,
+          "iqcap": "docs/evidence/phase5/remote/remote_0017.iqcap"
+        },
+        {
+          "seq": 6,
+          "capture_id": 18,
+          "samples": 4096,
+          "payload_crc32": "024431d6",
+          "payload_sha256": "5acb7d8fa3fb61cfd26a1321ee1f3b3e0776a7aa8468061a312d9feb310dcf17",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 17.318809488800753,
+          "iqcap": "docs/evidence/phase5/remote/remote_0018.iqcap"
+        },
+        {
+          "seq": 7,
+          "capture_id": 19,
+          "samples": 4096,
+          "payload_crc32": "16e11a84",
+          "payload_sha256": "03a1a646e02db3aa98338abad1e76de6e020b1548bedc5cb44c5b544d4d69c26",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 16.158440978131214,
+          "iqcap": "docs/evidence/phase5/remote/remote_0019.iqcap"
+        },
+        {
+          "seq": 8,
+          "capture_id": 20,
+          "samples": 4096,
+          "payload_crc32": "82925f96",
+          "payload_sha256": "6bd26e35da41d6ea242668546867c935e90b543ddc813fe583048cabdb6e5864",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 16.856616143594774,
+          "iqcap": "docs/evidence/phase5/remote/remote_0020.iqcap"
+        },
+        {
+          "seq": 9,
+          "capture_id": 21,
+          "samples": 4096,
+          "payload_crc32": "c0ee88c1",
+          "payload_sha256": "5230d90403b8dcafa8bb1ae8e17d605840b6065c673fdaec870061789065beb9",
+          "top_peak_hz": 5996093.75,
+          "complex_rms": 16.838857417907693,
+          "iqcap": "docs/evidence/phase5/remote/remote_0021.iqcap"
+        }
+      ]
+    },
+    "bit_identity": {
+      "ok": true,
+      "capture_id": 21,
+      "sha_a": "5230d90403b8dcafa8bb1ae8e17d605840b6065c673fdaec870061789065beb9",
+      "sha_b": "5230d90403b8dcafa8bb1ae8e17d605840b6065c673fdaec870061789065beb9",
+      "crc_a": "c0ee88c1",
+      "crc_b": "c0ee88c1",
+      "fft_peak_a": 5996093.75,
+      "fft_peak_b": 5996093.75,
+      "bytes_equal": true
+    },
+    "http_capture_tcp_last": {
+      "ok": true,
+      "pre_id": 21,
+      "status_after": {
+        "module": "iq",
+        "enabled": true,
+        "targetSupported": true,
+        "phase": "5-remote-iqtx",
+        "begun": true,
+        "cfgSamples": 4096,
+        "cfgRate": 0,
+        "cfgFreqMhz": 2442,
+        "lastId": 22,
+        "samples": 4096,
+        "crc": "2c4b5e75",
+        "crcValid": true,
+        "durationUs": 56,
+        "error": "ok",
+        "pin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+        "fw": "0.3.0",
+        "remoteTcpPort": 8745,
+        "remoteListening": true,
+        "remoteFramesSent": 24,
+        "remoteRejects": 0
+      },
+      "post_error_expected": "timed out",
+      "tcp_id": 22,
+      "tcp_crc": "2c4b5e75",
+      "tcp_sha": "f4a41d9d040bfc36decc85fb3fbcd7a67c5d77fc5cd3b8a5cc4461407ba472db"
+    },
+    "waterfall": {
+      "ok": true,
+      "rows": 10
+    }
+  }
+}
