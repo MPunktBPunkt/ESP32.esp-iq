@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "fs_hz": 80000000,
+  "n": 4096,
+  "bin_hz": 19531.25,
+  "amplitude_ratio_check": {
+    "rms_0p3": 37.984211101045,
+    "rms_0p9": 114.11745465541742,
+    "ratio_obs": 0.33285189558196826,
+    "ratio_exp": 0.3333333333333333,
+    "ok": true
+  },
+  "cases": [
+    {
+      "id": "dc",
+      "ok": true,
+      "notes": [
+        "dc_dbfs=0.00 max=0.00"
+      ]
+    },
+    {
+      "id": "tone_p1M",
+      "ok": true,
+      "notes": [
+        "exp\u2248996093.75 obs=996093.75 tol=19531.25",
+        "image_rej_db=135.93"
+      ]
+    },
+    {
+      "id": "tone_m1M",
+      "ok": true,
+      "notes": [
+        "exp\u2248-996093.75 obs=-996093.75 tol=19531.25",
+        "image_rej_db=135.93"
+      ]
+    },
+    {
+      "id": "tone_p10M",
+      "ok": true,
+      "notes": [
+        "exp\u224810000000.0 obs=10000000.0 tol=19531.25",
+        "image_rej_db=193.84"
+      ]
+    },
+    {
+      "id": "tone_m10M",
+      "ok": true,
+      "notes": [
+        "exp\u2248-10000000.0 obs=-10000000.0 tol=19531.25",
+        "image_rej_db=193.84"
+      ]
+    },
+    {
+      "id": "two_tones",
+      "ok": true,
+      "notes": [
+        "expect=[5000000.0, -12000000.0] obs=[5000000.0, -11992187.5]"
+      ]
+    },
+    {
+      "id": "amp_0p3",
+      "ok": true,
+      "notes": [
+        "exp\u22488007812.5 obs=8007812.5 tol=19531.25",
+        "complex_rms=37.984"
+      ]
+    },
+    {
+      "id": "amp_0p9",
+      "ok": true,
+      "notes": [
+        "exp\u22488007812.5 obs=8007812.5 tol=19531.25",
+        "complex_rms=114.117"
+      ]
+    },
+    {
+      "id": "phase_pi2",
+      "ok": true,
+      "notes": [
+        "exp\u22486992187.5 obs=6992187.5 tol=19531.25"
+      ]
+    },
+    {
+      "id": "noise",
+      "ok": true,
+      "notes": []
+    },
+    {
+      "id": "tone_plus_noise",
+      "ok": true,
+      "notes": [
+        "exp\u22485996093.75 obs=5996093.75 tol=19531.25"
+      ]
+    }
+  ]
+}

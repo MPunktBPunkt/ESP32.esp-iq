@@ -1,7 +1,7 @@
 # PROJECT-DECISION — ESP32.esp-iq
 
 **Datum:** 2026-11-29  
-**Status:** Phase 2 PASS (CAP16 4096/16380 auf `.88` + Host-CRC); Phase 3 IQCAP/Viz offen  
+**Status:** Phase 4 PASS (IQ quality characterization; RF-ref UNKNOWN); FW 0.2.0 CAP16 unverändert  
 **SoT:** [technology-audit](https://github.com/MPunktBPunkt/technology-audit) — Priors A-2026-121…124; Audit **A-2026-125**
 
 Klassifikation: Aussagen sind mit **FACT** / **INFERENCE** / **HYPOTHESIS** / **UNKNOWN** / **REJECTED** markiert, sofern sie über reine Produktentscheidungen hinausgehen.

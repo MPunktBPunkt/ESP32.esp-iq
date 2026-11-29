@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "captures": [
+    {
+      "file": "capture_A_4096_80Msps.iqcap",
+      "sample_count": 4096,
+      "mean_i": -6.0,
+      "mean_q": 20.0,
+      "rms_i": 6.0,
+      "rms_q": 20.0,
+      "ac_rms_i": 0.0,
+      "ac_rms_q": 0.0,
+      "iq_ratio_ac": null,
+      "complex_rms": 20.8806130178211,
+      "peak_mag": 20.8806130178211,
+      "dc_mag": 20.8806130178211,
+      "dc_dbfs": 0.0,
+      "top_peak_hz": 58593.75,
+      "top_peak_dbfs": -90.30211349641593,
+      "pos_energy_frac": 0.5000000000008505,
+      "neg_energy_frac": 0.49999999999914946,
+      "payload_sha256": "d1bf4eb96481361ce80d89e9713a4acdfc56c7316250d0e60dd88bca5a39d355"
+    },
+    {
+      "file": "capture_B_4096_80Msps.iqcap",
+      "sample_count": 4096,
+      "mean_i": -0.208251953125,
+      "mean_q": -0.333984375,
+      "rms_i": 4.245028112024112,
+      "rms_q": 4.044732782428278,
+      "ac_rms_i": 4.239916838322967,
+      "ac_rms_q": 4.030920207409948,
+      "iq_ratio_ac": 1.0518483671616286,
+      "complex_rms": 5.863456911509199,
+      "peak_mag": 19.1049731745428,
+      "dc_mag": 0.39359171577221724,
+      "dc_dbfs": -7.645280511153718,
+      "top_peak_hz": 5996093.75,
+      "top_peak_dbfs": 0.0,
+      "pos_energy_frac": 0.4901886277881851,
+      "neg_energy_frac": 0.5098113722118148,
+      "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d"
+    },
+    {
+      "file": "capture_C_16380_80Msps.iqcap",
+      "sample_count": 16380,
+      "mean_i": -2.4714896214896216,
+      "mean_q": -0.7562881562881563,
+      "rms_i": 11.575538922361297,
+      "rms_q": 11.257882871123094,
+      "ac_rms_i": 11.308617970113344,
+      "ac_rms_q": 11.232450977617708,
+      "iq_ratio_ac": 1.0067809770679088,
+      "complex_rms": 16.147229734014072,
+      "peak_mag": 48.25971404805462,
+      "dc_mag": 2.584614618172824,
+      "dc_dbfs": 0.0,
+      "top_peak_hz": 6005859.375,
+      "top_peak_dbfs": -1.0950488584791904,
+      "pos_energy_frac": 0.4804656034607895,
+      "neg_energy_frac": 0.5195343965392105,
+      "payload_sha256": "f126138988771f278a3eccab6314322030888858f0874a21ce8077aed3f5cf08"
+    }
+  ],
+  "notes": [
+    "center_frequency_hz in IQCAP is host-configured metadata from CAP path; baseband FFT remains relative.",
+    "No absolute RF power / dBm calibration."
+  ]
+}

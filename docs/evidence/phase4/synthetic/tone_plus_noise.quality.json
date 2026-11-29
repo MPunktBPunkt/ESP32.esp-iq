@@ -1,0 +1,90 @@
+{
+  "id": "tone_plus_noise",
+  "ok": true,
+  "notes": [
+    "exp\u22485996093.75 obs=5996093.75 tol=19531.25"
+  ],
+  "characterization": {
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "fft_size": 4096,
+    "window": "hann",
+    "bin_resolution_hz": 19531.25,
+    "i": {
+      "min": -106,
+      "max": 107,
+      "mean": -0.195556640625,
+      "stdev": 54.68625078736366,
+      "rms": 54.68660043903008,
+      "ac_rms": 54.68625078736366
+    },
+    "q": {
+      "min": -101,
+      "max": 113,
+      "mean": 0.001953125,
+      "stdev": 54.74335536960447,
+      "rms": 54.74335540444612,
+      "ac_rms": 54.74335536960447
+    },
+    "dc_offset": {
+      "i_mean": -0.195556640625,
+      "q_mean": 0.001953125,
+      "complex_dc_mag": 0.19556639381499324
+    },
+    "iq_amplitude_ratio_rms": 0.9989632538050193,
+    "iq_amplitude_ratio_ac_rms": 0.9989568673338478,
+    "complex_rms": 77.37867424888866,
+    "peak_magnitude": 113.53413583587978,
+    "phase": {
+      "mean_delta_rad": 0.47114418582205625,
+      "stdev_delta_rad": 0.19187431143335404
+    },
+    "spectrum": {
+      "dc_dbfs": -50.74566947930207,
+      "dominant_peaks": [
+        {
+          "freq_hz": 5996093.75,
+          "dbfs": 0.0,
+          "bin": 2355
+        },
+        {
+          "freq_hz": 6015625.0,
+          "dbfs": -3.5132360087205985,
+          "bin": 2356
+        },
+        {
+          "freq_hz": 5976562.5,
+          "dbfs": -8.849286597115528,
+          "bin": 2354
+        },
+        {
+          "freq_hz": 6035156.25,
+          "dbfs": -26.804508055212537,
+          "bin": 2357
+        },
+        {
+          "freq_hz": 5957031.25,
+          "dbfs": -32.17997454881268,
+          "bin": 2353
+        }
+      ],
+      "pos_energy_frac": 0.9828996636693897,
+      "neg_energy_frac": 0.017100336330610273,
+      "occupied_bins_above_median_plus_6db": 288,
+      "noise_floor_median_dbfs": -50.2996464360706
+    },
+    "image": {
+      "tone_freq_hz": 5996093.75,
+      "tone_dbfs": 0.0,
+      "image_freq_hz": -5996093.75,
+      "image_dbfs": -48.78861990602347,
+      "image_rejection_db": 48.78861990602347
+    },
+    "baseband_axis_hz": [
+      -40000000.0,
+      0.0,
+      39980468.75
+    ],
+    "payload_sha256": "414df60736ea9e286c5acc1baf8bc30da2b1110bdd01134f0b9b5e5a33912942"
+  }
+}

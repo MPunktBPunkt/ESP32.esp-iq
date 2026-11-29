@@ -1,0 +1,90 @@
+{
+  "id": "dc",
+  "ok": true,
+  "notes": [
+    "dc_dbfs=0.00 max=0.00"
+  ],
+  "characterization": {
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "fft_size": 4096,
+    "window": "hann",
+    "bin_resolution_hz": 19531.25,
+    "i": {
+      "min": 32,
+      "max": 32,
+      "mean": 32.0,
+      "stdev": 0.0,
+      "rms": 32.0,
+      "ac_rms": 0.0
+    },
+    "q": {
+      "min": -13,
+      "max": -13,
+      "mean": -13.0,
+      "stdev": 0.0,
+      "rms": 13.0,
+      "ac_rms": 0.0
+    },
+    "dc_offset": {
+      "i_mean": 32.0,
+      "q_mean": -13.0,
+      "complex_dc_mag": 34.539832078341085
+    },
+    "iq_amplitude_ratio_rms": 2.4615384615384617,
+    "iq_amplitude_ratio_ac_rms": null,
+    "complex_rms": 34.539832078341085,
+    "peak_magnitude": 34.539832078341085,
+    "phase": {
+      "mean_delta_rad": 0.0,
+      "stdev_delta_rad": 0.0
+    },
+    "spectrum": {
+      "dc_dbfs": 0.0,
+      "dominant_peaks": [
+        {
+          "freq_hz": 58593.75,
+          "dbfs": -90.30211349641577,
+          "bin": 2051
+        },
+        {
+          "freq_hz": -58593.75,
+          "dbfs": -90.30211349643523,
+          "bin": 2045
+        },
+        {
+          "freq_hz": 78125.0,
+          "dbfs": -95.76239240208452,
+          "bin": 2052
+        },
+        {
+          "freq_hz": -78125.0,
+          "dbfs": -95.7623924020851,
+          "bin": 2044
+        },
+        {
+          "freq_hz": 97656.25,
+          "dbfs": -99.84490579036955,
+          "bin": 2053
+        }
+      ],
+      "pos_energy_frac": 0.5000000000009042,
+      "neg_energy_frac": 0.4999999999990957,
+      "occupied_bins_above_median_plus_6db": 1500,
+      "noise_floor_median_dbfs": -193.8589123445314
+    },
+    "image": {
+      "tone_freq_hz": 58593.75,
+      "tone_dbfs": -90.30211349641577,
+      "image_freq_hz": -58593.75,
+      "image_dbfs": -90.30211349643523,
+      "image_rejection_db": 1.9454660105111543e-11
+    },
+    "baseband_axis_hz": [
+      -40000000.0,
+      0.0,
+      39980468.75
+    ],
+    "payload_sha256": "7a5b9a5305c13a2ba82c9736ee8f7c67a11bbeefad62aefd0301150be8e1042b"
+  }
+}

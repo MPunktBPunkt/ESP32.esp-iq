@@ -1,0 +1,132 @@
+{
+  "iqcap": "evidence/phase4/stability/wifi_recovery_0_n4096_rate0_f2442.iqcap",
+  "header": {
+    "capture_timestamp_utc": "UNKNOWN",
+    "capture_us": 0,
+    "center_frequency_hz": 2442000000,
+    "format": "iqcap",
+    "payload_crc32": "34b2e78e",
+    "payload_length": 8192,
+    "payload_sha256": "d2a6d3006091b8346ee45307ea3e4d3d5f5922702b156b20a48803384ac5af44",
+    "phase2_meta": {
+      "cap_us": 56,
+      "crc_calc": "34b2e78e",
+      "crc_hex": "34b2e78e",
+      "crc_ok": true,
+      "expected_samples": 4096,
+      "freq_mhz": 2442,
+      "got": 8192,
+      "header": "DATA 4096 34b2e78e 56",
+      "index": 0,
+      "nbytes": 8192,
+      "ok": true,
+      "port": "/dev/ttyACM0",
+      "rate_code": 0,
+      "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/wifi_recovery_0_n4096_rate0_f2442.raw",
+      "sample_rate_hz": 80000000,
+      "samples": 4096,
+      "sha256": "d2a6d3006091b8346ee45307ea3e4d3d5f5922702b156b20a48803384ac5af44",
+      "wire_format": "cap16_i_negq_int8"
+    },
+    "q_negated_on_wire": true,
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "source": {
+      "audit": "A-2026-125",
+      "phase2_stem": "wifi_recovery_0_n4096_rate0_f2442",
+      "project": "esp-iq"
+    },
+    "version": 1,
+    "wire_format": "cap16_i_negq_int8"
+  },
+  "iqcap_info": {
+    "iqcap_sha256": "7ce20994cae0bf218616602eac8510a2370320d6876eac438e1a0fa55cace03f",
+    "container_crc32": "4850037d",
+    "payload_sha256": "d2a6d3006091b8346ee45307ea3e4d3d5f5922702b156b20a48803384ac5af44",
+    "payload_len": 8192,
+    "header_len": 937
+  },
+  "characterization": {
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "fft_size": 4096,
+    "window": "hann",
+    "bin_resolution_hz": 19531.25,
+    "i": {
+      "min": 15,
+      "max": 15,
+      "mean": 15.0,
+      "stdev": 0.0,
+      "rms": 15.0,
+      "ac_rms": 0.0
+    },
+    "q": {
+      "min": -46,
+      "max": -46,
+      "mean": -46.0,
+      "stdev": 0.0,
+      "rms": 46.0,
+      "ac_rms": 0.0
+    },
+    "dc_offset": {
+      "i_mean": 15.0,
+      "q_mean": -46.0,
+      "complex_dc_mag": 48.38388161361178
+    },
+    "iq_amplitude_ratio_rms": 0.32608695652173914,
+    "iq_amplitude_ratio_ac_rms": null,
+    "complex_rms": 48.38388161361178,
+    "peak_magnitude": 48.38388161361178,
+    "phase": {
+      "mean_delta_rad": 0.0,
+      "stdev_delta_rad": 0.0
+    },
+    "spectrum": {
+      "dc_dbfs": 0.0,
+      "dominant_peaks": [
+        {
+          "freq_hz": 58593.75,
+          "dbfs": -90.30211349641564,
+          "bin": 2051
+        },
+        {
+          "freq_hz": -58593.75,
+          "dbfs": -90.3021134964346,
+          "bin": 2045
+        },
+        {
+          "freq_hz": 78125.0,
+          "dbfs": -95.76239240208372,
+          "bin": 2052
+        },
+        {
+          "freq_hz": -78125.0,
+          "dbfs": -95.76239240208386,
+          "bin": 2044
+        },
+        {
+          "freq_hz": 97656.25,
+          "dbfs": -99.84490579036914,
+          "bin": 2053
+        }
+      ],
+      "pos_energy_frac": 0.5000000000009014,
+      "neg_energy_frac": 0.4999999999990985,
+      "occupied_bins_above_median_plus_6db": 1500,
+      "noise_floor_median_dbfs": -193.85891204390845
+    },
+    "image": {
+      "tone_freq_hz": 58593.75,
+      "tone_dbfs": -90.30211349641564,
+      "image_freq_hz": -58593.75,
+      "image_dbfs": -90.3021134964346,
+      "image_rejection_db": 1.8957280190079473e-11
+    },
+    "baseband_axis_hz": [
+      -40000000.0,
+      0.0,
+      39980468.75
+    ],
+    "payload_sha256": "d2a6d3006091b8346ee45307ea3e4d3d5f5922702b156b20a48803384ac5af44"
+  }
+}

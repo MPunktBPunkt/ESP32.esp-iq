@@ -1,0 +1,117 @@
+{
+  "iqcap": "docs/evidence/phase3/iqcap/capture_B_4096_80Msps.iqcap",
+  "header": {
+    "capture_timestamp_utc": "2026-11-29T13:50:40Z",
+    "capture_us": 56,
+    "center_frequency_hz": 2442000000,
+    "format": "iqcap",
+    "fw": {
+      "transport_header": "DATA 4096 a41b79c9 56"
+    },
+    "payload_crc32": "a41b79c9",
+    "payload_length": 8192,
+    "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+    "q_negated_on_wire": true,
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "source": {
+      "audit": "A-2026-125",
+      "capture_id": 1,
+      "device_mac": "68:b6:b3:29:33:9c",
+      "port": "/dev/ttyACM0",
+      "project": "ESP32.esp-iq"
+    },
+    "version": 1,
+    "wire_format": "cap16_i_negq_int8"
+  },
+  "iqcap_info": {
+    "iqcap_sha256": "e14c46be9fa378e6d23902dbb18f1756e85a8f13d5cda67b6f59ee1be20c650d",
+    "container_crc32": "6d283a43",
+    "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+    "payload_len": 8192,
+    "header_len": 541
+  },
+  "characterization": {
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "fft_size": 4096,
+    "window": "hann",
+    "bin_resolution_hz": 19531.25,
+    "i": {
+      "min": -16,
+      "max": 15,
+      "mean": -0.208251953125,
+      "stdev": 4.239916838322967,
+      "rms": 4.245028112024112,
+      "ac_rms": 4.239916838322967
+    },
+    "q": {
+      "min": -13,
+      "max": 19,
+      "mean": -0.333984375,
+      "stdev": 4.030920207409948,
+      "rms": 4.044732782428278,
+      "ac_rms": 4.030920207409948
+    },
+    "dc_offset": {
+      "i_mean": -0.208251953125,
+      "q_mean": -0.333984375,
+      "complex_dc_mag": 0.39359171577221724
+    },
+    "iq_amplitude_ratio_rms": 1.0495200401040055,
+    "iq_amplitude_ratio_ac_rms": 1.0518483671616286,
+    "complex_rms": 5.863456911509199,
+    "peak_magnitude": 19.1049731745428,
+    "phase": {
+      "mean_delta_rad": 0.019431060602263524,
+      "stdev_delta_rad": 0.6971402462565157
+    },
+    "spectrum": {
+      "dc_dbfs": -7.645280511153718,
+      "dominant_peaks": [
+        {
+          "freq_hz": 5996093.75,
+          "dbfs": 0.0,
+          "bin": 2355
+        },
+        {
+          "freq_hz": 6015625.0,
+          "dbfs": -1.6887974950149705,
+          "bin": 2356
+        },
+        {
+          "freq_hz": -3925781.25,
+          "dbfs": -3.78936282580107,
+          "bin": 1847
+        },
+        {
+          "freq_hz": -8046875.0,
+          "dbfs": -4.161454256874594,
+          "bin": 1636
+        },
+        {
+          "freq_hz": -6406250.0,
+          "dbfs": -4.962255380588679,
+          "bin": 1720
+        }
+      ],
+      "pos_energy_frac": 0.4901886277881851,
+      "neg_energy_frac": 0.5098113722118148,
+      "occupied_bins_above_median_plus_6db": 1285,
+      "noise_floor_median_dbfs": -38.48489765677088
+    },
+    "image": {
+      "tone_freq_hz": 5996093.75,
+      "tone_dbfs": 0.0,
+      "image_freq_hz": -5996093.75,
+      "image_dbfs": -8.622598793691072,
+      "image_rejection_db": 8.622598793691072
+    },
+    "baseband_axis_hz": [
+      -40000000.0,
+      0.0,
+      39980468.75
+    ],
+    "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d"
+  }
+}

@@ -16,7 +16,7 @@ Referenz-Firmware: **Raw-IQ / CAP16 Instrument** auf **esp-hub-base** (Ziel-Pin:
 
 Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-audit) · Entscheidung: [`PROJECT-DECISION.md`](PROJECT-DECISION.md) · Architektur: [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md).
 
-## Stand 0.2.0 — Phase 3 (IQCAP / Visualization on Host)
+## Stand 0.2.0 — Phase 4 (IQ quality characterization on Host)
 
 | Bereich | Status |
 |---------|--------|
@@ -27,7 +27,9 @@ Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-au
 | UART `CAP16` / `IQ CAP` SerialLab | ✅ |
 | IQCAP v1 container | ✅ |
 | I/Q / Scatter / Spectrum / Burst Waterfall | ✅ |
-| BLE-Demod | offen (nicht FW-v1) |
+| Synthetic freq/amp matrix + real A/B/C quality | ✅ Phase 4 |
+| Absolute dBm / RF-Hz / controlled generator | UNKNOWN |
+| BLE-Demod | offen (nicht diese Phase) |
 
 **Lab-Basis (übernommen, nicht neu gemessen):** ESP32-S3 `.88` CAP16 über UART/USB mit esp-sdr@`3ab3b65` — siehe A-2026-121.
 

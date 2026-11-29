@@ -1,0 +1,132 @@
+{
+  "iqcap": "evidence/phase4/stability/iqcap08_0_n4096_rate0_f2442.iqcap",
+  "header": {
+    "capture_timestamp_utc": "UNKNOWN",
+    "capture_us": 0,
+    "center_frequency_hz": 2442000000,
+    "format": "iqcap",
+    "payload_crc32": "2d77f1de",
+    "payload_length": 8192,
+    "payload_sha256": "6374ada098a82ec8637e6ffd8305ddc54474c134acc70855b758694c55662a2f",
+    "phase2_meta": {
+      "cap_us": 56,
+      "crc_calc": "2d77f1de",
+      "crc_hex": "2d77f1de",
+      "crc_ok": true,
+      "expected_samples": 4096,
+      "freq_mhz": 2442,
+      "got": 8192,
+      "header": "DATA 4096 2d77f1de 56",
+      "index": 0,
+      "nbytes": 8192,
+      "ok": true,
+      "port": "/dev/ttyACM0",
+      "rate_code": 0,
+      "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/iqcap08_0_n4096_rate0_f2442.raw",
+      "sample_rate_hz": 80000000,
+      "samples": 4096,
+      "sha256": "6374ada098a82ec8637e6ffd8305ddc54474c134acc70855b758694c55662a2f",
+      "wire_format": "cap16_i_negq_int8"
+    },
+    "q_negated_on_wire": true,
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "source": {
+      "audit": "A-2026-125",
+      "phase2_stem": "iqcap08_0_n4096_rate0_f2442",
+      "project": "esp-iq"
+    },
+    "version": 1,
+    "wire_format": "cap16_i_negq_int8"
+  },
+  "iqcap_info": {
+    "iqcap_sha256": "233fa740d5516e9fdf328fa3aabd0b9f980ab437a68aec3e6c7592415f168359",
+    "container_crc32": "3ed1e516",
+    "payload_sha256": "6374ada098a82ec8637e6ffd8305ddc54474c134acc70855b758694c55662a2f",
+    "payload_len": 8192,
+    "header_len": 925
+  },
+  "characterization": {
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "fft_size": 4096,
+    "window": "hann",
+    "bin_resolution_hz": 19531.25,
+    "i": {
+      "min": -118,
+      "max": 109,
+      "mean": -3.3720703125,
+      "stdev": 34.32993837966078,
+      "rms": 34.495152229606845,
+      "ac_rms": 34.32993837966078
+    },
+    "q": {
+      "min": -115,
+      "max": 95,
+      "mean": -5.62353515625,
+      "stdev": 31.545770207294357,
+      "rms": 32.04309232307332,
+      "ac_rms": 31.545770207294357
+    },
+    "dc_offset": {
+      "i_mean": -3.3720703125,
+      "q_mean": -5.62353515625,
+      "complex_dc_mag": 6.5570577125738
+    },
+    "iq_amplitude_ratio_rms": 1.0765238224142266,
+    "iq_amplitude_ratio_ac_rms": 1.088258050257484,
+    "complex_rms": 47.081581249664396,
+    "peak_magnitude": 131.94695904036593,
+    "phase": {
+      "mean_delta_rad": -0.031306046936427,
+      "stdev_delta_rad": 0.7156223992564816
+    },
+    "spectrum": {
+      "dc_dbfs": 0.0,
+      "dominant_peaks": [
+        {
+          "freq_hz": 5996093.75,
+          "dbfs": -0.6099780524615128,
+          "bin": 2355
+        },
+        {
+          "freq_hz": -3945312.5,
+          "dbfs": -1.1115283955197346,
+          "bin": 1846
+        },
+        {
+          "freq_hz": -5703125.0,
+          "dbfs": -1.8055843978321744,
+          "bin": 1756
+        },
+        {
+          "freq_hz": -2011718.75,
+          "dbfs": -2.367521208239382,
+          "bin": 1945
+        },
+        {
+          "freq_hz": -1992187.5,
+          "dbfs": -3.1724090019657614,
+          "bin": 1946
+        }
+      ],
+      "pos_energy_frac": 0.4663841782950398,
+      "neg_energy_frac": 0.5336158217049602,
+      "occupied_bins_above_median_plus_6db": 1653,
+      "noise_floor_median_dbfs": -52.34820233518985
+    },
+    "image": {
+      "tone_freq_hz": 5996093.75,
+      "tone_dbfs": -0.6099780524615128,
+      "image_freq_hz": -5996093.75,
+      "image_dbfs": -7.642205690544278,
+      "image_rejection_db": 7.032227638082766
+    },
+    "baseband_axis_hz": [
+      -40000000.0,
+      0.0,
+      39980468.75
+    ],
+    "payload_sha256": "6374ada098a82ec8637e6ffd8305ddc54474c134acc70855b758694c55662a2f"
+  }
+}

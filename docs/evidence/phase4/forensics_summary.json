@@ -1,0 +1,41 @@
+{
+  "phase": 4,
+  "audit": "A-2026-125",
+  "firmware_baseline": "0.2.0",
+  "firmware_cap16_changed": false,
+  "sample_representation": {
+    "wire_format": "cap16_i_negq_int8",
+    "pack": "I=(w>>2)&0xFF; Q_wire=(w>>12)&0xFF",
+    "host_decode": "I=int8(wire0); Q=-int8(wire1)",
+    "signedness": "signed int8 after decode",
+    "sample_rate_hz_rate0": 80000000,
+    "max_samples": 16380,
+    "default_samples": 4096,
+    "iq_buffer": "0x3fcd0000",
+    "upstream_pin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294"
+  },
+  "rf_center_frequency": {
+    "set_chanfreq_wifi_channels": "FACT (code)",
+    "iqcap_center_frequency_hz": "host metadata, not measured LO proof",
+    "fft_axis": "relative baseband ±Fs/2",
+    "absolute_rf_bin_mapping": "UNKNOWN without lab RF reference",
+    "dbm_calibration": "UNKNOWN / not claimed"
+  },
+  "synthetic_matrix": {
+    "ok": true,
+    "cases": 11,
+    "evidence_dir": "docs/evidence/phase4/synthetic"
+  },
+  "real_captures": {
+    "ok": true,
+    "notes": [
+      "A pure DC (AC RMS 0)",
+      "B/C dominant baseband peak class ~+6 MHz",
+      "I/Q AC RMS ratio ~1.00-1.09 when AC present"
+    ],
+    "evidence_dir": "docs/evidence/phase4/real"
+  },
+  "rf_reference": "UNKNOWN",
+  "remote_transport": "TCP sequenced bursts preferred; design only",
+  "display_feedback": "design only; not implemented"
+}
