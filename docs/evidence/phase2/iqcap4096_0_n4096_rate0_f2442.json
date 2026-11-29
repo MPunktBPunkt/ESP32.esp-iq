@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "header": "DATA 4096 bd2278f0 56",
+  "samples": 4096,
+  "expected_samples": 4096,
+  "rate_code": 0,
+  "sample_rate_hz": 80000000,
+  "crc_hex": "bd2278f0",
+  "crc_calc": "bd2278f0",
+  "crc_ok": true,
+  "cap_us": 56,
+  "nbytes": 8192,
+  "got": 8192,
+  "sha256": "d1bf4eb96481361ce80d89e9713a4acdfc56c7316250d0e60dd88bca5a39d355",
+  "wire_format": "cap16_i_negq_int8",
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/iqcap4096_0_n4096_rate0_f2442.raw",
+  "index": 0,
+  "freq_mhz": 2442,
+  "port": "/dev/ttyACM0"
+}

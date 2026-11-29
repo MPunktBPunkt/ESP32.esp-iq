@@ -5,7 +5,7 @@
  * Repository: https://github.com/MPunktBPunkt/ESP32.esp-iq
  * Base: https://github.com/MPunktBPunkt/ESP32.esp-hub (1.12.0 @ 8201975)
  *
- * Phase 1: define gate + module registration only. No CAP16 dump engine.
+ * Phase 2: CAP16 snapshot capture via EspSdrCaptureAdapter (esp-sdr@3ab3b65).
  */
 
 #include "ProjectConfig.h"

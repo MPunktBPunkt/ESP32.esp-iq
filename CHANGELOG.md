@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — 2026-11-29
+
+### Phase 2
+
+- EspSdrCaptureAdapter: S3 dump → pack_iq8 → CRC (pin `3ab3b65`)
+- IqCaptureController + SerialLab (`CAP16` / `IQ CAP`)
+- Lab PASS: 4096 & 16380 @ 80 MS/s, host CRC roundtrip
+- WiFi stop/start recovery after dump retune
+- `tools/cap16_host.py` + `docs/PHASE2-CAP16-CAPTURE.md`
+
 ## 0.1.0 — 2026-11-29
 
 ### Phase 1

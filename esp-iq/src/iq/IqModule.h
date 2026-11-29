@@ -2,16 +2,12 @@
 
 /**
  * @file IqModule.h
- * @brief Optional BaseModule for IQ instrumentation (Phase 1: gate + status only).
- *
- * Enable with ESPHUB_ENABLE_IQ_MODULE=1 (default in ProjectConfig for this product).
- * Sketch must not reference this TU when the define is 0 (see TestUiModule pattern).
- *
- * Phase 2 may add IqCaptureController / backend adapter under src/iq/ — not here yet.
+ * @brief BaseModule for IQ instrumentation (Phase 2: CAP16 capture + status).
  */
 
 #include "../core/BaseModule.h"
 #include "../core/WebSend.h"
+#include "IqCaptureController.h"
 
 class IqModule : public BaseModule {
 public:
@@ -30,14 +26,16 @@ public:
     void appendStatusJson(String& json) override;
     void registerRoutes(WebServer& server) override;
 
-    bool capturing() const { return capturing_; }
+    bool capturing() const { return ctrl_.busy(); }
+    IqCaptureController& controller() { return ctrl_; }
 
 private:
     void handlePanel();
     void handleScript();
     void handleApiStatus();
+    void handleApiCapture();
 
     WebServer* server_ = nullptr;
-    bool capturing_ = false;
+    IqCaptureController ctrl_;
     bool begun_ = false;
 };

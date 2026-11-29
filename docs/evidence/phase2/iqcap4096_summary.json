@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "count": 2,
+  "results": [
+    {
+      "ok": true,
+      "header": "DATA 4096 bd2278f0 56",
+      "samples": 4096,
+      "expected_samples": 4096,
+      "rate_code": 0,
+      "sample_rate_hz": 80000000,
+      "crc_hex": "bd2278f0",
+      "crc_calc": "bd2278f0",
+      "crc_ok": true,
+      "cap_us": 56,
+      "nbytes": 8192,
+      "got": 8192,
+      "sha256": "d1bf4eb96481361ce80d89e9713a4acdfc56c7316250d0e60dd88bca5a39d355",
+      "wire_format": "cap16_i_negq_int8",
+      "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/iqcap4096_0_n4096_rate0_f2442.raw",
+      "index": 0,
+      "freq_mhz": 2442,
+      "port": "/dev/ttyACM0"
+    },
+    {
+      "ok": true,
+      "header": "DATA 4096 a41b79c9 56",
+      "samples": 4096,
+      "expected_samples": 4096,
+      "rate_code": 0,
+      "sample_rate_hz": 80000000,
+      "crc_hex": "a41b79c9",
+      "crc_calc": "a41b79c9",
+      "crc_ok": true,
+      "cap_us": 56,
+      "nbytes": 8192,
+      "got": 8192,
+      "sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+      "wire_format": "cap16_i_negq_int8",
+      "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/iqcap4096_1_n4096_rate0_f2442.raw",
+      "index": 1,
+      "freq_mhz": 2442,
+      "port": "/dev/ttyACM0"
+    }
+  ],
+  "status_preview": "IQSTATUS supported=1 busy=0 cfg_n=4096 cfg_rate=0 cfg_freq=2442 last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294"
+}

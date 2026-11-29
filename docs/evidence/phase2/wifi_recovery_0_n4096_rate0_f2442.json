@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "header": "DATA 4096 34b2e78e 56",
+  "samples": 4096,
+  "expected_samples": 4096,
+  "rate_code": 0,
+  "sample_rate_hz": 80000000,
+  "crc_hex": "34b2e78e",
+  "crc_calc": "34b2e78e",
+  "crc_ok": true,
+  "cap_us": 56,
+  "nbytes": 8192,
+  "got": 8192,
+  "sha256": "d2a6d3006091b8346ee45307ea3e4d3d5f5922702b156b20a48803384ac5af44",
+  "wire_format": "cap16_i_negq_int8",
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/wifi_recovery_0_n4096_rate0_f2442.raw",
+  "index": 0,
+  "freq_mhz": 2442,
+  "port": "/dev/ttyACM0"
+}

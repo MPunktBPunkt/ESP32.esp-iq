@@ -1,0 +1,97 @@
+#pragma once
+
+/**
+ * @file IqCaptureTypes.h
+ * @brief CAP16 capture config / result types (ESP-SDR protocol contract @ 3ab3b65).
+ */
+
+#include <Arduino.h>
+
+/** Max snapshot words on ESP32-S3 dump aperture (esp-sdr IQ_WORDS). */
+static constexpr uint16_t IQ_CAP16_MAX_SAMPLES = 16380;
+/** Default first lab gate (A-2026-121). */
+static constexpr uint16_t IQ_CAP16_DEFAULT_SAMPLES = 4096;
+
+/** ESP-SDR rate codes accepted by S3 burst CAP16. */
+enum IqRateCode : uint8_t {
+    IQ_RATE_80MS = 0,  // 80 MS/s
+    IQ_RATE_40MS = 1,  // 40 MS/s
+    IQ_RATE_16MS = 6,  // 16 MS/s
+};
+
+enum IqCaptureError : uint8_t {
+    IQ_OK = 0,
+    IQ_ERR_UNSUPPORTED_TARGET,
+    IQ_ERR_DISABLED,
+    IQ_ERR_BUSY,
+    IQ_ERR_BAD_SAMPLES,
+    IQ_ERR_BAD_RATE,
+    IQ_ERR_NO_MEM,
+    IQ_ERR_TIMEOUT,
+    IQ_ERR_INCOMPLETE,  // marker remained in buffer
+    IQ_ERR_CRC,         // internal CRC self-check failed (should not happen)
+    IQ_ERR_NOT_READY,
+};
+
+struct IqCaptureConfig {
+    uint16_t samples = IQ_CAP16_DEFAULT_SAMPLES;
+    uint8_t rateCode = IQ_RATE_80MS;  // ESP-SDR rate argument
+    uint16_t freqMhz = 2442;          // lab default from A-2026-121
+};
+
+struct IqCaptureResult {
+    uint32_t captureId = 0;
+    uint16_t samples = 0;
+    uint8_t rateCode = 0;
+    uint32_t sampleRateHz = 0;
+    uint16_t freqMhz = 0;
+    uint32_t payloadBytes = 0;
+    uint32_t crc32 = 0;
+    bool crcValid = false;
+    uint32_t durationUs = 0;
+    IqCaptureError error = IQ_ERR_NOT_READY;
+    /** Packed CAP16 bytes (I, upper-Q-as-wire); owned by controller until next capture. */
+    const uint8_t* payload = nullptr;
+};
+
+inline uint32_t iqRateCodeToHz(uint8_t rateCode) {
+    switch (rateCode) {
+        case IQ_RATE_80MS:
+            return 80000000u;
+        case IQ_RATE_40MS:
+            return 40000000u;
+        case IQ_RATE_16MS:
+            return 16000000u;
+        default:
+            return 0;
+    }
+}
+
+inline const char* iqErrorName(IqCaptureError e) {
+    switch (e) {
+        case IQ_OK:
+            return "ok";
+        case IQ_ERR_UNSUPPORTED_TARGET:
+            return "unsupported_target";
+        case IQ_ERR_DISABLED:
+            return "disabled";
+        case IQ_ERR_BUSY:
+            return "busy";
+        case IQ_ERR_BAD_SAMPLES:
+            return "bad_samples";
+        case IQ_ERR_BAD_RATE:
+            return "bad_rate";
+        case IQ_ERR_NO_MEM:
+            return "no_mem";
+        case IQ_ERR_TIMEOUT:
+            return "timeout";
+        case IQ_ERR_INCOMPLETE:
+            return "incomplete";
+        case IQ_ERR_CRC:
+            return "crc";
+        case IQ_ERR_NOT_READY:
+            return "not_ready";
+        default:
+            return "unknown";
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "header": "DATA 16380 53ebcf48 209",
+  "samples": 16380,
+  "expected_samples": 16380,
+  "rate_code": 0,
+  "sample_rate_hz": 80000000,
+  "crc_hex": "53ebcf48",
+  "crc_calc": "53ebcf48",
+  "crc_ok": true,
+  "cap_us": 209,
+  "nbytes": 32760,
+  "got": 32760,
+  "sha256": "f126138988771f278a3eccab6314322030888858f0874a21ce8077aed3f5cf08",
+  "wire_format": "cap16_i_negq_int8",
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase2/iqcap16380_0_n16380_rate0_f2442.raw",
+  "index": 0,
+  "freq_mhz": 2442,
+  "port": "/dev/ttyACM0"
+}
