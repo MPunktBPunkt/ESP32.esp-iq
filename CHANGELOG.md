@@ -2,6 +2,12 @@
 
 ## 0.3.0 — 2026-11-29
 
+### Phase 6 (host/lab; FW unchanged)
+
+- External SoftAP RF loopback against `.88` CAP16/IQTX (`lab/softap-rf-source/`, `tools/iq_loopback_gate.py`)
+- ON/OFF RMS correlation PASS (ch1/ch6); S3 tone/polar TX still UNKNOWN (no 2nd S3)
+- `docs/PHASE6-RF-LOOPBACK.md`, `docs/evidence/phase6/`
+
 ### Phase 5
 
 - `IqRemoteTcp`: IQTX v1 TCP server (port 8745) for finished CAP16 bursts

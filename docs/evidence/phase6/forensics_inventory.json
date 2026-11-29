@@ -1,0 +1,30 @@
+{
+  "phase": 6,
+  "date": "2026-11-29",
+  "rx": {
+    "board": ".88",
+    "chip": "ESP32-S3",
+    "mac": "68:b6:b3:29:33:9c",
+    "ip": "192.168.178.88",
+    "fw": "esp-iq 0.3.0",
+    "role": "CAP16 + IQTX RX only"
+  },
+  "tx_used": {
+    "port": "/dev/ttyUSB0",
+    "chip": "ESP32-D0WDQ6",
+    "mac": "c8:c9:a3:cb:7b:08",
+    "firmware": "lab/softap-rf-source SoftAP",
+    "contract": "WiFi SoftAP OFDM — NOT S3 tone/polar/raw-IQ"
+  },
+  "tx_not_available": {
+    "second_esp32_s3": false,
+    "s3_wifi_tone_txtone": "desk bins exist; no S3 DUT",
+    "s3_polar": "desk bins exist; no S3 DUT",
+    "s3_raw_iq": "needs build + S3 DUT"
+  },
+  "ambient": {
+    "fritzbox_nearby": true,
+    "dot88_rssi_to_ap": -21
+  },
+  "preferred_next": "Flash ESP32SDR TXTONE on a second S3; keep .88 as RX"
+}

@@ -16,18 +16,17 @@ Referenz-Firmware: **Raw-IQ / CAP16 Instrument** auf **esp-hub-base** (Ziel-Pin:
 
 Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-audit) · Entscheidung: [`PROJECT-DECISION.md`](PROJECT-DECISION.md) · Architektur: [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md).
 
-## Stand 0.3.0 — Phase 5 (Remote IQTX + RF-ref UNKNOWN)
+## Stand 0.3.0 — Phase 6 (SoftAP RF loopback + remote IQ)
 
 | Bereich | Status |
 |---------|--------|
 | esp-hub-base **1.12.0** + Define-Gate | ✅ |
 | EspSdrCaptureAdapter (`esp-sdr@3ab3b65`) | ✅ |
-| CAP16 4096/16380 @ 80 MS/s | ✅ |
-| IQCAP + host FFT/Spectrum/Waterfall | ✅ |
-| IQ quality matrix (Phase 4) | ✅ |
-| **IQTX TCP remote CAP16** (`:8745`) | ✅ Phase 5 |
-| 10× sequenced remote captures + bit-identity | ✅ |
-| Absolute dBm / controlled RF generator | UNKNOWN |
+| CAP16 + IQTX remote (`:8745`) | ✅ |
+| Host IQCAP / FFT / Waterfall / quality | ✅ |
+| SoftAP ON/OFF → CAP16 RMS correlation | ✅ Phase 6 |
+| S3 Polar / Wi-Fi Tone / Raw-IQ TX | UNKNOWN (kein 2. S3) |
+| Absolute LO / dBm / CW-Ton Peak-Lock | UNKNOWN |
 | BLE-Demod | offen (nicht diese Phase) |
 
 **Lab-Basis (übernommen, nicht neu gemessen):** ESP32-S3 `.88` CAP16 über UART/USB mit esp-sdr@`3ab3b65` — siehe A-2026-121.

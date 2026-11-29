@@ -1,7 +1,7 @@
 # PROJECT-DECISION — ESP32.esp-iq
 
 **Datum:** 2026-11-29  
-**Status:** Phase 5 PASS (remote IQTX; RF-ref UNKNOWN); FW 0.3.0 — CAP16 dump/pack unverändert  
+**Status:** Phase 6 PASS (SoftAP→CAP16 correlation; S3-TX UNKNOWN); FW 0.3.0 — CAP16/IQTX unverändert  
 **SoT:** [technology-audit](https://github.com/MPunktBPunkt/technology-audit) — Priors A-2026-121…124; Audit **A-2026-125**
 
 Klassifikation: Aussagen sind mit **FACT** / **INFERENCE** / **HYPOTHESIS** / **UNKNOWN** / **REJECTED** markiert, sofern sie über reine Produktentscheidungen hinausgehen.

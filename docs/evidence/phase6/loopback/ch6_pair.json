@@ -1,0 +1,39 @@
+{
+  "softap_channel": 6,
+  "tx_channel_mhz": 2437,
+  "rx_tune_mhz_metadata": 2437,
+  "off": {
+    "capture_id": 25,
+    "payload_sha256": "0ec651e55534d5c8d16e0ff48b28412beb3d306916050653d9dc1e76ed150efb",
+    "payload_crc32": "1d56c1e9",
+    "tuning_freq_mhz_metadata": 2437,
+    "complex_rms": 17.72550025739753,
+    "dc_mag": 3.1937795753378686,
+    "iq_ratio_ac": 1.0325739559937657,
+    "dc_dbfs": 0.0,
+    "noise_floor_median_dbfs": -48.435168136669695,
+    "top_peak_hz": -5976562.5,
+    "top_peak_dbfs": -3.4605300715210365,
+    "image_rejection_db": 11.163616299467652,
+    "pos_energy_frac": 0.44112779270941727,
+    "neg_energy_frac": 0.5588722072905826
+  },
+  "on": {
+    "capture_id": 26,
+    "payload_sha256": "dfe175cae00da99c521023de8530da66b51edf060332aa3240413663ce00f2df",
+    "payload_crc32": "08c86b9e",
+    "tuning_freq_mhz_metadata": 2437,
+    "complex_rms": 30.82668759319999,
+    "dc_mag": 1.8141439480367325,
+    "iq_ratio_ac": 1.0424233954209103,
+    "dc_dbfs": -8.430411491207666,
+    "noise_floor_median_dbfs": -51.997065311865384,
+    "top_peak_hz": -6621093.75,
+    "top_peak_dbfs": 0.0,
+    "image_rejection_db": 1.594160077424397,
+    "pos_energy_frac": 0.45411427721435466,
+    "neg_energy_frac": 0.5458857227856453
+  },
+  "delta_complex_rms": 13.101187335802457,
+  "energy_increased": true
+}
