@@ -62,8 +62,12 @@
 /**
  * IQ capture target gate (informational for Phase 1 status).
  * Classic ESP32 remains unsupported for capture (Phase 0 decision).
+ *
+ * Prefer ARDUINO_ESP32S3_DEV (-D from FQBN) because ProjectConfig may be
+ * included before sdkconfig.h; `#if defined(CONFIG_IDF_TARGET_ESP32S3)` is
+ * insufficient (macro may exist as 0 on other targets / be absent early).
  */
-#if defined(CONFIG_IDF_TARGET_ESP32S3)
+#if defined(ARDUINO_ESP32S3_DEV) || (defined(CONFIG_IDF_TARGET_ESP32S3) && CONFIG_IDF_TARGET_ESP32S3)
 #define ESPHUB_IQ_TARGET_SUPPORTED 1
 #else
 #define ESPHUB_IQ_TARGET_SUPPORTED 0

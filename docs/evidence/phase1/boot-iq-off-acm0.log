@@ -1,0 +1,66 @@
+nload
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (US0 (parallel to legacy WDT)
+[CPU] idle baseline/s core0=1000 core1=1010 cores=2
+[HW] Chip=ESP32-S3 Rev1 Cores=2 Flash=8192 KB
+[HW] module=N8R2 flash_real=8 MiB jedec=0x204017 vendor=XMC/Micron psram_efuse=2 MiB quad AP_3v3 pkg=QFN56
+[HW] PSRAM=2048 KB frei=2040 KB
+[HW] ESP32-S3 rev 1 · Modul N8R2 · Flash 8 MiB (XMC/Micron, genutzt 8) · PSRAM 2 MiB quad AP_3v3 (aktiv) · Heap frei 300 KiB, größter Block 243 KiB
+[DIAG] saved snapshot 743 bytes
+[CKPT] ENTER wifi arg=0 depth=1
+[SYS] state=wifi_connecting (from boot)
+*wm:AutoConnect 
+*wm:Connecting to SAVED AP: FRITZ!Box 7490MA
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037a82e
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+
+=== ESP-Hub v0.1.0 ===
+[DIAG] ram_ring=4096 prev_tail=286
+[BC] boot arg=11
+[BOOT] reason=unknown gen=7 prev_cause=none
+[BOOT] panic_tail gen=6 crumbs=1:
+  530 boot arg=11
+[CKPT] last_open=wifi arg=0 depth=1 t_ms=770 via=rtc
+[CKPT] begin crash=wifi gen=7
+[CKPT] last_open=wifi arg=0
+[RECOVERY] begin prev_cause=none hard_count=0 hist=0
+[DIAG] persist reason=boot bytes=501 slot=1
+[SYS] state=boot
+[PROG] begin timeout_s=300 (parallel to legacy WDT)
+[CPU] idle baseline/s core0=1000 core1=1010 cores=2
+[HW] Chip=ESP32-S3 Rev1 Cores=2 Flash=8192 KB
+[HW] module=N8R2 flash_real=8 MiB jedec=0x204017 vendor=XMC/Micron psram_efuse=2 MiB quad AP_3v3 pkg=QFN56
+[HW] PSRAM=2048 KB frei=2040 KB
+[HW] ESP32-S3 rev 1 · Modul N8R2 · Flash 8 MiB (XMC/Micron, genutzt 8) · PSRAM 2 MiB quad AP_3v3 (aktiv) · Heap frei 300 KiB, größter Block 243 KiB
+[DIAG] saved snapshot 630 bytes
+[CKPT] ENTER wifi arg=0 depth=1
+[SYS] state=wifi_connecting (from boot)
+*wm:AutoConnect 
+*wm:Connecting to SAVED AP: FRITZ!Box 7490MA
+*wm:connectTimeout not set, ESP waitForConnectResult... 
+*wm:AutoConnect: SUCCESS 
+*wm:STA IP Address: 192.168.178.88
+[WiFi] IP: 192.168.178.88 Name: bt-analyzer Hub: 192.168.178.113:8093
+[CKPT] LEAVE wifi arg=0 depth=0
+[SYS] state=wifi_up (from wifi_connecting)
+[BC] wifi_up arg=0
+[mDNS] esphub--68B6B329339C.local
+[CKPT] ENTER web arg=0 depth=1
+[WEB] http://192.168.178.88/
+[CKPT] LEAVE web arg=0 depth=0
+[BC] web_up arg=0
+[SYS] state=services_up (from wifi_up)
+[CKPT] ENTER hub arg=0 depth=1
+[HB] -> http://192.168.178.113:8093/api/register
+[CKPT] LEAVE hub arg=0 depth=0
+[BC] hub_ok arg=0
+[SYS] state=ready (from services_up)

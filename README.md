@@ -2,7 +2,7 @@
 
 **Modulares IQ-Capture-/RF-Instrumentierungsmodul auf esp-hub-base.**
 
-![Version](https://img.shields.io/badge/version-0.0.1-blue)
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 `MPunktBPunkt ESP32 · PLATFORM`
@@ -16,7 +16,7 @@ Referenz-Firmware: **Raw-IQ / CAP16 Instrument** auf **esp-hub-base** (Ziel-Pin:
 
 Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-audit) · Entscheidung: [`PROJECT-DECISION.md`](PROJECT-DECISION.md) · Architektur: [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md).
 
-## Stand 0.0.1 — Phase 0 (Forensik)
+## Stand 0.1.0 — Phase 1 (Build / Define-Gate)
 
 | Bereich | Status |
 |---------|--------|
@@ -24,9 +24,10 @@ Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-au
 | Forensik esp-hub / wireguard / A-121…124 | ✅ |
 | `PROJECT-DECISION.md` | ✅ |
 | Architekturbericht | ✅ |
-| esp-hub-base Core vendored | offen (Phase 1) |
-| Define-/Modul-Scaffold | Stub |
-| CAP16 Capture-Adapter | offen |
+| esp-hub-base **1.12.0** vendored (`8201975…`) | ✅ |
+| `ESPHUB_ENABLE_IQ_MODULE` ON/OFF S3 builds | ✅ |
+| S3 `.88` boot + `/api/iq/status` | ✅ |
+| CAP16 Capture-Adapter | offen (Phase 2) |
 | Host-Kompatibilität esp32-iq-capture | offen |
 | IQ-CAP-01…08 Tests | offen |
 
@@ -62,12 +63,13 @@ Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-au
 ## Build
 
 ```bash
-# Phase 1 — nach Core-Vendor:
-./scripts/build.sh          # esp32s3 primär; esp32 = unsupported/TBD
-./scripts/build.sh esp32s3
+./scripts/build.sh esp32s3          # default IQ ON
+IQ=0 ./scripts/build.sh esp32s3     # define gate OFF
+IQ=1 ./scripts/build.sh esp32s3     # define gate ON
+python3 esp-iq/tools/hub_base_sync.py check
 ```
 
-Bins (geplant): `iq.{version}.esp32s3.bin` → Hub `firmware/`.
+Bins: `iq.{version}[.iq0|.iq1].esp32s3.bin`. Evidence: [`docs/PHASE1-BUILD-VALIDATION.md`](docs/PHASE1-BUILD-VALIDATION.md).
 
 ## Modulaktivierung
 
@@ -101,7 +103,7 @@ Local forensics: [`docs/PHASE0-FORENSICS.md`](docs/PHASE0-FORENSICS.md).
 
 Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
 
-Current version: **0.0.1** (Phase-0 scaffold)
+Current version: **0.1.0** (Phase-1 build gate)
 
 ## License & Support
 

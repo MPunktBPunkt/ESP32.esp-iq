@@ -1,8 +1,8 @@
 # PROJECT-DECISION — ESP32.esp-iq
 
 **Datum:** 2026-11-29  
-**Status:** Phase 0 (Forensik abgeschlossen, Implementierung noch nicht gestartet)  
-**SoT:** [technology-audit](https://github.com/MPunktBPunkt/technology-audit) — Priors A-2026-121…124; neues Audit **A-2026-125** (nächste freie ID laut `audits/INDEX.yaml`, count 124)
+**Status:** Phase 1 PASS (Build/Define-Gate auf ESP32-S3 `.88`); Phase 2 CAP16 noch offen  
+**SoT:** [technology-audit](https://github.com/MPunktBPunkt/technology-audit) — Priors A-2026-121…124; Audit **A-2026-125**
 
 Klassifikation: Aussagen sind mit **FACT** / **INFERENCE** / **HYPOTHESIS** / **UNKNOWN** / **REJECTED** markiert, sofern sie über reine Produktentscheidungen hinausgehen.
 

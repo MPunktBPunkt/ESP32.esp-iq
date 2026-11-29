@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0 — 2026-11-29
+
+### Phase 1
+
+- Vendor esp-hub-base **1.12.0** @ `82019757887ecc982de0af0debc51fc22c78f8c9`
+- Hub sync wrappers (`hub_base_sync.py`, `pack_ui.py`) — check CLEAN
+- `IqModule` BaseModule + `ESPHUB_ENABLE_IQ_MODULE` ON/OFF gate
+- S3 `.88` flash/boot validated (Serial + `/api/iq/status`)
+- Docs: `PHASE1-BUILD-VALIDATION.md`, `PHASE1-BUILD-INTEGRATION.md`
+
 ## 0.0.1 — 2026-11-29
 
 ### Phase 0
