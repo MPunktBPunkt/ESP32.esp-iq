@@ -1,39 +1,28 @@
 /**
  * @file esp-iq.ino
- * @brief Sketch entry: IQ capture instrument on esp-hub-base.
+ * @brief Sketch entry: IQ instrument on esp-hub-base 1.12.0.
  *
  * Repository: https://github.com/MPunktBPunkt/ESP32.esp-iq
- * Base: https://github.com/MPunktBPunkt/ESP32.esp-hub
+ * Base: https://github.com/MPunktBPunkt/ESP32.esp-hub (1.12.0 @ 8201975)
  *
- * Phase 0/1: module gate + stub only. CAP16 dump adapter comes in Phase 2.
- * Core (`src/core/`) must be vendored before this sketch builds.
+ * Phase 1: define gate + module registration only. No CAP16 dump engine.
  */
 
 #include "ProjectConfig.h"
 
-#if __has_include("src/core/AppCore.h")
 #include "src/core/IoTypes.h"
 #include "src/core/AppCore.h"
-#define ESPHUB_IQ_HAS_CORE 1
-#else
-#define ESPHUB_IQ_HAS_CORE 0
-#warning "esp-hub-base core not vendored yet — run Phase 1 hub_base sync"
-#endif
 
 #if ESPHUB_ENABLE_IQ_MODULE
 #include "src/iq/IqModule.h"
-#endif
-
-#if ESPHUB_IQ_HAS_CORE
-
-#if ESPHUB_ENABLE_IQ_MODULE
 static IqModule gIq;
 #endif
+
 static AppCore app;
 
 IoValue ioTable[] = {
 #if ESPHUB_ENABLE_IQ_MODULE
-    { "iq_enabled", "sensor", 0.0, "" },
+    { "iq_enabled", "sensor", 1.0, "" },
     { "iq_supported", "sensor", 0.0, "" },
     { "iq_capturing", "sensor", 0.0, "" },
 #endif
@@ -59,17 +48,3 @@ void setup() {
 void loop() {
     app.loop();
 }
-
-#else
-
-void setup() {
-    Serial.begin(115200);
-    delay(500);
-    Serial.println(F("ESP32.esp-iq: esp-hub-base core missing (Phase 0 scaffold)"));
-}
-
-void loop() {
-    delay(1000);
-}
-
-#endif

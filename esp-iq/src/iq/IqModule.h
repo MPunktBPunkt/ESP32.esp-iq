@@ -2,20 +2,16 @@
 
 /**
  * @file IqModule.h
- * @brief BaseModule stub for ESP32.esp-iq (Phase 0/1 — no dump engine yet).
+ * @brief Optional BaseModule for IQ instrumentation (Phase 1: gate + status only).
+ *
+ * Enable with ESPHUB_ENABLE_IQ_MODULE=1 (default in ProjectConfig for this product).
+ * Sketch must not reference this TU when the define is 0 (see TestUiModule pattern).
+ *
+ * Phase 2 may add IqCaptureController / backend adapter under src/iq/ — not here yet.
  */
 
-#include <Arduino.h>
-
-#if __has_include("../core/BaseModule.h")
 #include "../core/BaseModule.h"
-#include "../core/UiTab.h"
-#define ESPHUB_IQ_HAS_BASEMODULE 1
-#else
-#define ESPHUB_IQ_HAS_BASEMODULE 0
-#endif
-
-#if ESPHUB_IQ_HAS_BASEMODULE
+#include "../core/WebSend.h"
 
 class IqModule : public BaseModule {
 public:
@@ -24,25 +20,24 @@ public:
     void begin() override;
     void loop() override;
 
-    void uiTab(UiTab& out) override;
-    void registerRoutes(WebServer& server) override;
+    bool uiTab(UiTab& out) const override {
+        out.id = "iq";
+        out.title = "IQ";
+        out.order = 50;
+        return true;
+    }
+
     void appendStatusJson(String& json) override;
+    void registerRoutes(WebServer& server) override;
 
     bool capturing() const { return capturing_; }
 
 private:
+    void handlePanel();
+    void handleScript();
+    void handleApiStatus();
+
+    WebServer* server_ = nullptr;
     bool capturing_ = false;
+    bool begun_ = false;
 };
-
-#else
-
-/** Scaffold fallback when core is not vendored yet. */
-class IqModule {
-public:
-    const char* name() const { return "iq"; }
-    void begin() {}
-    void loop() {}
-    bool capturing() const { return false; }
-};
-
-#endif

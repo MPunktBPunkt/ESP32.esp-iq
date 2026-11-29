@@ -5,25 +5,30 @@
  * @brief User-editable device/hub/timeout configuration macros.
  *
  * Repository: https://github.com/MPunktBPunkt/ESP32.esp-iq
- * Base: esp-hub-base (https://github.com/MPunktBPunkt/ESP32.esp-hub)
- *
- * Phase 0: scaffold only — core not yet vendored.
+ * Base: esp-hub-base 1.12.0 @ 82019757887ecc982de0af0debc51fc22c78f8c9
+ *       (https://github.com/MPunktBPunkt/ESP32.esp-hub)
  */
 
 #ifndef DEVICE_NAME
 #define DEVICE_NAME            "ESP32.esp-iq"
 #endif
 #ifndef FW_VERSION
-#define FW_VERSION             "0.0.1"
+#define FW_VERSION             "0.1.0"
 #endif
 
-/** Enable IqModule registration (product default: on). */
+/**
+ * IQ feature gate (Phase 1).
+ * Override at compile time: -DESPHUB_ENABLE_IQ_MODULE=0|1
+ */
 #ifndef ESPHUB_ENABLE_IQ_MODULE
 #define ESPHUB_ENABLE_IQ_MODULE 1
 #endif
 
 #ifndef ESPHUB_ENABLE_EXAMPLE_MODULE
 #define ESPHUB_ENABLE_EXAMPLE_MODULE 0
+#endif
+#ifndef ESPHUB_ENABLE_TEST_MODULE
+#define ESPHUB_ENABLE_TEST_MODULE 0
 #endif
 
 #ifndef HUB_HOST
@@ -55,8 +60,8 @@
 #endif
 
 /**
- * IQ capture is ESP32-S3 primary.
- * Classic ESP32 remains unsupported until lab evidence exists (UNKNOWN → FACT).
+ * IQ capture target gate (informational for Phase 1 status).
+ * Classic ESP32 remains unsupported for capture (Phase 0 decision).
  */
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
 #define ESPHUB_IQ_TARGET_SUPPORTED 1
