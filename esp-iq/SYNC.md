@@ -1,19 +1,27 @@
 # SYNC — esp-hub-base vendor policy
 
 Consumer: **ESP32.esp-iq**  
-Source: `MPunktBPunkt/ESP32.esp-hub` → `esp-hub-base` (target pin **1.12.0**)
+Source: `MPunktBPunkt/ESP32.esp-hub` → `esp-hub-base` **1.12.0**  
+Pinned revision: `82019757887ecc982de0af0debc51fc22c78f8c9`  
+Tool: `tools/hub_base_sync.py` → hub `hub_base_vendor_sync.py`  
+Manifest: `hub-base.manifest.json`
 
-## Phase 0 status
+## Commands
 
-Core is **not** vendored yet. Phase 1 will:
-
-1. Copy/sync `esp-hub-base/src/core/` → `esp-iq/src/core/`
-2. Fill `hub-base.manifest.json` (BASE_SYNC / INTENTIONAL_FORK / GENERATED)
-3. Add `tools/hub_base_sync.py` wrapper (see `esp32.wireguard`)
-4. Pack UI via hub `pack_ui_core.py`
+```bash
+python3 esp-iq/tools/hub_base_sync.py check
+python3 esp-iq/tools/hub_base_sync.py sync
+python3 esp-iq/tools/pack_ui.py          # regenerates src/core/UiPagesGz.h (GENERATED)
+```
 
 ## Rules
 
-- Prefer BASE_SYNC over forks.
-- Fork only with documented reason (WireGuard needed `network()` / join-extra).
-- IQ dump adapter stays under `src/iq/` — never silently patch undoc regs into core.
+- **BASE_SYNC** — 1:1 from pinned revision; never hand-edit; sync restores.
+- **INTENTIONAL_FORK** — none in Phase 1.
+- **GENERATED** — `UiPagesGz.h` via `pack_ui.py`; sync will not overwrite.
+- Prefer BASE_SYNC over forks. IQ code stays under `src/iq/`.
+
+## Phase 1 note
+
+Hub working tree HEAD may move (`f8c9f93…` observed during Phase 1) while the
+manifest pin stays at `8201975…`. check/sync always use the **pin**, not dirty HEAD.

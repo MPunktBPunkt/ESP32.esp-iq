@@ -4,7 +4,7 @@
     "repository": "MPunktBPunkt/ESP32.esp-hub",
     "component": "esp-hub-base",
     "version": "1.12.0",
-    "revision": "pending-phase1-vendor",
+    "revision": "82019757887ecc982de0af0debc51fc22c78f8c9",
     "core_subdir": "esp-hub-base/src/core"
   },
   "source_locate": {
@@ -18,10 +18,54 @@
   },
   "vendor_root": "src/core",
   "files": {
-    "base_sync": [],
+    "base_sync": [
+      "AppCore.cpp",
+      "AppCore.h",
+      "BaseModule.h",
+      "BootContext.h",
+      "Checkpoint.cpp",
+      "Checkpoint.h",
+      "CpuLoad.cpp",
+      "CpuLoad.h",
+      "DiagLog.cpp",
+      "DiagLog.h",
+      "DiagSaved.cpp",
+      "DiagSaved.h",
+      "EspHubConfig.h",
+      "EventCounters.cpp",
+      "EventCounters.h",
+      "Fsm.h",
+      "HardwareInfo.cpp",
+      "HardwareInfo.h",
+      "HubClient.cpp",
+      "HubClient.h",
+      "IoTypes.h",
+      "Lifecycle.cpp",
+      "Lifecycle.h",
+      "ModuleManager.cpp",
+      "ModuleManager.h",
+      "NetworkWifi.cpp",
+      "NetworkWifi.h",
+      "OtaService.cpp",
+      "OtaService.h",
+      "PanicTail.cpp",
+      "PanicTail.h",
+      "ProgressWatch.cpp",
+      "ProgressWatch.h",
+      "Recovery.cpp",
+      "Recovery.h",
+      "UiPages.h",
+      "UiTab.h",
+      "WebSend.h",
+      "WebUi.cpp",
+      "WebUi.h"
+    ],
     "intentional_fork": [],
-    "generated": [],
+    "generated": [
+      "UiPagesGz.h"
+    ],
     "unknown": []
   },
-  "notes": "Phase 0 scaffold — run hub_base vendor sync in Phase 1 before claiming BASE_SYNC completeness."
+  "fork_notes": {},
+  "note": "Consumer FW 0.0.1 independent of esp-hub-base 1.12.0 pin. No INTENTIONAL_FORK in Phase 1 — all core files BASE_SYNC."
 }
