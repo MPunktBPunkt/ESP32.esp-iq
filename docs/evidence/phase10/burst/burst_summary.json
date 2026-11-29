@@ -1,0 +1,275 @@
+{
+  "suite": "burst",
+  "vector": {
+    "n": 4096,
+    "f_hz": 2000000.0,
+    "amp": 350,
+    "phase_rad": 0.0,
+    "dac_fs_hz": 40000000,
+    "packing": "IQ10 I[9:0]|Q[19:10]<<10 LE",
+    "sha256": "2cc50494aca1045bb72cdcd4fa05d7b4ae87d9a1dd2d6222f0ac8a614bef98c7",
+    "crc32": "7dff4b83",
+    "theo_burst_us": 102.39999999999999
+  },
+  "theo_waveform_us": 102.39999999999999,
+  "theo_note": "HW loops buffer (BIT19); HOLD is software RF-on window, not single-shot waveform length. CAP16 is a short snapshot \u2014 not a precision envelope timer.",
+  "hold_ms": 350,
+  "during_hold": {
+    "n_lock": 5,
+    "rms_stats": {
+      "n": 5,
+      "mean": 69.63783532931238,
+      "stdev": 1.6646459595944392,
+      "min": 67.65464688487545,
+      "max": 71.66483284430072,
+      "median": 69.12090467355462
+    },
+    "reps": [
+      {
+        "complex_rms": 71.66483284430072,
+        "dc_dbfs": -22.915357883584385,
+        "dc_mag": 2.0936942769222218,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 2001953.125,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": 2001953.125,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 2001953.125,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": -2001953.125,
+          "image_dbfs": -31.037524180729463,
+          "image_rejection_db": 31.037524180729463
+        },
+        "sha256": "a371b7f8a7e1197536e27957f808f56a10c37d716a0fe6c81c42b6be019fa33e",
+        "cap_header": "DATA 8192 3c18eae3 108",
+        "payload_sha256": "a371b7f8a7e1197536e27957f808f56a10c37d716a0fe6c81c42b6be019fa33e",
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "i": 0,
+        "measured_hz": 2001953.125
+      },
+      {
+        "complex_rms": 69.12090467355462,
+        "dc_dbfs": -24.399483111036275,
+        "dc_mag": 2.0420071324477016,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 2001953.125,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": 2001953.125,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 2001953.125,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": -2001953.125,
+          "image_dbfs": -31.353568782853024,
+          "image_rejection_db": 31.353568782853024
+        },
+        "sha256": "fd36799dd9d4ca764c58649c785c11150e9cb7d8aaddeeb1019952bc3a4897bf",
+        "cap_header": "DATA 8192 c5c7836b 108",
+        "payload_sha256": "fd36799dd9d4ca764c58649c785c11150e9cb7d8aaddeeb1019952bc3a4897bf",
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "i": 1,
+        "measured_hz": 2001953.125
+      },
+      {
+        "complex_rms": 71.02836536570047,
+        "dc_dbfs": -24.949291649091695,
+        "dc_mag": 1.9120663919576018,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 2001953.125,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": 2001953.125,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 2001953.125,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": -2001953.125,
+          "image_dbfs": -30.92768213575754,
+          "image_rejection_db": 30.92768213575754
+        },
+        "sha256": "b39871856b0cd57062b922ab16d757919d52c2d2331e983f382708235b919fb8",
+        "cap_header": "DATA 8192 29884b57 107",
+        "payload_sha256": "b39871856b0cd57062b922ab16d757919d52c2d2331e983f382708235b919fb8",
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "i": 2,
+        "measured_hz": 2001953.125
+      },
+      {
+        "complex_rms": 68.72042687813064,
+        "dc_dbfs": -25.068684640267172,
+        "dc_mag": 1.7685470201735802,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 2001953.125,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": 2001953.125,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 2001953.125,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": -2001953.125,
+          "image_dbfs": -31.536041904660767,
+          "image_rejection_db": 31.536041904660767
+        },
+        "sha256": "87a3f9612dbdefcd4bdcb93a48683b35a1c548ba0d0d64b09223508cccbd59ce",
+        "cap_header": "DATA 8192 887b53f1 107",
+        "payload_sha256": "87a3f9612dbdefcd4bdcb93a48683b35a1c548ba0d0d64b09223508cccbd59ce",
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "i": 3,
+        "measured_hz": 2001953.125
+      },
+      {
+        "complex_rms": 67.65464688487545,
+        "dc_dbfs": -24.174426646671932,
+        "dc_mag": 1.3171149646792704,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 2001953.125,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": 2001953.125,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 2001953.125,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": -2001953.125,
+          "image_dbfs": -34.18327797705655,
+          "image_rejection_db": 34.18327797705655
+        },
+        "sha256": "4848a0e907b84c38dd23eee397fa35c66ec3e600b0d121de12e25a300964c11f",
+        "cap_header": "DATA 8192 d1886fbd 108",
+        "payload_sha256": "4848a0e907b84c38dd23eee397fa35c66ec3e600b0d121de12e25a300964c11f",
+        "hold_reply": "HOLD 350 nco=1 play=80081000",
+        "i": 4,
+        "measured_hz": 2001953.125
+      }
+    ]
+  },
+  "after_stop": {
+    "rms_stats": {
+      "n": 5,
+      "mean": 88.30507169886225,
+      "stdev": 82.80437427523113,
+      "min": 24.206027404250218,
+      "max": 179.60512242138307,
+      "median": 34.55867123910438
+    },
+    "reps": [
+      {
+        "complex_rms": 24.206027404250218,
+        "dc_dbfs": -4.023898554637996,
+        "dc_mag": 1.765522375753399,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": -7919921.875,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": -7919921.875,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": -7919921.875,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": 7919921.875,
+          "image_dbfs": -18.067444392058395,
+          "image_rejection_db": 18.067444392058395
+        },
+        "sha256": "d7e0adee57404d38af0dd097139edd0e9ea269fcc2a878e4ddfa91599b54f287",
+        "i": 0,
+        "cap_header": "DATA 8192 60d6c6c8 107"
+      },
+      {
+        "complex_rms": 24.95901670035175,
+        "dc_dbfs": -1.9353751234894931,
+        "dc_mag": 2.3722070565822757,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": -7919921.875,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": -7919921.875,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": -7919921.875,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": 7919921.875,
+          "image_dbfs": -23.153898587960875,
+          "image_rejection_db": 23.153898587960875
+        },
+        "sha256": "063015b0a01834624cd23830eeecbd7c9ca4dbf14047865e307e061c196d8e07",
+        "i": 1,
+        "cap_header": "DATA 8192 956b3805 108"
+      },
+      {
+        "complex_rms": 179.60512242138307,
+        "dc_dbfs": 0.0,
+        "dc_mag": 179.60512242138307,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 29296.875,
+        "top_nondc_peak_dbfs": -96.32615434172904,
+        "abs_peak_hz": 0.0,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 29296.875,
+          "tone_dbfs": -96.32615434172904,
+          "image_freq_hz": -29296.875,
+          "image_dbfs": -96.32615434176664,
+          "image_rejection_db": 3.76019215764245e-11
+        },
+        "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+        "i": 2,
+        "cap_header": "DATA 8192 40e0d61f 107"
+      },
+      {
+        "complex_rms": 178.19652072922187,
+        "dc_dbfs": 0.0,
+        "dc_mag": 178.19652072922187,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": 29296.875,
+        "top_nondc_peak_dbfs": -96.3261543417297,
+        "abs_peak_hz": 0.0,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": 29296.875,
+          "tone_dbfs": -96.3261543417297,
+          "image_freq_hz": -29296.875,
+          "image_dbfs": -96.32615434176601,
+          "image_rejection_db": 3.630873379734112e-11
+        },
+        "sha256": "15623772227a4d16ee1f292475948ff52b6c0f54d6e97ec411addb3ff7b0a5fa",
+        "i": 3,
+        "cap_header": "DATA 8192 21bdab88 107"
+      },
+      {
+        "complex_rms": 34.55867123910438,
+        "dc_dbfs": -4.303878245253171,
+        "dc_mag": 2.583143597731337,
+        "bin_resolution_hz": 9765.625,
+        "fft_size": 8192,
+        "top_nondc_peak_hz": -7919921.875,
+        "top_nondc_peak_dbfs": 0.0,
+        "abs_peak_hz": -7919921.875,
+        "abs_peak_dbfs": 0.0,
+        "image": {
+          "tone_freq_hz": -7919921.875,
+          "tone_dbfs": 0.0,
+          "image_freq_hz": 7919921.875,
+          "image_dbfs": -28.362958124421624,
+          "image_rejection_db": 28.362958124421624
+        },
+        "sha256": "563caffa111a3a5c610c2ad464711a6e5afd27bf7c1684805da9f8ac117560fc",
+        "i": 4,
+        "cap_header": "DATA 8192 8819d519 108"
+      }
+    ],
+    "rms_stats_clean": {
+      "n": 3,
+      "mean": 27.90790511456878,
+      "median": 24.95901670035175
+    },
+    "n_cw_contaminated": 2
+  },
+  "rf_present_during": true,
+  "n_lock_during": 5
+}

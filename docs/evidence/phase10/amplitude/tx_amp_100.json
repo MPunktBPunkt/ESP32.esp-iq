@@ -1,0 +1,11 @@
+{
+  "n": 4096,
+  "f_hz": 2000000.0,
+  "amp": 100,
+  "phase_rad": 0.0,
+  "dac_fs_hz": 40000000,
+  "packing": "IQ10 I[9:0]|Q[19:10]<<10 LE",
+  "sha256": "32cb263cafd047eb1e2978a9a4088f38bdb035c919ce0f7cfcf5e7d4516568b0",
+  "crc32": "f4da10c5",
+  "theo_burst_us": 102.39999999999999
+}

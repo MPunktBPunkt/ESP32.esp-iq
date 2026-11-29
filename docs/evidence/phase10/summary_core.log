@@ -1,0 +1,149 @@
+INFO NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000
+RX CFG OK
+OFF rms 20.615528128088304 tol 50000.0
+=== FREQUENCY ===
+  freq 0.50M i=0 meas=498046.875 rms=75.9
+  freq 0.50M i=1 meas=498046.875 rms=80.0
+  freq 0.50M i=2 meas=488281.25 rms=72.4
+  freq 0.50M i=3 meas=498046.875 rms=83.4
+  freq 0.50M i=4 meas=498046.875 rms=75.7
+  freq 1.00M i=0 meas=996093.75 rms=53.0
+  freq 1.00M i=1 meas=996093.75 rms=80.6
+  freq 1.00M i=2 meas=996093.75 rms=52.6
+  freq 1.00M i=3 meas=996093.75 rms=52.6
+  freq 1.00M i=4 meas=996093.75 rms=33.1
+  freq 2.00M i=0 meas=2001953.125 rms=72.4
+  freq 2.00M i=1 meas=2001953.125 rms=70.7
+  freq 2.00M i=2 meas=1992187.5 rms=69.6
+  freq 2.00M i=3 meas=1992187.5 rms=71.2
+  freq 2.00M i=4 meas=1992187.5 rms=74.1
+  freq 3.00M i=0 meas=2998046.875 rms=71.3
+  freq 3.00M i=1 meas=2988281.25 rms=69.3
+  freq 3.00M i=2 meas=2988281.25 rms=68.6
+  freq 3.00M i=3 meas=2988281.25 rms=71.9
+  freq 3.00M i=4 meas=2988281.25 rms=72.6
+  freq 4.00M i=0 meas=4003906.25 rms=28.4
+  freq 4.00M i=1 meas=4003906.25 rms=44.7
+  freq 4.00M i=2 meas=4003906.25 rms=28.2
+  freq 4.00M i=3 meas=4003906.25 rms=28.2
+  freq 4.00M i=4 meas=4003906.25 rms=44.9
+  freq 5.00M i=0 meas=5000000.0 rms=72.8
+  freq 5.00M i=1 meas=5000000.0 rms=72.6
+  freq 5.00M i=2 meas=5000000.0 rms=72.3
+  freq 5.00M i=3 meas=5000000.0 rms=74.9
+  freq 5.00M i=4 meas=5000000.0 rms=75.0
+=== REPEATABILITY ===
+  repeat i=0 meas=2011718.75 rms=68.8 peak_db=0.0
+  repeat i=1 meas=2011718.75 rms=69.1 peak_db=0.0
+  repeat i=2 meas=2011718.75 rms=74.5 peak_db=0.0
+  repeat i=3 meas=2001953.125 rms=65.9 peak_db=0.0
+  repeat i=4 meas=2011718.75 rms=65.7 peak_db=0.0
+  repeat i=5 meas=2001953.125 rms=70.9 peak_db=0.0
+  repeat i=6 meas=2001953.125 rms=71.0 peak_db=0.0
+  repeat i=7 meas=2001953.125 rms=65.5 peak_db=0.0
+  repeat i=8 meas=2001953.125 rms=69.2 peak_db=0.0
+  repeat i=9 meas=2011718.75 rms=72.7 peak_db=0.0
+=== AMPLITUDE ===
+  amp 50 i=0 meas=2001953.125 rms=63.0
+  amp 50 i=1 meas=2011718.75 rms=62.8
+  amp 50 i=2 meas=2011718.75 rms=63.1
+  amp 50 i=3 meas=None rms=179.6
+  amp 50 i=4 meas=None rms=49.3
+  amp 100 i=0 meas=2001953.125 rms=70.9
+  amp 100 i=1 meas=2001953.125 rms=69.5
+  amp 100 i=2 meas=2011718.75 rms=73.8
+  amp 100 i=3 meas=2011718.75 rms=70.2
+  amp 100 i=4 meas=2011718.75 rms=69.3
+  amp 150 i=0 meas=None rms=68.4
+  amp 150 i=1 meas=None rms=179.6
+  amp 150 i=2 meas=None rms=179.6
+  amp 150 i=3 meas=None rms=179.6
+  amp 150 i=4 meas=None rms=66.4
+  amp 250 i=0 meas=2011718.75 rms=67.5
+  amp 250 i=1 meas=2001953.125 rms=69.4
+  amp 250 i=2 meas=2011718.75 rms=68.4
+  amp 250 i=3 meas=2001953.125 rms=69.0
+  amp 250 i=4 meas=2001953.125 rms=68.5
+  amp 350 i=0 meas=2001953.125 rms=71.5
+  amp 350 i=1 meas=2001953.125 rms=70.2
+  amp 350 i=2 meas=2001953.125 rms=69.0
+  amp 350 i=3 meas=2011718.75 rms=70.1
+  amp 350 i=4 meas=2001953.125 rms=68.5
+  amp 450 i=0 meas=2001953.125 rms=78.3
+  amp 450 i=1 meas=2001953.125 rms=76.1
+  amp 450 i=2 meas=2001953.125 rms=75.9
+  amp 450 i=3 meas=2001953.125 rms=73.3
+  amp 450 i=4 meas=2011718.75 rms=72.1
+=== PHASE ===
+  phase0 i=0 meas=2001953.125 rms=65.9
+  phase0 i=1 meas=2001953.125 rms=68.7
+  phase0 i=2 meas=2001953.125 rms=71.8
+  phase0 i=3 meas=2001953.125 rms=73.7
+  phase0 i=4 meas=2001953.125 rms=70.3
+  phase90 i=0 meas=2001953.125 rms=69.4
+  phase90 i=1 meas=2001953.125 rms=73.6
+  phase90 i=2 meas=2001953.125 rms=68.6
+  phase90 i=3 meas=2001953.125 rms=65.0
+  phase90 i=4 meas=2011718.75 rms=68.8
+=== BURST ===
+  burst during_rms 69.63783532931238 after 88.30507169886225 present False
+=== RETRIGGER ===
+  retrig gap=200 i=0 meas=2011718.75 rms=73.2 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=1 meas=2001953.125 rms=73.7 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=2 meas=2001953.125 rms=76.1 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=3 meas=2001953.125 rms=77.3 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=4 meas=2001953.125 rms=68.9 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=5 meas=2001953.125 rms=69.1 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=6 meas=2011718.75 rms=72.7 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=200 i=7 meas=2001953.125 rms=68.4 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=0 meas=2001953.125 rms=68.7 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=1 meas=2001953.125 rms=73.0 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=2 meas=2001953.125 rms=69.3 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=3 meas=2001953.125 rms=68.9 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=4 meas=2001953.125 rms=68.9 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=5 meas=2001953.125 rms=70.5 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=6 meas=2001953.125 rms=66.9 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=50 i=7 meas=2011718.75 rms=64.5 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=0 meas=2001953.125 rms=75.8 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=1 meas=2001953.125 rms=73.7 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=2 meas=2011718.75 rms=69.1 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=3 meas=2001953.125 rms=73.9 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=4 meas=2001953.125 rms=69.3 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=5 meas=2001953.125 rms=71.1 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=6 meas=2001953.125 rms=73.0 reply=HOLD 350 nco=1 play=80081000
+  retrig gap=0 i=7 meas=2001953.125 rms=70.9 reply=HOLD 350 nco=1 play=80081000
+VERDICT PASS {
+  "frequency": {
+    "ok": true,
+    "error_mean_hz": -2929.6875,
+    "error_stdev_hz": 5224.444146698477,
+    "fit_r2": 0.9999945264066006
+  },
+  "repeatability": {
+    "ok": true,
+    "lock_rate": 1.0,
+    "error_stdev_hz": 5146.936295846972
+  },
+  "amplitude": {
+    "ok": true,
+    "monotonic_rms_approx": true
+  },
+  "phase": {
+    "ok": true,
+    "same_frequency": true
+  },
+  "burst": {
+    "ok": false,
+    "rf_present_during": false
+  },
+  "retrigger": {
+    "ok": true,
+    "mcu_retrigger_rf_ok": true
+  },
+  "thermal": {
+    "ok": false,
+    "observed_change": null,
+    "cause": null
+  }
+}
+WROTE docs/evidence/phase10/phase10_summary.json

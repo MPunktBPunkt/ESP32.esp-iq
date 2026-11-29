@@ -1,0 +1,158 @@
+{
+  "target_min": 30.0,
+  "elapsed_min": 29.953444536526998,
+  "n_lock": 5,
+  "peak_hz_stats": {
+    "n": 5,
+    "mean": 1996093.75,
+    "stdev": 5348.853100636388,
+    "min": 1992187.5,
+    "max": 2001953.125,
+    "median": 1992187.5
+  },
+  "error_hz_stats": {
+    "n": 5,
+    "mean": -3906.25,
+    "stdev": 5348.853100636388,
+    "min": -7812.5,
+    "max": 1953.125,
+    "median": -7812.5
+  },
+  "rms_stats": {
+    "n": 5,
+    "mean": 72.01016485909261,
+    "stdev": 0.8938570285946187,
+    "min": 70.43220972674496,
+    "max": 72.65355169720713,
+    "median": 72.32643218747037
+  },
+  "reps": [
+    {
+      "complex_rms": 72.65355169720713,
+      "dc_dbfs": -22.711187154840374,
+      "dc_mag": 1.7701765319648208,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 2001953.125,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": 2001953.125,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 2001953.125,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": -2001953.125,
+        "image_dbfs": -40.34889006747015,
+        "image_rejection_db": 40.34889006747015
+      },
+      "sha256": "bd2e3dce118fe576008ae3ce1e561f7c83d8d0df902c03ae56506af244ed9944",
+      "cap_header": "DATA 8192 375953fe 108",
+      "payload_sha256": "bd2e3dce118fe576008ae3ce1e561f7c83d8d0df902c03ae56506af244ed9944",
+      "hold_reply": "HOLD 350 nco=1 play=80081000",
+      "i": 0,
+      "measured_hz": 2001953.125,
+      "error_hz": 1953.125
+    },
+    {
+      "complex_rms": 72.34004529526031,
+      "dc_dbfs": -21.07303805683359,
+      "dc_mag": 2.0031794853060827,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 1992187.5,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": 1992187.5,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 1992187.5,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": -1992187.5,
+        "image_dbfs": -36.8025716488987,
+        "image_rejection_db": 36.8025716488987
+      },
+      "sha256": "31edb42fc8c9648ba72cf715cfcc0f0addea932be55859d9e9ab94ea966cff1a",
+      "cap_header": "DATA 8192 b5a62e18 107",
+      "payload_sha256": "31edb42fc8c9648ba72cf715cfcc0f0addea932be55859d9e9ab94ea966cff1a",
+      "hold_reply": "HOLD 350 nco=1 play=80081000",
+      "i": 1,
+      "measured_hz": 1992187.5,
+      "error_hz": -7812.5
+    },
+    {
+      "complex_rms": 72.29858538878025,
+      "dc_dbfs": -20.92655264345211,
+      "dc_mag": 2.5145382873705957,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 2001953.125,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": 2001953.125,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 2001953.125,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": -2001953.125,
+        "image_dbfs": -31.695911224360216,
+        "image_rejection_db": 31.695911224360216
+      },
+      "sha256": "c2137cf3d49e2f1a9c85146fe72891781e160e4bf6d7bc82222183a0b7132d46",
+      "cap_header": "DATA 8192 d4d09a86 107",
+      "payload_sha256": "c2137cf3d49e2f1a9c85146fe72891781e160e4bf6d7bc82222183a0b7132d46",
+      "hold_reply": "HOLD 350 nco=1 play=80081000",
+      "i": 2,
+      "measured_hz": 2001953.125,
+      "error_hz": 1953.125
+    },
+    {
+      "complex_rms": 70.43220972674496,
+      "dc_dbfs": -30.25571322657064,
+      "dc_mag": 1.382008167761986,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 1992187.5,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": 1992187.5,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 1992187.5,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": -1992187.5,
+        "image_dbfs": -36.12871857158878,
+        "image_rejection_db": 36.12871857158878
+      },
+      "sha256": "6175bbc844c795f0c9586087a63302a1a6cb8f659e44d4c37499a17d2a246289",
+      "cap_header": "DATA 8192 504fdddd 107",
+      "payload_sha256": "6175bbc844c795f0c9586087a63302a1a6cb8f659e44d4c37499a17d2a246289",
+      "hold_reply": "HOLD 350 nco=1 play=80081000",
+      "i": 3,
+      "measured_hz": 1992187.5,
+      "error_hz": -7812.5
+    },
+    {
+      "complex_rms": 72.32643218747037,
+      "dc_dbfs": -24.63333931251737,
+      "dc_mag": 2.0600164444854983,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 1992187.5,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": 1992187.5,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 1992187.5,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": -1992187.5,
+        "image_dbfs": -37.61771508956879,
+        "image_rejection_db": 37.61771508956879
+      },
+      "sha256": "39c8fff67c5ccb2cc405d30fc108143f32ca161d718f1366e89d967846607226",
+      "cap_header": "DATA 8192 6be39b3c 108",
+      "payload_sha256": "39c8fff67c5ccb2cc405d30fc108143f32ca161d718f1366e89d967846607226",
+      "hold_reply": "HOLD 350 nco=1 play=80081000",
+      "i": 4,
+      "measured_hz": 1992187.5,
+      "error_hz": -7812.5
+    }
+  ],
+  "temperature_c": null,
+  "temperature_note": "UNKNOWN \u2014 no independent DUT temperature sensor in this harness"
+}

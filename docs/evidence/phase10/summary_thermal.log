@@ -1,0 +1,20 @@
+INFO NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000
+RX CFG OK
+OFF rms 7.68041467182925 tol 50000.0
+=== THERMAL TIMELINE ===
+  thermal t≈0.0m peak_mean=2003906.25 rms=70.46840931456984
+  thermal t≈5.0m peak_mean=1992187.5 rms=70.46901000251695
+  thermal t≈10.0m peak_mean=1998046.875 rms=72.7661591135732
+  thermal t≈20.0m peak_mean=1996093.75 rms=70.05110251476663
+  thermal t≈30.0m peak_mean=1996093.75 rms=72.01016485909261
+Traceback (most recent call last):
+  File "/home/martin/projects/esp-iq/tools/nco_iq_characterize.py", line 680, in <module>
+    tx.close()
+         ~~~^^
+  File "/home/martin/projects/esp-iq/tools/nco_iq_characterize.py", line 651, in main
+    print("=== BURST ===")
+      ^^^^^^^^^^^^^^^^
+  File "/home/martin/projects/esp-iq/tools/nco_iq_characterize.py", line 542, in classify
+    "lock_rate": rep.get("lock_rate"),
+                             ^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
