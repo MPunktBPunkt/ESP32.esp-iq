@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "off": {
+    "rms": 24.596747752497688,
+    "abs_peak_hz": 0.0,
+    "header": "DATA 8192 2625468a 108",
+    "sha256": "ab06de0523f8705d98cefa0f4437996750018bb1ecff6ba54eed3dac338b929d"
+  },
+  "txtone": {
+    "rms": 103.64818399239745,
+    "abs_peak_hz": 0.0,
+    "abs_peak_dbfs": 0.0,
+    "header": "DATA 8192 e90f1dd0 112",
+    "sha256": "f0f12a6303bc87415fc3cb41e0ae53b70c66fe91e5bbc1c0cfdcb5ee0715427d",
+    "dc_dbfs": 0.0
+  },
+  "tx_mhz": 2412,
+  "rx_mhz": 2412,
+  "note": "control point before NCO flash"
+}

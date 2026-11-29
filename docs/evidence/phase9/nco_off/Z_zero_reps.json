@@ -1,0 +1,85 @@
+{
+  "vector": "Z_zero",
+  "vector_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+  "expected_bb_hz": 0.0,
+  "n_lock_expected": null,
+  "n_clean": null,
+  "n_lock_clean": null,
+  "n_cw_contaminated": 0,
+  "n_energy_vs_off": 3,
+  "n_carrier_dc_like": 3,
+  "reps": [
+    {
+      "complex_rms": 113.36927129872842,
+      "dc_dbfs": -4.829631274047762,
+      "dc_mag": 23.485989145541033,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -224609.375,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": -224609.375,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -224609.375,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": 224609.375,
+        "image_dbfs": -3.7758317153089456,
+        "image_rejection_db": 3.7758317153089456
+      },
+      "sha256": "06bc2dbc25a739b67ecaa99a871dc590c09fd853cc985d2f3ae09e08689254e2",
+      "cap_header": "DATA 8192 11a4f4fc 108",
+      "payload_sha256": "06bc2dbc25a739b67ecaa99a871dc590c09fd853cc985d2f3ae09e08689254e2",
+      "hold_reply": "HOLD 350 nco=0 play=80081000",
+      "i": 0,
+      "peek_after": "NCO 20036000 00000000 00000000"
+    },
+    {
+      "complex_rms": 114.16724375186797,
+      "dc_dbfs": -4.2883980114868265,
+      "dc_mag": 22.495488887139583,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -224609.375,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": -224609.375,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -224609.375,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": 224609.375,
+        "image_dbfs": -7.044461271673098,
+        "image_rejection_db": 7.044461271673098
+      },
+      "sha256": "580df341c9de8b0b172a33a94596ef0bc41642615d9411bdc0b37a541f0540c7",
+      "cap_header": "DATA 8192 8d77dca2 108",
+      "payload_sha256": "580df341c9de8b0b172a33a94596ef0bc41642615d9411bdc0b37a541f0540c7",
+      "hold_reply": "HOLD 350 nco=0 play=80081000",
+      "i": 1,
+      "peek_after": "NCO 20036000 00000000 00000000"
+    },
+    {
+      "complex_rms": 112.84463433864916,
+      "dc_dbfs": -2.2374520246970593,
+      "dc_mag": 18.939409759666958,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -224609.375,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": -224609.375,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -224609.375,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": 224609.375,
+        "image_dbfs": -7.599678999021727,
+        "image_rejection_db": 7.599678999021727
+      },
+      "sha256": "8ba845e285662dc81c788cf6992435c2706f19b6d293c2784164f400532cb738",
+      "cap_header": "DATA 8192 aa72b15f 108",
+      "payload_sha256": "8ba845e285662dc81c788cf6992435c2706f19b6d293c2784164f400532cb738",
+      "hold_reply": "HOLD 350 nco=0 play=80081000",
+      "i": 2,
+      "peek_after": "NCO 20036000 00000000 00000000"
+    }
+  ]
+}

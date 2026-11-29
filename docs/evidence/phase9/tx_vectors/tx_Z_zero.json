@@ -1,0 +1,11 @@
+{
+  "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+  "crc32": "ab54d286",
+  "n": 4096,
+  "f_hz": 0.0,
+  "amp": 0,
+  "phase": 0.0,
+  "desc": "all-zero IQ control",
+  "packing": "IQ10 I[9:0]|Q[19:10]<<10 LE uint32",
+  "dac_fs_hz": 40000000
+}

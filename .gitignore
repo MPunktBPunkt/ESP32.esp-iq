@@ -1,27 +1,32 @@
 # Build
-esp-iq/build/
 *.bin
 !docs/**/*.bin
-
-# IDE / OS
-.vscode/
-.idea/
-*.swp
-.DS_Store
-Thumbs.db
-
-# Secrets / local
-.env
-.env.*
-*.pem
-secrets/
-credentials*
-
-# Arduino / PlatformIO residue
+esp-iq/build/
+lab/nco_iq_tx_idf/build/
+lab/nco_iq_tx_idf/sdkconfig
+lab/nco_iq_tx_idf/sdkconfig.old
+lab/nco_iq_tx_idf/managed_components/
+.deps/
 .pio/
-.clang_complete
 compile_commands.json
 
 # Python
 __pycache__/
 *.pyc
+
+# IDE / OS
+.vscode/
+.idea/
+.clang_complete
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets / local
+.env
+.env.*
+secrets/
+credentials*
+*.pem
+
+# Arduino / PlatformIO residue

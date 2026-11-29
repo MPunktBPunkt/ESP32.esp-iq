@@ -1,0 +1,6 @@
+{
+  "ok": null,
+  "note": "TXTONE control requires ESP32SDR on .89 before this flash. If already measured in Phase 7/8 for this antenna setup, treat as control point. Use --txtone-rms / --txtone-peak-hz to record prior control values.",
+  "prior_txtone_rms": 103.65,
+  "prior_txtone_peak_hz": 0.0
+}
