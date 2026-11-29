@@ -1,0 +1,22 @@
+{
+  "case": "G_wrong_sample_rate",
+  "expect_success": false,
+  "gate_pass": true,
+  "decode_ok": false,
+  "crc_ok": false,
+  "aa": null,
+  "payload_match": false,
+  "pdu_and_crc_hex": null,
+  "expected_pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "core_crc_ok": false,
+  "core_note": "AA not found",
+  "rf_note": "AA not found",
+  "cfo_hz": 0.0,
+  "snr_db": null,
+  "amplitude": 0.8,
+  "conjugate": false,
+  "wrong_sample_rate": true,
+  "timing_frac": 0.0,
+  "ground_truth_crc_selfcheck": true,
+  "n_air_bits": 152
+}

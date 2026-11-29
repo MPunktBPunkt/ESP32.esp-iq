@@ -1,0 +1,78 @@
+{
+  "run_id": "C_d80",
+  "payload_key": "P0",
+  "hold_reply": "HOLD 600 nco=1 play=80083000",
+  "cap_header": "DATA 16380 942ef484 1028",
+  "sample_rate_hz": 16000000,
+  "samples": 16380,
+  "rate_code": 6,
+  "rx_mhz": 2412,
+  "nco": "OK",
+  "peek_nco": "NCO 20036000 00000000 00000000",
+  "load": {
+    "n": 12288,
+    "crc32": "d773df88",
+    "reused": true
+  },
+  "tx_vector_id": "P0_amp400_cfo0_conj0",
+  "tx_iq10_sha256": "38c77b287b4d434f909b228b84d654b7d147725eefe14b957021a0cb066d340d",
+  "tx_pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "tx_payload_hex": "ffeeddccbbaa020106",
+  "tx_crc_hex": "38fb8b",
+  "amp_iq10": 400,
+  "cfo_hz_tx": 0.0,
+  "conjugate_tx": false,
+  "energy": {
+    "complex_rms": 0.46344810724258423,
+    "n_samples": 16380,
+    "active_frac": 0.2500152634470969,
+    "freq_hz_std": 633972.8496534915,
+    "freq_hz_p10": -260147.22057907016,
+    "freq_hz_p90": 271835.32487801136,
+    "freq_hz_mean": 10765.04627335617,
+    "looks_gfsk_like": true,
+    "looks_cw_like": false
+  },
+  "capture_attempts": [
+    {
+      "attempt": 1,
+      "delay_s": 0.08,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 2,
+      "delay_s": 0.1,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 3,
+      "delay_s": 0.06,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.46344810724258423,
+      "gfsk": true
+    }
+  ],
+  "decode": {
+    "ok": true,
+    "access_address": "0x8E89BED6",
+    "crc_ok": true,
+    "aa_offset_bits": 808,
+    "sample_offset": 11,
+    "conjugate": false,
+    "cfo_hz_est": 7693.959097842375,
+    "note": "crc_ok conj=False off=11 cfo_try=0.0",
+    "n_bits": 1023,
+    "payload_hex": "ffeeddccbbaa020106",
+    "pdu_header_hex": "0009",
+    "crc_hex": "38fb8b",
+    "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b"
+  },
+  "payload_match": true,
+  "sha256": "61154592a41aad208b3180ee1c1adada4054c601291858dbe072c328ad12c8e0",
+  "nbytes": 32760,
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase12/e2e_20261129T230057Z/captures/C_d80_P0_amp400_cfo0_conj0.cap16"
+}

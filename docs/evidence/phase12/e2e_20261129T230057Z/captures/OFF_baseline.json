@@ -1,0 +1,17 @@
+{
+  "energy": {
+    "complex_rms": 0.0,
+    "n_samples": 16380,
+    "active_frac": 1.0,
+    "freq_hz_std": 0.0,
+    "freq_hz_p10": 0.0,
+    "freq_hz_p90": 0.0,
+    "freq_hz_mean": 0.0,
+    "looks_gfsk_like": false,
+    "looks_cw_like": false
+  },
+  "tx": "off",
+  "sha256": "659ef2abf40d18f62defc1b83ce976820bfa58f27b82a84a9b808ed5d49e5948",
+  "nbytes": 32760,
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase12/e2e_20261129T230057Z/captures/OFF_baseline.cap16"
+}

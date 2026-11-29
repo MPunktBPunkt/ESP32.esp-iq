@@ -1,0 +1,22 @@
+{
+  "case": "C_cfo_m5khz",
+  "expect_success": true,
+  "gate_pass": true,
+  "decode_ok": true,
+  "crc_ok": true,
+  "aa": "0x8E89BED6",
+  "payload_match": true,
+  "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "expected_pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "core_crc_ok": true,
+  "core_note": "crc_ok",
+  "rf_note": "crc_ok conj=False off=0 cfo_try=0.0",
+  "cfo_hz": -5000.0,
+  "snr_db": null,
+  "amplitude": 0.8,
+  "conjugate": false,
+  "wrong_sample_rate": false,
+  "timing_frac": 0.0,
+  "ground_truth_crc_selfcheck": true,
+  "n_air_bits": 152
+}

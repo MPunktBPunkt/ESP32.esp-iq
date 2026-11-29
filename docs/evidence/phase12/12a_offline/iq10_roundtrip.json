@@ -1,0 +1,33 @@
+{
+  "vector": {
+    "vector_id": "P12A_iq10_rt",
+    "adv_a_hex": "ffeeddccbbaa",
+    "adv_data_hex": "020106",
+    "channel_index": 37,
+    "access_address": "0x8E89BED6",
+    "crc_hex": "38fb8b",
+    "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+    "payload_hex": "ffeeddccbbaa020106",
+    "n_air_bits": 152,
+    "packet_duration_us": 152.0,
+    "dac_fs_hz": 40000000.0,
+    "cfo_hz": 0.0,
+    "amp_iq10": 400,
+    "n_tx_samples": 12288,
+    "pad_pre_samples": 1600,
+    "pad_post_samples": 4608,
+    "iq10_sha256": "304ce1ae10dd07a79895a66b26e036407903dfd4c1f6e1e9a8dda7c4335f93c2",
+    "iq10_crc32": "f962aaa0",
+    "modulation": "BLE_1M_GFSK",
+    "bt": 0.5,
+    "freq_dev_hz": 250000.0,
+    "nco_role": "clear_only_not_modulation",
+    "packing": "IQ10 I[9:0]|Q[19:10]<<10 LE uint32"
+  },
+  "decode_ok": true,
+  "crc_ok": true,
+  "payload_match": true,
+  "aa": "0x8E89BED6",
+  "note": "crc_ok conj=False off=0 cfo_try=0.0",
+  "iq10_sha256": "304ce1ae10dd07a79895a66b26e036407903dfd4c1f6e1e9a8dda7c4335f93c2"
+}

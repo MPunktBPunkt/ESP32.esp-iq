@@ -1,0 +1,65 @@
+{
+  "run_id": "G7",
+  "payload_key": "P1",
+  "hold_reply": "HOLD 600 nco=1 play=80083000",
+  "cap_header": "DATA 16380 8e26ce6d 1029",
+  "sample_rate_hz": 16000000,
+  "samples": 16380,
+  "rate_code": 6,
+  "rx_mhz": 2412,
+  "nco": "OK",
+  "peek_nco": "NCO 20036000 00000000 00000000",
+  "load": {
+    "n": 12288,
+    "crc32": "30598fda",
+    "reply": "LOADED 12288",
+    "ready": "READY 49152"
+  },
+  "tx_vector_id": "P1_amp400_cfo0_conj0",
+  "tx_iq10_sha256": "eb5fba3842ec74d04e98ff19a9bc8deb1a97fc13409094a615c6691468104e16",
+  "tx_pdu_and_crc_hex": "000dffeeddccbbaa020106030941429de007",
+  "tx_payload_hex": "ffeeddccbbaa02010603094142",
+  "tx_crc_hex": "9de007",
+  "amp_iq10": 400,
+  "cfo_hz_tx": 0.0,
+  "conjugate_tx": false,
+  "energy": {
+    "complex_rms": 0.485885888338089,
+    "n_samples": 16380,
+    "active_frac": 0.250137371023872,
+    "freq_hz_std": 740023.8009793005,
+    "freq_hz_p10": -262663.864491554,
+    "freq_hz_p90": 282038.64850422944,
+    "freq_hz_mean": 17036.910309498395,
+    "looks_gfsk_like": true,
+    "looks_cw_like": false
+  },
+  "capture_attempts": [
+    {
+      "attempt": 1,
+      "delay_s": 0.1,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.485885888338089,
+      "gfsk": true
+    }
+  ],
+  "decode": {
+    "ok": false,
+    "access_address": "0x8E89BED6",
+    "crc_ok": false,
+    "aa_offset_bits": 97,
+    "sample_offset": 0,
+    "conjugate": false,
+    "cfo_hz_est": 19733.252031044405,
+    "note": "aa_only conj=False off=0 cfo_try=0.0 crc_fail",
+    "n_bits": 1023,
+    "payload_hex": "ffeedd8cbbaa02010603094142",
+    "pdu_header_hex": "000d",
+    "crc_hex": "9de007",
+    "pdu_and_crc_hex": "000dffeedd8cbbaa020106030941429de007"
+  },
+  "payload_match": false,
+  "sha256": "e3c69127e616a0cfd053c79885a0dd249986db6bda188e139f8846edb1ccb646",
+  "nbytes": 32760,
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase12/e2e_20261129T230057Z/captures/G7_P1_amp400_cfo0_conj0.cap16"
+}

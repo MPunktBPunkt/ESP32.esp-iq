@@ -1,0 +1,100 @@
+{
+  "run_id": "G4",
+  "payload_key": "P0",
+  "hold_reply": "HOLD 600 nco=1 play=80083000",
+  "cap_header": "DATA 16380 85866486 1029",
+  "sample_rate_hz": 16000000,
+  "samples": 16380,
+  "rate_code": 6,
+  "rx_mhz": 2412,
+  "nco": "OK",
+  "peek_nco": "NCO 20036000 00000000 00000000",
+  "load": {
+    "n": 12288,
+    "crc32": "af7bb3b0",
+    "reply": "LOADED 12288",
+    "ready": "READY 49152"
+  },
+  "tx_vector_id": "P0_amp500_cfo0_conj0",
+  "tx_iq10_sha256": "342dbdfb3cc30220688e0c45fdf454214cc46fa82f39d17bbdd07a30a26c162a",
+  "tx_pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "tx_payload_hex": "ffeeddccbbaa020106",
+  "tx_crc_hex": "38fb8b",
+  "amp_iq10": 500,
+  "cfo_hz_tx": 0.0,
+  "conjugate_tx": false,
+  "energy": {
+    "complex_rms": 0.4384663701057434,
+    "n_samples": 16380,
+    "active_frac": 0.250137371023872,
+    "freq_hz_std": 621063.836093216,
+    "freq_hz_p10": -251517.64463406432,
+    "freq_hz_p90": 267726.6701173847,
+    "freq_hz_mean": 6551.847814419955,
+    "looks_gfsk_like": true,
+    "looks_cw_like": false
+  },
+  "capture_attempts": [
+    {
+      "attempt": 1,
+      "delay_s": 0.1,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 2,
+      "delay_s": 0.12000000000000001,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 3,
+      "delay_s": 0.08,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 4,
+      "delay_s": 0.1,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 5,
+      "delay_s": 0.12000000000000001,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.0,
+      "gfsk": false
+    },
+    {
+      "attempt": 6,
+      "delay_s": 0.08,
+      "hold_reply": "HOLD 600 nco=1 play=80083000",
+      "rms": 0.4384663701057434,
+      "gfsk": true
+    }
+  ],
+  "decode": {
+    "ok": true,
+    "access_address": "0x8E89BED6",
+    "crc_ok": true,
+    "aa_offset_bits": 643,
+    "sample_offset": 0,
+    "conjugate": false,
+    "cfo_hz_est": 7886.476245855202,
+    "note": "crc_ok conj=False off=0 cfo_try=0.0",
+    "n_bits": 1023,
+    "payload_hex": "ffeeddccbbaa020106",
+    "pdu_header_hex": "0009",
+    "crc_hex": "38fb8b",
+    "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b"
+  },
+  "payload_match": true,
+  "sha256": "65ad874d8725597c67b6601cfa2cd5da9fc94c703f5cb76f5062ebb5f35a8b30",
+  "nbytes": 32760,
+  "raw": "/home/martin/projects/esp-iq/docs/evidence/phase12/e2e_20261129T230057Z/captures/G4_P0_amp500_cfo0_conj0.cap16"
+}
