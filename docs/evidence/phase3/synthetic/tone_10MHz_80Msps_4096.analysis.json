@@ -1,0 +1,54 @@
+{
+  "sample_count": 4096,
+  "wire_payload_sha256": "61b57e0b1441aa60760dc43a6883bbed73b8e2f55d65e5be4da9e0020be1e7dc",
+  "i": {
+    "min": -89,
+    "max": 89,
+    "mean": 0.0,
+    "rms": 62.966260806879745
+  },
+  "q": {
+    "min": -89,
+    "max": 89,
+    "mean": 0.0,
+    "rms": 62.966260806879745
+  },
+  "complex_rms": 89.0477400050108,
+  "peak_magnitude": 89.09545442950498,
+  "fft_peak_bin": 512,
+  "fft_peak_freq_hz": 10000000.0,
+  "fft_size": 4096,
+  "window": "hann",
+  "baseband_axis_hz": [
+    -40000000.0,
+    0.0,
+    39980468.75
+  ],
+  "header": {
+    "capture_timestamp_utc": "UNKNOWN",
+    "capture_us": 51,
+    "center_frequency_hz": "UNKNOWN",
+    "format": "iqcap",
+    "payload_crc32": "17ea7dfe",
+    "payload_length": 8192,
+    "payload_sha256": "61b57e0b1441aa60760dc43a6883bbed73b8e2f55d65e5be4da9e0020be1e7dc",
+    "q_negated_on_wire": true,
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "source": {
+      "audit": "A-2026-125",
+      "device_mac": "UNKNOWN",
+      "project": "synthetic"
+    },
+    "tone_hz": 10000000.0,
+    "version": 1,
+    "wire_format": "cap16_i_negq_int8"
+  },
+  "iqcap_info": {
+    "iqcap_sha256": "bc3d7ed6ec622c2c9f9022c341ce142456b58597fa7494bb41a0f62265326e51",
+    "container_crc32": "80aa93f7",
+    "payload_sha256": "61b57e0b1441aa60760dc43a6883bbed73b8e2f55d65e5be4da9e0020be1e7dc",
+    "payload_len": 8192,
+    "header_len": 448
+  }
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-hostviz — 2026-11-29
+
+### Phase 3
+
+- `tools/iqcap_tool.py`: CAP16 -> IQCAP v1 container
+- `tools/iqviz.py`: decode, stats, FFT, spectrum, scatter, burst waterfall
+- reference IQCAP files + hashes under `docs/evidence/phase3/`
+- synthetic `+10 MHz` tone FFT validation
+- `docs/PHASE3-IQ-VISUALIZATION.md`
+
 ## 0.2.0 — 2026-11-29
 
 ### Phase 2

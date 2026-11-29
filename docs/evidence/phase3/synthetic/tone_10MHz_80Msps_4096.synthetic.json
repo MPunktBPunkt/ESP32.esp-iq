@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "expected_tone_hz": 10000000.0,
+  "observed_peak_hz": 10000000.0,
+  "fft_size": 4096,
+  "sample_rate_hz": 80000000
+}

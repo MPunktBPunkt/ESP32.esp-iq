@@ -1,0 +1,35 @@
+[
+  {
+    "file": "capture_A_4096_80Msps.iqcap",
+    "iqcap_sha256": "57e91f1aee2ac174c61ce55d3d437a98bcbc580fe6280b4a048b08f2682e9e2a",
+    "payload_sha256": "d1bf4eb96481361ce80d89e9713a4acdfc56c7316250d0e60dd88bca5a39d355",
+    "payload_crc32": "bd2278f0",
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "payload_length": 8192,
+    "wire_format": "cap16_i_negq_int8",
+    "center_frequency_hz": 2442000000
+  },
+  {
+    "file": "capture_B_4096_80Msps.iqcap",
+    "iqcap_sha256": "e14c46be9fa378e6d23902dbb18f1756e85a8f13d5cda67b6f59ee1be20c650d",
+    "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+    "payload_crc32": "a41b79c9",
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "payload_length": 8192,
+    "wire_format": "cap16_i_negq_int8",
+    "center_frequency_hz": 2442000000
+  },
+  {
+    "file": "capture_C_16380_80Msps.iqcap",
+    "iqcap_sha256": "6edf7aa30fb90f3d42c629fd180afbb958c38ba4b16fd57e58b95724055e976d",
+    "payload_sha256": "f126138988771f278a3eccab6314322030888858f0874a21ce8077aed3f5cf08",
+    "payload_crc32": "53ebcf48",
+    "sample_count": 16380,
+    "sample_rate_hz": 80000000,
+    "payload_length": 32760,
+    "wire_format": "cap16_i_negq_int8",
+    "center_frequency_hz": 2442000000
+  }
+]

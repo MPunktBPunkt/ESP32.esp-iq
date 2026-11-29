@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "header": {
+    "format": "iqcap",
+    "version": 1,
+    "sample_rate_hz": 80000000,
+    "sample_count": 16380,
+    "capture_us": 209,
+    "wire_format": "cap16_i_negq_int8",
+    "q_negated_on_wire": true,
+    "payload_length": 32760,
+    "payload_crc32": "53ebcf48",
+    "payload_sha256": "f126138988771f278a3eccab6314322030888858f0874a21ce8077aed3f5cf08",
+    "center_frequency_hz": 2442000000,
+    "source": {
+      "project": "ESP32.esp-iq",
+      "audit": "A-2026-125",
+      "device_mac": "68:b6:b3:29:33:9c",
+      "port": "/dev/ttyACM0",
+      "capture_id": 0
+    },
+    "capture_timestamp_utc": "2026-11-29T13:50:40Z",
+    "fw": {
+      "transport_header": "DATA 16380 53ebcf48 209"
+    }
+  },
+  "iqcap_path": "docs/evidence/phase3/iqcap/capture_C_16380_80Msps.iqcap",
+  "iqcap_sha256": "6edf7aa30fb90f3d42c629fd180afbb958c38ba4b16fd57e58b95724055e976d",
+  "header_crc32": "5d1b3afb",
+  "header_len": 546,
+  "payload_len": 32760
+}

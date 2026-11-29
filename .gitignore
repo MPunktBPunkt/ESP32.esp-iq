@@ -21,3 +21,7 @@ credentials*
 .pio/
 .clang_complete
 compile_commands.json
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,58 @@
+{
+  "sample_count": 4096,
+  "wire_payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+  "i": {
+    "min": -16,
+    "max": 15,
+    "mean": -0.208251953125,
+    "rms": 4.245028112024112
+  },
+  "q": {
+    "min": -13,
+    "max": 19,
+    "mean": -0.333984375,
+    "rms": 4.044732782428278
+  },
+  "complex_rms": 5.863456911509199,
+  "peak_magnitude": 19.1049731745428,
+  "fft_peak_bin": 307,
+  "fft_peak_freq_hz": 5996093.75,
+  "fft_size": 4096,
+  "window": "hann",
+  "baseband_axis_hz": [
+    -40000000.0,
+    0.0,
+    39980468.75
+  ],
+  "header": {
+    "capture_timestamp_utc": "2026-11-29T13:50:40Z",
+    "capture_us": 56,
+    "center_frequency_hz": 2442000000,
+    "format": "iqcap",
+    "fw": {
+      "transport_header": "DATA 4096 a41b79c9 56"
+    },
+    "payload_crc32": "a41b79c9",
+    "payload_length": 8192,
+    "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+    "q_negated_on_wire": true,
+    "sample_count": 4096,
+    "sample_rate_hz": 80000000,
+    "source": {
+      "audit": "A-2026-125",
+      "capture_id": 1,
+      "device_mac": "68:b6:b3:29:33:9c",
+      "port": "/dev/ttyACM0",
+      "project": "ESP32.esp-iq"
+    },
+    "version": 1,
+    "wire_format": "cap16_i_negq_int8"
+  },
+  "iqcap_info": {
+    "iqcap_sha256": "e14c46be9fa378e6d23902dbb18f1756e85a8f13d5cda67b6f59ee1be20c650d",
+    "container_crc32": "6d283a43",
+    "payload_sha256": "4ed19a60c8f212f8b833232cfbe091dd1d81eb9acbffb0de321865f958ea121d",
+    "payload_len": 8192,
+    "header_len": 541
+  }
+}

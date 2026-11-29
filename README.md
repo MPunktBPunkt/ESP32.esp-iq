@@ -16,7 +16,7 @@ Referenz-Firmware: **Raw-IQ / CAP16 Instrument** auf **esp-hub-base** (Ziel-Pin:
 
 Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-audit) · Entscheidung: [`PROJECT-DECISION.md`](PROJECT-DECISION.md) · Architektur: [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md).
 
-## Stand 0.2.0 — Phase 2 (CAP16 Capture)
+## Stand 0.2.0 — Phase 3 (IQCAP / Visualization on Host)
 
 | Bereich | Status |
 |---------|--------|
@@ -25,7 +25,8 @@ Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-au
 | CAP16 4096@80 MS/s CRC + Host-Roundtrip | ✅ |
 | CAP16 16380@80 MS/s | ✅ |
 | UART `CAP16` / `IQ CAP` SerialLab | ✅ |
-| IQCAP / FFT / Viz | offen (Phase 3) |
+| IQCAP v1 container | ✅ |
+| I/Q / Scatter / Spectrum / Burst Waterfall | ✅ |
 | BLE-Demod | offen (nicht FW-v1) |
 
 **Lab-Basis (übernommen, nicht neu gemessen):** ESP32-S3 `.88` CAP16 über UART/USB mit esp-sdr@`3ab3b65` — siehe A-2026-121.
@@ -100,10 +101,11 @@ Local forensics: [`docs/PHASE0-FORENSICS.md`](docs/PHASE0-FORENSICS.md).
 
 Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
 
-Current version: **0.2.0** (Phase-2 CAP16)
+Current version: **0.2.0** (Phase-2 firmware baseline, Phase-3 host tools)
 
 Serial lab: `IQ HELP` · `IQ CAP` · `CAP16 4096 0` on UART (`/dev/ttyACM0`).  
-Host save: `tools/cap16_host.py --port /dev/ttyACM0 --n 4096 --rate 0`.
+Host save: `tools/cap16_host.py --port /dev/ttyACM0 --n 4096 --rate 0`.  
+IQCAP + plots: see [`docs/PHASE3-IQ-VISUALIZATION.md`](docs/PHASE3-IQ-VISUALIZATION.md).
 
 ## License & Support
 
