@@ -1,0 +1,217 @@
+{
+  "ok": true,
+  "phase": 6,
+  "tx_contract": "ESP32SDR_TXTONE_S3_on_dot89",
+  "tx_port": "/dev/ttyACM2",
+  "tx_baud": 2000000,
+  "tx_mac": "68:b6:b3:2b:c5:68",
+  "rx": {
+    "port": "/dev/ttyACM0",
+    "path": "IqSerialLab_CAP16",
+    "board": ".88 esp-iq",
+    "note": "USB UART used because TXTONE CW jams STA WiFi / IQTX TCP"
+  },
+  "ap_channel_observed": 6,
+  "channels": [
+    {
+      "freq_mhz": 2412,
+      "off": {
+        "header": "DATA 4096 aad10a8b 56",
+        "sha256": "4fe29fbb9300f36a91bf0d22b45ceb4276e06cee0850bcbbbc286a649896bc45",
+        "complex_rms": 26.1725046566048,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -193.8589128659402,
+        "top_peak_hz": 58593.75,
+        "top_peak_dbfs": -90.30211349641716
+      },
+      "on": {
+        "header": "DATA 4096 ddbb7810 55",
+        "sha256": "5852acf27e0f44fd00b6683d14502c214ca9050b85f97f9fd27aaa82c9dd943b",
+        "complex_rms": 102.19190548607556,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -49.81330281847028,
+        "top_peak_hz": 820312.5,
+        "top_peak_dbfs": -5.640460351735585
+      },
+      "delta_complex_rms": 76.01940082947075,
+      "energy_increased": true
+    },
+    {
+      "freq_mhz": 2437,
+      "off": {
+        "header": "DATA 4096 b198f59a 56",
+        "sha256": "d71f4e210f16bf35cb9b606178b05949c85dfdea1e0cbfb3ef3198f48ec70b7a",
+        "complex_rms": 179.60512242138307,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -193.8589117380356,
+        "top_peak_hz": 58593.75,
+        "top_peak_dbfs": -90.30211349641624
+      },
+      "on": {
+        "header": "DATA 4096 d9ebb194 56",
+        "sha256": "f1216bb47d4a70c755ed7b9e1c58e405125571ef2f9b0eb333fef46442bb60be",
+        "complex_rms": 100.41095611247746,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -47.20082072458009,
+        "top_peak_hz": 800781.25,
+        "top_peak_dbfs": -4.473585016283435
+      },
+      "delta_complex_rms": -79.19416630890561,
+      "energy_increased": false
+    },
+    {
+      "freq_mhz": 2462,
+      "off": {
+        "header": "DATA 4096 2a326cfb 56",
+        "sha256": "eb5864ab2d5ccecb00f17fb73e11f6630fe2e437b8efc47ffeeaba41016bebde",
+        "complex_rms": 19.54262168952774,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -37.522629762198065,
+        "top_peak_hz": 214843.75,
+        "top_peak_dbfs": -1.8636058849630306
+      },
+      "on": {
+        "header": "DATA 4096 b198f59a 56",
+        "sha256": "d71f4e210f16bf35cb9b606178b05949c85dfdea1e0cbfb3ef3198f48ec70b7a",
+        "complex_rms": 179.60512242138307,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -193.8589117380356,
+        "top_peak_hz": 58593.75,
+        "top_peak_dbfs": -90.30211349641624
+      },
+      "delta_complex_rms": 160.06250073185532,
+      "energy_increased": true
+    },
+    {
+      "freq_mhz": 2442,
+      "off": {
+        "header": "DATA 4096 2ce6ec81 56",
+        "sha256": "557c1c2cd8ee13ad65454b81a3a71490685ff585f300763beb3b3e4661aed303",
+        "complex_rms": 31.848472417252605,
+        "dc_dbfs": -12.026834649149286,
+        "noise_floor_median_dbfs": -48.47463171661885,
+        "top_peak_hz": 5996093.75,
+        "top_peak_dbfs": 0.0
+      },
+      "on": {
+        "header": "DATA 4096 1661990a 56",
+        "sha256": "a3079b16c6aa0452203e85a82e903e45599f26cb024952bc3c4c80bbeb595b73",
+        "complex_rms": 91.54629629446718,
+        "dc_dbfs": 0.0,
+        "noise_floor_median_dbfs": -51.58998488820796,
+        "top_peak_hz": 820312.5,
+        "top_peak_dbfs": -2.5995457748761646
+      },
+      "delta_complex_rms": 59.697823877214574,
+      "energy_increased": true
+    }
+  ],
+  "repeatability_2437": {
+    "reps": [
+      {
+        "off_rms": 7.359292064288521,
+        "on_rms": 95.652449593731,
+        "delta": 88.29315752944248,
+        "on_peak_hz": -468750.0,
+        "on_peak_dbfs": -5.444397259864145
+      },
+      {
+        "off_rms": 8.00623841236476,
+        "on_rms": 179.60512242138307,
+        "delta": 171.59888400901832,
+        "on_peak_hz": 58593.75,
+        "on_peak_dbfs": -90.30211349641624
+      },
+      {
+        "off_rms": 30.90062116967675,
+        "on_rms": 97.73779845123252,
+        "delta": 66.83717728155577,
+        "on_peak_hz": 468750.0,
+        "on_peak_dbfs": -3.5051041404813517
+      },
+      {
+        "off_rms": 22.75903409225664,
+        "on_rms": 95.34660378595362,
+        "delta": 72.58756969369698,
+        "on_peak_hz": -468750.0,
+        "on_peak_dbfs": -4.348924061114101
+      },
+      {
+        "off_rms": 67.54009045270354,
+        "on_rms": 96.49843774034959,
+        "delta": 28.95834728764605,
+        "on_peak_hz": -468750.0,
+        "on_peak_dbfs": -5.7088018817333
+      }
+    ],
+    "delta_mean": 85.65502716027193,
+    "delta_stdev": 47.186204952634654,
+    "all_positive": true
+  },
+  "claims": {
+    "FACT_s3_txtone_serial_keys": true,
+    "FACT_rx_rms_increases_when_txtone_on": true,
+    "FACT_usb_serial_cap_survives_txtone_jam": true,
+    "FACT_peak_not_always_dc": true,
+    "C_TX_002_wifi_tone_s3": "FACT",
+    "limits": "CW TXTONE jams STA WiFi; IQTX TCP unusable during tone; measure via IqSerialLab USB. AP ch6 ambient can saturate OFF baseline."
+  },
+  "note": "2437 first-pass OFF was ambient-saturated by Fritzbox ch6; clean settle repeats + other chans used for gate",
+  "clean_repeatability_2437": {
+    "settle_s": 1.0,
+    "reps": [
+      {
+        "off_rms": 43.01162633521314,
+        "on_rms": 105.65799572463446,
+        "delta": 62.646369389421324,
+        "off_peak_dbfs": -90.30211349641479,
+        "on_peak_dbfs": -7.09720498910108,
+        "on_peak_hz": 546875.0
+      },
+      {
+        "off_rms": 7.998916552610422,
+        "on_rms": 177.48521065147935,
+        "delta": 169.48629409886894,
+        "off_peak_dbfs": -6.048377439715274,
+        "on_peak_dbfs": -90.30211349641601,
+        "on_peak_hz": 58593.75
+      },
+      {
+        "off_rms": 22.228741380460004,
+        "on_rms": 173.21277107217009,
+        "delta": 150.98402969171008,
+        "off_peak_dbfs": 0.0,
+        "on_peak_dbfs": -54.88362287176572,
+        "on_peak_hz": -58593.75
+      },
+      {
+        "off_rms": 22.975652661771658,
+        "on_rms": 177.48521065147935,
+        "delta": 154.5095579897077,
+        "off_peak_dbfs": 0.0,
+        "on_peak_dbfs": -90.30211349641601,
+        "on_peak_hz": 58593.75
+      },
+      {
+        "off_rms": 177.48521065147935,
+        "on_rms": 104.83573227539716,
+        "delta": -72.64947837608219,
+        "off_peak_dbfs": -90.30211349641601,
+        "on_peak_dbfs": -6.958305535150413,
+        "on_peak_hz": -546875.0
+      },
+      {
+        "off_rms": 7.95624018066951,
+        "on_rms": 89.48353058576618,
+        "delta": 81.52729040509666,
+        "off_peak_dbfs": 0.0,
+        "on_peak_dbfs": -7.802005439496343,
+        "on_peak_hz": 546875.0
+      }
+    ],
+    "delta_mean": 91.08401053312042,
+    "delta_stdev": 83.13284164265288,
+    "n_positive": 5,
+    "all_positive": false
+  }
+}

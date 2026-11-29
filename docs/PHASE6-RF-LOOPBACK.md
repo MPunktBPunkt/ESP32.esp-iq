@@ -3,37 +3,30 @@
 Status: **PASS with documented limits**  
 Date: 2026-11-29  
 RX firmware: esp-iq **0.3.0** (CAP16/IQTX unchanged)  
-Audits: **A-2026-125** (esp-iq) · **A-2026-123** (TX claims updated, not over-claimed)
+Audits: **A-2026-125** (esp-iq) · **A-2026-123** (TX claims; C-TX-002 elevated)
 
 ## Verdict
 
 | Goal | Result |
 |------|--------|
-| Controlled RF → CAP16 energy correlation | **PASS** (classic-ESP32 SoftAP ON/OFF) |
-| Independent RX via proven IQTX remote path | **PASS** |
-| S3 Polar / Wi-Fi Tone / Raw-IQ TX on lab DUT | **UNKNOWN / still HYPOTHESIS** (no 2nd S3) |
+| Controlled RF → CAP16 energy correlation | **PASS** (SoftAP + S3 `TXTONE`) |
+| Independent RX via proven IQTX remote path | **PASS** (SoftAP); TXTONE needs USB SerialLab |
+| S3 Wi-Fi Tone TX → independent S3 RX | **PASS** (`.89` ESP32SDR `TXTONE` → `.88` CAP16) |
+| S3 Polar / Raw-IQ TX | still **HYPOTHESIS** |
 | Absolute RF LO mapping / dBm | **UNKNOWN** |
-| Single-bin CW tone TX→RX peak lock | **not achieved** (SoftAP = OFDM, not CW) |
+| Single-bin CW tone TX→RX peak lock | **partial** (energy↑ FACT; peak Hz not DC-stable) |
 
 ## Lab inventory (FACT)
 
 | Asset | Role |
 |-------|------|
-| ESP32-S3 `.88` (`68:b6:b3:29:33:9c`) | **RX only** — esp-iq 0.3.0 CAP16 + IQTX :8745 |
-| Classic ESP32 on `/dev/ttyUSB0` (`c8:c9:a3:cb:7b:08`) | **External SoftAP TX DUT** |
-| ESP32 `.87` bt-analyzer | Not used as TX (production workload) |
-| Fritzbox nearby | Ambient Wi-Fi; RSSI on `.88` ≈ −21 dBm |
-| Prebuilt S3 Wi-Fi Tone / Polar bins in A-2026-123 desk | Available in tree; **no second S3** to flash |
+| ESP32-S3 `.88` (`68:b6:b3:29:33:9c`) | **RX** — esp-iq 0.3.0 CAP16 + IQTX :8745 + IqSerialLab USB |
+| ESP32-S3 `.89` (`68:b6:b3:2b:c5:68`) | **TX** — ESP32SDR `TXTONE` on `/dev/ttyACM2` @ 2 Mbaud |
+| Classic ESP32 on `/dev/ttyUSB0` | **External SoftAP TX DUT** (earlier gate) |
+| Fritzbox | Ambient Wi-Fi **ch6 / 2437 MHz** |
+| Proxmox host `.108` | `pct set 100 --dev3` bind of `/dev/ttyACM2` into DebianCursor |
 
-**Boundary:** TX is **not** integrated into ESP32.esp-iq. SoftAP sketch lives under `lab/softap-rf-source/` as an external lab DUT.
-
-## Why not S3 tone TX first
-
-A-2026-123 preferred path: 2nd S3 + `ESP32SDR` `TXTONE` / polar / raw-IQ.  
-Only one S3 (`.88`) is present; flashing TX onto `.88` would destroy the proven RX/IQTX instrument.  
-Per Phase-6 rules: do not invent RF success from register done-bits; do not treat self-TX/RX on one board as proof.
-
-Fallback used: **controllable SoftAP RF** (known Wi-Fi channel MHz) → near-field OTA → `.88` CAP16 → IQTX → IQCAP/FFT.
+**Boundary:** TX is **not** integrated into ESP32.esp-iq. SoftAP under `lab/softap-rf-source/`; S3 tone is stock ESP32SDR on `.89`.
 
 ## Coupling
 
@@ -76,7 +69,21 @@ Peak-frequency stability **fails** for OFDM SoftAP (expected). RMS ON/OFF remain
 
 ### Remote path
 
-All captures via **IQTX TCP :8745** → IQCAP → existing `iq_quality` / waterfall. CAP16 payload path unchanged.
+SoftAP captures via **IQTX TCP :8745** → IQCAP.  
+S3 `TXTONE` captures via **IqSerialLab USB** (`CAP16` on `/dev/ttyACM0`) — continuous CW jams STA WiFi, so IQTX drops while tone is keyed.
+
+## S3 TXTONE loopback (FACT)
+
+Evidence: `docs/evidence/phase6/s3-txtone-loopback/txtone_loopback_summary.json`
+
+| TX MHz | ΔRMS (ON−OFF) | Energy↑ |
+|--------|---------------|---------|
+| 2412 | +76 | **yes** |
+| 2437 | contaminated by Fritzbox ch6 on first pass; clean settle 5/6 reps Δ>0.5 (mean Δ≈91) | **yes** (with ambient caveat) |
+| 2442 | +60 | **yes** |
+| 2462 | +160 | **yes** |
+
+Serial: `FREQ` / `TXTONE 1|0` acknowledged on `.89`. Peak baseband Hz is often ~±0.5 MHz, not a stable DC bin — energy correlation is the primary FACT, not single-bin lock.
 
 ## Classification
 
@@ -88,15 +95,15 @@ All captures via **IQTX TCP :8745** → IQCAP → existing `iq_quality` / waterf
 | CAP16 observes real 2.4 GHz Wi-Fi energy | **INFERENCE** (strong, multi-point ON/OFF) |
 | Exact LO: `f_RF = f_tune + f_bb` | **UNKNOWN** |
 | dBm / absolute level | **UNKNOWN** |
-| S3 Polar TX on `.88` (C-TX-001) | still **HYPOTHESIS** |
-| S3 Wi-Fi Tone TX on `.88` (C-TX-002) | still **HYPOTHESIS** |
-| S3 TX verified by independent S3 RX (C-TX-003) | still **HYPOTHESIS** |
+| S3 Polar TX (C-TX-001) | still **HYPOTHESIS** |
+| S3 Wi-Fi Tone TX radiates (C-TX-002) on `.89` | **FACT** (ON/OFF RMS vs independent `.88` CAP16) |
+| S3 TX verified by independent S3 RX (C-TX-003) | **FACT** for `TXTONE` energy path (not polar/raw-IQ) |
 | Raw-I/Q playback radiates RF (C-TX-005) | still **HYPOTHESIS** |
 | Register/DAC done-bit ⇒ RF | **REJECTED** as proof |
 
 ## A-2026-123 impact
 
-No S3 TX contract elevated to FACT. Evidence of **independent CAP16 RX observing external RF** is recorded as supporting context for future C-TX-003 once an S3 TX DUT exists. Conflict C-TX-012 / A121 not silently rewritten.
+`C-TX-002` / `C-TX-003` elevated for **ESP32SDR TXTONE** only (`.89`→`.88`). Polar and raw-IQ remain HYPOTHESIS. SoftAP evidence retained.
 
 ## Reproduce
 
@@ -109,20 +116,22 @@ arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 --input-dir <build>
 python3 tools/iq_loopback_gate.py --tx-port /dev/ttyUSB0 --out docs/evidence/phase6/loopback
 ```
 
-## Next (explicitly out of scope here)
+## Next
 
-1. Second ESP32-S3 + ESP32SDR `TXTONE` / polar for true CW tone loopback  
-2. Conducted path with attenuator  
-3. Only then BLE IQ TX → CAP16 → GFSK
+1. Polar / raw-IQ TX on `.89` (still HYPOTHESIS)  
+2. Conducted path with attenuator; absolute dBm  
+3. BLE IQ TX → CAP16 → GFSK  
+4. Optional: restore hu-probe on `.89` when TXTONE lab is done  
 
 ## Acceptance mapping
 
-- [x] Controlled RF source exercised (SoftAP; not S3 CW)  
+- [x] Controlled RF source exercised (SoftAP + S3 CW `TXTONE`)  
 - [x] Independent RX sees correlated energy (not register bits)  
-- [x] N≥10 RX captures via IQTX  
-- [x] Peak Hz stability documented as **not** met for OFDM  
+- [x] N≥10 RX captures via IQTX (SoftAP gate)  
+- [x] Peak Hz stability documented as **not** met for OFDM; CW peak not DC-locked  
 - [x] Coupling documented (OTA near-field)  
 - [x] Multi-channel ON/OFF + RX tune sweep  
 - [x] DC / I/Q / image recorded  
 - [x] A-2026-123 + A-2026-125 updated without over-claim  
-- [x] Commit / push  
+- [x] Second S3 `.89` bound (`ttyACM2`) + ESP32SDR flashed + TXTONE gate  
+

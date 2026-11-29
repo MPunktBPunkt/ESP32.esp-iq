@@ -5,7 +5,8 @@
 ### Phase 6 (host/lab; FW unchanged)
 
 - External SoftAP RF loopback against `.88` CAP16/IQTX (`lab/softap-rf-source/`, `tools/iq_loopback_gate.py`)
-- ON/OFF RMS correlation PASS (ch1/ch6); S3 tone/polar TX still UNKNOWN (no 2nd S3)
+- S3 `TXTONE` on `.89` (ESP32SDR) → `.88` CAP16 USB SerialLab; C-TX-002/003 FACT for tone energy
+- SoftAP ON/OFF RMS PASS (ch1/ch6); polar/raw-IQ still HYPOTHESIS
 - `docs/PHASE6-RF-LOOPBACK.md`, `docs/evidence/phase6/`
 
 ### Phase 5
