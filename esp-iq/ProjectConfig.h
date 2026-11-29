@@ -1,0 +1,65 @@
+#pragma once
+
+/**
+ * @file ProjectConfig.h
+ * @brief User-editable device/hub/timeout configuration macros.
+ *
+ * Repository: https://github.com/MPunktBPunkt/ESP32.esp-iq
+ * Base: esp-hub-base (https://github.com/MPunktBPunkt/ESP32.esp-hub)
+ *
+ * Phase 0: scaffold only — core not yet vendored.
+ */
+
+#ifndef DEVICE_NAME
+#define DEVICE_NAME            "ESP32.esp-iq"
+#endif
+#ifndef FW_VERSION
+#define FW_VERSION             "0.0.1"
+#endif
+
+/** Enable IqModule registration (product default: on). */
+#ifndef ESPHUB_ENABLE_IQ_MODULE
+#define ESPHUB_ENABLE_IQ_MODULE 1
+#endif
+
+#ifndef ESPHUB_ENABLE_EXAMPLE_MODULE
+#define ESPHUB_ENABLE_EXAMPLE_MODULE 0
+#endif
+
+#ifndef HUB_HOST
+#define HUB_HOST               "192.168.178.113"
+#endif
+#ifndef HUB_PORT
+#define HUB_PORT               8093
+#endif
+#ifndef WIFI_AP_NAME
+#define WIFI_AP_NAME           "ESP-IQ-Setup"
+#endif
+#ifndef WIFI_PORTAL_TIMEOUT_S
+#define WIFI_PORTAL_TIMEOUT_S  180
+#endif
+#ifndef DEFAULT_INTERVAL_S
+#define DEFAULT_INTERVAL_S     30
+#endif
+#ifndef WATCHDOG_TIMEOUT_S
+#define WATCHDOG_TIMEOUT_S     300
+#endif
+#ifndef PROGRESS_TIMEOUT_S
+#define PROGRESS_TIMEOUT_S     WATCHDOG_TIMEOUT_S
+#endif
+#ifndef RESET_BUTTON_PIN
+#define RESET_BUTTON_PIN       0
+#endif
+#ifndef RESET_HOLD_SEC
+#define RESET_HOLD_SEC         3
+#endif
+
+/**
+ * IQ capture is ESP32-S3 primary.
+ * Classic ESP32 remains unsupported until lab evidence exists (UNKNOWN → FACT).
+ */
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+#define ESPHUB_IQ_TARGET_SUPPORTED 1
+#else
+#define ESPHUB_IQ_TARGET_SUPPORTED 0
+#endif

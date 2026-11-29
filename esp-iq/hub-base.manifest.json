@@ -1,0 +1,27 @@
+{
+  "consumer": "ESP32.esp-iq",
+  "source": {
+    "repository": "MPunktBPunkt/ESP32.esp-hub",
+    "component": "esp-hub-base",
+    "version": "1.12.0",
+    "revision": "pending-phase1-vendor",
+    "core_subdir": "esp-hub-base/src/core"
+  },
+  "source_locate": {
+    "env": "ESPHUB_HUB_ROOT",
+    "sibling_paths": [
+      "../../esphub/ESP32.esp-hub",
+      "../ESP32.esp-hub",
+      "../../ESP32.esp-hub",
+      "../../../ESP32.esp-hub"
+    ]
+  },
+  "vendor_root": "src/core",
+  "files": {
+    "base_sync": [],
+    "intentional_fork": [],
+    "generated": [],
+    "unknown": []
+  },
+  "notes": "Phase 0 scaffold — run hub_base vendor sync in Phase 1 before claiming BASE_SYNC completeness."
+}

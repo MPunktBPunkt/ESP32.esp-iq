@@ -1,0 +1,23 @@
+# Build
+esp-iq/build/
+*.bin
+!docs/**/*.bin
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets / local
+.env
+.env.*
+*.pem
+secrets/
+credentials*
+
+# Arduino / PlatformIO residue
+.pio/
+.clang_complete
+compile_commands.json
