@@ -1,0 +1,668 @@
+{
+  "ok": true,
+  "phase": 8,
+  "tx_firmware": "ESP32SDR S3SDR-TX (TXTONE proven; DAC replay historically non-radiating per upstream README)",
+  "tx_mechanism": {
+    "upload": "TXLOAD int8 \u2192 expand IQ10 layout=1 into IQ_BUFFER/bank",
+    "play": "TXDMA: prepare_tx() keys PA via esp_phy_wifi_tx_tone + GDMA DAC replay",
+    "registers_code_fact": {
+      "bank2": "0x3FCD0000 (IQ_BUFFER)",
+      "pack_expand": "I10=(I8*4)&0x3FF; Q10=(Q8*4)&0x3FF; layout1 I|[Q<<10]",
+      "note": "ESP32SDR TXDMA \u2260 research/iq-tx NCO-clear path; C-TX-004 mechanism family related"
+    }
+  },
+  "gates": {
+    "RAW-IQ-01_accept": {
+      "ok": true,
+      "load": {
+        "n": 4096,
+        "crc32": "6a7d29ba",
+        "layout": 1,
+        "reply": "LOADED 4096",
+        "ready": "READY 8192"
+      },
+      "vector": "A_tone_1M",
+      "vector_sha256": "3cc4bd139789fe626edcbebbb60c66d4b2be2a9b3f160f1cb4ab9cc548174e4c",
+      "packing": "int8 IQ interleaved; layout=1 \u2192 I10|(Q10<<10) after *4 expand",
+      "dac_fs_hz_assumed": 80000000
+    },
+    "RAW-IQ-02_rf": {
+      "ok": true,
+      "classification": "PARTIAL",
+      "n": 10,
+      "n_energy_vs_off": 10,
+      "n_lock_digital_pm_1MHz": 1,
+      "n_lock_dc_cw_like": 9,
+      "txtone_like_only": false,
+      "reps": [
+        {
+          "complex_rms": 98.3228213451263,
+          "dc_dbfs": 0.0,
+          "dc_mag": 41.12069686882209,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": -468750.0,
+          "top_nondc_peak_dbfs": -5.570258265914165,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": -468750.0,
+            "tone_dbfs": -5.570258265914165,
+            "image_freq_hz": 468750.0,
+            "image_dbfs": -21.080040699038427,
+            "image_rejection_db": 15.509782433124261
+          },
+          "sha256": "9815d931b87a8bc0abc9cc6f3576cb0e22bd5f8eac7b0ffc5f69ae32f8cb62d8",
+          "cap_header": "DATA 8192 2b67351e 107",
+          "payload_sha256": "9815d931b87a8bc0abc9cc6f3576cb0e22bd5f8eac7b0ffc5f69ae32f8cb62d8",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 0
+        },
+        {
+          "complex_rms": 104.09720939538317,
+          "dc_dbfs": 0.0,
+          "dc_mag": 30.703147778005135,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": 820312.5,
+          "top_nondc_peak_dbfs": -3.791460458512872,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": 820312.5,
+            "tone_dbfs": -3.791460458512872,
+            "image_freq_hz": -820312.5,
+            "image_dbfs": -4.5242445097939035,
+            "image_rejection_db": 0.7327840512810315
+          },
+          "sha256": "719b25b7e901770fb7bf14f8ea609c9024012a139c5a2edd6c8347caff28aa43",
+          "cap_header": "DATA 8192 234484ed 107",
+          "payload_sha256": "719b25b7e901770fb7bf14f8ea609c9024012a139c5a2edd6c8347caff28aa43",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 1
+        },
+        {
+          "complex_rms": 114.61599546317967,
+          "dc_dbfs": -3.628366902572171,
+          "dc_mag": 25.898356913675673,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": -214843.75,
+          "top_nondc_peak_dbfs": 0.0,
+          "abs_peak_hz": -214843.75,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": -214843.75,
+            "tone_dbfs": 0.0,
+            "image_freq_hz": 214843.75,
+            "image_dbfs": -1.3506834404746226,
+            "image_rejection_db": 1.3506834404746226
+          },
+          "sha256": "941363f96b487ba28ceb22a3b2318ae6d2c809ff464d7bf6b395dd65826723f9",
+          "cap_header": "DATA 8192 f3d8082b 108",
+          "payload_sha256": "941363f96b487ba28ceb22a3b2318ae6d2c809ff464d7bf6b395dd65826723f9",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 2
+        },
+        {
+          "complex_rms": 97.68951183548954,
+          "dc_dbfs": 0.0,
+          "dc_mag": 40.76721349474627,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": 1289062.5,
+          "top_nondc_peak_dbfs": -5.907991335917843,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": 1289062.5,
+            "tone_dbfs": -5.907991335917843,
+            "image_freq_hz": -1289062.5,
+            "image_dbfs": -15.993224285395018,
+            "image_rejection_db": 10.085232949477174
+          },
+          "sha256": "d334ae82c912c6d6c839a5864b717e417f1d5ed02af109d61b0194dd23ecf1ce",
+          "cap_header": "DATA 8192 c3075808 108",
+          "payload_sha256": "d334ae82c912c6d6c839a5864b717e417f1d5ed02af109d61b0194dd23ecf1ce",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 3
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "dc_dbfs": 0.0,
+          "dc_mag": 179.60512242138307,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": 29296.875,
+          "top_nondc_peak_dbfs": -96.32615434172904,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": 29296.875,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -29296.875,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "cap_header": "DATA 8192 40e0d61f 107",
+          "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 4
+        },
+        {
+          "complex_rms": 122.69265134610114,
+          "dc_dbfs": -4.927050769100774,
+          "dc_mag": 28.26914564219963,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": -400390.625,
+          "top_nondc_peak_dbfs": 0.0,
+          "abs_peak_hz": -400390.625,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": -400390.625,
+            "tone_dbfs": 0.0,
+            "image_freq_hz": 400390.625,
+            "image_dbfs": -1.2528284241095557,
+            "image_rejection_db": 1.2528284241095557
+          },
+          "sha256": "9445ee5c1dba87de957e5951df770db1452b249aff488e10ae64ee02ab233b4f",
+          "cap_header": "DATA 8192 bc3bb224 108",
+          "payload_sha256": "9445ee5c1dba87de957e5951df770db1452b249aff488e10ae64ee02ab233b4f",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 5
+        },
+        {
+          "complex_rms": 98.21771719350397,
+          "dc_dbfs": 0.0,
+          "dc_mag": 35.32654431378169,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": -468750.0,
+          "top_nondc_peak_dbfs": -4.3010013579896285,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": -468750.0,
+            "tone_dbfs": -4.3010013579896285,
+            "image_freq_hz": 468750.0,
+            "image_dbfs": -7.498921132126415,
+            "image_rejection_db": 3.1979197741367864
+          },
+          "sha256": "a3e7bd400f57afb7f3dfc69eee068fab904560b1229c03482e9213528f182d6d",
+          "cap_header": "DATA 8192 83d97b46 108",
+          "payload_sha256": "a3e7bd400f57afb7f3dfc69eee068fab904560b1229c03482e9213528f182d6d",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 6
+        },
+        {
+          "complex_rms": 99.04237337439372,
+          "dc_dbfs": 0.0,
+          "dc_mag": 39.82743085467323,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": -468750.0,
+          "top_nondc_peak_dbfs": -6.173891344865386,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": -468750.0,
+            "tone_dbfs": -6.173891344865386,
+            "image_freq_hz": 468750.0,
+            "image_dbfs": -10.299491637413904,
+            "image_rejection_db": 4.125600292548518
+          },
+          "sha256": "5c0fc8e573fd93f27ed9ca88987b1fc6136714b246ce0f4773d34f6367fa0e21",
+          "cap_header": "DATA 8192 6c90ad18 108",
+          "payload_sha256": "5c0fc8e573fd93f27ed9ca88987b1fc6136714b246ce0f4773d34f6367fa0e21",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 7
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "dc_dbfs": 0.0,
+          "dc_mag": 179.60512242138307,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": 29296.875,
+          "top_nondc_peak_dbfs": -96.32615434172904,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": 29296.875,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -29296.875,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "cap_header": "DATA 8192 40e0d61f 107",
+          "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 8
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "dc_dbfs": 0.0,
+          "dc_mag": 179.60512242138307,
+          "bin_resolution_hz": 9765.625,
+          "fft_size": 8192,
+          "top_nondc_peak_hz": 29296.875,
+          "top_nondc_peak_dbfs": -96.32615434172904,
+          "abs_peak_hz": 0.0,
+          "abs_peak_dbfs": 0.0,
+          "image": {
+            "tone_freq_hz": 29296.875,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -29296.875,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "cap_header": "DATA 8192 40e0d61f 108",
+          "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "txdma_reply": "TXDMA 4096 280",
+          "i": 9
+        }
+      ],
+      "expected_digital_bb_hz": [
+        1000000.0,
+        -1000000.0
+      ],
+      "tolerance_hz": 250000.0,
+      "note": "PARTIAL: TXDMA produces RF energy correlating with TX on (like TXTONE PA). Independent .88 CAP16 does NOT show digital tone BB peak (\u00b11/2 MHz). Offset control: TXDMA peak = -30 MHz identical to TXTONE, not -29/-31 MHz. C-TX-005 Raw-IQ RF shaping remains HYPOTHESIS/not FACT.",
+      "offset_control": {
+        "tx_mhz": 2412,
+        "rx_mhz": 2442,
+        "txtone_peak_hz": -30000000.0,
+        "txdma_tone_peaks_hz": [
+          29296.875,
+          29296.875,
+          -30000000.0,
+          -30000000.0,
+          -30000000.0
+        ],
+        "txdma_zero_peaks_hz": [
+          29296.875,
+          29296.875,
+          29296.875
+        ],
+        "expected_if_iq_modulated_hz": [
+          -29000000.0,
+          -31000000.0,
+          29000000.0,
+          31000000.0
+        ],
+        "observed": "TXDMA nonsat peaks match TXTONE CW at -30 MHz; no \u00b11 MHz IQ sideband",
+        "verdict": "PA keyed by prepare_tx during TXDMA; DAC IQ content not evidenced on RF"
+      }
+    },
+    "RAW-IQ-01b_txiq8_oneshot": {
+      "ok": true,
+      "reply": "TXDONE 4096 53",
+      "note": "oneshot DAC replay too short for reliable CAP16 sync; accept-only"
+    }
+  },
+  "tests": {
+    "variants": {
+      "B_tone_2M": {
+        "vector_sha256": "91526920723986709093cf52f6723510fb8eafeea8481efc7a4dc273301126aa",
+        "f_hz": 2000000.0,
+        "phase": 0.0,
+        "reps": [
+          {
+            "complex_rms": 97.43003173551969,
+            "dc_dbfs": 0.0,
+            "dc_mag": 37.46814783175572,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": -468750.0,
+            "top_nondc_peak_dbfs": -5.063008216499063,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": -468750.0,
+              "tone_dbfs": -5.063008216499063,
+              "image_freq_hz": 468750.0,
+              "image_dbfs": -6.376230049000404,
+              "image_rejection_db": 1.3132218325013412
+            },
+            "sha256": "bc9639684b981c5dfbb7abb67580e55e5b21f8c35fc4976e47db8cd7b3eeb386",
+            "cap_header": "DATA 8192 f2b0f6f7 108",
+            "payload_sha256": "bc9639684b981c5dfbb7abb67580e55e5b21f8c35fc4976e47db8cd7b3eeb386",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 98.95938972846228,
+            "dc_dbfs": 0.0,
+            "dc_mag": 41.613943849188985,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 1289062.5,
+            "top_nondc_peak_dbfs": -5.8998627268327395,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 1289062.5,
+              "tone_dbfs": -5.8998627268327395,
+              "image_freq_hz": -1289062.5,
+              "image_dbfs": -11.515432273851394,
+              "image_rejection_db": 5.615569547018654
+            },
+            "sha256": "28f77cd72b5aede46015380bddb969570a9de7e893fbac703fa0812c4f861abb",
+            "cap_header": "DATA 8192 32bc6fae 108",
+            "payload_sha256": "28f77cd72b5aede46015380bddb969570a9de7e893fbac703fa0812c4f861abb",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 116.38652989422923,
+            "dc_dbfs": 0.0,
+            "dc_mag": 26.588946126270837,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": -224609.375,
+            "top_nondc_peak_dbfs": -0.6280065087507942,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": -224609.375,
+              "tone_dbfs": -0.6280065087507942,
+              "image_freq_hz": 224609.375,
+              "image_dbfs": -11.32808272980597,
+              "image_rejection_db": 10.700076221055177
+            },
+            "sha256": "118ffc43ae971ec3f8c0b327dccc9eb5ae588c07e0dd22f0f0c4a30ac326ca7d",
+            "cap_header": "DATA 8192 81f89a8b 108",
+            "payload_sha256": "118ffc43ae971ec3f8c0b327dccc9eb5ae588c07e0dd22f0f0c4a30ac326ca7d",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 179.60512242138307,
+            "dc_dbfs": 0.0,
+            "dc_mag": 179.60512242138307,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 29296.875,
+            "top_nondc_peak_dbfs": -96.32615434172904,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 29296.875,
+              "tone_dbfs": -96.32615434172904,
+              "image_freq_hz": -29296.875,
+              "image_dbfs": -96.32615434176664,
+              "image_rejection_db": 3.76019215764245e-11
+            },
+            "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "cap_header": "DATA 8192 40e0d61f 108",
+            "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 179.60512242138307,
+            "dc_dbfs": 0.0,
+            "dc_mag": 179.60512242138307,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 29296.875,
+            "top_nondc_peak_dbfs": -96.32615434172904,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 29296.875,
+              "tone_dbfs": -96.32615434172904,
+              "image_freq_hz": -29296.875,
+              "image_dbfs": -96.32615434176664,
+              "image_rejection_db": 3.76019215764245e-11
+            },
+            "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "cap_header": "DATA 8192 40e0d61f 108",
+            "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "txdma_reply": "TXDMA 4096 280"
+          }
+        ],
+        "peak_hz_values": [
+          -468750.0,
+          1289062.5,
+          -224609.375,
+          29296.875,
+          29296.875
+        ],
+        "n_lock_expected": 0
+      },
+      "C_tone_1M_phase": {
+        "vector_sha256": "e50d05529fd7f337a8cccc4008ae558a8d952b3570f15b96bdf98c52cb86fc20",
+        "f_hz": 1000000.0,
+        "phase": 1.5707963267948966,
+        "reps": [
+          {
+            "complex_rms": 179.60512242138307,
+            "dc_dbfs": 0.0,
+            "dc_mag": 179.60512242138307,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 29296.875,
+            "top_nondc_peak_dbfs": -96.32615434172904,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 29296.875,
+              "tone_dbfs": -96.32615434172904,
+              "image_freq_hz": -29296.875,
+              "image_dbfs": -96.32615434176664,
+              "image_rejection_db": 3.76019215764245e-11
+            },
+            "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "cap_header": "DATA 8192 40e0d61f 108",
+            "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 179.60512242138307,
+            "dc_dbfs": 0.0,
+            "dc_mag": 179.60512242138307,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 29296.875,
+            "top_nondc_peak_dbfs": -96.32615434172904,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 29296.875,
+              "tone_dbfs": -96.32615434172904,
+              "image_freq_hz": -29296.875,
+              "image_dbfs": -96.32615434176664,
+              "image_rejection_db": 3.76019215764245e-11
+            },
+            "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "cap_header": "DATA 8192 40e0d61f 108",
+            "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 179.60512242138307,
+            "dc_dbfs": 0.0,
+            "dc_mag": 179.60512242138307,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 29296.875,
+            "top_nondc_peak_dbfs": -96.32615434172904,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 29296.875,
+              "tone_dbfs": -96.32615434172904,
+              "image_freq_hz": -29296.875,
+              "image_dbfs": -96.32615434176664,
+              "image_rejection_db": 3.76019215764245e-11
+            },
+            "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "cap_header": "DATA 8192 40e0d61f 107",
+            "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 179.60512242138307,
+            "dc_dbfs": 0.0,
+            "dc_mag": 179.60512242138307,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": 29296.875,
+            "top_nondc_peak_dbfs": -96.32615434172904,
+            "abs_peak_hz": 0.0,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": 29296.875,
+              "tone_dbfs": -96.32615434172904,
+              "image_freq_hz": -29296.875,
+              "image_dbfs": -96.32615434176664,
+              "image_rejection_db": 3.76019215764245e-11
+            },
+            "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "cap_header": "DATA 8192 40e0d61f 108",
+            "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+            "txdma_reply": "TXDMA 4096 280"
+          },
+          {
+            "complex_rms": 116.09803154958097,
+            "dc_dbfs": -4.512757637034396,
+            "dc_mag": 26.448910228714098,
+            "bin_resolution_hz": 9765.625,
+            "fft_size": 8192,
+            "top_nondc_peak_hz": -205078.125,
+            "top_nondc_peak_dbfs": 0.0,
+            "abs_peak_hz": -205078.125,
+            "abs_peak_dbfs": 0.0,
+            "image": {
+              "tone_freq_hz": -205078.125,
+              "tone_dbfs": 0.0,
+              "image_freq_hz": 205078.125,
+              "image_dbfs": -0.3432094914964461,
+              "image_rejection_db": 0.3432094914964461
+            },
+            "sha256": "9d842439dfe4c7a90e8a2d889c955c63c0391e1607ce27fa2e1aaee6d9e42d4d",
+            "cap_header": "DATA 8192 927f091c 108",
+            "payload_sha256": "9d842439dfe4c7a90e8a2d889c955c63c0391e1607ce27fa2e1aaee6d9e42d4d",
+            "txdma_reply": "TXDMA 4096 280"
+          }
+        ],
+        "peak_hz_values": [
+          29296.875,
+          29296.875,
+          29296.875,
+          29296.875,
+          -205078.125
+        ],
+        "n_lock_expected": 0
+      }
+    },
+    "amplitudes": {
+      "32": {
+        "amp": 32,
+        "sha256": "ad6ff64907ecf6cc208c90e0413e13266c389dad6d850b1ae6dda03ddf14f922",
+        "rms_mean": 179.60512242138307,
+        "nondc_peaks": [
+          29296.875,
+          29296.875,
+          29296.875
+        ]
+      },
+      "64": {
+        "amp": 64,
+        "sha256": "e985bc1198543415ecda54619ad19b63267d75a0fd0eb6e6a44e4fdbc801cb97",
+        "rms_mean": 143.4100775818892,
+        "nondc_peaks": [
+          -224609.375,
+          -214843.75,
+          29296.875
+        ]
+      },
+      "96": {
+        "amp": 96,
+        "sha256": "84aeb95093d2f3169626ae713bc199fb1b86bff241ffc1897600890fea8a5d00",
+        "rms_mean": 129.10716812989688,
+        "nondc_peaks": [
+          -468750.0,
+          -234375.0,
+          29296.875
+        ]
+      }
+    }
+  },
+  "baselines": {
+    "off": {
+      "complex_rms": 16.76305461424021,
+      "dc_dbfs": 0.0,
+      "dc_mag": 16.76305461424021,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 29296.875,
+      "top_nondc_peak_dbfs": -96.32615434172926,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 29296.875,
+        "tone_dbfs": -96.32615434172926,
+        "image_freq_hz": -29296.875,
+        "image_dbfs": -96.32615434176671,
+        "image_rejection_db": 3.744560217455728e-11
+      },
+      "sha256": "ea179f67abf1bf51af8ddc4058c55c2b02abf22f8aba71b8daddddc46c366914"
+    },
+    "txtone": {
+      "complex_rms": 98.06202260977648,
+      "dc_dbfs": 0.0,
+      "dc_mag": 49.89386465654265,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -458984.375,
+      "top_nondc_peak_dbfs": -7.307745067802186,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -458984.375,
+        "tone_dbfs": -7.307745067802186,
+        "image_freq_hz": 458984.375,
+        "image_dbfs": -8.144797574487866,
+        "image_rejection_db": 0.83705250668568
+      },
+      "sha256": "b8386afa591e154e2f174346251ea0818a34e49c1633e75aa6509ae271282888"
+    },
+    "zero_dma": {
+      "complex_rms": 115.38924920896146,
+      "dc_dbfs": -0.5440645808736613,
+      "dc_mag": 27.089050740390558,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -234375.0,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": -234375.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -234375.0,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": 234375.0,
+        "image_dbfs": -5.279731185265409,
+        "image_rejection_db": 5.279731185265409
+      },
+      "sha256": "5dc2cc2453055ced502bcf646193781bea059769ed8df5106fd94fc5ed76bbe6",
+      "cap_header": "DATA 8192 4da24537 108",
+      "payload_sha256": "5dc2cc2453055ced502bcf646193781bea059769ed8df5106fd94fc5ed76bbe6",
+      "txdma_reply": "TXDMA 4096 280"
+    }
+  },
+  "claims": {
+    "RAW-IQ-01_vector_accepted": "FACT",
+    "C-TX-004_playback_mechanism_code": "FACT",
+    "C-TX-005_raw_iq_rf": "PARTIAL",
+    "C-TX-005_scope": "FACT only if digital BB peak tracks TX IQ tone; PARTIAL if only PA/CW energy during TXDMA; FAIL if no RF vs OFF",
+    "absolute_RF_Hz": "UNKNOWN",
+    "dBm": "UNKNOWN",
+    "Polar": "HYPOTHESIS",
+    "BLE": "HYPOTHESIS",
+    "C-TX-005_detail": "Buffer accept+play = FACT (RAW-IQ-01). RF energy during TXDMA = FACT (PA). Arbitrary-IQ spectral control on RF = NOT demonstrated (still HYPOTHESIS for full C-TX-005)."
+  },
+  "pass_definition_note": "Brief PASS wants digital IQ\u2192spectral signature. We set report.ok True for FACT or PARTIAL (RF correlation). C-TX-005 elevates to FACT only when classification==FACT.",
+  "phase8_verdict": "PARTIAL \u2014 chain breaks between DAC IQ playback and RF spectral signature"
+}

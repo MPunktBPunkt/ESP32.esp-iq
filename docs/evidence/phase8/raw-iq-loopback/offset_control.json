@@ -1,0 +1,220 @@
+{
+  "rx_mhz": 2442,
+  "tx_mhz": 2412,
+  "off": {
+    "complex_rms": 25.709920264364882,
+    "dc_dbfs": 0.0,
+    "dc_mag": 25.709920264364882,
+    "bin_resolution_hz": 9765.625,
+    "fft_size": 8192,
+    "top_nondc_peak_hz": 29296.875,
+    "top_nondc_peak_dbfs": -96.32615434172965,
+    "abs_peak_hz": 0.0,
+    "abs_peak_dbfs": 0.0,
+    "image": {
+      "tone_freq_hz": 29296.875,
+      "tone_dbfs": -96.32615434172965,
+      "image_freq_hz": -29296.875,
+      "image_dbfs": -96.32615434176891,
+      "image_rejection_db": 3.9264591578103136e-11
+    },
+    "sha256": "bfca89cb58699bf75f85523bdd4e5d90fa6a8ababaf5b8d92acc24982e226ff8"
+  },
+  "txtone": {
+    "complex_rms": 1.5179588989000987,
+    "dc_dbfs": 0.0,
+    "dc_mag": 0.8000961908983305,
+    "bin_resolution_hz": 9765.625,
+    "fft_size": 8192,
+    "top_nondc_peak_hz": -30000000.0,
+    "top_nondc_peak_dbfs": -3.674930865810873,
+    "abs_peak_hz": 0.0,
+    "abs_peak_dbfs": 0.0,
+    "image": {
+      "tone_freq_hz": -30000000.0,
+      "tone_dbfs": -3.674930865810873,
+      "image_freq_hz": 30000000.0,
+      "image_dbfs": -36.05166551774909,
+      "image_rejection_db": 32.37673465193822
+    },
+    "sha256": "8f9caf7cd90ba46c5ad808d12b4b7e892106cb5c05cdfb547e13b51f9922fcb5"
+  },
+  "txdma_tone1M": [
+    {
+      "complex_rms": 179.60512242138307,
+      "dc_dbfs": 0.0,
+      "dc_mag": 179.60512242138307,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 29296.875,
+      "top_nondc_peak_dbfs": -96.32615434172904,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 29296.875,
+        "tone_dbfs": -96.32615434172904,
+        "image_freq_hz": -29296.875,
+        "image_dbfs": -96.32615434176664,
+        "image_rejection_db": 3.76019215764245e-11
+      },
+      "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "cap_header": "DATA 8192 40e0d61f 108",
+      "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "reply": "TXDMA 4096 280"
+    },
+    {
+      "complex_rms": 179.60512242138307,
+      "dc_dbfs": 0.0,
+      "dc_mag": 179.60512242138307,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 29296.875,
+      "top_nondc_peak_dbfs": -96.32615434172904,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 29296.875,
+        "tone_dbfs": -96.32615434172904,
+        "image_freq_hz": -29296.875,
+        "image_dbfs": -96.32615434176664,
+        "image_rejection_db": 3.76019215764245e-11
+      },
+      "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "cap_header": "DATA 8192 40e0d61f 107",
+      "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "reply": "TXDMA 4096 280"
+    },
+    {
+      "complex_rms": 1.4344822263843147,
+      "dc_dbfs": -0.03300065300461909,
+      "dc_mag": 0.5292395669803472,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -30000000.0,
+      "top_nondc_peak_dbfs": 0.0,
+      "abs_peak_hz": -30000000.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -30000000.0,
+        "tone_dbfs": 0.0,
+        "image_freq_hz": 30000000.0,
+        "image_dbfs": -25.69412239104897,
+        "image_rejection_db": 25.69412239104897
+      },
+      "sha256": "30e6823a91f9c80a48879c9bb22b27e4212c07f1de27a6a8bf80bd1fa7176fcf",
+      "cap_header": "DATA 8192 b251d581 108",
+      "payload_sha256": "30e6823a91f9c80a48879c9bb22b27e4212c07f1de27a6a8bf80bd1fa7176fcf",
+      "reply": "TXDMA 4096 280"
+    },
+    {
+      "complex_rms": 1.4389853060186197,
+      "dc_dbfs": 0.0,
+      "dc_mag": 0.5558791054543375,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -30000000.0,
+      "top_nondc_peak_dbfs": -0.3188361525250737,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -30000000.0,
+        "tone_dbfs": -0.3188361525250737,
+        "image_freq_hz": 30000000.0,
+        "image_dbfs": -26.756284809123173,
+        "image_rejection_db": 26.4374486565981
+      },
+      "sha256": "8249edd89d0ca1e97390108789e57462a3301bd21140de3fa90498b37ffaa742",
+      "cap_header": "DATA 8192 6e8a6158 107",
+      "payload_sha256": "8249edd89d0ca1e97390108789e57462a3301bd21140de3fa90498b37ffaa742",
+      "reply": "TXDMA 4096 280"
+    },
+    {
+      "complex_rms": 1.4537549037965445,
+      "dc_dbfs": 0.0,
+      "dc_mag": 0.5641923585866135,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": -30000000.0,
+      "top_nondc_peak_dbfs": -0.21952919255748482,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": -30000000.0,
+        "tone_dbfs": -0.21952919255748482,
+        "image_freq_hz": 30000000.0,
+        "image_dbfs": -29.360664360373843,
+        "image_rejection_db": 29.14113516781636
+      },
+      "sha256": "caae115c3d8abef25f78fc73b9f22304456d9aa6443ce524a287cc931d2e9683",
+      "cap_header": "DATA 8192 2014782e 107",
+      "payload_sha256": "caae115c3d8abef25f78fc73b9f22304456d9aa6443ce524a287cc931d2e9683",
+      "reply": "TXDMA 4096 280"
+    }
+  ],
+  "txdma_zero": [
+    {
+      "complex_rms": 179.60512242138307,
+      "dc_dbfs": 0.0,
+      "dc_mag": 179.60512242138307,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 29296.875,
+      "top_nondc_peak_dbfs": -96.32615434172904,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 29296.875,
+        "tone_dbfs": -96.32615434172904,
+        "image_freq_hz": -29296.875,
+        "image_dbfs": -96.32615434176664,
+        "image_rejection_db": 3.76019215764245e-11
+      },
+      "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "cap_header": "DATA 8192 40e0d61f 108",
+      "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898"
+    },
+    {
+      "complex_rms": 179.60512242138307,
+      "dc_dbfs": 0.0,
+      "dc_mag": 179.60512242138307,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 29296.875,
+      "top_nondc_peak_dbfs": -96.32615434172904,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 29296.875,
+        "tone_dbfs": -96.32615434172904,
+        "image_freq_hz": -29296.875,
+        "image_dbfs": -96.32615434176664,
+        "image_rejection_db": 3.76019215764245e-11
+      },
+      "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "cap_header": "DATA 8192 40e0d61f 108",
+      "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898"
+    },
+    {
+      "complex_rms": 179.60512242138307,
+      "dc_dbfs": 0.0,
+      "dc_mag": 179.60512242138307,
+      "bin_resolution_hz": 9765.625,
+      "fft_size": 8192,
+      "top_nondc_peak_hz": 29296.875,
+      "top_nondc_peak_dbfs": -96.32615434172904,
+      "abs_peak_hz": 0.0,
+      "abs_peak_dbfs": 0.0,
+      "image": {
+        "tone_freq_hz": 29296.875,
+        "tone_dbfs": -96.32615434172904,
+        "image_freq_hz": -29296.875,
+        "image_dbfs": -96.32615434176664,
+        "image_rejection_db": 3.76019215764245e-11
+      },
+      "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+      "cap_header": "DATA 8192 40e0d61f 107",
+      "payload_sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898"
+    }
+  ],
+  "interpretation": "If TXDMA peaks at -30e6 like TXTONE regardless of IQ content \u2192 PA CW only"
+}

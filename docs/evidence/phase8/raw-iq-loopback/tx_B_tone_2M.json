@@ -1,0 +1,9 @@
+{
+  "sha256": "91526920723986709093cf52f6723510fb8eafeea8481efc7a4dc273301126aa",
+  "crc32": "70a256a8",
+  "n": 4096,
+  "f_hz": 2000000.0,
+  "amp": 80,
+  "phase": 0.0,
+  "desc": "complex single tone 2 MHz"
+}

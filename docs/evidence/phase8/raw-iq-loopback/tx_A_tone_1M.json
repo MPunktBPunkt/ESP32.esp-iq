@@ -1,0 +1,9 @@
+{
+  "sha256": "3cc4bd139789fe626edcbebbb60c66d4b2be2a9b3f160f1cb4ab9cc548174e4c",
+  "crc32": "6a7d29ba",
+  "n": 4096,
+  "f_hz": 1000000.0,
+  "amp": 80,
+  "phase": 0.0,
+  "desc": "complex single tone 1 MHz @ DAC_FS"
+}

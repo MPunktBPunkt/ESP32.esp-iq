@@ -2,6 +2,12 @@
 
 ## 0.3.0 — 2026-11-29
 
+### Phase 8 (host/lab; FW unchanged)
+
+- Raw-IQ loopback on ESP32SDR `TXLOAD`/`TXDMA`: vector accept FACT; RF during TXDMA = PA CW only (**PARTIAL**)
+- No digital IQ BB peak on `.88` → C-TX-005 arbitrary-IQ RF remains HYPOTHESIS
+- `tools/raw_iq_loopback.py`, `docs/PHASE8-RAW-IQ-TX-LOOPBACK.md`, `docs/evidence/phase8/`
+
 ### Phase 7 (host/lab; FW unchanged)
 
 - CW loopback characterization: `tools/cw_loopback.py` → stable BB peak lock + relative TX→RX frequency mapping FACT

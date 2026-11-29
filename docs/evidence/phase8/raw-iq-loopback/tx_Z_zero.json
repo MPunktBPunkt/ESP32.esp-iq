@@ -1,0 +1,9 @@
+{
+  "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+  "crc32": "d8f49994",
+  "n": 4096,
+  "f_hz": 0.0,
+  "amp": 0,
+  "phase": 0.0,
+  "desc": "all-zero IQ control"
+}
