@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 — 2026-11-30
+
+### Documentation
+
+- Overall status report `docs/STATUS-OVERALL-2026-11-30.md` (Phase 0–17B)
+- A-2026-133 index sync; Zigbee capture follow-on renumbered to A-2026-134
+
 ## 0.9.0-phase17b — 2026-11-30
 
 ### Phase 17B (RF/IQ Characterization; FW unchanged)
