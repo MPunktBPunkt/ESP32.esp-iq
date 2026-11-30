@@ -1,0 +1,71 @@
+{
+  "phase": "17B-tx-rf-coverage-INTERIM",
+  "status": "ABORTED_WLAN_INTERFERENCE",
+  "note": "Stopped to avoid 2.4 GHz Wi-Fi/TV disruption. No TX_RF_CONFIRMED. measurements.json not finalized.",
+  "part_a": "rtl-usability.json complete",
+  "part_b_partial": [
+    {
+      "requested_tx_rf": 1800,
+      "verdict": "TX_RF_NOT_FOUND",
+      "RTL_peak": null,
+      "ESP_RX_status": "WEAK_OR_NONE",
+      "complete": true
+    },
+    {
+      "requested_tx_rf": 1900,
+      "verdict": "ESP_ONLY_OBSERVATION",
+      "RTL_peak": null,
+      "ESP_RX_status": "SIGNAL_OBSERVED",
+      "complete": true
+    },
+    {
+      "requested_tx_rf": 2000,
+      "verdict": "ESP_ONLY_OBSERVATION",
+      "RTL_peak": null,
+      "ESP_RX_status": "SIGNAL_OBSERVED",
+      "complete": true
+    },
+    {
+      "requested_tx_rf": 2100,
+      "verdict": "ESP_ONLY_OBSERVATION",
+      "RTL_peak": null,
+      "ESP_RX_status": "SIGNAL_OBSERVED",
+      "complete": true
+    },
+    {
+      "requested_tx_rf": 2200,
+      "verdict": "ESP_ONLY_OBSERVATION",
+      "RTL_peak": null,
+      "ESP_RX_status": "SIGNAL_OBSERVED",
+      "complete": true
+    },
+    {
+      "requested_tx_rf": 2300,
+      "verdict": "ESP_ONLY_OBSERVATION",
+      "RTL_peak": null,
+      "ESP_RX_status": "SIGNAL_OBSERVED",
+      "complete": true
+    },
+    {
+      "requested_tx_rf": 2400,
+      "verdict": "ABORTED",
+      "note": "run killed during this point"
+    }
+  ],
+  "not_reached": [
+    2412,
+    2437,
+    2472,
+    2500
+  ],
+  "aborted_during": 2400,
+  "REJECTED": [
+    "RTL_FAIL=TX_FAIL",
+    "ESP_RX=absolute RF proof",
+    "1800-2500 proven coverage"
+  ],
+  "UNKNOWN": [
+    "Independent TX RF outside incomplete Part B",
+    "Absolute dBm"
+  ]
+}

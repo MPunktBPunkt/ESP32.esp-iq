@@ -1,0 +1,231 @@
+{
+  "ppm": 27,
+  "settle_s": 1.5,
+  "points": [
+    {
+      "requested_frequency": 1700,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 1750,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 1800,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 1850,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 1900,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 1950,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2000,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2050,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2100,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 2150,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2200,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 2250,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2300,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2350,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2400,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2412,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2418,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 2437,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 2445,
+      "rtl_tune_result": "OK",
+      "rtl_pll_status": "RTL_TUNE_OK",
+      "capture_status": "SHORT",
+      "signal_detected": false,
+      "notes": "Tune OK but short capture",
+      "prior_known_ok": true
+    },
+    {
+      "requested_frequency": 2472,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    },
+    {
+      "requested_frequency": 2500,
+      "rtl_tune_result": "FAIL",
+      "rtl_pll_status": "RTL_PLL_FAIL",
+      "capture_status": "NO_CAPTURE",
+      "signal_detected": false,
+      "notes": "Hard PLL hole on this stick; settle does not clear",
+      "prior_known_ok": false
+    }
+  ],
+  "rtl_usable_mhz": [
+    1700,
+    1750,
+    1850,
+    2100,
+    2200,
+    2418,
+    2437,
+    2445
+  ],
+  "rtl_unusable_mhz": [
+    1800,
+    1900,
+    1950,
+    2000,
+    2050,
+    2150,
+    2250,
+    2300,
+    2350,
+    2400,
+    2412,
+    2472,
+    2500
+  ],
+  "rtl_usable_continuous_24g": "2418\u20132445 MHz (prior fine map + this verify)",
+  "rtl_isolated_islands_note": "See prior dense map ~1700\u20131760, 1850\u20131870, 1960\u20131980, 2080\u20132100, 2190\u20132210, 2310\u20132330, 2540\u20132550",
+  "FACT": [
+    "RTL PLL holes are instrument limits; settle 1\u20133s does not clear them.",
+    "Verified map points TUNE_OK: [1700, 1750, 1850, 2100, 2200, 2418, 2437, 2445]",
+    "Verified map points PLL_FAIL: [1800, 1900, 1950, 2000, 2050, 2150, 2250, 2300, 2350, 2400, 2412, 2472, 2500]"
+  ],
+  "REJECTED": [
+    "RTL_PLL_FAIL = TX_FAIL",
+    "Continuous RTL coverage 1800\u20132500"
+  ]
+}
