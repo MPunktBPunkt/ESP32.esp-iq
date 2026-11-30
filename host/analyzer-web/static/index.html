@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESP32 IQ Analyzer V0</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">ESP32 IQ Analyzer <span class="badge">V0</span></div>
+    <div class="meta" id="meta">Offline · IQCAP</div>
+    <button id="btnReload" type="button">Reload default IQCAP</button>
+  </header>
+
+  <main class="layout">
+    <aside class="bursts">
+      <h2>Burst Explorer</h2>
+      <p class="hint">Click a burst → all views share SelectionRange</p>
+      <ul id="burstList"></ul>
+      <div class="claim">
+        <strong>Limits</strong>
+        <ul>
+          <li>dBFS relative — not dBm</li>
+          <li>BB Hz — absolute RF UNKNOWN</li>
+          <li>Burst CAP only — no 80 MS/s stream</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="views">
+      <div class="tabs">
+        <button class="tab active" data-tab="spectrum">Spectrum</button>
+        <button class="tab" data-tab="iq">I/Q</button>
+        <button class="tab" data-tab="constellation">Constellation</button>
+      </div>
+      <div class="panel active" id="panel-spectrum">
+        <canvas id="cSpectrum" width="900" height="320"></canvas>
+        <p class="axis" id="specNote"></p>
+      </div>
+      <div class="panel" id="panel-iq">
+        <canvas id="cIq" width="900" height="320"></canvas>
+      </div>
+      <div class="panel" id="panel-constellation">
+        <canvas id="cConst" width="420" height="420"></canvas>
+      </div>
+      <footer class="sel" id="selReadout">Selection: —</footer>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "phase": 14,
+  "reuse": [
+    {"component": "CAP16 capture FW", "path": "esp-iq/src/iq/EspSdrCaptureAdapter.cpp", "action": "reuse", "class": "FACT"},
+    {"component": "IQCAP v1", "path": "tools/iqcap_tool.py", "action": "reuse_as_SoT", "class": "FACT"},
+    {"component": "FFT/spectrum/waterfall", "path": "tools/iqviz.py", "action": "reuse_in_host_api", "class": "FACT"},
+    {"component": "IQTX TCP", "path": "tools/iqtx_proto.py", "action": "reuse_acquisition", "class": "FACT"},
+    {"component": "BLE GFSK demod", "path": "tools/phase12/demod_rf.py", "action": "plugin_wrap", "class": "FACT"},
+    {"component": "Blind whitening/CRCInit", "path": "tools/phase13/blind_decode.py", "action": "plugin_wrap", "class": "FACT"},
+    {"component": "A-122 ble_packet/gfsk_*", "path": "technology-audit/.../synthetic/tools/", "action": "reuse", "class": "FACT"},
+    {"component": "Continuous 80Msps host stream", "path": null, "action": "do_not_build_on", "class": "REJECTED"},
+    {"component": "dBm / abs RF Hz UI as truth", "path": null, "action": "gate_behind_calibration", "class": "UNKNOWN"},
+    {"component": "New competing IQ file format", "path": null, "action": "reject", "class": "REJECTED"}
+  ]
+}
