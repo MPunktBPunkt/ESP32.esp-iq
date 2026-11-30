@@ -1,4 +1,4 @@
-/* Phase 17A — Measurement & Spectrum Foundation (+ Phase 16 trigger) */
+/* Phase 17B — RF/IQ Characterization (+ 17A measurement + Phase 16 trigger) */
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -404,7 +404,62 @@ document.getElementById("btnAbort").onclick = async () => {
   await refreshViews();
 };
 
+function plotConstPoints(canvasId, pts, alphabet) {
+  const c = document.getElementById(canvasId);
+  if (!c || !pts || !pts.length) return;
+  const ctx = clearCanvas(c);
+  const xs = pts.map((p) => p.re), ys = pts.map((p) => p.im);
+  plotScatter(ctx, xs, ys);
+  if (alphabet && alphabet.length) {
+    ctx.fillStyle = "#f05d5d";
+    const lim = Math.max(Math.abs(Math.min(...xs, ...ys)), Math.abs(Math.max(...xs, ...ys)), 1);
+    const pad = 28, w = c.width, h = c.height;
+    alphabet.forEach((a) => {
+      const px = w / 2 + (a.re / lim) * ((w - 2 * pad) / 2);
+      const py = h / 2 - (a.im / lim) * ((h - 2 * pad) / 2);
+      ctx.fillRect(px - 2, py - 2, 4, 4);
+    });
+  }
+}
+
+async function loadCharacterization() {
+  const box = document.getElementById("charBox");
+  try {
+    const s = await api("/api/char/summary");
+    if (s.error) { box.textContent = s.error; return; }
+    const fit = s.frequency_linearity || {};
+    const rtl = s.rtl || {};
+    box.textContent =
+      `CW points: ${(s.cw_sweep||[]).length}  dual_any=${(s.gates||{}).dual_any}  qam=${(s.gates||{}).qam_ran}\n` +
+      `Linearity ESTIMATED: slope=${fit.slope?.toFixed?.(4)} intercept=${fit.intercept_hz?.toFixed?.(0)} Hz R²=${fit.r_squared?.toFixed?.(5)}\n` +
+      `mean err=${fit.mean_error_hz?.toFixed?.(0)} Hz  max|err|=${fit.max_abs_error_hz?.toFixed?.(0)} Hz\n` +
+      `RTL open=${rtl.probe?.open_ok} antenna=LIMITED calibrated=NO\n` +
+      `Abs RF=UNKNOWN  Abs dBm=none  CAP16 burst only\n` +
+      `Gap @16MS/s Nyquist: ${JSON.stringify(s.cw_gap_not_tested_at_16Msps||[])}`;
+    // relative response plot
+    const rows = (s.cw_sweep || []).filter((r) => r.rms < 170 && !r.near_dc_special);
+    if (rows.length) {
+      const ref = rows.find((r) => Math.abs(r.requested_frequency_hz - 2e6) < 1) || rows[0];
+      const xs = rows.map((r) => r.requested_frequency_hz);
+      // use SNR estimate as relative level proxy when peak_dbfs ~0
+      const ys = rows.map((r) => (r.snr_estimate_db ?? 0) - (ref.snr_estimate_db ?? 0));
+      const ctx = clearCanvas(document.getElementById("cResp"));
+      plotLine(ctx, xs, ys, "#3ecf8e");
+    }
+    const q = await api("/api/char/qam16");
+    if (!q.error) {
+      plotConstPoints("cSym", q.symbol_scatter || [], null);
+      plotConstPoints("cQam", q.equalized || [], q.alphabet || []);
+      document.getElementById("qamMeta").textContent =
+        "Equalized 16-QAM from known waveform (ESTIMATED) — not WLAN OFDM constellation";
+    }
+  } catch (e) {
+    box.textContent = String(e);
+  }
+}
+
 (async () => {
   await loadBursts();
   await refreshViews();
+  await loadCharacterization();
 })();

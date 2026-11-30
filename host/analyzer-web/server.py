@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 15/16/17A — Live IQ Analyzer + Trigger + Measurement Foundation."""
+"""Phase 15–17B — Live IQ Analyzer + Trigger + Measurement + RF Characterization."""
 from __future__ import annotations
 
 import argparse
@@ -247,13 +247,23 @@ class Handler(SimpleHTTPRequestHandler):
                 200,
                 {
                     "ok": True,
-                    "phase": "17A",
-                    "mode": "measurement_spectrum_foundation",
+                    "phase": "17B",
+                    "mode": "rf_iq_characterization",
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
                     "trigger_state": _engine.state.value,
                 },
             )
+        if u.path == "/api/char/summary":
+            p = ROOT / "docs/evidence/phase17b/live/RF-IQ-CHARACTERIZATION.json"
+            if not p.exists():
+                return self._json(404, {"error": "no_characterization_evidence"})
+            return self._json(200, json.loads(p.read_text()))
+        if u.path == "/api/char/qam16":
+            p = ROOT / "docs/evidence/phase17b/live/qam16_constellation.json"
+            if not p.exists():
+                return self._json(404, {"error": "no_qam16_evidence"})
+            return self._json(200, json.loads(p.read_text()))
         if u.path == "/api/trigger/status":
             return self._json(200, _engine.status())
         if u.path == "/api/session":

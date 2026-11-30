@@ -1,0 +1,207 @@
+{
+  "phase": "17B",
+  "pass": 40,
+  "fail": 0,
+  "tests": [
+    {
+      "test": "CW-gen-n-align",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-meta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-sha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-expected-peak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-spectrum-peak",
+      "ok": true,
+      "detail": "peak=1992187.5"
+    },
+    {
+      "test": "CW-measure-err-small",
+      "ok": true,
+      "detail": "err=-7812.5"
+    },
+    {
+      "test": "CW-abs-rf-note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-qsign-offset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-qsign-peak-neg",
+      "ok": true,
+      "detail": "peak=-1992187.5"
+    },
+    {
+      "test": "DUAL-gen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "DUAL-peaks-meta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "DUAL-detect",
+      "ok": true,
+      "detail": "{'freq_hz': -5000000.0, 'dbfs': -1.4272046504988765e-13}"
+    },
+    {
+      "test": "DUAL-sep",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "DUAL-amp-meta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "DUAL-asym-detect",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "IMAGE-field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-type",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-rrc-meta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-sps",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-symbols",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-n-align",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-status-est",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-views-separated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-symbol-count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-evm-present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "QAM-eq-points",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "META-roundtrip-id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "META-sha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "FIT-status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "FIT-slope-near-1",
+      "ok": true,
+      "detail": "slope=0.9994612068965517"
+    },
+    {
+      "test": "FIT-r2",
+      "ok": true,
+      "detail": "r2=0.9999981836840337"
+    },
+    {
+      "test": "DC-special",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-gen--10000000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-gen--1000000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-gen-1000000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "CW-gen-10000000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "IMD-list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "IMD-clean-none-or-est",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "ALIGN-max",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "ALIGN-min",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

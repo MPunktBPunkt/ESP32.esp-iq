@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0-phase17b — 2026-11-30
+
+### Phase 17B (RF/IQ Characterization; FW unchanged)
+
+- KnownWaveform CW / Dual-Tone / RRC 16-QAM generators (IQ10)
+- CW sweep + frequency linearity (ESTIMATED, no silent correction)
+- Dual-tone / IQ-sense / known 16-QAM equalized views (Raw vs Symbol vs EQ)
+- RTL-SDR compare helper (USB seen; open failed this host; antenna LIMITED)
+- Report `docs/PHASE17B-RF-IQ-CHARACTERIZATION.md`, evidence `docs/evidence/phase17b/`
+- Audit A-2026-133
+
 ## 0.8.0-phase17a — 2026-11-30
 
 ### Phase 17A (Measurement & Spectrum Foundation; FW unchanged)

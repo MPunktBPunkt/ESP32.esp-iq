@@ -1,0 +1,1489 @@
+{
+  "phase": "17B",
+  "elapsed_s": 363.50127148628235,
+  "geometry": {
+    "tx": ".89 NCO-IQ-TX ch=1 fs=40e6",
+    "rx": ".88 CAP16 LO=2404 rate_code=6 N=16380",
+    "absolute_rf": "UNKNOWN",
+    "near_field": true,
+    "calibrated_freefield": false
+  },
+  "cw_sweep": [
+    {
+      "requested_frequency_hz": -7000000.0,
+      "observed_peak_frequency_hz": -7000000.0,
+      "frequency_error_hz": 0.0,
+      "peak_level_dbfs": 0.0,
+      "rms": 30.629752627661652,
+      "noise_floor_dbfs": -63.96728863469907,
+      "snr_estimate_db": 63.96728863469907,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 30.629752627661652,
+        "peak": 35.35533905932738,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "peak_bb=-7005859.4 Hz outside trusted \u00b15 MHz \u2192 visible/not trusted (A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span)"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": -7005859.375,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -7000000.0,
+          "dbfs": -2.4121114194045084
+        },
+        {
+          "freq_hz": -7009765.625,
+          "dbfs": -9.08250613501971
+        },
+        {
+          "freq_hz": -6996093.75,
+          "dbfs": -11.983751717177185
+        },
+        {
+          "freq_hz": -6990234.375,
+          "dbfs": -14.743766686978478
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 0,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f-7000000_q1_n8192",
+      "export": {
+        "sha256": "e1c3bd578941c1011814e3d74aa757cccd3c4124684fa08074f071f8e760c388",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_-7000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": -5000000.0,
+      "observed_peak_frequency_hz": -4931640.625,
+      "frequency_error_hz": 68359.375,
+      "peak_level_dbfs": 0.0,
+      "rms": 63.68666764827342,
+      "noise_floor_dbfs": -41.1534436591747,
+      "snr_estimate_db": 41.1534436591747,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.065995115995116,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 63.68666764827342,
+        "peak": 179.60512242138307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "peak_bb=-5218750.0 Hz outside trusted \u00b15 MHz \u2192 visible/not trusted (A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span)"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": -5218750.0,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -5146484.375,
+          "dbfs": -0.11207645085888866
+        },
+        {
+          "freq_hz": -5289062.5,
+          "dbfs": -0.7921615447473234
+        },
+        {
+          "freq_hz": -5361328.125,
+          "dbfs": -1.2206109112387105
+        },
+        {
+          "freq_hz": -4931640.625,
+          "dbfs": -1.7529231755617296
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 0,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f-5000000_q1_n8192",
+      "export": {
+        "sha256": "a03a95ecaa6a1bdbc16b1ac26ec6fc9a3d89e5a44bfa291436413382198e9cda",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_-5000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": -2000000.0,
+      "observed_peak_frequency_hz": -1962890.625,
+      "frequency_error_hz": 37109.375,
+      "peak_level_dbfs": 0.0,
+      "rms": 16.58526089999428,
+      "noise_floor_dbfs": -21.362964720636512,
+      "snr_estimate_db": 21.362964720636512,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.00030525030525030525,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 16.58526089999428,
+        "peak": 178.89941307897016,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": true,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "|peak_bb|=0.0 Hz \u2264 bin\u2248976.8 \u2192 near-DC mapping not trusted (A-2026-127 C-RX-006 (matched TX\u2248RX contaminated at 0 Hz offset))"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": -962890.625,
+          "dbfs": -3.707595740260501
+        },
+        {
+          "freq_hz": -1962890.625,
+          "dbfs": -4.435693795162501
+        },
+        {
+          "freq_hz": -1042968.75,
+          "dbfs": -5.016079304767379
+        },
+        {
+          "freq_hz": -794921.875,
+          "dbfs": -5.05613376693262
+        },
+        {
+          "freq_hz": -1794921.875,
+          "dbfs": -5.103357074338808
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 0,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f-2000000_q1_n8192",
+      "export": {
+        "sha256": "3a72dfabfe79e6a71a15ac4e22e121404bec2741f1b69133c12b38b11388105c",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_-2000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": -1000000.0,
+      "observed_peak_frequency_hz": -1005859.375,
+      "frequency_error_hz": -5859.375,
+      "peak_level_dbfs": 0.0,
+      "rms": 63.95752129276532,
+      "noise_floor_dbfs": -41.312610916023964,
+      "snr_estimate_db": 41.312610916023964,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.06898656898656899,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": true,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 63.95752129276532,
+        "peak": 179.60512242138307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": -1220703.125,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -1005859.375,
+          "dbfs": -0.4931943303565476
+        },
+        {
+          "freq_hz": -1078125.0,
+          "dbfs": -0.7705638060362896
+        },
+        {
+          "freq_hz": -1292968.75,
+          "dbfs": -0.8386642549973279
+        },
+        {
+          "freq_hz": -1150390.625,
+          "dbfs": -1.121066865042121
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 3,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f-1000000_q1_n8192",
+      "export": {
+        "sha256": "77ac63d0a62da5e9272c0054e1e33f5d99f10ec81a77144ba03910137348971a",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_-1000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": -500000.0,
+      "observed_peak_frequency_hz": -503906.25,
+      "frequency_error_hz": -3906.25,
+      "peak_level_dbfs": 0.0,
+      "rms": 60.7601391168133,
+      "noise_floor_dbfs": -41.556928581866856,
+      "snr_estimate_db": 41.556928581866856,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.04969474969474969,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": true,
+      "quality": {
+        "rms": 60.7601391168133,
+        "peak": 179.60512242138307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": -503906.25,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -507812.5,
+          "dbfs": -5.198848359708866
+        },
+        {
+          "freq_hz": -646484.375,
+          "dbfs": -7.941141303967609
+        },
+        {
+          "freq_hz": -574218.75,
+          "dbfs": -8.372063355520355
+        },
+        {
+          "freq_hz": -718750.0,
+          "dbfs": -8.778623167123605
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 1,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f-500000_q1_n8192",
+      "export": {
+        "sha256": "499fc6f3cb7d26458c797ae2352768c7ed89c1d49740026f4e009c7de07702ba",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_-500000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": 0.0,
+      "observed_peak_frequency_hz": -7812.5,
+      "frequency_error_hz": -7812.5,
+      "peak_level_dbfs": 0.0,
+      "rms": 96.04935900400046,
+      "noise_floor_dbfs": -49.46439533905108,
+      "snr_estimate_db": 49.46439533905108,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.13217338217338218,
+      "image_level_dbfs": -3.039151834658838,
+      "image_rejection_db": 0.0,
+      "image_status": "ESTIMATED",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": true,
+      "quality": {
+        "rms": 96.04935900400046,
+        "peak": 179.60512242138307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 433593.75,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -447265.625,
+          "dbfs": -0.27991394898672095
+        },
+        {
+          "freq_hz": -7812.5,
+          "dbfs": -3.039151834658838
+        },
+        {
+          "freq_hz": 880859.375,
+          "dbfs": -3.1443640317298716
+        },
+        {
+          "freq_hz": 429687.5,
+          "dbfs": -5.688977598389254
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 2,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f0_q1_n8192",
+      "export": {
+        "sha256": "fbb1d96d93880a7f7e16f43965a4bd9110ff5f6a9e3d899861f4fff4f7b95dfb",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_0.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": 500000.0,
+      "observed_peak_frequency_hz": 498046.875,
+      "frequency_error_hz": -1953.125,
+      "peak_level_dbfs": 0.0,
+      "rms": 65.60616483585109,
+      "noise_floor_dbfs": -38.41982471412916,
+      "snr_estimate_db": 38.41982471412916,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.06056166056166056,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": true,
+      "quality": {
+        "rms": 65.60616483585109,
+        "peak": 179.60512242138307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 285156.25,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": 498046.875,
+          "dbfs": -0.26286700725101075
+        },
+        {
+          "freq_hz": 716796.875,
+          "dbfs": -1.4748359347107338
+        },
+        {
+          "freq_hz": 642578.125,
+          "dbfs": -1.6602554473949158
+        },
+        {
+          "freq_hz": 359375.0,
+          "dbfs": -1.660723671771172
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 6,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f500000_q1_n8192",
+      "export": {
+        "sha256": "ff97a30ad15573358dfdd2a7a76401ecdd1ab3317f9c41e0c37d07fba13720a2",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_500000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": 1000000.0,
+      "observed_peak_frequency_hz": 1158203.125,
+      "frequency_error_hz": 158203.125,
+      "peak_level_dbfs": 0.0,
+      "rms": 7.7442601534017,
+      "noise_floor_dbfs": -20.693002295084433,
+      "snr_estimate_db": 20.693002295084433,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 7.7442601534017,
+        "peak": 23.853720883753127,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": true,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "|peak_bb|=0.0 Hz \u2264 bin\u2248976.8 \u2192 near-DC mapping not trusted (A-2026-127 C-RX-006 (matched TX\u2248RX contaminated at 0 Hz offset))"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 7197265.625,
+          "dbfs": -0.987709245839732
+        },
+        {
+          "freq_hz": -7923828.125,
+          "dbfs": -1.7220557155324085
+        },
+        {
+          "freq_hz": 1158203.125,
+          "dbfs": -2.218858508916716
+        },
+        {
+          "freq_hz": -7335937.5,
+          "dbfs": -3.3880765714746177
+        },
+        {
+          "freq_hz": -13671.875,
+          "dbfs": -3.713258063600215
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 4,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f1000000_q1_n8192",
+      "export": {
+        "sha256": "15785c863dc58bc27a7f33722a6337e3bdf8bfb6e53e4f09c256e819850e40d3",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_1000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": 2000000.0,
+      "observed_peak_frequency_hz": 2000000.0,
+      "frequency_error_hz": 0.0,
+      "peak_level_dbfs": 0.0,
+      "rms": 29.030419606255478,
+      "noise_floor_dbfs": -64.36306747025642,
+      "snr_estimate_db": 64.36306747025642,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": true,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 29.030419606255478,
+        "peak": 40.01249804748511,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 2003906.25,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": 2000000.0,
+          "dbfs": -3.164832339192079
+        },
+        {
+          "freq_hz": 2009765.625,
+          "dbfs": -9.605379352137115
+        },
+        {
+          "freq_hz": 1994140.625,
+          "dbfs": -11.750324288610955
+        },
+        {
+          "freq_hz": 1990234.375,
+          "dbfs": -15.132091753536104
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 2,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f2000000_q1_n8192",
+      "export": {
+        "sha256": "0c7c585d3208cc3f924db3cea6b6e0e2b57fc73d3b24ba944510bcdcb92b8545",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_2000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": 5000000.0,
+      "observed_peak_frequency_hz": 5001953.125,
+      "frequency_error_hz": 1953.125,
+      "peak_level_dbfs": 0.0,
+      "rms": 62.94126474978723,
+      "noise_floor_dbfs": -44.55586801587867,
+      "snr_estimate_db": 44.55586801587867,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.06904761904761905,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 62.94126474978723,
+        "peak": 179.60512242138307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "peak_bb=5001953.1 Hz outside trusted \u00b15 MHz \u2192 visible/not trusted (A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span)"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 5001953.125,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": 4859375.0,
+          "dbfs": -5.659748666936798
+        },
+        {
+          "freq_hz": 5216796.875,
+          "dbfs": -5.923828472725954
+        },
+        {
+          "freq_hz": 5289062.5,
+          "dbfs": -6.050745496056322
+        },
+        {
+          "freq_hz": 4929687.5,
+          "dbfs": -6.503783948350936
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 5,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f5000000_q1_n8192",
+      "export": {
+        "sha256": "e371ed14bb799ea2eccc83d2d0289ded265d559f37b98f658ad7b89e3a0b8886",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_5000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    },
+    {
+      "requested_frequency_hz": 7000000.0,
+      "observed_peak_frequency_hz": 7199218.75,
+      "frequency_error_hz": 199218.75,
+      "peak_level_dbfs": 0.0,
+      "rms": 32.006063413642345,
+      "noise_floor_dbfs": -16.003120314877197,
+      "snr_estimate_db": 16.003120314877197,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": true,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 32.006063413642345,
+        "peak": 87.92041856133307,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 867187.5,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -7921875.0,
+          "dbfs": -0.13426708395645198
+        },
+        {
+          "freq_hz": 1158203.125,
+          "dbfs": -0.8391256725928573
+        },
+        {
+          "freq_hz": 7199218.75,
+          "dbfs": -1.0939835423625421
+        },
+        {
+          "freq_hz": 3796875.0,
+          "dbfs": -1.969736931196517
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "attempt": 2,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "waveform_id": "CW_f7000000_q1_n8192",
+      "export": {
+        "sha256": "42877254df8014cd687202707ce63687a8ac476dd99184c8890ce0ca6a53ee3f",
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/live/cw_7000000.iqcap"
+      },
+      "tx_config": {
+        "port": "/dev/ttyACM2",
+        "ch": 1,
+        "fs": 40000000.0,
+        "amp_scale": 200
+      },
+      "rx_config": {
+        "port": "/dev/ttyACM0",
+        "lo_mhz": 2404,
+        "rate_code": 6,
+        "n": 16380
+      }
+    }
+  ],
+  "cw_gap_not_tested_at_16Msps": [
+    -20000000.0,
+    -15000000.0,
+    -10000000.0,
+    10000000.0,
+    15000000.0,
+    20000000.0
+  ],
+  "frequency_linearity": {
+    "status": "ESTIMATED",
+    "slope": 1.0072933148734178,
+    "intercept_hz": 57373.046875,
+    "r_squared": 0.9997750729822821,
+    "mean_error_hz": 57373.046875,
+    "std_error_hz": 74558.08464336551,
+    "max_abs_error_hz": 199218.75,
+    "n_points": 8,
+    "residuals_hz": [
+      -6319.842761075124,
+      47452.9024920892,
+      -5677.042128164554,
+      -55939.10700158228,
+      93536.76325158216,
+      -71959.67662183545,
+      -91886.4962420892,
+      90792.49901107512
+    ],
+    "requested_hz": [
+      -7000000.0,
+      -5000000.0,
+      -2000000.0,
+      -1000000.0,
+      1000000.0,
+      2000000.0,
+      5000000.0,
+      7000000.0
+    ],
+    "observed_hz": [
+      -7000000.0,
+      -4931640.625,
+      -1962890.625,
+      -1005859.375,
+      1158203.125,
+      2000000.0,
+      5001953.125,
+      7199218.75
+    ],
+    "note": "Linear fit on non-near-DC unsaturated points; not a calibration correction"
+  },
+  "dual_tone": [
+    {
+      "tone1": {
+        "freq_hz": -4994140.625,
+        "dbfs": -5.245304906704554
+      },
+      "tone2": null,
+      "frequency_separation_hz": null,
+      "expected_separation_hz": 10000000.0,
+      "amplitude_difference_db": null,
+      "noise_floor_dbfs": -19.678175750398466,
+      "spurious_peaks": [
+        {
+          "freq_hz": 7199218.75,
+          "dbfs": -1.163860414449854
+        },
+        {
+          "freq_hz": -7808593.75,
+          "dbfs": -2.9080861929531903
+        },
+        {
+          "freq_hz": -11718.75,
+          "dbfs": -3.296977314868368
+        },
+        {
+          "freq_hz": 867187.5,
+          "dbfs": -3.5686630009201687
+        }
+      ],
+      "imd": [],
+      "imd_note": "Only reported if > median+8 dB; not claimed from noise",
+      "quality": {
+        "rms": 45.00633044605814,
+        "peak": 139.18692467326088,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "detected": false,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "export": "183b5e96b0e8e21981791d2927dda866b3c44ee0659ef95f29b5741d92137edf",
+      "waveform_id": "DUAL_-5000000_5000000_a0.5_0.5"
+    },
+    {
+      "tone1": null,
+      "tone2": null,
+      "frequency_separation_hz": null,
+      "expected_separation_hz": 4000000.0,
+      "amplitude_difference_db": null,
+      "noise_floor_dbfs": -20.457316555451264,
+      "spurious_peaks": [
+        {
+          "freq_hz": -1185546.875,
+          "dbfs": -9.465761262527879
+        },
+        {
+          "freq_hz": 1746093.75,
+          "dbfs": -9.475070397043424
+        },
+        {
+          "freq_hz": -5464843.75,
+          "dbfs": -9.607641812194704
+        },
+        {
+          "freq_hz": -7335937.5,
+          "dbfs": -9.637705778229801
+        }
+      ],
+      "imd": [],
+      "imd_note": "Only reported if > median+8 dB; not claimed from noise",
+      "quality": {
+        "rms": 11.737053501983574,
+        "peak": 178.89941307897016,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "detected": false,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "export": "74c5b8f36c15bf298183fe3791072f6d49aa2ef47b30c73a33959d2f4fbf080c",
+      "waveform_id": "DUAL_-2000000_2000000_a0.5_0.5"
+    },
+    {
+      "tone1": {
+        "freq_hz": -4998046.875,
+        "dbfs": 0.0
+      },
+      "tone2": {
+        "freq_hz": 1998046.875,
+        "dbfs": -5.666371169693109
+      },
+      "frequency_separation_hz": 6996093.75,
+      "expected_separation_hz": 7000000.0,
+      "amplitude_difference_db": 5.666371169693109,
+      "noise_floor_dbfs": -64.37901687455454,
+      "spurious_peaks": [
+        {
+          "freq_hz": 1998046.875,
+          "dbfs": -5.666371169693109
+        },
+        {
+          "freq_hz": 2007812.5,
+          "dbfs": -14.123843246824755
+        },
+        {
+          "freq_hz": 1994140.625,
+          "dbfs": -15.137997573403567
+        },
+        {
+          "freq_hz": 2013671.875,
+          "dbfs": -18.54132619574995
+        }
+      ],
+      "imd": [],
+      "imd_note": "Only reported if > median+8 dB; not claimed from noise",
+      "quality": {
+        "rms": 32.09626184495672,
+        "peak": 48.27007354458868,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "detected": true,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "export": "3981abf9cf2c3a1d140c11042a42bb023652b16d70626873f583d4c3d5b3d86b",
+      "waveform_id": "DUAL_-5000000_2000000_a0.5_0.5"
+    },
+    {
+      "tone1": null,
+      "tone2": null,
+      "frequency_separation_hz": null,
+      "expected_separation_hz": 4000000.0,
+      "amplitude_difference_db": null,
+      "noise_floor_dbfs": -18.84321432161108,
+      "spurious_peaks": [
+        {
+          "freq_hz": -1185546.875,
+          "dbfs": -1.7644231436116875
+        },
+        {
+          "freq_hz": 3501953.125,
+          "dbfs": -2.432924538223732
+        },
+        {
+          "freq_hz": 7785156.25,
+          "dbfs": -2.5107569207132663
+        },
+        {
+          "freq_hz": -7335937.5,
+          "dbfs": -2.6701773998209024
+        }
+      ],
+      "imd": [],
+      "imd_note": "Only reported if > median+8 dB; not claimed from noise",
+      "quality": {
+        "rms": 7.717956323849586,
+        "peak": 22.80350850198276,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "detected": false,
+      "hold": "HOLD 1800 nco=1 play=80082000",
+      "export": "2c97c2dbb015d7daaa2558c11960be302d92a7623b141e05f3d0da621664626a",
+      "waveform_id": "DUAL_-2000000_2000000_a1.0_0.5"
+    }
+  ],
+  "qam16": {
+    "status": "ESTIMATED",
+    "view_modes": {
+      "raw_iq_scatter": "time-domain complex samples",
+      "symbol_scatter": "sampled after matched filter, before eq",
+      "equalized_16qam": "gain+phase corrected nearest-alphabet"
+    },
+    "symbol_count": 2047,
+    "valid_symbol_count": 2047,
+    "symbol_error_count": 1897,
+    "symbol_error_rate": 0.9267220322423058,
+    "evm_rms": 0.47498464851807076,
+    "evm_peak": 2.0269061132097663,
+    "gain_error": 0.025719908007303872,
+    "phase_error_rad": 0.08018211053663633,
+    "cfo_estimate_hz": null,
+    "cfo_status": "NOT_APPLICABLE",
+    "timing_offset_samples": 7,
+    "timing_status": "ESTIMATED",
+    "constellation_rotation_rad": 0.08018211053663633,
+    "constellation_scale": 0.025719908007303872,
+    "dc_removed": {
+      "re": -1.2966422466422467,
+      "im": -2.2271672771672772
+    },
+    "sps": 8,
+    "beta": 0.25,
+    "note": "Known-waveform recovery; not WLAN/OFDM; metrics ESTIMATED",
+    "rms": 40.61713491067099,
+    "export": "3926e1640120d032967185dcd94b240057fbfc98d62051fe694c0609f6aa9dfa",
+    "waveform_id": "QAM16_sps8_beta0.25_rep3",
+    "n_eq_points": 512
+  },
+  "iq_sign": [
+    {
+      "requested_frequency_hz": 2000000.0,
+      "observed_peak_frequency_hz": 11718.75,
+      "frequency_error_hz": -1988281.25,
+      "peak_level_dbfs": 0.0,
+      "rms": 179.60512242138307,
+      "noise_floor_dbfs": -211.9039188680931,
+      "snr_estimate_db": null,
+      "snr_status": "NOT_APPLICABLE",
+      "clipping_ratio": 1.0,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": false,
+      "peak_trust": false,
+      "near_dc_special": true,
+      "quality": {
+        "rms": 179.60512242138307,
+        "peak": 179.60512242138307,
+        "saturation": true,
+        "clipped": true,
+        "dc_contaminated": true,
+        "spectrum_trust": false,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "INVALID_SATURATED",
+        "reasons": [
+          "RMS=179.6 >= 170.0 \u2192 spectrum_trust=false (A-2026-127 C-RX-007 (Phase-7 methodology threshold))",
+          "|peak_bb|=0.0 Hz \u2264 bin\u2248976.8 \u2192 near-DC mapping not trusted (A-2026-127 C-RX-006 (matched TX\u2248RX contaminated at 0 Hz offset))"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 3906.25,
+          "dbfs": -87.80633673896409
+        },
+        {
+          "freq_hz": -3906.25,
+          "dbfs": -87.80633673896426
+        },
+        {
+          "freq_hz": 7812.5,
+          "dbfs": -101.78630499932024
+        },
+        {
+          "freq_hz": -7812.5,
+          "dbfs": -101.78630499932042
+        },
+        {
+          "freq_hz": 11718.75,
+          "dbfs": -109.14592576297353
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "q_sign": 1.0
+    },
+    {
+      "requested_frequency_hz": -2000000.0,
+      "observed_peak_frequency_hz": -4406250.0,
+      "frequency_error_hz": -2406250.0,
+      "peak_level_dbfs": 0.0,
+      "rms": 26.399655666160104,
+      "noise_floor_dbfs": -19.865394968283347,
+      "snr_estimate_db": 19.865394968283347,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": true,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 26.399655666160104,
+        "peak": 84.50443775329198,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": true,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": true,
+        "trust_label": "TRUSTED",
+        "reasons": [
+          "clean frame within A-127 gates"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 1160156.25,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": 7199218.75,
+          "dbfs": -1.394076493249293
+        },
+        {
+          "freq_hz": -7921875.0,
+          "dbfs": -2.1244448441588477
+        },
+        {
+          "freq_hz": -7810546.875,
+          "dbfs": -3.748632034424953
+        },
+        {
+          "freq_hz": -4406250.0,
+          "dbfs": -3.8938566230730647
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN",
+      "q_sign": -1.0
+    }
+  ],
+  "rtl": {
+    "probe": {
+      "independent_receiver": true,
+      "calibrated_reference": false,
+      "absolute_power_reference": false,
+      "antenna_suitability": "LIMITED",
+      "note": "RTL2832U used for qualitative frequency/presence/shape comparison only. Antenna unsuitable/not optimal. No absolute dBm / calibrated RF claims.",
+      "usb_seen": true,
+      "open_ok": false,
+      "error": "/lib/x86_64-linux-gnu/librtlsdr.so.0: undefined symbol: rtlsdr_set_dithering"
+    },
+    "cw_compare": {
+      "ok": false,
+      "error": "/lib/x86_64-linux-gnu/librtlsdr.so.0: undefined symbol: rtlsdr_set_dithering",
+      "independent_receiver": true,
+      "calibrated_reference": false,
+      "absolute_power_reference": false,
+      "antenna_suitability": "LIMITED",
+      "note": "RTL2832U used for qualitative frequency/presence/shape comparison only. Antenna unsuitable/not optimal. No absolute dBm / calibrated RF claims.",
+      "usb_seen": true,
+      "open_ok": false
+    },
+    "fritz_ch6": {
+      "ok": false,
+      "error": "/lib/x86_64-linux-gnu/librtlsdr.so.0: undefined symbol: rtlsdr_set_dithering",
+      "independent_receiver": true,
+      "calibrated_reference": false,
+      "absolute_power_reference": false,
+      "antenna_suitability": "LIMITED",
+      "note": "RTL2832U used for qualitative frequency/presence/shape comparison only. Antenna unsuitable/not optimal. No absolute dBm / calibrated RF claims.",
+      "usb_seen": true,
+      "open_ok": false
+    }
+  },
+  "fritz_ch6_esp": {
+    "requested_frequency_hz": 0.0,
+    "observed_peak_frequency_hz": -697265.625,
+    "frequency_error_hz": -697265.625,
+    "peak_level_dbfs": 0.0,
+    "rms": 13.766396595103426,
+    "noise_floor_dbfs": -19.594140066016028,
+    "snr_estimate_db": 19.594140066016028,
+    "snr_status": "ESTIMATED",
+    "clipping_ratio": 0.0,
+    "image_level_dbfs": null,
+    "image_rejection_db": null,
+    "image_status": "UNKNOWN",
+    "measurement_trust": true,
+    "peak_trust": false,
+    "near_dc_special": true,
+    "quality": {
+      "rms": 13.766396595103426,
+      "peak": 44.94441010848846,
+      "saturation": false,
+      "clipped": false,
+      "dc_contaminated": false,
+      "spectrum_trust": true,
+      "frequency_trust": true,
+      "capture_exists": true,
+      "capture_analyzable": true,
+      "measurement_trusted": true,
+      "trust_label": "TRUSTED",
+      "reasons": [
+        "clean frame within A-127 gates"
+      ],
+      "trust_region": {
+        "lower_bb_hz": -5000000.0,
+        "upper_bb_hz": 5000000.0,
+        "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+        "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+      }
+    },
+    "peaks": [
+      {
+        "freq_hz": -697265.625,
+        "dbfs": 0.0
+      },
+      {
+        "freq_hz": -7140625.0,
+        "dbfs": -1.352042015345628
+      },
+      {
+        "freq_hz": -990234.375,
+        "dbfs": -1.747389926581035
+      },
+      {
+        "freq_hz": -1281250.0,
+        "dbfs": -2.4578551999559526
+      },
+      {
+        "freq_hz": -5968750.0,
+        "dbfs": -3.27811240812031
+      }
+    ],
+    "note": "No frequency correction applied; absolute RF UNKNOWN"
+  },
+  "matrix": [
+    {
+      "source": "ESP.89",
+      "receiver": "ESP.88",
+      "signal": "CW",
+      "trust": "per-point"
+    },
+    {
+      "source": "ESP.89",
+      "receiver": "RTL-SDR",
+      "signal": "CW",
+      "trust": "qualitative",
+      "ok": false
+    },
+    {
+      "source": "ESP.89",
+      "receiver": "ESP.88",
+      "signal": "DualTone",
+      "trust": "per-point"
+    },
+    {
+      "source": "ESP.89",
+      "receiver": "ESP.88",
+      "signal": "16QAM",
+      "trust": "ESTIMATED"
+    },
+    {
+      "source": "Fritzbox",
+      "receiver": "ESP.88",
+      "signal": "WLAN CH6",
+      "trust": "scoped"
+    },
+    {
+      "source": "Fritzbox",
+      "receiver": "RTL-SDR",
+      "signal": "WLAN CH6",
+      "trust": "qualitative",
+      "ok": false
+    }
+  ],
+  "gates": {
+    "cw_points": true,
+    "fit_present": true,
+    "dual_any": true,
+    "qam_ran": true,
+    "rtl_documented": true,
+    "no_abs_dbm": true,
+    "no_abs_rf_claim": true,
+    "cw_unsaturated_any": true
+  },
+  "ok": true
+}

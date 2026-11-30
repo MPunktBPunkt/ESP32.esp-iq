@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ESP32 IQ Analyzer · Phase 17A</title>
+  <title>ESP32 IQ Analyzer · Phase 17B</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="top">
-    <div class="brand">ESP32 IQ Analyzer <span class="badge">P17A</span></div>
+    <div class="brand">ESP32 IQ Analyzer <span class="badge">P17B</span></div>
     <div class="meta" id="meta">—</div>
     <div class="trust" id="trustBadge">UNKNOWN</div>
     <div class="trust" id="trigState">DISARMED</div>
@@ -82,6 +82,8 @@
         <button class="tab active" data-tab="spectrum">Spectrum</button>
         <button class="tab" data-tab="iq">I/Q</button>
         <button class="tab" data-tab="rawiq">Raw IQ Scatter</button>
+        <button class="tab" data-tab="symbol">Symbol / 16-QAM</button>
+        <button class="tab" data-tab="char">Characterization</button>
         <button class="tab" data-tab="waterfall">Waterfall</button>
       </div>
       <div class="panel active" id="panel-spectrum">
@@ -96,6 +98,24 @@
         <canvas id="cConst" width="420" height="420"></canvas>
         <p class="axis" id="rawIqTitle">Raw complex samples — time-domain scatter</p>
         <pre class="claim" id="rawIqMetrics"></pre>
+      </div>
+      <div class="panel" id="panel-symbol">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <div>
+            <p class="axis">Symbol Scatter (matched filter samples)</p>
+            <canvas id="cSym" width="360" height="360"></canvas>
+          </div>
+          <div>
+            <p class="axis">Equalized 16-QAM (known-waveform ESTIMATED)</p>
+            <canvas id="cQam" width="360" height="360"></canvas>
+          </div>
+        </div>
+        <pre class="claim" id="qamMeta">Load evidence via Characterization tab / live 17B run</pre>
+      </div>
+      <div class="panel" id="panel-char">
+        <pre class="claim" id="charBox">Loading…</pre>
+        <canvas id="cResp" width="900" height="280"></canvas>
+        <p class="axis">Relative CW frequency response (live evidence) — dBFS not absolute</p>
       </div>
       <div class="panel" id="panel-waterfall">
         <canvas id="cWater" width="900" height="320"></canvas>
