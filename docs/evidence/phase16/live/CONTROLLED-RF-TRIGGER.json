@@ -1,0 +1,102 @@
+{
+  "phase": 16,
+  "geometry": {
+    "rx_lo_mhz": 2404,
+    "rate_code": 6,
+    "samples": 8192,
+    "tx_tone_bb_hz": 2000000.0,
+    "tx_amp_nominal": 200,
+    "power_threshold_adaptive": 61.8465843842649
+  },
+  "elapsed_s": 74.70059299468994,
+  "rows": [
+    {
+      "case": "TX_OFF",
+      "n_events_power": 0,
+      "n_events_band": 0,
+      "rms": 24.73863375370596,
+      "peak_freq_hz": 0.0,
+      "power_threshold": 61.8465843842649
+    },
+    {
+      "case": "TX_ON_2MHz_amp200",
+      "n_events": 0,
+      "n_events_peak": 15,
+      "hold": {
+        "reply": "HOLD 1800 nco=1 play=80082000",
+        "err": null,
+        "capture_latency_s": 2.5246803760528564,
+        "lo_mhz": 2404
+      },
+      "score": {
+        "rms": 27.91643588601749,
+        "peak_freq_hz": 2003906.25,
+        "dbfs_at_2mhz": -3.011307105058222,
+        "tone_ok": true,
+        "saturated": false
+      },
+      "attempts": 8,
+      "attempts_tone_ok": 1,
+      "trigger_sample": null,
+      "trust": null,
+      "process_s": 0.0019495487213134766
+    },
+    {
+      "case": "BAND_ok",
+      "n_events": 15
+    },
+    {
+      "case": "BAND_wrong",
+      "n_events": 0
+    },
+    {
+      "case": "TX_low_amp40",
+      "n_events": 15,
+      "score": {
+        "rms": 48.712585803106364,
+        "peak_freq_hz": -7923828.125,
+        "dbfs_at_2mhz": -13.190000510142214,
+        "tone_ok": false,
+        "saturated": false
+      },
+      "attempts": 8,
+      "hold": "HOLD 1800 nco=1 play=80082000"
+    },
+    {
+      "case": "SATURATED",
+      "n_events": 32,
+      "score": {
+        "rms": 179.60512242138307,
+        "peak_freq_hz": 0.0,
+        "dbfs_at_2mhz": -198.91549238486576,
+        "tone_ok": false,
+        "saturated": true
+      },
+      "attempts": 1,
+      "spectrum_trust": false,
+      "event_type": "SATURATED",
+      "hold": "HOLD 1800 nco=1 play=80082000"
+    }
+  ],
+  "export": {
+    "ok": true,
+    "path": "/home/martin/projects/esp-iq/docs/evidence/phase16/live/controlled_event.iqcap",
+    "event_id": "713061db-888d-4724-95ae-3baba41fab9f",
+    "iqcap_path": "/home/martin/projects/esp-iq/docs/evidence/phase16/live/controlled_event.iqcap",
+    "iqcap_sha256": "fa03ab8dcd012583e5d77acc5a9aef88a17ad78a9b5cb89b464222a0f9ce61a2",
+    "header_crc32": "285a89ba",
+    "header_len": 2197,
+    "payload_len": 2048,
+    "export_s": 0.0010194778442382812
+  },
+  "gates": {
+    "tx_off_quiet_band": true,
+    "tx_on_tone_seen": true,
+    "tx_on_power_or_peak": true,
+    "peak_or_band": true,
+    "band_ok": true,
+    "band_wrong": true,
+    "saturated_preserved_untrusted": true
+  },
+  "ok": true
+}

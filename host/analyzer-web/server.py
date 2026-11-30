@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Phase 15 — Live IQ Analyzer Web Host (Capture Model + Trust + Live CAP16)."""
+"""Phase 15/16 — Live IQ Analyzer + Trigger / Burst Forensics host."""
 from __future__ import annotations
 
 import argparse
 import json
 import sys
 import threading
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -16,23 +17,28 @@ TOOLS = ROOT / "tools"
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(ANALYZER))
 sys.path.insert(0, str(ANALYZER / "sources"))
+sys.path.insert(0, str(ANALYZER / "trigger"))
 
 from a127_sot import SOT  # noqa: E402
 from analyzer import (  # noqa: E402
     analyze_capture,
     calculate_waterfall,
-    detect_events,
 )
 from cap16_source import capture_cap16  # noqa: E402
 from events import SelectionRange  # noqa: E402
 from export_iqcap import capture_to_iqcap  # noqa: E402
 from iqcap_source import load_iqcap  # noqa: E402
+from trigger.conditions import BandTrigger, IqTrigger, PeakTrigger, PowerTrigger  # noqa: E402
+from trigger.engine import PrePostConfig, TriggerEngine  # noqa: E402
+from trigger.forensics import export_event_iqcap  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 DEFAULT_IQCAP = ROOT / "docs" / "evidence" / "phase3" / "iqcap" / "capture_A_4096_80Msps.iqcap"
 EVIDENCE_LIVE = ROOT / "docs" / "evidence" / "phase15" / "live"
+EVIDENCE_P16 = ROOT / "docs" / "evidence" / "phase16" / "live"
 
 _lock = threading.Lock()
+_engine = TriggerEngine()
 _state: dict = {
     "capture": None,
     "analysis": None,
@@ -41,6 +47,11 @@ _state: dict = {
     "history": [],  # spectrum frame summaries for waterfall
     "rx": None,
     "live_cfg": {"port": "/dev/ttyACM0", "samples": 4096, "rate_code": 0, "lo_mhz": None},
+    "events": [],
+    "selected_event_id": None,
+    "arm_thread": None,
+    "arm_stop": False,
+    "arm_timings": {},
 }
 
 
@@ -65,13 +76,52 @@ def _set_capture(cap, *, append_history: bool = True) -> dict:
     return {"ok": True, "analysis": analysis}
 
 
+def _condition_from_cfg(cfg: dict):
+    t = (cfg.get("type") or "POWER").upper()
+    if t == "OFF" or t == "NONE":
+        return None
+    if t == "BAND":
+        return BandTrigger(
+            band_start_bb_hz=float(cfg.get("band_start_bb_hz", -2e6)),
+            band_stop_bb_hz=float(cfg.get("band_stop_bb_hz", 2e6)),
+            threshold_dbfs=float(cfg.get("threshold_dbfs", -15)),
+            min_band_fraction=float(cfg.get("min_band_fraction", 0.1)),
+        )
+    if t == "PEAK":
+        return PeakTrigger(
+            min_rms=float(cfg.get("min_rms", 20)),
+            band_start_bb_hz=cfg.get("band_start_bb_hz"),
+            band_stop_bb_hz=cfg.get("band_stop_bb_hz"),
+        )
+    if t == "IQ":
+        return IqTrigger(threshold=float(cfg.get("threshold", 60)))
+    return PowerTrigger(
+        threshold=float(cfg.get("threshold", 30)),
+        window_samples=int(cfg.get("window_samples", 256)),
+        hop_samples=int(cfg.get("hop_samples", 128)),
+        hold_windows=int(cfg.get("hold_windows", 1)),
+    )
+
+
 def session_summary() -> dict:
     with _lock:
         cap = _state["capture"]
         an = _state["analysis"]
+        trig = _engine.status()
+        base = {
+            "frozen": _state["frozen"],
+            "history_len": len(_state["history"]),
+            "a127": SOT.to_dict(),
+            "live_cfg": dict(_state["live_cfg"]),
+            "trigger": trig,
+            "events": [e.to_dict() for e in _state["events"]],
+            "selected_event_id": _state["selected_event_id"],
+            "arm_timings": dict(_state["arm_timings"]),
+        }
         if not cap or not an:
-            return {"error": "no_capture"}
+            return {"error": "no_capture", **base}
         return {
+            **base,
             "capture": an["capture"],
             "selection": an["selection"],
             "quality": an["quality"],
@@ -83,11 +133,75 @@ def session_summary() -> dict:
                 "absolute": an["spectrum"]["absolute_peak"],
             },
             "trust_region": an["spectrum"]["trust_region"],
-            "frozen": _state["frozen"],
-            "history_len": len(_state["history"]),
-            "a127": SOT.to_dict(),
-            "live_cfg": dict(_state["live_cfg"]),
         }
+
+
+def _run_trigger_on_current(*, clear: bool = True) -> list:
+    with _lock:
+        cap = _state["capture"]
+    if not cap:
+        return []
+    ev = _engine.process_capture(cap, clear_events=clear)
+    with _lock:
+        if clear:
+            _state["events"] = list(_engine.events)
+        else:
+            _state["events"].extend(ev)
+    return ev
+
+
+def _arm_loop():
+    t_arm = time.time()
+    while True:
+        with _lock:
+            if _state["arm_stop"] or _engine.state.value in ("DISARMED", "ABORTED", "TIMEOUT"):
+                break
+            cfg = dict(_state["live_cfg"])
+            timeout = _engine.timeout_s
+            armed_at = _engine.armed_at
+        if armed_at and (time.time() - armed_at) > timeout:
+            _engine.state = _engine.state.TIMEOUT if hasattr(_engine.state, "TIMEOUT") else _engine.state
+            from trigger.engine import TriggerState
+
+            _engine.state = TriggerState.TIMEOUT
+            break
+        try:
+            t0 = time.time()
+            cap = capture_cap16(
+                port=cfg.get("port") or "/dev/ttyACM0",
+                samples=int(cfg.get("samples") or 4096),
+                rate_code=int(cfg.get("rate_code") or 0),
+                lo_mhz=cfg.get("lo_mhz"),
+            )
+            cap_s = time.time() - t0
+            _set_capture(cap, append_history=True)
+            t1 = time.time()
+            ev = _run_trigger_on_current(clear=True)
+            proc_s = time.time() - t1
+            with _lock:
+                _state["arm_timings"] = {
+                    "capture_latency_s": cap_s,
+                    "process_s": proc_s,
+                    "armed_elapsed_s": time.time() - t_arm,
+                }
+            if ev:
+                with _lock:
+                    _state["frozen"] = True
+                    _state["selected_event_id"] = ev[0].id
+                    sel = SelectionRange(cap.capture_id, ev[0].start_sample, ev[0].end_sample)
+                    _state["selection"] = sel
+                    _state["analysis"] = analyze_capture(cap, sel)
+                break
+        except Exception as e:  # noqa: BLE001
+            _engine.last_error = str(e)
+            from trigger.engine import TriggerState
+
+            _engine.state = TriggerState.ERROR
+            break
+        time.sleep(0.05)
+    with _lock:
+        _state["arm_thread"] = None
+        _state["arm_stop"] = False
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -121,12 +235,15 @@ class Handler(SimpleHTTPRequestHandler):
                 200,
                 {
                     "ok": True,
-                    "phase": 15,
-                    "mode": "live_iq_analyzer",
+                    "phase": 16,
+                    "mode": "trigger_forensics",
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
+                    "trigger_state": _engine.state.value,
                 },
             )
+        if u.path == "/api/trigger/status":
+            return self._json(200, _engine.status())
         if u.path == "/api/session":
             return self._json(200, session_summary())
         if u.path == "/api/analysis":
@@ -147,28 +264,61 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, (an or {}).get("constellation") or {"error": "no_capture"})
         if u.path == "/api/events":
             with _lock:
-                an = _state["analysis"]
-            return self._json(200, {"events": (an or {}).get("events") or []})
+                ev = [e.to_dict() for e in _state["events"]]
+                fs = _state["capture"].sample_rate_hz if _state["capture"] else 1
+            return self._json(200, {"events": ev, "sample_rate_hz": fs})
+        if u.path == "/api/timeline":
+            with _lock:
+                cap = _state["capture"]
+                ev = list(_state["events"])
+            fs = cap.sample_rate_hz if cap else 1
+            n = cap.sample_count if cap else 0
+            return self._json(
+                200,
+                {
+                    "capture_id": None if not cap else cap.capture_id,
+                    "n_samples": n,
+                    "sample_rate_hz": fs,
+                    "events": [
+                        {
+                            "id": e.id,
+                            "start_sample": e.start_sample,
+                            "trigger_sample": e.trigger_sample,
+                            "end_sample": e.end_sample,
+                            "t0_s": e.start_sample / fs,
+                            "trig_s": (e.trigger_sample or e.start_sample) / fs,
+                            "t1_s": e.end_sample / fs,
+                            "trigger_type": e.trigger_type,
+                            "event_type": e.event_type,
+                            "trust_label": (e.trust or {}).get("trust_label"),
+                        }
+                        for e in ev
+                    ],
+                },
+            )
         if u.path == "/api/waterfall":
             with _lock:
                 hist = list(_state["history"])
             return self._json(200, calculate_waterfall(hist))
         if u.path == "/api/bursts":
-            # alias events for Phase-14 UI compatibility
             with _lock:
-                an = _state["analysis"]
-            ev = (an or {}).get("events") or []
+                ev = list(_state["events"])
+                fs = _state["capture"].sample_rate_hz if _state["capture"] else 1
             bursts = [
                 {
-                    "id": e["id"],
-                    "i0": e["start_sample"],
-                    "i1": e["end_sample"],
-                    "t0_s": e["start_sample"] / ((_state["capture"].sample_rate_hz) if _state["capture"] else 1),
-                    "t1_s": e["end_sample"] / ((_state["capture"].sample_rate_hz) if _state["capture"] else 1),
-                    "duration_s": (e["end_sample"] - e["start_sample"])
-                    / ((_state["capture"].sample_rate_hz) if _state["capture"] else 1),
-                    "peak": e.get("peak"),
-                    "rms": e.get("rms"),
+                    "id": e.id,
+                    "i0": e.start_sample,
+                    "i1": e.end_sample,
+                    "trigger_sample": e.trigger_sample,
+                    "t0_s": e.start_sample / fs,
+                    "t1_s": e.end_sample / fs,
+                    "duration_s": (e.end_sample - e.start_sample) / fs,
+                    "peak": e.peak,
+                    "rms": e.rms,
+                    "trigger_type": e.trigger_type,
+                    "event_type": e.event_type,
+                    "bb_hz": e.center_frequency_bb_hz,
+                    "trust_label": (e.trust or {}).get("trust_label"),
                 }
                 for e in ev
             ]
@@ -261,6 +411,102 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(200, info)
             except Exception as e:  # noqa: BLE001
                 return self._json(500, {"error": str(e)})
+        if u.path == "/api/trigger/configure":
+            cond = _condition_from_cfg(body)
+            prepost = PrePostConfig(
+                pre_fraction=float(body.get("pre_fraction", 0.25)),
+                post_fraction=float(body.get("post_fraction", 0.75)),
+                event_window_samples=body.get("event_window_samples"),
+            )
+            if cond is None:
+                _engine.disarm()
+                _engine.condition = None
+                return self._json(200, {"ok": True, "type": "OFF", "status": _engine.status()})
+            _engine.configure(cond, prepost)
+            if "timeout_s" in body:
+                _engine.timeout_s = float(body["timeout_s"])
+            return self._json(200, {"ok": True, "status": _engine.status()})
+        if u.path == "/api/trigger/arm":
+            if _engine.condition is None:
+                return self._json(400, {"error": "configure trigger first"})
+            with _lock:
+                if _state["arm_thread"] and _state["arm_thread"].is_alive():
+                    return self._json(400, {"error": "already_arming"})
+                _state["arm_stop"] = False
+                _state["frozen"] = False
+            _engine.arm()
+            th = threading.Thread(target=_arm_loop, daemon=True)
+            with _lock:
+                _state["arm_thread"] = th
+            th.start()
+            return self._json(200, {"ok": True, "status": _engine.status()})
+        if u.path == "/api/trigger/disarm":
+            with _lock:
+                _state["arm_stop"] = True
+            return self._json(200, {"ok": True, "status": _engine.disarm()})
+        if u.path == "/api/trigger/abort":
+            with _lock:
+                _state["arm_stop"] = True
+            return self._json(200, {"ok": True, "status": _engine.abort()})
+        if u.path == "/api/trigger/run":
+            # Post-hoc on current capture (offline forensics)
+            if _engine.condition is None:
+                cfg = body if body.get("type") else {"type": "POWER", "threshold": 30}
+                cond = _condition_from_cfg(cfg)
+                if cond is None:
+                    return self._json(400, {"error": "no_condition"})
+                _engine.configure(
+                    cond,
+                    PrePostConfig(
+                        pre_fraction=float(body.get("pre_fraction", 0.25)),
+                        post_fraction=float(body.get("post_fraction", 0.75)),
+                        event_window_samples=body.get("event_window_samples"),
+                    ),
+                )
+            _engine.arm()
+            t0 = time.time()
+            ev = _run_trigger_on_current(clear=True)
+            with _lock:
+                _state["arm_timings"]["last_run_s"] = time.time() - t0
+                if ev:
+                    _state["selected_event_id"] = ev[0].id
+            return self._json(
+                200,
+                {
+                    "ok": True,
+                    "n_events": len(ev),
+                    "events": [e.to_dict() for e in ev],
+                    "status": _engine.status(),
+                },
+            )
+        if u.path == "/api/event/select":
+            eid = body.get("id")
+            with _lock:
+                cap = _state["capture"]
+                ev = next((e for e in _state["events"] if e.id == eid), None)
+            if not cap or not ev:
+                return self._json(404, {"error": "event_not_found"})
+            sel = SelectionRange(cap.capture_id, ev.start_sample, ev.end_sample)
+            an = analyze_capture(cap, sel)
+            with _lock:
+                _state["selected_event_id"] = ev.id
+                _state["selection"] = sel
+                _state["analysis"] = an
+            return self._json(200, {"ok": True, "event": ev.to_dict(), "selection": sel.to_dict()})
+        if u.path == "/api/event/export":
+            eid = body.get("id")
+            with _lock:
+                cap = _state["capture"]
+                ev = next((e for e in _state["events"] if e.id == eid), None)
+            if not cap or not ev:
+                return self._json(404, {"error": "event_not_found"})
+            EVIDENCE_P16.mkdir(parents=True, exist_ok=True)
+            out = EVIDENCE_P16 / f"event_{eid[:8]}.iqcap"
+            try:
+                info = export_event_iqcap(cap, ev, out)
+                return self._json(200, info)
+            except Exception as e:  # noqa: BLE001
+                return self._json(500, {"error": str(e)})
         return self._json(404, {"error": "not_found"})
 
 
@@ -278,8 +524,8 @@ def main() -> int:
         _set_capture(load_iqcap(args.iqcap.resolve()), append_history=True)
         print("Loaded", args.iqcap)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"ESP32 IQ Analyzer Phase15  http://{args.host}:{args.port}/")
-    print(f"Trusted BB ±{SOT.trusted_bb_hz/1e6:.0f} MHz (A-127); sat RMS>={SOT.saturation_rms}")
+    print(f"ESP32 IQ Analyzer Phase16  http://{args.host}:{args.port}/")
+    print(f"Trusted BB ±{SOT.trusted_bb_hz/1e6:.0f} MHz (A-127); TriggerEngine ready")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

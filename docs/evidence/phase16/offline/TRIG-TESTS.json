@@ -1,0 +1,97 @@
+{
+  "phase": 16,
+  "pass": [
+    {
+      "test": "TRIG-01",
+      "ok": true,
+      "detail": "n=13 state=TriggerState.COMPLETE"
+    },
+    {
+      "test": "TRIG-02",
+      "ok": true,
+      "detail": "n=0"
+    },
+    {
+      "test": "TRIG-03",
+      "ok": true,
+      "detail": "n=7"
+    },
+    {
+      "test": "TRIG-03b-wrong-band",
+      "ok": true,
+      "detail": "n=0"
+    },
+    {
+      "test": "TRIG-04",
+      "ok": true,
+      "detail": "n=7"
+    },
+    {
+      "test": "TRIG-05",
+      "ok": true,
+      "detail": "256"
+    },
+    {
+      "test": "TRIG-06",
+      "ok": true,
+      "detail": "768"
+    },
+    {
+      "test": "TRIG-07",
+      "ok": true,
+      "detail": "384"
+    },
+    {
+      "test": "TRIG-08",
+      "ok": true,
+      "detail": "[128,384,1152]"
+    },
+    {
+      "test": "TRIG-09",
+      "ok": true,
+      "detail": "n=7"
+    },
+    {
+      "test": "TRIG-10",
+      "ok": true,
+      "detail": "type=SATURATED trust={'spectrum_trust': False, 'measurement_trusted': False, 'trust_label': 'INVALID_SATURATED', 'note': 'Trigger success \u2260 measurement trust'}"
+    },
+    {
+      "test": "TRIG-11",
+      "ok": true,
+      "detail": "N=1024"
+    },
+    {
+      "test": "TRIG-12",
+      "ok": true,
+      "detail": "{'capture_id': '35ef2ecb-329c-414d-a4c5-b0a7f4839866', 'start_sample': 128, 'end_sample': 1152, 'i0': 128, 'i1': 1152}"
+    },
+    {
+      "test": "STATE-DISARM",
+      "ok": true,
+      "detail": "DISARMED"
+    },
+    {
+      "test": "STATE-ARM",
+      "ok": true,
+      "detail": "ARMED"
+    },
+    {
+      "test": "STATE-ABORT",
+      "ok": true,
+      "detail": "ABORTED"
+    },
+    {
+      "test": "TRUST-SEP",
+      "ok": true,
+      "detail": "trig=POWER spectrum_trust=True"
+    },
+    {
+      "test": "SOT-REF",
+      "ok": true,
+      "detail": "5000000.0"
+    }
+  ],
+  "fail": [],
+  "ok": true
+}

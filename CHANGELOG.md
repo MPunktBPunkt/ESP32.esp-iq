@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0-phase16 — 2026-11-30
+
+### Phase 16 (RF Trigger + Burst Forensics; FW unchanged)
+
+- UI-independent `TriggerEngine` (POWER/BAND/PEAK/IQ) + ARM/DISARM/ABORT state machine
+- Software pre/post marks inside CAP16/IQCAP window (no fake continuous stream)
+- Extended Event model, Burst Explorer, Event Timeline, cross-view event linking
+- Event → IQCAP forensic export with trigger evidence; trigger ≠ measurement trust
+- Offline TRIG 18/18 + controlled .89→.88 RF matrix
+- Report `docs/PHASE16-TRIGGER-AND-RF-FORENSICS.md`, evidence `docs/evidence/phase16/`
+
 ## 0.6.0-phase15 — 2026-11-30
 
 ### Phase 15 (Analyzer Core + Live CAP16; FW unchanged)
