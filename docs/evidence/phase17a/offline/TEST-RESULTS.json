@@ -1,0 +1,187 @@
+{
+  "phase": "17A",
+  "pass": 36,
+  "fail": 0,
+  "tests": [
+    {
+      "test": "A-axis-bb-range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-fs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-fft",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-res",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-abs-rf-unknown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-lo-label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-trust-region",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-peak-near-2M",
+      "ok": true,
+      "detail": "peak=2000000.0"
+    },
+    {
+      "test": "A-overlays",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-bw-separated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-sat-gate",
+      "ok": true,
+      "detail": "rms=179.60512242138307"
+    },
+    {
+      "test": "A-iqcap-fs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "A-iqcap-axis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-view-name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-i-rms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-q-rms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-peak",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-dc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-clip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-n",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-fs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "C-cw-obw-narrow",
+      "ok": true,
+      "detail": "obw=7812.5"
+    },
+    {
+      "test": "C-bb-obw-wider",
+      "ok": true,
+      "detail": "cw=7812.5 bb=6722656.25"
+    },
+    {
+      "test": "C-no-abs-rf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "C-obw-status-estimated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "C-noise-has-status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-signal-present-trusted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-events-zero-ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-events-note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-trust-true-or-visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-sat-trust-false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-sat-capture-exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "F-phy-not-claimed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "test": "B-raw-in-analysis",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

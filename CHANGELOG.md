@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0-phase17a — 2026-11-30
+
+### Phase 17A (Measurement & Spectrum Foundation; FW unchanged)
+
+- Spectrum frequency axis + Capture/Trust/Occupied bandwidth model + overlays
+- SignalCharacterizer + relative OBW; pipeline status (signal ≠ event ≠ PHY)
+- Constellation → Raw IQ Scatter with time-domain metrics
+- Offline 36/36; live FritzBox CH6 measurement + LO-offset docs (no WLAN ID claim)
+- Report `docs/PHASE17A-MEASUREMENT-AND-SPECTRUM.md`, evidence `docs/evidence/phase17a/`
+
 ## 0.7.0-phase16 — 2026-11-30
 
 ### Phase 16 (RF Trigger + Burst Forensics; FW unchanged)

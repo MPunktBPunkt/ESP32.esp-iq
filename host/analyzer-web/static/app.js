@@ -1,4 +1,4 @@
-/* Phase 16 — Trigger / Burst Explorer / Timeline + Phase-15 views */
+/* Phase 17A — Measurement & Spectrum Foundation (+ Phase 16 trigger) */
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -10,6 +10,87 @@ function clearCanvas(c) {
   ctx.fillStyle = "#0c1015";
   ctx.fillRect(0, 0, c.width, c.height);
   return ctx;
+}
+
+function mhz(hz) {
+  return (hz / 1e6).toFixed(3);
+}
+
+function plotSpectrum(ctx, spec) {
+  const xs = spec.frequencies_bb_hz;
+  const ys = spec.magnitude_dbfs;
+  if (!xs || !xs.length) return;
+  const w = ctx.canvas.width, h = ctx.canvas.height;
+  const padL = 52, padR = 16, padT = 28, padB = 40;
+  const xmin = Math.min(...xs), xmax = Math.max(...xs);
+  const ymin = Math.min(...ys), ymax = Math.max(...ys);
+  const dx = xmax - xmin || 1, dy = ymax - ymin || 1;
+  const xOf = (f) => padL + ((f - xmin) / dx) * (w - padL - padR);
+  const yOf = (v) => h - padB - ((v - ymin) / dy) * (h - padT - padB);
+
+  // axes
+  ctx.strokeStyle = "#2a3544";
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB);
+  ctx.stroke();
+  ctx.fillStyle = "#8a9bb0";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("dBFS rel", 6, padT + 8);
+  ctx.fillText("BB MHz", w / 2 - 20, h - 8);
+  // tick labels
+  [-fsHalf(spec), 0, fsHalf(spec)].forEach((f) => {
+    if (f < xmin || f > xmax) return;
+    const x = xOf(f);
+    ctx.strokeStyle = "#1c2530";
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+    ctx.fillStyle = "#8a9bb0";
+    ctx.fillText(mhz(f), x - 14, h - padB + 14);
+  });
+
+  // overlays
+  const colors = {
+    trust: "rgba(62, 207, 142, 0.55)",
+    nominal_channel: "rgba(240, 160, 61, 0.45)",
+    ofdm_subcarriers: "rgba(240, 160, 61, 0.25)",
+    occupied: "rgba(196, 212, 255, 0.35)",
+    peak: "#f05d5d",
+    capture: "rgba(100,120,140,0.25)",
+  };
+  (spec.overlays || []).forEach((ov) => {
+    if (ov.kind === "capture") return; // full span = plot width
+    const col = colors[ov.kind] || "rgba(255,255,255,0.2)";
+    if (ov.kind === "peak") {
+      const x = xOf(ov.bb_start_hz);
+      ctx.strokeStyle = col;
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+      return;
+    }
+    const x0 = xOf(ov.bb_start_hz), x1 = xOf(ov.bb_stop_hz);
+    ctx.fillStyle = col.replace("0.55", "0.08").replace("0.45", "0.08").replace("0.35", "0.1").replace("0.25", "0.08");
+    if (ov.kind === "trust" || ov.kind === "nominal_channel" || ov.kind === "ofdm_subcarriers" || ov.kind === "occupied") {
+      ctx.fillRect(Math.min(x0, x1), padT, Math.abs(x1 - x0), h - padT - padB);
+    }
+    ctx.strokeStyle = col;
+    ctx.setLineDash(ov.kind === "trust" ? [6, 4] : ov.kind === "nominal_channel" ? [2, 4] : []);
+    ctx.beginPath(); ctx.moveTo(x0, padT); ctx.lineTo(x0, h - padB); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, padT); ctx.lineTo(x1, h - padB); ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // spectrum line
+  ctx.strokeStyle = "#3d9cf0";
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  xs.forEach((x, i) => {
+    const px = xOf(x), py = yOf(ys[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+}
+
+function fsHalf(spec) {
+  return (spec.sample_rate_hz || 0) / 2;
 }
 
 function plotLine(ctx, xs, ys, color, pad = 24) {
@@ -29,21 +110,6 @@ function plotLine(ctx, xs, ys, color, pad = 24) {
   ctx.stroke();
 }
 
-function plotTrustGuides(ctx, trust, xmin, xmax) {
-  if (!trust) return;
-  const w = ctx.canvas.width, h = ctx.canvas.height, pad = 24;
-  const dx = xmax - xmin || 1;
-  const xOf = (f) => pad + ((f - xmin) / dx) * (w - 2 * pad);
-  ctx.save();
-  ctx.strokeStyle = "rgba(62, 207, 142, 0.45)";
-  ctx.setLineDash([6, 4]);
-  [trust.lower_bb_hz, trust.upper_bb_hz].forEach((f) => {
-    const x = xOf(f);
-    ctx.beginPath(); ctx.moveTo(x, pad); ctx.lineTo(x, h - pad); ctx.stroke();
-  });
-  ctx.restore();
-}
-
 function plotScatter(ctx, xs, ys) {
   const w = ctx.canvas.width, h = ctx.canvas.height;
   const lim = Math.max(Math.abs(Math.min(...xs, ...ys)), Math.abs(Math.max(...xs, ...ys)), 1);
@@ -59,6 +125,10 @@ function plotScatter(ctx, xs, ys) {
     const py = h / 2 - (ys[i] / lim) * ((h - 2 * pad) / 2);
     ctx.fillRect(px, py, 1.5, 1.5);
   });
+  ctx.fillStyle = "#8a9bb0";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("I →", w - 40, h / 2 - 6);
+  ctx.fillText("Q ↑", w / 2 + 6, pad + 10);
 }
 
 function plotWaterfall(ctx, rows) {
@@ -118,7 +188,7 @@ function liveBody() {
 
 function trigCfg() {
   const type = document.getElementById("trigType").value;
-  const cfg = {
+  return {
     type,
     threshold: Number(document.getElementById("trigThr").value),
     pre_fraction: Number(document.getElementById("preFrac").value),
@@ -128,49 +198,86 @@ function trigCfg() {
     threshold_dbfs: -15,
     min_rms: Number(document.getElementById("trigThr").value),
   };
-  return cfg;
+}
+
+function fmtMetric(m) {
+  if (!m) return "—";
+  if (m.value == null) return `${m.status}`;
+  const v = typeof m.value === "number" ? (Math.abs(m.value) >= 1000 ? m.value.toExponential(3) : m.value.toFixed(3)) : m.value;
+  return `${v} ${m.unit || ""} [${m.status}]`;
 }
 
 async function refreshViews() {
-  const [spec, iq, cst, sess, water, tl] = await Promise.all([
+  const [spec, iq, cst, sess, water, tl, pipe, bw] = await Promise.all([
     api("/api/spectrum"),
     api("/api/iq"),
-    api("/api/constellation"),
+    api("/api/raw_iq"),
     api("/api/session"),
     api("/api/waterfall"),
     api("/api/timeline"),
+    api("/api/pipeline"),
+    api("/api/bandwidths"),
   ]);
 
-  if (sess) {
+  if (sess && !sess.error) {
     setBadge("trigState", (sess.trigger && sess.trigger.state) || "DISARMED");
-    if (!sess.error) {
-      const c = sess.capture;
-      const pk = sess.spectrum_peak;
-      document.getElementById("meta").textContent =
-        `${c.source} · Fs=${c.sample_rate_hz} · N=${c.sample_count}` +
-        (sess.frozen ? " · FROZEN" : "") +
-        ` · events=${(sess.events || []).length}` +
-        ` · peak ${(pk.bb_hz / 1e6).toFixed(3)} MHz BB`;
-      setBadge("trustBadge", pk.label || sess.quality?.trust_label);
-      const tr = sess.trust_region;
-      document.getElementById("trustDetail").innerHTML =
-        `<div>RMS ${sess.quality.rms.toFixed(1)} · sat=${sess.quality.saturation}</div>` +
-        `<div>Trusted ±${(tr.upper_bb_hz / 1e6).toFixed(0)} MHz · Abs RF ${pk.absolute.knowledge}</div>` +
-        `<div>Trigger ${(sess.trigger && sess.trigger.state) || "?"}</div>`;
-      const s = sess.selection;
-      document.getElementById("selReadout").textContent =
-        `Selection: ${s.capture_id.slice(0, 8)}… i=[${s.start_sample},${s.end_sample})`;
-    } else {
-      setBadge("trustBadge", "UNKNOWN");
-    }
+    const c = sess.capture;
+    const pk = sess.spectrum_peak;
+    const ax = sess.frequency_axis || {};
+    const lo = ax.lo_programmed_mhz != null ? ax.lo_programmed_mhz : c.lo_programmed_mhz;
+    const pipeS = sess.pipeline_status || pipe || {};
+    document.getElementById("meta").textContent =
+      `${c.source} · Fs=${(c.sample_rate_hz/1e6).toFixed(0)} MS/s · N=${c.sample_count}` +
+      (lo != null ? ` · LO label ${lo} MHz` : " · LO —") +
+      (sess.frozen ? " · FROZEN" : "") +
+      ` · events=${(sess.events || []).length}` +
+      ` · signal=${pipeS.signal_present ? "yes" : "no"}` +
+      ` · peak ${mhz(pk.bb_hz)} MHz BB`;
+    setBadge("trustBadge", pk.label || sess.quality?.trust_label);
+    const tr = sess.trust_region;
+    document.getElementById("trustDetail").innerHTML =
+      `<div>RMS ${sess.quality.rms.toFixed(1)} · sat=${sess.quality.saturation}</div>` +
+      `<div>Trusted ±${(tr.upper_bb_hz / 1e6).toFixed(0)} MHz · Abs RF ${pk.absolute.knowledge}</div>` +
+      `<div>Trigger ${(sess.trigger && sess.trigger.state) || "?"}</div>` +
+      `<div>RF abs: UNKNOWN · BB peak ${mhz(pk.bb_hz)} MHz</div>`;
+    document.getElementById("selReadout").textContent =
+      `Selection: ${sess.selection.capture_id.slice(0, 8)}… i=[${sess.selection.start_sample},${sess.selection.end_sample})`;
+  } else {
+    setBadge("trustBadge", "UNKNOWN");
+  }
+
+  if (pipe && !pipe.error) {
+    document.getElementById("pipelineBox").innerHTML =
+      `<div><strong>${pipe.highest_state}</strong></div>` +
+      `<div>captured=${pipe.captured} signal=${pipe.signal_present}</div>` +
+      `<div>burst_cand=${pipe.burst_candidate} events=${pipe.n_events}</div>` +
+      `<div>PHY/Protocol: not evaluated (17A)</div>` +
+      (pipe.notes || []).map((n) => `<div class="s">${n}</div>`).join("");
+  }
+
+  if (bw && !bw.error) {
+    const dig = bw.digital_capture_bandwidth || {};
+    const tr = bw.trusted_measurement_bandwidth || {};
+    const oc = bw.signal_occupied_bandwidth || {};
+    document.getElementById("bwBox").innerHTML =
+      `<div>Capture ±${((dig.half_bandwidth_hz||0)/1e6).toFixed(1)} MHz</div>` +
+      `<div>Trust ±${((tr.half_bandwidth_hz||0)/1e6).toFixed(1)} MHz</div>` +
+      `<div>Occupied ~${oc.estimate_hz != null ? (oc.estimate_hz/1e6).toFixed(2)+" MHz" : "—"} [${oc.status||""}]</div>`;
   }
 
   if (spec.frequencies_bb_hz) {
     const ctx = clearCanvas(document.getElementById("cSpectrum"));
-    plotLine(ctx, spec.frequencies_bb_hz, spec.magnitude_dbfs, "#3d9cf0");
-    plotTrustGuides(ctx, spec.trust_region, Math.min(...spec.frequencies_bb_hz), Math.max(...spec.frequencies_bb_hz));
+    plotSpectrum(ctx, spec);
+    const ax = spec.frequency_axis || {};
+    const res = spec.frequency_resolution_hz;
+    document.getElementById("specMeta").textContent =
+      `Center/LO label: ${ax.lo_programmed_mhz != null ? ax.lo_programmed_mhz + " MHz (command)" : "—"} · ` +
+      `RF abs: UNKNOWN · Fs=${(spec.sample_rate_hz/1e6).toFixed(0)} MS/s · ` +
+      `BB ${mhz(ax.bb_lower_hz||(-spec.sample_rate_hz/2))}…${mhz(ax.bb_upper_hz||(spec.sample_rate_hz/2))} MHz · ` +
+      `FFT ${spec.fft_size} · Δf=${res ? (res/1e3).toFixed(2)+" kHz" : "—"} · window=${spec.window} · ` +
+      `peak ${mhz(spec.peak_bb_hz)} MHz @ ${spec.peak_dbfs.toFixed(1)} dBFS`;
     document.getElementById("specNote").textContent =
-      `${spec.axis_note || ""} · ${spec.peak_trust_label} (${spec.peak_reason})`;
+      `${spec.axis_note || ""} · ${spec.peak_trust_label} (${spec.peak_reason}) · overlays=reference only`;
   }
   if (iq.t_s) {
     const ctx = clearCanvas(document.getElementById("cIq"));
@@ -180,6 +287,15 @@ async function refreshViews() {
   if (cst.i) {
     const ctx = clearCanvas(document.getElementById("cConst"));
     plotScatter(ctx, cst.i, cst.q);
+    document.getElementById("rawIqTitle").textContent =
+      (cst.title || "Raw IQ Scatter") + " — " + (cst.subtitle || "time-domain scatter");
+    const m = cst.metrics || {};
+    document.getElementById("rawIqMetrics").textContent =
+      `I RMS ${m.i_rms?.toFixed?.(2) ?? "—"}  Q RMS ${m.q_rms?.toFixed?.(2) ?? "—"}\n` +
+      `Total RMS ${m.total_rms?.toFixed?.(2) ?? "—"}  Peak ${m.peak?.toFixed?.(2) ?? "—"}  Crest ${m.crest_factor?.toFixed?.(2) ?? "—"}\n` +
+      `DC I ${m.dc_offset_i?.toFixed?.(2) ?? "—"}  Q ${m.dc_offset_q?.toFixed?.(2) ?? "—"}\n` +
+      `Clip ${m.clipping_count} (${((m.clipping_ratio||0)*100).toFixed(2)}%)  N=${m.sample_count}  Fs=${m.sample_rate_hz}\n` +
+      `Duration ${m.capture_duration_s != null ? (m.capture_duration_s*1e3).toFixed(3)+" ms" : "—"}`;
   }
   if (water.rows) plotWaterfall(document.getElementById("cWater").getContext("2d"), water.rows);
   if (tl) plotTimeline(tl);
@@ -189,6 +305,11 @@ async function loadBursts() {
   const data = await api("/api/bursts");
   const ul = document.getElementById("burstList");
   ul.innerHTML = "";
+  if (!(data.bursts || []).length) {
+    const li = document.createElement("li");
+    li.innerHTML = `<div>No Event objects</div><div class="s">Capture may still have signal energy — see Pipeline</div>`;
+    ul.appendChild(li);
+  }
   (data.bursts || []).forEach((b, idx) => {
     const li = document.createElement("li");
     li.innerHTML = `<div>E${idx + 1} · ${b.trigger_type || "?"} · ${b.event_type || ""}</div>

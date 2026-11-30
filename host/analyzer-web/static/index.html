@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ESP32 IQ Analyzer · Phase 16</title>
+  <title>ESP32 IQ Analyzer · Phase 17A</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="top">
-    <div class="brand">ESP32 IQ Analyzer <span class="badge">P16</span></div>
+    <div class="brand">ESP32 IQ Analyzer <span class="badge">P17A</span></div>
     <div class="meta" id="meta">—</div>
     <div class="trust" id="trustBadge">UNKNOWN</div>
     <div class="trust" id="trigState">DISARMED</div>
@@ -20,13 +20,13 @@
     <button id="btnFreeze" type="button">Freeze</button>
     <button id="btnUnfreeze" type="button">Unfreeze</button>
     <button id="btnExport" type="button">Export Capture</button>
-    <label class="cfg">LO MHz <input id="loMhz" type="number" placeholder="label" style="width:5rem" /></label>
-    <label class="cfg">N <input id="samples" type="number" value="4096" style="width:4.5rem" /></label>
+    <label class="cfg">LO MHz <input id="loMhz" type="number" placeholder="label" value="2437" style="width:5rem" /></label>
+    <label class="cfg">N <input id="samples" type="number" value="16380" style="width:4.5rem" /></label>
     <label class="cfg">Rate
       <select id="rateCode">
         <option value="0">80 MS/s</option>
         <option value="1">40 MS/s</option>
-        <option value="6">16 MS/s</option>
+        <option value="6" selected>16 MS/s</option>
       </select>
     </label>
   </div>
@@ -55,8 +55,12 @@
 
   <main class="layout">
     <aside class="bursts">
+      <h2>Pipeline</h2>
+      <div class="claim" id="pipelineBox">—</div>
+      <h2>Bandwidths</h2>
+      <div class="claim" id="bwBox">—</div>
       <h2>Burst Explorer</h2>
-      <p class="hint">Event = capture_id + samples · trigger ≠ trust</p>
+      <p class="hint">events=0 ≠ no signal · trigger ≠ trust ≠ PHY ID</p>
       <ul id="burstList"></ul>
       <h2>Timeline</h2>
       <canvas id="cTimeline" width="240" height="80"></canvas>
@@ -64,10 +68,11 @@
       <div class="claim">
         <strong>Limits</strong>
         <ul>
-          <li>Pre/post = software marks in CAP16 window</li>
-          <li>No HW pretrigger ring claimed</li>
           <li>Trusted BB ±5 MHz (A-127)</li>
-          <li>No dBm / abs RF</li>
+          <li>Abs RF / dBm UNKNOWN</li>
+          <li>No continuous 80 MS/s stream</li>
+          <li>No WLAN detect without PHY</li>
+          <li>16 MS/s ≠ full 20 MHz channel</li>
         </ul>
       </div>
     </aside>
@@ -76,18 +81,21 @@
       <div class="tabs">
         <button class="tab active" data-tab="spectrum">Spectrum</button>
         <button class="tab" data-tab="iq">I/Q</button>
-        <button class="tab" data-tab="constellation">Constellation</button>
+        <button class="tab" data-tab="rawiq">Raw IQ Scatter</button>
         <button class="tab" data-tab="waterfall">Waterfall</button>
       </div>
       <div class="panel active" id="panel-spectrum">
-        <canvas id="cSpectrum" width="900" height="320"></canvas>
+        <canvas id="cSpectrum" width="900" height="360"></canvas>
+        <p class="axis" id="specMeta"></p>
         <p class="axis" id="specNote"></p>
       </div>
       <div class="panel" id="panel-iq">
         <canvas id="cIq" width="900" height="320"></canvas>
       </div>
-      <div class="panel" id="panel-constellation">
+      <div class="panel" id="panel-rawiq">
         <canvas id="cConst" width="420" height="420"></canvas>
+        <p class="axis" id="rawIqTitle">Raw complex samples — time-domain scatter</p>
+        <pre class="claim" id="rawIqMetrics"></pre>
       </div>
       <div class="panel" id="panel-waterfall">
         <canvas id="cWater" width="900" height="320"></canvas>

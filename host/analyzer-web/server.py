@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 15/16 — Live IQ Analyzer + Trigger / Burst Forensics host."""
+"""Phase 15/16/17A — Live IQ Analyzer + Trigger + Measurement Foundation."""
 from __future__ import annotations
 
 import argparse
@@ -57,7 +57,9 @@ _state: dict = {
 
 def _set_capture(cap, *, append_history: bool = True) -> dict:
     sel = SelectionRange(cap.capture_id, 0, cap.sample_count)
-    analysis = analyze_capture(cap, sel)
+    with _lock:
+        n_trig = len(_state["events"])
+    analysis = analyze_capture(cap, sel, n_trigger_events=n_trig)
     with _lock:
         _state["capture"] = cap
         _state["analysis"] = analysis
@@ -133,12 +135,17 @@ def session_summary() -> dict:
                 "absolute": an["spectrum"]["absolute_peak"],
             },
             "trust_region": an["spectrum"]["trust_region"],
+            "frequency_axis": an["spectrum"].get("frequency_axis"),
+            "bandwidths": an.get("bandwidths") or an["spectrum"].get("bandwidths"),
+            "characterization": an.get("characterization"),
+            "pipeline_status": an.get("pipeline_status"),
         }
 
 
 def _run_trigger_on_current(*, clear: bool = True) -> list:
     with _lock:
         cap = _state["capture"]
+        sel = _state["selection"]
     if not cap:
         return []
     ev = _engine.process_capture(cap, clear_events=clear)
@@ -147,6 +154,9 @@ def _run_trigger_on_current(*, clear: bool = True) -> list:
             _state["events"] = list(_engine.events)
         else:
             _state["events"].extend(ev)
+        n_trig = len(_state["events"])
+        use_sel = sel or SelectionRange(cap.capture_id, 0, cap.sample_count)
+        _state["analysis"] = analyze_capture(cap, use_sel, n_trigger_events=n_trig)
     return ev
 
 
@@ -190,7 +200,9 @@ def _arm_loop():
                     _state["selected_event_id"] = ev[0].id
                     sel = SelectionRange(cap.capture_id, ev[0].start_sample, ev[0].end_sample)
                     _state["selection"] = sel
-                    _state["analysis"] = analyze_capture(cap, sel)
+                    _state["analysis"] = analyze_capture(
+                        cap, sel, n_trigger_events=len(_state["events"])
+                    )
                 break
         except Exception as e:  # noqa: BLE001
             _engine.last_error = str(e)
@@ -235,8 +247,8 @@ class Handler(SimpleHTTPRequestHandler):
                 200,
                 {
                     "ok": True,
-                    "phase": 16,
-                    "mode": "trigger_forensics",
+                    "phase": "17A",
+                    "mode": "measurement_spectrum_foundation",
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
                     "trigger_state": _engine.state.value,
@@ -258,10 +270,38 @@ class Handler(SimpleHTTPRequestHandler):
             with _lock:
                 an = _state["analysis"]
             return self._json(200, (an or {}).get("iq") or {"error": "no_capture"})
-        if u.path == "/api/constellation":
+        if u.path in ("/api/constellation", "/api/raw_iq"):
             with _lock:
                 an = _state["analysis"]
-            return self._json(200, (an or {}).get("constellation") or {"error": "no_capture"})
+            return self._json(
+                200,
+                (an or {}).get("raw_iq")
+                or (an or {}).get("constellation")
+                or {"error": "no_capture"},
+            )
+        if u.path == "/api/characterization":
+            with _lock:
+                an = _state["analysis"]
+            return self._json(
+                200,
+                (an or {}).get("characterization") or {"error": "no_capture"},
+            )
+        if u.path == "/api/pipeline":
+            with _lock:
+                an = _state["analysis"]
+            return self._json(
+                200,
+                (an or {}).get("pipeline_status") or {"error": "no_capture"},
+            )
+        if u.path == "/api/bandwidths":
+            with _lock:
+                an = _state["analysis"]
+            return self._json(
+                200,
+                (an or {}).get("bandwidths")
+                or ((an or {}).get("spectrum") or {}).get("bandwidths")
+                or {"error": "no_capture"},
+            )
         if u.path == "/api/events":
             with _lock:
                 ev = [e.to_dict() for e in _state["events"]]
@@ -354,7 +394,9 @@ class Handler(SimpleHTTPRequestHandler):
             i0 = int(body.get("i0", body.get("start_sample", 0)))
             i1 = int(body.get("i1", body.get("end_sample", cap.sample_count)))
             sel = SelectionRange(cap.capture_id, i0, i1)
-            an = analyze_capture(cap, sel)
+            with _lock:
+                n_trig = len(_state["events"])
+            an = analyze_capture(cap, sel, n_trigger_events=n_trig)
             with _lock:
                 _state["selection"] = sel
                 _state["analysis"] = an
@@ -487,7 +529,9 @@ class Handler(SimpleHTTPRequestHandler):
             if not cap or not ev:
                 return self._json(404, {"error": "event_not_found"})
             sel = SelectionRange(cap.capture_id, ev.start_sample, ev.end_sample)
-            an = analyze_capture(cap, sel)
+            with _lock:
+                n_trig = len(_state["events"])
+            an = analyze_capture(cap, sel, n_trigger_events=n_trig)
             with _lock:
                 _state["selected_event_id"] = ev.id
                 _state["selection"] = sel

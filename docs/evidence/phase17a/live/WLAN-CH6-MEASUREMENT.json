@@ -1,0 +1,228 @@
+{
+  "phase": "17A",
+  "wlan_test_signal": {
+    "description": "FritzBox / ambient 2.4 GHz activity as RF test signal",
+    "nominal_channel": 6,
+    "nominal_center_mhz": 2437,
+    "identification_claim": "NONE \u2014 broadband RF test signal only"
+  },
+  "receiver": {
+    "rate_code": 6,
+    "sample_rate_hz": 16000000,
+    "samples": 16380,
+    "digital_bb_mhz": [
+      -8.0,
+      8.0
+    ],
+    "trusted_bb_mhz": [
+      -5.0,
+      5.0
+    ],
+    "note_18msps": "CAP16 SoT rates are 80/40/16 MS/s \u2014 no 18 MS/s rate_code. 16 MS/s \u2192 \u00b18 MHz BB; nominal 802.11 20 MHz (\u00b110) not fully captured; active OFDM \u2248\u00b18.125 MHz partially truncated with offset."
+  },
+  "lo_reference": {
+    "programmed_via": "IQ CFG / CAP16 lo_mhz command label",
+    "absolute_rf": "UNKNOWN",
+    "ui_display": "LO label MHz + BB-relative axis"
+  },
+  "lo_2437": {
+    "best": {
+      "try": 1,
+      "lo_mhz": 2437,
+      "rms": 60.812219227109345,
+      "peak_bb_hz": -699218.75,
+      "trust_label": "TRUSTED",
+      "spectrum_trust": true,
+      "obw_hz": 14931640.625,
+      "signal_present": true,
+      "score": 1.296541665697775
+    },
+    "attempts": 2,
+    "export": {
+      "ok": true,
+      "path": "/home/martin/projects/esp-iq/docs/evidence/phase17a/live/wlan_ch6_lo2437.iqcap",
+      "iqcap_path": "/home/martin/projects/esp-iq/docs/evidence/phase17a/live/wlan_ch6_lo2437.iqcap",
+      "iqcap_sha256": "e1b1914b7df8a40ed7eac11ea5a8590a5ab151a627b6515959e808cb458c2de5",
+      "header_crc32": "862d7055",
+      "header_len": 650,
+      "payload_len": 32760,
+      "capture_id": "e539477c-5c58-4c41-a347-fb283182b8f7"
+    },
+    "bandwidths": {
+      "digital_capture_bandwidth": {
+        "fs_hz": 16000000,
+        "bb_lower_hz": -8000000.0,
+        "bb_upper_hz": 8000000.0,
+        "half_bandwidth_hz": 8000000.0,
+        "note": "Digital Nyquist \u00b1Fs/2 \u2014 not automatically trusted"
+      },
+      "trusted_measurement_bandwidth": {
+        "bb_lower_hz": -5000000.0,
+        "bb_upper_hz": 5000000.0,
+        "half_bandwidth_hz": 5000000.0,
+        "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span",
+        "note": "A-127 trusted analysis span"
+      },
+      "signal_occupied_bandwidth": {
+        "estimate_hz": 14931640.625,
+        "status": "ESTIMATED",
+        "power_fraction_pct": 90.0,
+        "method": {
+          "method": "contiguous_power_from_centroid",
+          "power_fraction": 0.9,
+          "f_lo_hz": -6933593.75,
+          "f_hi_hz": 7998046.875,
+          "window": "hann",
+          "note": "Relative OBW on peak-normalized FFT; multi-signal and noise-only captures may inflate OBW. Not a PHY identifier."
+        },
+        "obw_90_hz": 14931640.625,
+        "obw_95_hz": 15490234.375,
+        "obw_99_hz": 15890625.0,
+        "note": "Relative OBW \u2014 not a protocol claim"
+      }
+    },
+    "pipeline": {
+      "captured": true,
+      "signal_present": true,
+      "signal_presence_status": "ESTIMATED",
+      "burst_candidate": true,
+      "event_created": false,
+      "n_events": 0,
+      "phy_candidate": null,
+      "phy_validated": null,
+      "protocol_validated": null,
+      "highest_state": "BURST_CANDIDATE",
+      "notes": [
+        "Capture available",
+        "Signal energy detected (characterization)",
+        "Burst candidates (energy islands): 1",
+        "events=0 means no Event object \u2014 not \u00abno signal\u00bb"
+      ]
+    },
+    "fft_size": 8192,
+    "window": "hann"
+  },
+  "frequency_offset_test": {
+    "2435": {
+      "best": {
+        "try": 0,
+        "lo_mhz": 2435,
+        "rms": 178.89941307897016,
+        "peak_bb_hz": 0.0,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "spectrum_trust": false,
+        "obw_hz": 3906.25,
+        "signal_present": true,
+        "score": -1
+      },
+      "attempts": 20,
+      "export": {
+        "ok": true,
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17a/live/wlan_ch6_lo2435.iqcap",
+        "iqcap_path": "/home/martin/projects/esp-iq/docs/evidence/phase17a/live/wlan_ch6_lo2435.iqcap",
+        "iqcap_sha256": "599a007e37be6e352cc753eb3ced6f57c576476209626170bd5ca2de3b7733df",
+        "header_crc32": "736c4d73",
+        "header_len": 650,
+        "payload_len": 32760,
+        "capture_id": "9878e1f1-ed7e-4af3-92e7-13ddef0600cc"
+      },
+      "frequency_axis": {
+        "bb_lower_hz": -8000000.0,
+        "bb_upper_hz": 8000000.0,
+        "bb_unit": "Hz",
+        "display_unit_preferred": "MHz",
+        "center_frequency": {
+          "value_hz": null,
+          "knowledge": "unknown",
+          "units": "Hz",
+          "reference": "absolute_rf",
+          "note": "LO programmed=2435 MHz is a command label only; absolute RF Hz UNKNOWN (A-127 C-RX-010)"
+        },
+        "lo_programmed_mhz": 2435,
+        "lo_role": "command_label_only",
+        "absolute_rf_hz": "UNKNOWN",
+        "absolute_rf_note": "LO programmed MHz is a SerialLab/IQ CFG command label; calibrated absolute RF Hz UNKNOWN (A-127 C-RX-010)",
+        "fs_hz": 16000000,
+        "fft_size": 8192,
+        "frequency_resolution_hz": 1953.125,
+        "window": "hann",
+        "iq_bandwidth_hz": 16000000
+      },
+      "expected_bb_shift_hz": 2000000.0,
+      "observed_peak_bb_hz": 0.0,
+      "note": "Expected BB shift assumes LO label \u2248 RF center; abs RF UNKNOWN \u2014 deviations not corrected"
+    },
+    "2439": {
+      "best": {
+        "try": 2,
+        "lo_mhz": 2439,
+        "rms": 57.23192272886679,
+        "peak_bb_hz": -7923828.125,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "spectrum_trust": true,
+        "obw_hz": 14787109.375,
+        "signal_present": true,
+        "score": 1.2998621780086068
+      },
+      "attempts": 3,
+      "export": {
+        "ok": true,
+        "path": "/home/martin/projects/esp-iq/docs/evidence/phase17a/live/wlan_ch6_lo2439.iqcap",
+        "iqcap_path": "/home/martin/projects/esp-iq/docs/evidence/phase17a/live/wlan_ch6_lo2439.iqcap",
+        "iqcap_sha256": "bc95f1a6c148105b7f911116eeed18b3669909eb357c369558ed75937892c622",
+        "header_crc32": "cf44e95d",
+        "header_len": 650,
+        "payload_len": 32760,
+        "capture_id": "b4706e14-f7e9-41b4-acbb-d2fe1768c610"
+      },
+      "frequency_axis": {
+        "bb_lower_hz": -8000000.0,
+        "bb_upper_hz": 8000000.0,
+        "bb_unit": "Hz",
+        "display_unit_preferred": "MHz",
+        "center_frequency": {
+          "value_hz": null,
+          "knowledge": "unknown",
+          "units": "Hz",
+          "reference": "absolute_rf",
+          "note": "LO programmed=2439 MHz is a command label only; absolute RF Hz UNKNOWN (A-127 C-RX-010)"
+        },
+        "lo_programmed_mhz": 2439,
+        "lo_role": "command_label_only",
+        "absolute_rf_hz": "UNKNOWN",
+        "absolute_rf_note": "LO programmed MHz is a SerialLab/IQ CFG command label; calibrated absolute RF Hz UNKNOWN (A-127 C-RX-010)",
+        "fs_hz": 16000000,
+        "fft_size": 8192,
+        "frequency_resolution_hz": 1953.125,
+        "window": "hann",
+        "iq_bandwidth_hz": 16000000
+      },
+      "expected_bb_shift_hz": -2000000.0,
+      "observed_peak_bb_hz": -7923828.125,
+      "note": "Expected BB shift assumes LO label \u2248 RF center; abs RF UNKNOWN \u2014 deviations not corrected"
+    }
+  },
+  "elapsed_s": 80.31031203269958,
+  "offset_shift_rows": [
+    {
+      "lo": 2435,
+      "peak": 0.0,
+      "expected": 2000000.0,
+      "delta_vs_expected": -2000000.0
+    },
+    {
+      "lo": 2439,
+      "peak": -7923828.125,
+      "expected": -2000000.0,
+      "delta_vs_expected": -5923828.125
+    }
+  ],
+  "gates": {
+    "capture_ok": true,
+    "abs_rf_unknown": true,
+    "bw_model_separated": true,
+    "no_wlan_detection_claim": true,
+    "offset_exports_present": true
+  },
+  "ok": true
+}
