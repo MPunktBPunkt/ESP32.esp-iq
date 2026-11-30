@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0-phase14 — 2026-11-30
+
+### Phase 14 (architecture + V0 web UI; FW unchanged)
+
+- Analyzer architecture / UI / trigger / data model / roadmap specs (`docs/PHASE14-*.md`)
+- V0 web host `host/analyzer-web/` — IQCAP offline + cross-view SelectionRange
+- Decision: Web+Python V0/V1; Avalonia optional later; IQCAP remains IQ SoT
+
+## 0.4.0-phase13 — 2026-11-30
+
+### Phase 13 (host/lab; FW unchanged)
+
+- BLE 1M controlled PHY robustness + HOLD/CAP class rates (`tools/phase13/`)
+- Blind whitening/CRCInit search: UNIQUE on controlled CAP16 (C-PHY-020); ambient FINAL OPEN
+- Report `docs/PHASE13-BLE-ROBUSTNESS-AND-BLIND-AMBIENT.md`, evidence `docs/evidence/phase13/`
+- Verdict: PARTIAL_TRACK_A_PASS
+
 ## 0.3.0 — 2026-11-29
 
 ### Phase 8 (host/lab; FW unchanged)

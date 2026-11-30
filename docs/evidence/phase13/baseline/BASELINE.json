@@ -1,0 +1,70 @@
+{
+  "phase": "13A",
+  "frozen_at": "20261130T061803Z",
+  "source_evidence": "evidence/phase12/e2e_20261129T230057Z",
+  "source_run_id": "B1",
+  "note": "Unmodified Phase-12 decoder; baseline freeze only \u2014 no Phase-13 decode changes.",
+  "tx_vector_id": "P0_amp400_cfo0_conj0",
+  "iq10_sha256": "38c77b287b4d434f909b228b84d654b7d147725eefe14b957021a0cb066d340d",
+  "iq10_sha256_meta": "38c77b287b4d434f909b228b84d654b7d147725eefe14b957021a0cb066d340d",
+  "payload_hex": "ffeeddccbbaa020106",
+  "crc_hex": "38fb8b",
+  "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "whitening": {
+    "channel_index": 37,
+    "whitening_seed": 101,
+    "rule": "LFSR init = channel_index | 0x40 (BLE Core)"
+  },
+  "crc_init": "0x555555",
+  "tx_amplitude_iq10": 400,
+  "tx_frequency_offset_hz": 0.0,
+  "cap16_configuration": {
+    "sample_rate_hz": 16000000,
+    "samples": 16380,
+    "rate_code": 6,
+    "rx_mhz_documented": 2412
+  },
+  "decoder_configuration": {
+    "module": "tools/phase12/demod_rf.py::decode_cap16_ble1m",
+    "channel_index_fixed": 37,
+    "crc_init_fixed": "0x555555",
+    "try_conjugate": true,
+    "cfo_search_hz": [
+      0.0,
+      2000.0,
+      -2000.0,
+      5000.0,
+      -5000.0,
+      10000.0,
+      -10000.0
+    ],
+    "normalizer": "CAP16 (I,-Q)"
+  },
+  "capture_sha256": "415fd1a0afba5d32c94fb01fdae96c25da156b72fcea36ecb6413043be41ea1a",
+  "capture_sha256_meta": "415fd1a0afba5d32c94fb01fdae96c25da156b72fcea36ecb6413043be41ea1a",
+  "decoded": {
+    "aa": "0x8E89BED6",
+    "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+    "crc_ok": true,
+    "payload_hex": "ffeeddccbbaa020106",
+    "crc_hex": "38fb8b",
+    "sample_offset": 4,
+    "conjugate": false,
+    "cfo_hz_est": 40074.21319884795,
+    "note": "crc_ok conj=False off=4 cfo_try=0.0"
+  },
+  "phase12_capture_meta_energy": {
+    "complex_rms": 0.4130779206752777,
+    "n_samples": 16380,
+    "active_frac": 0.2500152634470969,
+    "freq_hz_std": 1322351.0685984206,
+    "freq_hz_p10": -268011.3903474862,
+    "freq_hz_p90": 285655.9090995691,
+    "freq_hz_mean": 42754.187387903825,
+    "looks_gfsk_like": true,
+    "looks_cw_like": false
+  },
+  "gate_13A": {
+    "pass": true
+  }
+}

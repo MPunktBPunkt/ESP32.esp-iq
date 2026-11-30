@@ -1,0 +1,18 @@
+{
+  "i": 29,
+  "sha256": "b437f7f4a600ebe0dfc9e45646eab6165d0b8afffec828546b21c5a4a5ae4f24",
+  "hold_reply": "HOLD 600 nco=1 play=80083000",
+  "rms": 0.0838015154004097,
+  "peak": 1.4106552600860596,
+  "gfsk": true,
+  "aa_found": false,
+  "crc_ok": false,
+  "payload_match": false,
+  "error_class": "aa_miss",
+  "whitening_status": "NONE",
+  "crcinit_status": "NONE",
+  "channel_index": null,
+  "note": "AA not found",
+  "cfo_est": null,
+  "sample_offset": null
+}

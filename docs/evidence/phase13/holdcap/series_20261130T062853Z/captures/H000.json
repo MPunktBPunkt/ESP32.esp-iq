@@ -1,0 +1,18 @@
+{
+  "i": 0,
+  "sha256": "3853d275be4f8b746340ce563eda329b9c01e8729bc7bbba7829eb44f0b7c2f6",
+  "hold_reply": "HOLD 600 nco=1 play=80083000",
+  "rms": 0.3956301808357239,
+  "peak": 1.4116699695587158,
+  "gfsk": true,
+  "aa_found": true,
+  "crc_ok": false,
+  "payload_match": false,
+  "error_class": "aa_hit_crc_fail",
+  "whitening_status": "NONE",
+  "crcinit_status": "NONE",
+  "channel_index": null,
+  "note": "aa_only crc_fail",
+  "cfo_est": 9826.599946274724,
+  "sample_offset": 0
+}

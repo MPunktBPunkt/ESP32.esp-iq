@@ -1,0 +1,136 @@
+{
+  "phase": "13L",
+  "started": "20261130T061808Z",
+  "source": "/home/martin/projects/technology-audit/audits/esp32-raw-iq-ble-phy-2026-11/lab/2026-11-29-real-rf/capture",
+  "historical_claim": "A-122 Phase 6: AA 0x8E89BED6 FACT; full PDU/CRC not proven (C-PHY-017). This revisit does not rewrite that claim without new CRC evidence.",
+  "n": 5,
+  "n_crc_now": 0,
+  "rows": [
+    {
+      "tag": "R1b_f2402_i159",
+      "sha256_prefix": "c5563d17605f9bd8",
+      "nbytes": 32760,
+      "blind_all_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "n_hits": 0,
+        "note": "aa_only crc_fail",
+        "failure_class": "aa_hit_crc_fail"
+      },
+      "blind_adv_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "note": "aa_only crc_fail"
+      }
+    },
+    {
+      "tag": "R1b_f2402_i241",
+      "sha256_prefix": "72b8575e0158b7ee",
+      "nbytes": 32760,
+      "blind_all_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "n_hits": 0,
+        "note": "aa_only crc_fail",
+        "failure_class": "aa_hit_crc_fail"
+      },
+      "blind_adv_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "note": "aa_only crc_fail"
+      }
+    },
+    {
+      "tag": "R1_f2402_i024",
+      "sha256_prefix": "2c9be4755bd8c656",
+      "nbytes": 32760,
+      "blind_all_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "n_hits": 0,
+        "note": "aa_only crc_fail",
+        "failure_class": "aa_hit_crc_fail"
+      },
+      "blind_adv_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "note": "aa_only crc_fail"
+      }
+    },
+    {
+      "tag": "R1c_f2402_i085",
+      "sha256_prefix": "cac2188f8c1c6049",
+      "nbytes": 32760,
+      "blind_all_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "n_hits": 0,
+        "note": "aa_only crc_fail",
+        "failure_class": "aa_hit_crc_fail"
+      },
+      "blind_adv_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "note": "aa_only crc_fail"
+      }
+    },
+    {
+      "tag": "R1c_f2402_i114",
+      "sha256_prefix": "d85a2aef48a11476",
+      "nbytes": 32760,
+      "blind_all_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "n_hits": 0,
+        "note": "aa_only crc_fail",
+        "failure_class": "aa_hit_crc_fail"
+      },
+      "blind_adv_ch": {
+        "aa": true,
+        "crc_ok": false,
+        "w": "NONE",
+        "c": "NONE",
+        "ch": null,
+        "payload": null,
+        "note": "aa_only crc_fail"
+      }
+    }
+  ],
+  "new_crc_evidence": false
+}

@@ -1,0 +1,20 @@
+{
+  "rep": 0,
+  "sha256": "c67ff6681b711dfc1177bea292d717052fb05b3ae757458eed57e36807ffb13b",
+  "rms": 0.0,
+  "peak": 0.0,
+  "aa": false,
+  "pdu": false,
+  "crc": false,
+  "payload_match": false,
+  "cfo_est": null,
+  "sample_offset": null,
+  "timing_error_samples": null,
+  "confidence": null,
+  "whitening_status": "NONE",
+  "crcinit_status": "NONE",
+  "channel_index": null,
+  "error_class": "empty_capture",
+  "n_attempts": 6,
+  "note": "AA not found"
+}

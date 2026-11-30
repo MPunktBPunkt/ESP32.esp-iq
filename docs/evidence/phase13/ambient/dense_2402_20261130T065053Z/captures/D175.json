@@ -1,0 +1,13 @@
+{
+  "i": 175,
+  "sha256": "b64ed82d0345f403a53b878071830eba4d4b5232526a74f34c02fd39a9398523",
+  "rms": 0.20586548745632172,
+  "peak": 1.4000706672668457,
+  "aa": false,
+  "crc_ok": false,
+  "w": "NONE",
+  "c": "NONE",
+  "ch": null,
+  "payload": null,
+  "note": "AA not found"
+}

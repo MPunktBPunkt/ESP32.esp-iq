@@ -1,0 +1,287 @@
+{
+  "phase": 13,
+  "started": "20261130T070753Z",
+  "verdict": "PARTIAL_TRACK_A_PASS",
+  "gates": {
+    "13A": {
+      "pass": true
+    },
+    "13B": {
+      "pass": true,
+      "note": "Nominal CRC + at least one stressed condition fails or is characterized"
+    },
+    "13C": {
+      "pass": true,
+      "n": 50,
+      "classes_observed": [
+        "aa_hit_crc_fail",
+        "aa_miss",
+        "crc_pass",
+        "empty_capture"
+      ]
+    },
+    "13D": {
+      "pass": true,
+      "note": "CFO/amp/timing/IQ-conjugate conditions exercised"
+    },
+    "13E": {
+      "pass": true,
+      "n": 180
+    },
+    "13F_AA_ambient": {
+      "pass": false,
+      "n_aa_collect": 0,
+      "n_aa_dense": 0
+    },
+    "13_offline_blind": {
+      "pass": true
+    },
+    "13_controlled_blind_rf": {
+      "pass": true,
+      "n_unique_crc": 7,
+      "note": "Decoder never fed payload; whitening+CRCInit searched"
+    },
+    "13_FINAL_unknown_ambient": {
+      "pass": false,
+      "n_crc_ambient": 0,
+      "note": "No unknown ambient ADV CRC this session; Phase-6 revisit still 0 CRC"
+    }
+  },
+  "holdcap_rates": {
+    "empty_capture": 0.74,
+    "aa_miss": 0.08,
+    "aa_hit_crc_fail": 0.04,
+    "crc_pass": 0.14,
+    "counts": {
+      "aa_hit_crc_fail": 2,
+      "empty_capture": 37,
+      "crc_pass": 7,
+      "aa_miss": 4
+    },
+    "n": 50
+  },
+  "robustness_matrix": [
+    {
+      "condition": "nominal",
+      "AA": true,
+      "PDU": true,
+      "CRC": true,
+      "Payload": true,
+      "CFO_est": 14788.126755704328,
+      "RMS": 0.28036654988924664,
+      "n_crc": 1,
+      "n_aa": 2
+    },
+    {
+      "condition": "amp300",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": -2503.5293735388677,
+      "RMS": 0.13147097826004028,
+      "n_crc": 0,
+      "n_aa": 1
+    },
+    {
+      "condition": "amp200",
+      "AA": true,
+      "PDU": true,
+      "CRC": true,
+      "Payload": true,
+      "CFO_est": 6475.800592467556,
+      "RMS": 0.31175806125005084,
+      "n_crc": 1,
+      "n_aa": 2
+    },
+    {
+      "condition": "amp100",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 7426.945630550012,
+      "RMS": 0.14850019415219626,
+      "n_crc": 0,
+      "n_aa": 1
+    },
+    {
+      "condition": "amp500",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 6796.4832046172205,
+      "RMS": 0.4085761507352193,
+      "n_crc": 0,
+      "n_aa": 3
+    },
+    {
+      "condition": "cfo_p5k",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 11714.169124112988,
+      "RMS": 0.2067179431517919,
+      "n_crc": 0,
+      "n_aa": 1
+    },
+    {
+      "condition": "cfo_m5k",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 17028.610515046847,
+      "RMS": 0.13192440072695413,
+      "n_crc": 0,
+      "n_aa": 1
+    },
+    {
+      "condition": "cfo_p20k",
+      "AA": true,
+      "PDU": true,
+      "CRC": true,
+      "Payload": true,
+      "CFO_est": 23326.44505092781,
+      "RMS": 0.21068313593665758,
+      "n_crc": 1,
+      "n_aa": 1
+    },
+    {
+      "condition": "cfo_m20k",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 640.8127100068957,
+      "RMS": 0.28329084316889447,
+      "n_crc": 0,
+      "n_aa": 2
+    },
+    {
+      "condition": "delay80",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 20710.414869952034,
+      "RMS": 0.26277075211207074,
+      "n_crc": 0,
+      "n_aa": 2
+    },
+    {
+      "condition": "delay200",
+      "AA": true,
+      "PDU": true,
+      "CRC": true,
+      "Payload": true,
+      "CFO_est": 22568.212511010734,
+      "RMS": 0.2731821934382121,
+      "n_crc": 2,
+      "n_aa": 2
+    },
+    {
+      "condition": "delay50",
+      "AA": true,
+      "PDU": true,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": 16072.839455197478,
+      "RMS": 0.267318199078242,
+      "n_crc": 0,
+      "n_aa": 2
+    },
+    {
+      "condition": "tx_conj",
+      "AA": false,
+      "PDU": false,
+      "CRC": false,
+      "Payload": false,
+      "CFO_est": null,
+      "RMS": 0.0,
+      "n_crc": 0,
+      "n_aa": 0
+    }
+  ],
+  "ambient": {
+    "collect_n": 180,
+    "collect_aa": 0,
+    "dense_n": 300,
+    "dense_aa": 0,
+    "dense_energetic": 42
+  },
+  "phase6_revisit_n_crc": 0,
+  "controlled_vs_ambient": [
+    {
+      "feature": "AA 0x8E89BED6",
+      "controlled_tx": "FACT (reproducible; intermittent)",
+      "ambient_this_session": "NONE (0/480 new captures)",
+      "ambient_phase6_stored": "FACT (historical AA hits)"
+    },
+    {
+      "feature": "PDU reconstruction",
+      "controlled_tx": "FACT when CRC passes",
+      "ambient_this_session": "not reached",
+      "ambient_phase6_stored": "candidate bytes only; CRC fail"
+    },
+    {
+      "feature": "CRC valid",
+      "controlled_tx": "FACT (14% single-shot; retries help)",
+      "ambient_this_session": "not achieved",
+      "ambient_phase6_stored": "not achieved (13L revisit 0 CRC)"
+    },
+    {
+      "feature": "Payload",
+      "controlled_tx": "FACT match post-hoc vs TX vector",
+      "ambient_this_session": "n/a",
+      "ambient_phase6_stored": "unknown / not CRC-proven"
+    },
+    {
+      "feature": "Independent whitening",
+      "controlled_tx": "FACT UNIQUE ch37 from CAP16 (no payload GT)",
+      "ambient_this_session": "n/a (no AA)",
+      "ambient_phase6_stored": "search yields NONE (no CRC)"
+    },
+    {
+      "feature": "Independent CRCInit",
+      "controlled_tx": "FACT UNIQUE 0x555555 among candidates",
+      "ambient_this_session": "n/a",
+      "ambient_phase6_stored": "search yields NONE"
+    },
+    {
+      "feature": "CFO",
+      "controlled_tx": "est. typically ~5\u201325 kHz residual; \u00b15/20 kHz TX CFO survivable intermittently",
+      "ambient_this_session": "energetic non-AA bursts present",
+      "ambient_phase6_stored": "AA with residual; CRC still fail"
+    },
+    {
+      "feature": "RMS",
+      "controlled_tx": "CRC clusters ~0.35\u20130.42; empty=0.0",
+      "ambient_this_session": "some energetic captures without AA",
+      "ambient_phase6_stored": "sufficient for AA historically"
+    },
+    {
+      "feature": "Timing / HOLD-CAP",
+      "controlled_tx": "empty_capture 74% single-shot",
+      "ambient_this_session": "snapshot CAP only (no TX HOLD)",
+      "ambient_phase6_stored": "snapshot CAP; packet may be truncated/corrupt"
+    },
+    {
+      "feature": "capture completeness",
+      "controlled_tx": "when energetic: often full ADV_IND in 1.026 ms window",
+      "ambient_this_session": "no ADV AA locked",
+      "ambient_phase6_stored": "AA found but PDU/CRC not valid \u2014 bit errors / sync likely"
+    }
+  ],
+  "evidence_paths": {
+    "baseline": "docs/evidence/phase13/baseline/",
+    "offline": "docs/evidence/phase13/offline/",
+    "robustness": "/home/martin/projects/esp-iq/docs/evidence/phase13/robustness/matrix_20261130T061817Z",
+    "holdcap": "/home/martin/projects/esp-iq/docs/evidence/phase13/holdcap/series_20261130T062853Z",
+    "ambient_collect": "/home/martin/projects/esp-iq/docs/evidence/phase13/ambient/collect_20261130T063937Z",
+    "ambient_dense": "/home/martin/projects/esp-iq/docs/evidence/phase13/ambient/dense_2402_20261130T065053Z",
+    "phase6_revisit": "docs/evidence/phase13/phase6_revisit/"
+  }
+}

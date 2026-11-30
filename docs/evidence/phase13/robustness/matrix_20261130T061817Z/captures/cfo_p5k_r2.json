@@ -1,0 +1,20 @@
+{
+  "rep": 2,
+  "sha256": "708b4000bb4f8a9819e346c14a374d3d759fd278d3d81b66f8890fc682151b6c",
+  "rms": 0.4219558835029602,
+  "peak": 1.456322431564331,
+  "aa": true,
+  "pdu": true,
+  "crc": false,
+  "payload_match": false,
+  "cfo_est": 11714.169124112988,
+  "sample_offset": 0,
+  "timing_error_samples": 0,
+  "confidence": 0.07126454240440075,
+  "whitening_status": "NONE",
+  "crcinit_status": "NONE",
+  "channel_index": null,
+  "error_class": "aa_hit_crc_fail",
+  "n_attempts": 5,
+  "note": "aa_only crc_fail"
+}
