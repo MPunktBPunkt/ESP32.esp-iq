@@ -1,0 +1,18 @@
+Found 1 device(s):
+  0:  Realtek, RTL2838UHIDIR, SN: 00000001
+
+Using device 0: Generic RTL2832U OEM
+Found Rafael Micro R820T tuner
+[R82XX] PLL not locked!
+Sampling at 2048000 S/s.
+[R82XX] No valid PLL values for 2473625000 Hz!
+r82xx_set_freq: failed=-1
+WARNING: Failed to set center freq.
+Tuner gain set to 29.70 dB.
+Tuner error set to 27 ppm.
+Reading samples in async mode...
+Allocating 15 zero-copy buffers
+Signal caught, exiting!
+Short write, samples lost, exiting!
+
+User cancel, exiting...

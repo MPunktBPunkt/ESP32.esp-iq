@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "f_ref_mhz": 2412,
+  "wifi_ok_count": 11,
+  "wifi_ok_mhz": [
+    2412,
+    2417,
+    2427,
+    2432,
+    2442,
+    2447,
+    2452,
+    2457,
+    2462,
+    2467,
+    2472
+  ],
+  "coarse_250_ok_mhz": [
+    2050,
+    2300,
+    2500
+  ],
+  "relative_curve_wifi": [
+    {
+      "tx_rf_mhz": 2412,
+      "relative_amplitude_db": 0.0,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2417,
+      "relative_amplitude_db": -2.212462404112358,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2422,
+      "relative_amplitude_db": null,
+      "status": "FREQUENCY_ERROR"
+    },
+    {
+      "tx_rf_mhz": 2427,
+      "relative_amplitude_db": -12.228778518691222,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2432,
+      "relative_amplitude_db": -1.957345537655634,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2437,
+      "relative_amplitude_db": null,
+      "status": "FREQUENCY_ERROR"
+    },
+    {
+      "tx_rf_mhz": 2442,
+      "relative_amplitude_db": -3.1862759256688946,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2447,
+      "relative_amplitude_db": -13.709375744110382,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2452,
+      "relative_amplitude_db": -2.6113707964555175,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2457,
+      "relative_amplitude_db": -2.7324552983379355,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2462,
+      "relative_amplitude_db": -12.124972881343176,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2467,
+      "relative_amplitude_db": 2.203003411846389,
+      "status": "OK"
+    },
+    {
+      "tx_rf_mhz": 2472,
+      "relative_amplitude_db": -2.999818392915113,
+      "status": "OK"
+    }
+  ],
+  "mean_point_s": 12.089416938669542,
+  "total_s": 217.88962507247925,
+  "FACT": [
+    "TX UART FREQ/CH now retunes set_chanfreq on next HOLD (firmware fix).",
+    "Programmable Wi-Fi carriers measured: 2412..2472 step 5 MHz.",
+    "BB CW offset fixed at +2 MHz; amp_scale fixed; relative amp = 20*log10(rms)-ref.",
+    "Reference f_ref=2412 MHz.",
+    "Coarse 1800/2050/2300/2500 attempted via experimental FREQ.",
+    "Out-of-band FREQ OK with +2 MHz BB at RX@2412 does NOT prove absolute RF at 2050/2300/2500."
+  ],
+  "INFERENCE": [
+    "In-band relative amplitude curve reflects TX\u2192RF\u2192RX path response on Wi-Fi grid labels.",
+    "Deep dips (~\u221212 dB) at 2427/2447/2462 suggest path/coupling structure, not BB Nyquist.",
+    "Out-of-band FREQ still yielding 2.4 GHz-window energy is consistent with Wi-Fi tone prep dominating."
+  ],
+  "UNKNOWN": [
+    "Absolute RF Hz of set_chanfreq vs label",
+    "Absolute dBm / calibrated frequency response",
+    "Whether ROM set_chanfreq can generate true 1800/2050/2300 MHz radiation",
+    "Physical radiation frequency when FREQ is set outside 2412\u20132472"
+  ],
+  "REJECTED": [
+    "Interpreting \u00b115 MHz BB edge as absolute RF carrier limit",
+    "Calling relative_amplitude_db a dBm frequency response",
+    "Claiming 1800\u20132500 MHz calibrated RX range"
+  ],
+  "HYPOTHESIS": [
+    "Failures outside 2412\u20132472 are expected: RX LO clamped to Wi-Fi grid; PHY tone prep is Wi-Fi-channel-based."
+  ]
+}

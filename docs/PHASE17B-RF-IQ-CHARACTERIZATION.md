@@ -138,6 +138,11 @@ No abs dBm; abs RF UNKNOWN; Trust ≠ PHY ID; CAP16 burst; RMS≥170 gate.
 
 PASS inkl. RTL-Passthrough/PPM/qualitativem Compare und TX-Grenzfrequenz-Sweep (±15 MHz). Dual-Tone-Intermittency unverändert ehrlich. Report + A-2026-133 + Follow-on Evidence.
 
+## Follow-on: CW RF amplitude response
+
+Siehe `docs/PHASE17B-CW-RF-AMPLITUDE-RESPONSE.md` und `docs/evidence/phase17b/cw-rf-response/`.  
+Relative Amplitude vs Wi-Fi-TX-Träger **2412–2472 MHz** (f_ref=2412); 250-MHz-Out-of-Band ohne Abs-RF-Beweis. Mittel ≈12 s/Punkt.
+
 ## Entscheidung Phase 17C+
 
 Grundlage für Digital-VSA-PHY (GFSK/OFDM) ist belastbarer. Nächster Schritt: PHY-Candidate auf **bekannten** Waveforms / Events — nicht Trust erweitern, nicht abs RF erfinden.

@@ -39,10 +39,37 @@ static void handle(char *s)
                  (unsigned long)iq_tx_capabilities()->sample_rate_hz, iq_tx_get_nco_clear(),
                  (unsigned)st.samples, st.running ? 1 : 0, (unsigned long)st.playback_register);
         reply(h);
+        /* Note: FREQ override is backend-side; INFO still reports Wi-Fi channel. */
     } else if (sscanf(s, "CH %u %c", &a, &extra) == 1 && a >= 1 && a <= 13) {
-        /* Re-init required for channel in this API; keep for next boot-level use via STOP/reconfig note */
+        /* Apply to backend settings so next START/HOLD retunes set_chanfreq. */
+        iq_tx_stop();
+        if (iq_tx_set_channel(a) != ESP_OK) {
+            reply("ERR channel\n");
+            return;
+        }
+        /* Clear experimental FREQ override → Wi-Fi grid from channel. */
+        if (iq_tx_set_rf_mhz(0) != ESP_OK) {
+            reply("ERR rf\n");
+            return;
+        }
         channel = a;
         reply("OK\n");
+    } else if (sscanf(s, "FREQ %u %c", &a, &extra) == 1 && a >= 100 && a <= 6000) {
+        /* Experimental absolute set_chanfreq target (MHz). Tone prep still uses channel. */
+        iq_tx_stop();
+        if (iq_tx_set_rf_mhz(a) != ESP_OK) {
+            reply("ERR freq\n");
+            return;
+        }
+        /* If on Wi-Fi grid, keep channel coherent for esp_phy_wifi_tx_tone. */
+        if (a >= 2412 && a <= 2472 && ((a - 2412) % 5) == 0) {
+            unsigned ch = 1 + (a - 2412) / 5;
+            if (ch >= 1 && ch <= 13 && iq_tx_set_channel(ch) == ESP_OK)
+                channel = ch;
+        }
+        char h[48];
+        snprintf(h, sizeof(h), "OK freq=%u ch=%u\n", a, channel);
+        reply(h);
     } else if (sscanf(s, "RATE %u %c", &a, &extra) == 1 && (a == 40 || a == 80)) {
         if (iq_tx_set_sample_rate(a * 1000000u) == ESP_OK)
             reply("OK\n");

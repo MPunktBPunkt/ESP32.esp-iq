@@ -29,3 +29,12 @@ Trust SoT: A-2026-127 (unchanged)
 | `rtl/cw_*_rtl_ppm.bin` | RTL IQ (u8), ppm=27 |
 
 Script: `host/analyzer/tests/live_rtl_ppm_grenz.py`
+
+## CW RF amplitude response
+
+| Path | Role |
+|------|------|
+| `cw-rf-response/` | Relative CW amplitude vs TX RF carrier label |
+| Report | `docs/PHASE17B-CW-RF-AMPLITUDE-RESPONSE.md` |
+
+Script: `host/analyzer/tests/live_cw_rf_amplitude_response.py`

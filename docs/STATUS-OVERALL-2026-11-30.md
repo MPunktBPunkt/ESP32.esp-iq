@@ -758,6 +758,16 @@ Bei rate_code=0 (80 MS/s RX) und TX-DAC 40 MS/s:
 - Kollaps ab **±20 MHz** (TX-DAC-Nyquist),
 - A-127 Trust-Span weiterhin **±5 MHz**.
 
+### 28b. CW-Amplituden-Frequenzgang (Follow-on)
+
+Erster relativer CW-Amplitudenlauf über TX-Trägerlabels:
+
+- BB CW fest **+2 MHz**, Pegel fest,
+- Wi-Fi-Grid **2412–2472 MHz** (f_ref=2412 → 0 dB),
+- Mittel **≈12 s/Punkt**,
+- 250-MHz-Out-of-Band **ohne** Abs-RF-Beweis,
+- Report: `docs/PHASE17B-CW-RF-AMPLITUDE-RESPONSE.md`.
+
 ---
 
 ## 29. Fritzbox / reales WLAN-RF
