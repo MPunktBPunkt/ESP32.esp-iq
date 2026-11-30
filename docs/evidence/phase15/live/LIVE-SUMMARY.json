@@ -1,0 +1,26 @@
+{
+  "CAP-02": true,
+  "LIVE-01": true,
+  "LIVE-02_freeze_export": true,
+  "LIVE-03_iqcap_roundtrip": true,
+  "export": {
+    "ok": true,
+    "path": "/home/martin/projects/esp-iq/docs/evidence/phase15/live/live_freeze.iqcap",
+    "iqcap_path": "/home/martin/projects/esp-iq/docs/evidence/phase15/live/live_freeze.iqcap",
+    "iqcap_sha256": "3af487b5c108d8037074b60e12acfec0fbb598fd08c39622b112a47a1c26d99b",
+    "header_crc32": "d664c05d",
+    "header_len": 646,
+    "payload_len": 8192,
+    "capture_id": "adc21957-683e-4b24-ad9b-2cfbeb186283"
+  },
+  "rms": 43.18564576337837,
+  "trust_label": "VISIBLE_NOT_TRUSTED",
+  "peak_bb_hz": 0.0,
+  "abs_rf": {
+    "value_hz": null,
+    "knowledge": "unknown",
+    "units": "Hz",
+    "reference": "absolute_rf",
+    "note": "A-2026-127 C-RX-010: absolute RF Hz UNKNOWN without calibrated reference"
+  }
+}

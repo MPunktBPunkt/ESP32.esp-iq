@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0-phase15 — 2026-11-30
+
+### Phase 15 (Analyzer Core + Live CAP16; FW unchanged)
+
+- Shared Capture + A-127 trust gate (`host/analyzer/`)
+- Live SerialLab CAP16 → analyze → freeze → IQCAP export
+- Web UI trust badges / ±5 MHz guides / waterfall history
+- Report `docs/PHASE15-LIVE-IQ-ANALYZER.md`, evidence `docs/evidence/phase15/`
+
 ## 0.5.0-phase14 — 2026-11-30
 
 ### Phase 14 (architecture + V0 web UI; FW unchanged)

@@ -1,0 +1,74 @@
+{
+  "phase": 15,
+  "a127_trusted_bb_hz": 5000000.0,
+  "a127_saturation_rms": 170.0,
+  "pass": [
+    {
+      "test": "CAP-01",
+      "ok": true,
+      "detail": "N=4096"
+    },
+    {
+      "test": "Q-01",
+      "ok": true,
+      "detail": "rms=20.9"
+    },
+    {
+      "test": "FREQ-02",
+      "ok": true,
+      "detail": "{'value_hz': None, 'knowledge': 'unknown', 'units': 'Hz', 'reference': 'absolute_rf', 'note': 'A-2026-127 C-RX-010: absolute RF Hz UNKNOWN without calibrated reference'}"
+    },
+    {
+      "test": "AXIS-01",
+      "ok": true,
+      "detail": "n=2048"
+    },
+    {
+      "test": "LINK-01",
+      "ok": true,
+      "detail": "{'capture_id': '6f70be95-e02d-4493-a176-e993897a3b32', 'start_sample': 0, 'end_sample': 512, 'i0': 0, 'i1': 512}"
+    },
+    {
+      "test": "FREQ-01",
+      "ok": true,
+      "detail": "peak=1992188 err=7812"
+    },
+    {
+      "test": "FREQ-03",
+      "ok": true,
+      "detail": "peak=18007812 label=VISIBLE_NOT_TRUSTED"
+    },
+    {
+      "test": "Q-02",
+      "ok": true,
+      "detail": "rms=179.6 label=INVALID_SATURATED"
+    },
+    {
+      "test": "REG-01",
+      "ok": true,
+      "detail": "phase3/6 iqcap analyze"
+    },
+    {
+      "test": "LIVE-03-offline",
+      "ok": true,
+      "detail": "/home/martin/projects/esp-iq/docs/evidence/phase15/regression/export_roundtrip.iqcap"
+    },
+    {
+      "test": "CAP-02",
+      "ok": true,
+      "detail": "see live_runner.py (device)"
+    },
+    {
+      "test": "LIVE-01",
+      "ok": true,
+      "detail": "see live_runner.py (device)"
+    },
+    {
+      "test": "LIVE-02",
+      "ok": true,
+      "detail": "see live_runner.py (device)"
+    }
+  ],
+  "fail": [],
+  "ok": true
+}

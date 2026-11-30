@@ -3,27 +3,47 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ESP32 IQ Analyzer V0</title>
+  <title>ESP32 IQ Analyzer · Phase 15</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="top">
-    <div class="brand">ESP32 IQ Analyzer <span class="badge">V0</span></div>
-    <div class="meta" id="meta">Offline · IQCAP</div>
-    <button id="btnReload" type="button">Reload default IQCAP</button>
+    <div class="brand">ESP32 IQ Analyzer <span class="badge">P15</span></div>
+    <div class="meta" id="meta">—</div>
+    <div class="trust" id="trustBadge">UNKNOWN</div>
   </header>
+
+  <div class="toolbar">
+    <button id="btnReload" type="button">Load IQCAP</button>
+    <button id="btnLive" type="button">Live CAP16</button>
+    <button id="btnFreeze" type="button">Freeze</button>
+    <button id="btnUnfreeze" type="button">Unfreeze</button>
+    <button id="btnExport" type="button">Export IQCAP</button>
+    <label class="cfg">LO MHz <input id="loMhz" type="number" placeholder="label" style="width:5rem" /></label>
+    <label class="cfg">N <input id="samples" type="number" value="4096" style="width:4.5rem" /></label>
+    <label class="cfg">Rate
+      <select id="rateCode">
+        <option value="0">80 MS/s</option>
+        <option value="1">40 MS/s</option>
+        <option value="6">16 MS/s</option>
+      </select>
+    </label>
+  </div>
 
   <main class="layout">
     <aside class="bursts">
-      <h2>Burst Explorer</h2>
-      <p class="hint">Click a burst → all views share SelectionRange</p>
+      <h2>Events</h2>
+      <p class="hint">SelectionRange = capture_id + samples</p>
       <ul id="burstList"></ul>
+      <h2>Trust</h2>
+      <div class="claim" id="trustDetail"></div>
       <div class="claim">
-        <strong>Limits</strong>
+        <strong>A-127 gates</strong>
         <ul>
-          <li>dBFS relative — not dBm</li>
-          <li>BB Hz — absolute RF UNKNOWN</li>
-          <li>Burst CAP only — no 80 MS/s stream</li>
+          <li>Trusted BB ±5 MHz</li>
+          <li>RMS ≥ 170 → spectrum not trusted</li>
+          <li>Abs RF / dBm → UNKNOWN</li>
+          <li>No continuous 80 MS/s stream</li>
         </ul>
       </div>
     </aside>
@@ -33,6 +53,7 @@
         <button class="tab active" data-tab="spectrum">Spectrum</button>
         <button class="tab" data-tab="iq">I/Q</button>
         <button class="tab" data-tab="constellation">Constellation</button>
+        <button class="tab" data-tab="waterfall">Waterfall</button>
       </div>
       <div class="panel active" id="panel-spectrum">
         <canvas id="cSpectrum" width="900" height="320"></canvas>
@@ -43,6 +64,10 @@
       </div>
       <div class="panel" id="panel-constellation">
         <canvas id="cConst" width="420" height="420"></canvas>
+      </div>
+      <div class="panel" id="panel-waterfall">
+        <canvas id="cWater" width="900" height="320"></canvas>
+        <p class="axis">Burst-history waterfall (not continuous stream)</p>
       </div>
       <footer class="sel" id="selReadout">Selection: —</footer>
     </section>
