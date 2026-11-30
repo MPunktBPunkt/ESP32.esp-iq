@@ -1,0 +1,116 @@
+{
+  "phase": "17B-rtl-compare",
+  "geometry": {
+    "tx": ".89 NCO CW +2 MHz BB ch=1 fs=40e6",
+    "esp_rx_lo_mhz_label": 2404,
+    "rtl_center_hz_programmed": 2406000000,
+    "absolute_rf": "UNKNOWN"
+  },
+  "limits": {
+    "rtl_calibrated": false,
+    "rtl_antenna": "LIMITED",
+    "abs_dbm": false
+  },
+  "tx_off": {
+    "esp": {
+      "observed_peak_frequency_hz": 11718.75,
+      "rms": 12.206555615733702,
+      "measurement_trust": true,
+      "near_dc_special": true
+    },
+    "rtl": {
+      "ok": true,
+      "peak_bb_hz": -127565.625,
+      "peak_dbfs_rel": 0.0,
+      "dc_dbfs_rel": -1.3264149122437232,
+      "peaks": [
+        {
+          "freq_bb_hz": -127565.625,
+          "dbfs_rel": 0.0
+        },
+        {
+          "freq_bb_hz": -165213.28125,
+          "dbfs_rel": -0.13199851867791376
+        },
+        {
+          "freq_bb_hz": -290571.09375,
+          "dbfs_rel": -0.5005824865081823
+        },
+        {
+          "freq_bb_hz": -180595.3125,
+          "dbfs_rel": -0.6976075637925634
+        },
+        {
+          "freq_bb_hz": -205889.0625,
+          "dbfs_rel": -0.8888612863666251
+        }
+      ]
+    }
+  },
+  "tx_on": {
+    "attempt": 4,
+    "hold": {
+      "r": "HOLD 2000 nco=1 play=80082000"
+    },
+    "esp": {
+      "requested_bb_hz": 2000000.0,
+      "observed_peak_bb_hz": 1158203.125,
+      "frequency_error_hz": -841796.875,
+      "rms": 8.82391508410396,
+      "measurement_trust": true,
+      "snr_estimate_db": 27.72658605342606,
+      "spectrum_peak_bb_hz": 0.0
+    },
+    "rtl": {
+      "ok": true,
+      "center_hz_programmed": 2406000000,
+      "sample_rate_hz": 2400000,
+      "n_samples": 1024000,
+      "elapsed_s": 1.0883240699768066,
+      "peak_bb_hz": 33222.65625,
+      "peak_dbfs_rel": 0.0,
+      "dc_dbfs_rel": -4.960850806971457,
+      "peaks": [
+        {
+          "freq_bb_hz": 33222.65625,
+          "dbfs_rel": 0.0
+        },
+        {
+          "freq_bb_hz": 102112.5,
+          "dbfs_rel": -0.7955256800970273
+        },
+        {
+          "freq_bb_hz": 44517.1875,
+          "dbfs_rel": -0.8732611527784464
+        },
+        {
+          "freq_bb_hz": -1490.625,
+          "dbfs_rel": -0.8734342813305285
+        },
+        {
+          "freq_bb_hz": 135546.09375,
+          "dbfs_rel": -1.05170237346295
+        }
+      ],
+      "stderr_tail": " device(s):\n  0:  Realtek, RTL2838UHIDIR, SN: 00000001\n\nUsing device 0: Generic RTL2832U OEM\nFound Rafael Micro R820T tuner\n[R82XX] PLL not locked!\nSampling at 2400000 S/s.\n[R82XX] No valid PLL values for 2407815000 Hz!\nr82xx_set_freq: failed=-1\nWARNING: Failed to set center freq.\nTuner gain set to 29.70 dB.\nReading samples in async mode...\nAllocating 15 zero-copy buffers\n\nUser cancel, exiting...\n",
+      "absolute_rf_hz": "UNKNOWN",
+      "antenna": "LIMITED",
+      "calibrated_reference": false,
+      "note": "RTL center is tuner programmed value; not ESP abs-RF proof"
+    },
+    "comparison": {
+      "same_rf_event_window": true,
+      "esp_peak_bb_mhz": 1.158203125,
+      "rtl_peak_bb_mhz": 0.03322265625,
+      "rtl_center_label_mhz": 2406.0,
+      "interpretation": "Qualitative: both receivers observed during TX HOLD. ESP peak is CAP16 BB vs LO label; RTL peak is BB vs its programmed center. Do NOT treat RTL as absolute RF calibration of ESP."
+    }
+  },
+  "gates": {
+    "rtl_open_ok": true,
+    "esp_unsaturated": true,
+    "esp_near_requested": false,
+    "rtl_capture_ok": true
+  },
+  "ok": false
+}

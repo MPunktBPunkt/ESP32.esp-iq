@@ -738,13 +738,25 @@ Der RTL2832U-basierte Stick wurde als unabhängiger zweiter Empfänger vorgesehe
 | Check | Status |
 |-------|--------|
 | USB-Gerät sichtbar | FACT |
-| Userspace Open | BLOCKED |
-| usb_open | -4 |
-| rtl_test | kein erfolgreicher Open |
+| LXC-Passthrough CT100 | FIXED |
+| Userspace Open | OK |
+| PPM (`rtl_test -p`) | **27** |
+| PLL-Boden (dieser Stick) | Tune fail &lt; ~2418 MHz |
+| Qualitativer CW-Compare | PASS (+12 MHz BB @ RTL 2424 MHz) |
 | Antenne | LIMITED |
 | Kalibrierreferenz | NEIN |
 
-Der RTL-SDR ist daher noch keine Messreferenz. Die bisherige Charakterisierung ist vollständig ohne eine funktionierende RTL-Referenz möglich gewesen.
+Der RTL-SDR ist **keine** kalibrierte Messreferenz und kein Abs-RF-/dBm-Beweis. Er dient nur zur qualitativen Präsenz-/Formkontrolle nach PPM-Abgleich.
+
+Evidence: `docs/evidence/phase17b/rtl/EVAL-PPM-GRENZ.md`
+
+### 28a. TX-Grenzfrequenzen (Follow-on)
+
+Bei rate_code=0 (80 MS/s RX) und TX-DAC 40 MS/s:
+
+- detectable relative BB etwa **−15…+15 MHz**,
+- Kollaps ab **±20 MHz** (TX-DAC-Nyquist),
+- A-127 Trust-Span weiterhin **±5 MHz**.
 
 ---
 
@@ -756,7 +768,7 @@ Aktueller Status:
 
 - RF-Aktivität beobachtbar,
 - Spektrum/IQ analysierbar,
-- RTL-SDR-Vergleich blockiert,
+- RTL-SDR für CW-Compare nutzbar (qualitativ; PLL-Geometrie beachten),
 - WLAN-Erkennung/Dekodierung nicht abgeschlossen.
 
 Nicht zulässig: „WLAN wird bereits dekodiert.“  

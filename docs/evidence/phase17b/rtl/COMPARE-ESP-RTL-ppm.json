@@ -1,0 +1,254 @@
+{
+  "phase": "17B-rtl-compare-ppm",
+  "ppm": {
+    "suggested": 27,
+    "applied": 27,
+    "source": "rtl_test -p ~90s cumulative"
+  },
+  "geometry": {
+    "tx": ".89 NCO CW +12 MHz BB ch=1 fs=40e6",
+    "esp_rx_lo_mhz_label": 2404,
+    "esp_rate_code": 0,
+    "rtl_center_hz_programmed": 2424000000.0,
+    "rtl_pll_note": "Stick PLL dead below ~2418 MHz; +2 MHz@ch1 not RTL-visible. Compare uses +12 MHz BB + RTL@2424 MHz.",
+    "absolute_rf": "UNKNOWN"
+  },
+  "limits": {
+    "rtl_calibrated": false,
+    "rtl_antenna": "LIMITED",
+    "abs_dbm": false
+  },
+  "tx_off": {
+    "esp": {
+      "requested_frequency_hz": 0,
+      "observed_peak_frequency_hz": 19531.25,
+      "frequency_error_hz": 19531.25,
+      "peak_level_dbfs": 0.0,
+      "rms": 12.083045973594572,
+      "noise_floor_dbfs": -211.9039450731535,
+      "snr_estimate_db": 211.9039450731535,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0,
+      "image_level_dbfs": -87.80633673896405,
+      "image_rejection_db": 0.0,
+      "image_status": "ESTIMATED",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": true,
+      "quality": {
+        "rms": 12.083045973594572,
+        "peak": 12.083045973594572,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": true,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "|peak_bb|=0.0 Hz \u2264 bin\u22484884.0 \u2192 near-DC mapping not trusted (A-2026-127 C-RX-006 (matched TX\u2248RX contaminated at 0 Hz offset))"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 19531.25,
+          "dbfs": -87.80633673896405
+        },
+        {
+          "freq_hz": -19531.25,
+          "dbfs": -87.80633673896446
+        },
+        {
+          "freq_hz": -39062.5,
+          "dbfs": -101.78630499932214
+        },
+        {
+          "freq_hz": 39062.5,
+          "dbfs": -101.78630499932224
+        },
+        {
+          "freq_hz": -58593.75,
+          "dbfs": -109.14592576297613
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN"
+    },
+    "rtl": {
+      "ok": true,
+      "pll_fail": false,
+      "center_hz": 2424000000.0,
+      "ppm": 27,
+      "fs": 2048000.0,
+      "n": 131072,
+      "bytes": 262144,
+      "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/rtl/cw_off_rtl_ppm.bin",
+      "capture_method": "pipe_head_c",
+      "rms": 19.70784190602242,
+      "peak_bb_hz": -895406.25,
+      "peak_dbfs_rel": 0.0,
+      "dc_dbfs_rel": -6.341077069890554,
+      "peaks": [
+        {
+          "freq_bb_hz": -895406.25,
+          "dbfs_rel": 0.0
+        },
+        {
+          "freq_bb_hz": -930703.125,
+          "dbfs_rel": -0.12600212656394644
+        },
+        {
+          "freq_bb_hz": -948812.5,
+          "dbfs_rel": -0.3998738158345241
+        },
+        {
+          "freq_bb_hz": -913921.875,
+          "dbfs_rel": -0.4723349287084887
+        },
+        {
+          "freq_bb_hz": -643656.25,
+          "dbfs_rel": -0.5395232530720133
+        }
+      ],
+      "antenna": "LIMITED",
+      "calibrated_reference": false,
+      "absolute_rf_hz": "UNKNOWN"
+    }
+  },
+  "tx_on": {
+    "attempt": 4,
+    "hold": {
+      "reply": "HOLD 2000 nco=1 play=80082000"
+    },
+    "hold_rtl_window": {
+      "reply": "HOLD 2000 nco=1 play=80082000"
+    },
+    "esp": {
+      "requested_frequency_hz": 12000000.0,
+      "observed_peak_frequency_hz": 11992187.5,
+      "frequency_error_hz": -7812.5,
+      "peak_level_dbfs": 0.0,
+      "rms": 23.035535536121085,
+      "noise_floor_dbfs": -68.15320666145075,
+      "snr_estimate_db": 68.15320666145075,
+      "snr_status": "ESTIMATED",
+      "clipping_ratio": 0.0002442002442002442,
+      "image_level_dbfs": null,
+      "image_rejection_db": null,
+      "image_status": "UNKNOWN",
+      "measurement_trust": true,
+      "peak_trust": false,
+      "near_dc_special": false,
+      "quality": {
+        "rms": 23.035535536121085,
+        "peak": 178.19090885900997,
+        "saturation": false,
+        "clipped": false,
+        "dc_contaminated": false,
+        "spectrum_trust": true,
+        "frequency_trust": false,
+        "capture_exists": true,
+        "capture_analyzable": true,
+        "measurement_trusted": false,
+        "trust_label": "VISIBLE_NOT_TRUSTED",
+        "reasons": [
+          "peak_bb=11992187.5 Hz outside trusted \u00b15 MHz \u2192 visible/not trusted (A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span)"
+        ],
+        "trust_region": {
+          "lower_bb_hz": -5000000.0,
+          "upper_bb_hz": 5000000.0,
+          "reason": "A-127 trusted analysis span (relative BB, clean frames)",
+          "citation": "A-2026-127 C-RX-005 / A127_VERDICT.trusted_analysis_span"
+        }
+      },
+      "peaks": [
+        {
+          "freq_hz": 11992187.5,
+          "dbfs": 0.0
+        },
+        {
+          "freq_hz": -19531.25,
+          "dbfs": -25.254033596443865
+        },
+        {
+          "freq_hz": 12011718.75,
+          "dbfs": -30.118889404873936
+        },
+        {
+          "freq_hz": -39062.5,
+          "dbfs": -33.727123376209136
+        },
+        {
+          "freq_hz": -87890.625,
+          "dbfs": -34.04363440061137
+        }
+      ],
+      "note": "No frequency correction applied; absolute RF UNKNOWN"
+    },
+    "rtl": {
+      "ok": true,
+      "pll_fail": false,
+      "center_hz": 2424000000.0,
+      "ppm": 27,
+      "fs": 2048000.0,
+      "n": 131072,
+      "bytes": 262144,
+      "path": "/home/martin/projects/esp-iq/docs/evidence/phase17b/rtl/cw_on_rtl_ppm.bin",
+      "capture_method": "pipe_head_c",
+      "rms": 21.723708825761875,
+      "peak_bb_hz": -874265.625,
+      "peak_dbfs_rel": 0.0,
+      "dc_dbfs_rel": -8.613562406222988,
+      "peaks": [
+        {
+          "freq_bb_hz": -874265.625,
+          "dbfs_rel": 0.0
+        },
+        {
+          "freq_bb_hz": -882968.75,
+          "dbfs_rel": -1.091471465396064
+        },
+        {
+          "freq_bb_hz": -906593.75,
+          "dbfs_rel": -1.2494541782154198
+        },
+        {
+          "freq_bb_hz": -602093.75,
+          "dbfs_rel": -1.3054655980632774
+        },
+        {
+          "freq_bb_hz": -859656.25,
+          "dbfs_rel": -1.574646351783623
+        }
+      ],
+      "antenna": "LIMITED",
+      "calibrated_reference": false,
+      "absolute_rf_hz": "UNKNOWN"
+    },
+    "rtl_stderr_tail": "Found 1 device(s):\n  0:  Realtek, RTL2838UHIDIR, SN: 00000001\n\nUsing device 0: Generic RTL2832U OEM\nFound Rafael Micro R820T tuner\n[R82XX] PLL not locked!\nSampling at 2048000 S/s.\n[R82XX] PLL not locked!\nTuned to 2424000000 Hz.\nTuner gain set to 29.70 dB.\n[R82XX] PLL not locked!\nTuner error set to 27 ppm.\nReading samples in async mode...\nAllocating 15 zero-copy buffers\nSignal caught, exiting!\nShort write, samples lost, exiting!\n\nUser cancel, exiting...\n",
+    "comparison": {
+      "same_rf_event_window": true,
+      "requested_bb_mhz": 12.0,
+      "esp_peak_bb_mhz": 11.9921875,
+      "rtl_peak_bb_mhz": -0.874265625,
+      "rtl_center_label_mhz": 2424.0,
+      "rtl_presence_qualitative": true,
+      "interpretation": "Qualitative only; PPM applied to RTL. No abs RF/dBm claims."
+    }
+  },
+  "gates": {
+    "rtl_open_ok": true,
+    "esp_unsaturated": true,
+    "esp_near_requested": true,
+    "rtl_capture_ok": true,
+    "rtl_presence_qualitative": true
+  },
+  "ok": true
+}

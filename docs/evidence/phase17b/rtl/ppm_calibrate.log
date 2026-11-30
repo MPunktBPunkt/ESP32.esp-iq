@@ -1,0 +1,26 @@
+Found 1 device(s):
+  0:  Realtek, RTL2838UHIDIR, SN: 00000001
+
+Using device 0: Generic RTL2832U OEM
+Found Rafael Micro R820T tuner
+Supported gain values (29): 0.0 0.9 1.4 2.7 3.7 7.7 8.7 12.5 14.4 15.7 16.6 19.7 20.7 22.9 25.4 28.0 29.7 32.8 33.8 36.4 37.2 38.6 40.2 42.1 43.4 43.9 44.5 48.0 49.6 
+[R82XX] PLL not locked!
+Sampling at 2048000 S/s.
+Reporting PPM error measurement every 10 seconds...
+Press ^C after a few minutes.
+Reading samples in async mode...
+Allocating 15 zero-copy buffers
+Signal caught, exiting!
+
+User cancel, exiting...
+Samples per million lost (minimum): 0
+lost at least 36 bytes
+real sample rate: 2048086 current PPM: 42 cumulative PPM: 42
+real sample rate: 2048012 current PPM: 6 cumulative PPM: 24
+real sample rate: 2048057 current PPM: 28 cumulative PPM: 25
+real sample rate: 2048123 current PPM: 60 cumulative PPM: 34
+real sample rate: 2048002 current PPM: 1 cumulative PPM: 28
+real sample rate: 2048068 current PPM: 34 cumulative PPM: 29
+real sample rate: 2048095 current PPM: 46 cumulative PPM: 31
+real sample rate: 2047983 current PPM: -8 cumulative PPM: 26
+real sample rate: 2048059 current PPM: 29 cumulative PPM: 27

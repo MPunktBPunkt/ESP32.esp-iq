@@ -18,4 +18,14 @@ Trust SoT: A-2026-127 (unchanged)
 | `live/qam16_constellation.json` | Symbol + equalized points |
 | `live/fritz_ch6_esp.iqcap` | Fritz CH6 ESP listen |
 
-RTL: USB seen; userspace open failed this host — see summary `rtl.probe`.
+## RTL Follow-on (PPM + Grenzfrequenzen)
+
+| File | Role |
+|------|------|
+| `rtl/EVAL-PPM-GRENZ.md` | Auswertung |
+| `rtl/ppm_result.json` | suggested PPM **27** |
+| `rtl/COMPARE-ESP-RTL-ppm.json` | qualitativer Compare PASS |
+| `rtl/TX-GRENZFREQUENZEN.json` | CW sweep ±35 MHz @ rate0 |
+| `rtl/cw_*_rtl_ppm.bin` | RTL IQ (u8), ppm=27 |
+
+Script: `host/analyzer/tests/live_rtl_ppm_grenz.py`

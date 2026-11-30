@@ -1,0 +1,10 @@
+{
+  "suggested_ppm": 27,
+  "cumulative_ppm": 27,
+  "current_ppm_last": 29,
+  "samples": 9,
+  "method": "cumulative PPM (9 Messungen)",
+  "stability": "ok",
+  "log": "docs/evidence/phase17b/rtl/ppm_calibrate.log",
+  "note": "Vor ESP\u2194RTL Compare anwenden via rtl_sdr -p N"
+}

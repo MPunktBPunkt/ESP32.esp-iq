@@ -60,13 +60,34 @@ Live EVM etc. **ESTIMATED**. Kein WLAN/OFDM.
 | Check | Result |
 |-------|--------|
 | USB `0bda:2838` | seen |
-| userspace open | **FAILED** (`usb_open -4` / device node mismatch in this host) |
+| LXC passthrough | **FIXED** (`/dev/bus/usb/…` → CT100) |
+| userspace open | **OK** (`rtl_test` / `rtl_sdr`) |
+| PPM (`rtl_test -p`) | **27** (9 Messungen, cumulative) |
 | calibrated | **NO** |
 | antenna | **LIMITED** |
+| PLL floor (dieser Stick, −p 27) | Tune fail **&lt; ~2418 MHz** |
 | Fritz CH6 ESP | CAP16 @ LO label 2437 documented |
-| Fritz CH6 RTL | blocked by open failure |
+| ESP↔RTL CW compare | **PASS** qualitativ — siehe unten |
 
-Code path `rtl_compare.py` vorhanden für qualitative Vergleiche wenn Device öffnet.
+### 16a. PPM + qualitativer Compare (Follow-on)
+
+Evidence: `docs/evidence/phase17b/rtl/` · Auswertung `EVAL-PPM-GRENZ.md` · Script `host/analyzer/tests/live_rtl_ppm_grenz.py`
+
+- PPM **27** vor dem Compare angewendet.
+- +2 MHz@CH1 liegt unter der Stick-PLL-Grenze → Compare mit **TX BB +12 MHz**, RTL-Center **2424 MHz**.
+- ESP (rate0, LO 2404): Peak **11.992 MHz**, RMS≈23, ungesättigt.
+- RTL: Capture OK, qualitative Präsenz; **kein** abs. RF/dBm.
+
+### 16b. TX-Grenzfrequenzen (rate0 CAP16)
+
+CW-Sweep −35…+35 MHz BB @ TX CH1 / RX LO 2404 / rate_code=0:
+
+| Bereich | Ergebnis |
+|---------|----------|
+| **−15…+15 MHz** | detectable (Peak ≤2 MHz vom Soll) |
+| **±20 MHz+** | nicht detectable → **DAC-Nyquist ±20 MHz @ 40 MS/s** |
+
+Interior-Fit ±7 MHz (ESTIMATED): slope≈0.95, R²≈0.97. Trust-Span bleibt A-127 **±5 MHz**.
 
 ## 19. Vergleichsmatrix
 
@@ -90,7 +111,9 @@ No abs dBm; abs RF UNKNOWN; Trust ≠ PHY ID; CAP16 burst; RMS≥170 gate.
 |-------|--------|
 | Offline | **40/40 PASS** |
 | Live CW/Dual/QAM gates | **PASS** |
-| RTL live compare | documented FAIL open |
+| RTL open (post-passthrough) | **PASS** |
+| RTL PPM + CW compare | **PASS** (qualitativ, ppm=27) |
+| TX Grenzfrequenzen rate0 | **±15 MHz** detectable; ±20+ collapse |
 
 ## 25–27. Answers (kurz)
 
@@ -105,14 +128,15 @@ No abs dBm; abs RF UNKNOWN; Trust ≠ PHY ID; CAP16 burst; RMS≥170 gate.
 9. IMD: nur gemeldet bei klarer Schwelle — live nicht behauptet.  
 10. 16-QAM Equalized sichtbar (ESTIMATED).  
 11. FACT vs ESTIMATED klar getrennt.  
-12. RTL: USB yes, open no this session.  
-13. Fritz ESP documented; RTL compare blocked.  
+12. RTL: USB yes; nach LXC-Passthrough open yes; PPM 27; qualitativer Compare PASS.  
+13. Fritz ESP documented; RTL-Compare für CW mit +12 MHz-Geometrie möglich.  
 14. Absolute RF UNKNOWN.  
-15. Neue Trust-Region: **keine Erweiterung** — A-127 ±5 MHz bleibt; außerhalb kennzeichnen.
+15. Neue Trust-Region: **keine Erweiterung** — A-127 ±5 MHz bleibt; außerhalb kennzeichnen.  
+16. TX-Grenz: nutzbar etwa **±15 MHz BB** relativ; harte Kante an DAC-Nyquist **±20 MHz**.
 
 ## 28. DoD
 
-PASS mit ehrlichem RTL-Open-Limit und Dual-Tone-Intermittency. Report + A-2026-133 + commits.
+PASS inkl. RTL-Passthrough/PPM/qualitativem Compare und TX-Grenzfrequenz-Sweep (±15 MHz). Dual-Tone-Intermittency unverändert ehrlich. Report + A-2026-133 + Follow-on Evidence.
 
 ## Entscheidung Phase 17C+
 

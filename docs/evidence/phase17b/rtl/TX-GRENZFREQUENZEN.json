@@ -1,0 +1,337 @@
+{
+  "phase": "17B-tx-grenzfrequenzen",
+  "rx": {
+    "port": "/dev/ttyACM0",
+    "lo_mhz_label": 2404,
+    "rate_code": 0,
+    "nyquist_bb_mhz": 40,
+    "n": 16380
+  },
+  "tx": {
+    "port": "/dev/ttyACM2",
+    "ch": 1,
+    "dac_fs": 40000000.0,
+    "dac_nyquist_bb_mhz": 20,
+    "amp_scales_tried": [
+      200,
+      120,
+      80
+    ]
+  },
+  "ppm_rtl_note": "Compare PASS with ppm=27 @ RTL 2424 MHz, TX BB +12 MHz (PLL floor ~2418)",
+  "absolute_rf": "UNKNOWN",
+  "points": [
+    {
+      "requested_bb_hz": -35000000.0,
+      "observed_peak_bb_hz": -8798828.125,
+      "frequency_error_hz": 26201171.875,
+      "rms": 9.013017989801932,
+      "snr_estimate_db": 47.673070621073286,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 120
+      }
+    },
+    {
+      "requested_bb_hz": -30000000.0,
+      "observed_peak_bb_hz": -7919921.875,
+      "frequency_error_hz": 22080078.125,
+      "rms": 25.35389083000438,
+      "snr_estimate_db": 47.28883036952326,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": -25000000.0,
+      "observed_peak_bb_hz": -7929687.5,
+      "frequency_error_hz": 17070312.5,
+      "rms": 35.440005884508786,
+      "snr_estimate_db": 50.34851820896585,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": -20000000.0,
+      "observed_peak_bb_hz": -8212890.625,
+      "frequency_error_hz": 11787109.375,
+      "rms": 26.92700076063745,
+      "snr_estimate_db": 48.69442010624311,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 80
+      }
+    },
+    {
+      "requested_bb_hz": -15000000.0,
+      "observed_peak_bb_hz": -15000000.0,
+      "frequency_error_hz": 0.0,
+      "rms": 27.48912760987763,
+      "snr_estimate_db": 68.69032410140106,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": -10000000.0,
+      "observed_peak_bb_hz": -10000000.0,
+      "frequency_error_hz": 0.0,
+      "rms": 63.48869127186289,
+      "snr_estimate_db": 48.12008762882964,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 120
+      }
+    },
+    {
+      "requested_bb_hz": -7000000.0,
+      "observed_peak_bb_hz": -7333984.375,
+      "frequency_error_hz": -333984.375,
+      "rms": 44.697266184808264,
+      "snr_estimate_db": 54.65351633121952,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": -5000000.0,
+      "observed_peak_bb_hz": -5283203.125,
+      "frequency_error_hz": -283203.125,
+      "rms": 10.231197949282942,
+      "snr_estimate_db": 46.02134299595888,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": -2000000.0,
+      "observed_peak_bb_hz": -302734.375,
+      "frequency_error_hz": 1697265.625,
+      "rms": 44.95397660063025,
+      "snr_estimate_db": 51.13823787024735,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 80
+      }
+    },
+    {
+      "requested_bb_hz": 0.0,
+      "observed_peak_bb_hz": 146484.375,
+      "frequency_error_hz": 146484.375,
+      "rms": 121.19152543138416,
+      "snr_estimate_db": 77.97835520710323,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": 2000000.0,
+      "observed_peak_bb_hz": 1162109.375,
+      "frequency_error_hz": -837890.625,
+      "rms": 8.309126012498252,
+      "snr_estimate_db": 44.59485974294193,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": 5000000.0,
+      "observed_peak_bb_hz": 3798828.125,
+      "frequency_error_hz": -1201171.875,
+      "rms": 8.049825758964895,
+      "snr_estimate_db": 44.306011793803975,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 120
+      }
+    },
+    {
+      "requested_bb_hz": 7000000.0,
+      "observed_peak_bb_hz": 7001953.125,
+      "frequency_error_hz": 1953.125,
+      "rms": 31.45753771159909,
+      "snr_estimate_db": 72.38465620423682,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": 10000000.0,
+      "observed_peak_bb_hz": 10000000.0,
+      "frequency_error_hz": 0.0,
+      "rms": 66.7692493726166,
+      "snr_estimate_db": 50.90952018227162,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 80
+      }
+    },
+    {
+      "requested_bb_hz": 15000000.0,
+      "observed_peak_bb_hz": 15000000.0,
+      "frequency_error_hz": 0.0,
+      "rms": 95.8639479687047,
+      "snr_estimate_db": 64.71145530655784,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": true,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 80
+      }
+    },
+    {
+      "requested_bb_hz": 20000000.0,
+      "observed_peak_bb_hz": 4677734.375,
+      "frequency_error_hz": -15322265.625,
+      "rms": 8.001800774126762,
+      "snr_estimate_db": 44.79233773927259,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 120
+      }
+    },
+    {
+      "requested_bb_hz": 25000000.0,
+      "observed_peak_bb_hz": 869140.625,
+      "frequency_error_hz": -24130859.375,
+      "rms": 48.27604663678125,
+      "snr_estimate_db": 53.221004125291685,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 200
+      }
+    },
+    {
+      "requested_bb_hz": 30000000.0,
+      "observed_peak_bb_hz": 8193359.375,
+      "frequency_error_hz": -21806640.625,
+      "rms": 9.859058669621449,
+      "snr_estimate_db": 47.15835934214107,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 120
+      }
+    },
+    {
+      "requested_bb_hz": 35000000.0,
+      "observed_peak_bb_hz": 6728515.625,
+      "frequency_error_hz": -28271484.375,
+      "rms": 8.653642651249886,
+      "snr_estimate_db": 46.53695396346086,
+      "measurement_trust": true,
+      "saturated": false,
+      "detectable": false,
+      "hold": {
+        "reply": "HOLD 2000 nco=1 play=80082000",
+        "amp_scale": 80
+      }
+    }
+  ],
+  "edges": {
+    "outermost_detectable_neg_bb_hz": -15000000.0,
+    "outermost_detectable_pos_bb_hz": 15000000.0,
+    "first_drop_neg_bb_hz": -20000000.0,
+    "first_drop_pos_bb_hz": 20000000.0,
+    "interpretation": "Detectable=unsaturated CAP16 peak within 2 MHz of requested BB @ rate0. TX DAC Nyquist \u00b120 MHz @ 40 MS/s. Trusted analysis \u00b15 MHz (A-127). Not abs RF cutoff."
+  },
+  "linearity_interior_pm7mhz": {
+    "status": "ESTIMATED",
+    "slope": 0.9531500400641025,
+    "intercept_hz": -115792.41071428571,
+    "r_squared": 0.9672244089156901,
+    "mean_error_hz": -115792.41071428571,
+    "std_error_hz": 857316.4991061751,
+    "max_abs_error_hz": 1697265.625,
+    "n_points": 7,
+    "residuals_hz": [
+      -546141.6838369966,
+      -401660.51396520156,
+      1719358.1158424907,
+      262276.7857142857,
+      -628398.2944139193,
+      -851129.6646062275,
+      445695.25526556745
+    ],
+    "requested_hz": [
+      -7000000.0,
+      -5000000.0,
+      -2000000.0,
+      0.0,
+      2000000.0,
+      5000000.0,
+      7000000.0
+    ],
+    "observed_hz": [
+      -7333984.375,
+      -5283203.125,
+      -302734.375,
+      146484.375,
+      1162109.375,
+      3798828.125,
+      7001953.125
+    ],
+    "note": "Linear fit on non-near-DC unsaturated points; not a calibration correction"
+  },
+  "compare_ok": true
+}
