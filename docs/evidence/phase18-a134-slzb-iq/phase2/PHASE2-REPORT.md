@@ -111,6 +111,12 @@ FACT: Idle CAP16 sat_frac=0.75 at both LO labels 2405 and 2475. zigbee.0 channel
 
 Report: `phase2d/PHASE2D-REPORT.md`.
 
+## Addendum — Phase 2e (CAP16 forensics)
+
+FACT: Pre-fix consecutive CAP16 frames were byte-identical sticky constant-rail (`sha256=19d396bc…`, `I=−127/Q_bb=127`, `RMS≈179.6`). Host/USB replay rejected (CRC match). Minimal firmware fix (`wait_sta_assoc` + constant-IQ retry/reject) restored trustworthy CAP16: post-fix Matrix A **5/5** trusted, **0** exact-replay pairs. Verdict **PASS** for acquisition trust only — **no** 802.15.4 attribution.
+
+Report: `phase2e/PHASE2E-REPORT.md` · `summaries/forensics_latest.json`.
+
 ## Git commit
 
 - Phase 2 A/B/A: `bf321b1` (ESP32.esp-iq) · audit stub `9c2b09a` (technology-audit)

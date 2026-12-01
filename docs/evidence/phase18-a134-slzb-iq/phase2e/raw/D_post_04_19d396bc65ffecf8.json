@@ -1,0 +1,53 @@
+{
+  "seq": 4,
+  "tag": "D_post",
+  "host_wall_s": 1796156548.163714,
+  "host_utc": "20261201T202228.163717Z",
+  "lo_mhz_configured": 2412,
+  "rate_code": 6,
+  "n": 2048,
+  "header": "DATA 2048 695742ab 132",
+  "stamps": {
+    "t_cmd": 1796156547.752417,
+    "t_header": 1796156547.8066764,
+    "t_done": 1796156548.16226,
+    "duration_us_header": 132,
+    "n_header": 2048,
+    "crc_header": "695742ab",
+    "crc_host_zlib": "695742ab",
+    "crc_match": true,
+    "payload_len": 4096
+  },
+  "raw_payload_len": 4096,
+  "sha256": "19d396bc65ffecf89e2f0c125bc718f8e311ab61d8ac395ab71f845cd7bd8d5f",
+  "crc32": "695742ab",
+  "first_32_raw_hex": "8181818181818181818181818181818181818181818181818181818181818181",
+  "last_32_raw_hex": "8181818181818181818181818181818181818181818181818181818181818181",
+  "first_sample_i8": {
+    "I": -127,
+    "Q_bb": 127
+  },
+  "last_sample_i8": {
+    "I": -127,
+    "Q_bb": 127
+  },
+  "raw_unique_I_bytes": 1,
+  "raw_unique_Q_bytes": 1,
+  "rms": 179.60512242138307,
+  "dc_abs": 179.60512242138307,
+  "peak_env": 179.60512242138307,
+  "iq_real_mean": -127.0,
+  "iq_imag_mean": 127.0,
+  "iq_real_min": -127.0,
+  "iq_real_max": -127.0,
+  "iq_imag_min": 127.0,
+  "iq_imag_max": 127.0,
+  "clip_frac_mag_ge_120": 1.0,
+  "saturated": true,
+  "flat_dc": true,
+  "spectrum_trust": false,
+  "NOTE_decode": "RMS/DC/trust computed after raw fingerprint; wire = CAP16 I / \u2212Q int8",
+  "cfg_reply": "OK",
+  "iq_status_before_burst": null,
+  "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2e/raw/D_post_04_19d396bc65ffecf8.bin"
+}

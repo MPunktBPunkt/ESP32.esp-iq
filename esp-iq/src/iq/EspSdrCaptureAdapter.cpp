@@ -53,14 +53,36 @@ static void pack_iq8_to(const uint32_t* words, unsigned n, uint8_t* out) {
     }
 }
 
-static bool prepare_rx(uint16_t freqMhz) {
-    /* Wi-Fi channel frequencies use set_chanfreq(mhz,0); else fall back to 2412 + offset path
-     * is UNKNOWN without full rx_lo/set_rf_freq_offset port — constrain to channel freqs. */
-    bool channel = (freqMhz >= 2412 && freqMhz <= 2472 && ((freqMhz - 2412) % 5) == 0) || freqMhz == 2484;
-    if (!channel) {
-        DiagLog::printf("[IQ] prepare_rx: freq %u not a WiFi channel — using 2412\n", (unsigned)freqMhz);
-        freqMhz = 2412;
+/** Phase 2e: constant I/Q wire bytes ⇒ dump produced a rail/DC stick (MEASURED sticky SHA). */
+static bool packed_iq_is_constant(const uint8_t* payload, unsigned nSamples) {
+    if (!payload || nSamples < 2) return true;
+    const uint8_t i0 = payload[0];
+    const uint8_t q0 = payload[1];
+    for (unsigned j = 1; j < nSamples; j++) {
+        if (payload[2 * j] != i0 || payload[2 * j + 1] != q0) return false;
     }
+    return true;
+}
+
+static bool wifi_channel_mhz(uint16_t freqMhz) {
+    return (freqMhz >= 2412 && freqMhz <= 2472 && ((freqMhz - 2412) % 5) == 0) || freqMhz == 2484;
+}
+
+static bool prepare_rx(uint16_t freqMhz, uint16_t* freqUsedOut) {
+    /* Wi-Fi channel freqs: set_chanfreq(mhz,0) as esp-sdr.
+     * Non-WiFi labels (e.g. Zigbee 2405/2475): still TRY set_chanfreq(requested) —
+     * silent clamp-to-2412 hid Phase2d LO intent (FACT from prior source). Fallback
+     * to 2412 only if outside 2400..2484. */
+    uint16_t use = freqMhz;
+    if (freqMhz < 2400 || freqMhz > 2484) {
+        DiagLog::printf("[IQ] prepare_rx: freq %u out of 2400..2484 — using 2412\n",
+                        (unsigned)freqMhz);
+        use = 2412;
+    } else if (!wifi_channel_mhz(freqMhz)) {
+        DiagLog::printf("[IQ] prepare_rx: freq %u not WiFi channel — trying set_chanfreq as-is\n",
+                        (unsigned)freqMhz);
+    }
+    if (freqUsedOut) *freqUsedOut = use;
 
     /* Ensure radio stack is up (Hub already started WiFi STA). */
     wifi_mode_t mode = WIFI_MODE_NULL;
@@ -68,7 +90,7 @@ static bool prepare_rx(uint16_t freqMhz) {
         return false;
     }
 
-    set_chanfreq(freqMhz, 0);
+    set_chanfreq(use, 0);
     stop_tx_tone(1);
     rom_pbus_workmode();
     rom_pbus_xpd_tx_off();
@@ -78,6 +100,18 @@ static bool prepare_rx(uint16_t freqMhz) {
     /* Hardware AGC (manual=0). Full rx_gain_verified_apply wrap not ported. */
     rom_rx_gain_force(0, 0);
     return true;
+}
+
+/** Wait until STA reports an AP (post previous capture's wifi cycle). */
+static void wait_sta_assoc(uint32_t timeoutMs) {
+    const int64_t t0 = esp_timer_get_time();
+    while ((esp_timer_get_time() - t0) < (int64_t)timeoutMs * 1000) {
+        wifi_ap_record_t ap{};
+        if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+            return;
+        }
+        esp_rom_delay_us(20000);
+    }
 }
 
 static IqCaptureError dump_once(unsigned n, unsigned rateCode, uint32_t* elapsedUs) {
@@ -128,6 +162,9 @@ IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig& cfg, uint8_t
     if (cfg.samples < 256 || cfg.samples > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
     if (cfg.rateCode != 0 && cfg.rateCode != 1 && cfg.rateCode != 6) return IQ_ERR_BAD_RATE;
 
+    /* Phase 2e: previous CAP16 cycles WiFi; wait for STA before next dump. */
+    wait_sta_assoc(2500);
+
     /* Remember STA channel so we can restore after set_chanfreq dump prep. */
     uint8_t pri = 0;
     wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
@@ -138,15 +175,41 @@ IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig& cfg, uint8_t
     _lock_t phyLock = phy_get_lock();
     _lock_acquire(&phyLock);
 
-    bool prepOk = prepare_rx(cfg.freqMhz);
+    uint16_t freqUsed = cfg.freqMhz;
+    bool prepOk = prepare_rx(cfg.freqMhz, &freqUsed);
     IqCaptureError err = IQ_ERR_NOT_READY;
     uint32_t elapsed = 0;
+    unsigned attempts = 0;
     if (prepOk) {
-        err = dump_once(cfg.samples, cfg.rateCode, &elapsed);
-        if (err == IQ_OK) {
+        /* Phase 2e MEASURED: consecutive dumps can return byte-identical constant
+         * rail payloads (sticky SHA). Retry dump+pack when packed IQ is constant. */
+        const unsigned kMaxAttempts = 4;
+        for (attempts = 1; attempts <= kMaxAttempts; attempts++) {
+            err = dump_once(cfg.samples, cfg.rateCode, &elapsed);
+            if (err != IQ_OK) break;
             pack_iq8_to(IQ_BUFFER, cfg.samples, outPayload);
-            *crc32 = esp_rom_crc32_le(0, outPayload, (size_t)cfg.samples * 2u);
-            *durationUs = elapsed;
+            if (!packed_iq_is_constant(outPayload, cfg.samples)) {
+                *crc32 = esp_rom_crc32_le(0, outPayload, (size_t)cfg.samples * 2u);
+                *durationUs = elapsed;
+                break;
+            }
+            DiagLog::printf(
+                "[IQ] constant IQ dump attempt %u/%u freq_used=%u — retry\n", attempts,
+                kMaxAttempts, (unsigned)freqUsed);
+            err = IQ_ERR_INCOMPLETE; /* treat sticky constant as incomplete until last try */
+            if (attempts < kMaxAttempts) {
+                _lock_release(&phyLock);
+                esp_rom_delay_us(50000);
+                _lock_acquire(&phyLock);
+                (void)prepare_rx(cfg.freqMhz, &freqUsed);
+            } else {
+                /* Last attempt still constant: do not publish as OK (Phase 2e). */
+                *crc32 = 0;
+                *durationUs = elapsed;
+                err = IQ_ERR_INCOMPLETE;
+                DiagLog::printf("[IQ] constant IQ dump persisted after %u attempts → INCOMPLETE\n",
+                                attempts);
+            }
         }
     }
 
