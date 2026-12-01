@@ -1,0 +1,50 @@
+{
+  "tag": "baseline",
+  "cycle": 2,
+  "index": 0,
+  "attempt": 2,
+  "timestamp_utc": "20261201T135539.106923Z",
+  "lo_mhz_configured": 2405,
+  "lo_note": "configured nominal center only; not absolute RF",
+  "rate_code": 6,
+  "samples": 16380,
+  "sample_rate_hz": 16000000,
+  "capture_wall_s": 2.9233033657073975,
+  "metrics": {
+    "rms": 179.60512242138307,
+    "peak_env": 179.60512242138307,
+    "rms_peak_slide64": 179.60512242138307,
+    "saturated": true,
+    "spectrum_trust": false,
+    "burst_samples": 0,
+    "burst_start_sample": 0,
+    "burst_duration_s": 0.0,
+    "band_power_pm2mhz": 6.001321432230928e-13,
+    "spectrum_peak_bb_hz": 0.0,
+    "spectrum_peak_dbfs": 0.0,
+    "burst_spectrum_peak_bb_hz": 0.0,
+    "burst_occ6db_width_hz": 0.0,
+    "burst_occ6db_lo_hz": 0.0,
+    "burst_occ6db_hi_hz": 0.0,
+    "fs_hz": 16000000.0,
+    "n": 16380
+  },
+  "geometry": {
+    "slzb_position": "desk lab \u2014 SLZB-06 Ethernet/PoE unit at 192.168.178.133 (fixed shelf/desk placement)",
+    "esp_iq_position": "ESP32-S3 .88 USB SerialLab on same lab desk (/dev/ttyACM0)",
+    "esp89_position": "ESP32-S3 .89 NCO-IQ-TX (/dev/ttyACM2); idle except optional CW control",
+    "distance": "UNKNOWN_NUMERIC \u2014 same-desk near-field; not surveyed with tape this run",
+    "orientation": "antennas as previously used in Phase-17B/Phase-1 (no intentional re-aim this run)",
+    "rx_lo_mhz_configured": 2405,
+    "sample_rate": "16e6 (rate_code=6)",
+    "capture_length_samples": 16380,
+    "gain": "ESP-IQ default SerialLab path (no explicit dB gain API used)",
+    "environment": "indoor 2.4 GHz lab with ambient Wi-Fi; Phase-1 noted saturation at LO 2405",
+    "mitigations": [
+      "reject RMS>=170 windows",
+      "A/B/A idle contrast",
+      "single AF.DataRequest per TX event",
+      "TransmitOptions.NONE to avoid APS ACK retries"
+    ]
+  }
+}

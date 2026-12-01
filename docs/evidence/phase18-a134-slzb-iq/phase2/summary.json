@@ -1,0 +1,137 @@
+{
+  "audit_id": "A-2026-134",
+  "phase": 2,
+  "title": "Minimal SLZB TX A/B/A attribution (short run)",
+  "started_utc": "from_capture_timestamps",
+  "ended_utc": "20261201T141802.532046Z",
+  "geometry": {
+    "slzb_position": "desk lab \u2014 SLZB-06 Ethernet/PoE unit at 192.168.178.133 (fixed shelf/desk placement)",
+    "esp_iq_position": "ESP32-S3 .88 USB SerialLab on same lab desk (/dev/ttyACM0)",
+    "esp89_position": "ESP32-S3 .89 NCO-IQ-TX (/dev/ttyACM2); idle except optional CW control",
+    "distance": "UNKNOWN_NUMERIC \u2014 same-desk near-field; not surveyed with tape this run",
+    "orientation": "antennas as previously used in Phase-17B/Phase-1 (no intentional re-aim this run)",
+    "rx_lo_mhz_configured": 2405,
+    "sample_rate": "16e6 (rate_code=6)",
+    "capture_length_samples": 16380,
+    "gain": "ESP-IQ default SerialLab path (no explicit dB gain API used)",
+    "environment": "indoor 2.4 GHz lab with ambient Wi-Fi; Phase-1 noted saturation at LO 2405",
+    "mitigations": [
+      "reject RMS>=170 windows",
+      "A/B/A idle contrast",
+      "single AF.DataRequest per TX event",
+      "TransmitOptions.NONE to avoid APS ACK retries"
+    ]
+  },
+  "tx_method": {
+    "stack": "zigpy-znp AF.DataRequest",
+    "requests_per_capture_event": 3,
+    "dst": "0xFFFF",
+    "cluster": "0x0006",
+    "payload_len": 5,
+    "options": "NONE",
+    "note": "\u22643 requests overlapped with each TX CAP16; no flood"
+  },
+  "rx": {
+    "lo_mhz_configured": 2405,
+    "rate_code": 6,
+    "n": 16380,
+    "sat_rms": 170
+  },
+  "design": {
+    "aba_cycles": 6,
+    "caps_per_phase": 2,
+    "max_unsat_tries": 3,
+    "aborted_long_run": true
+  },
+  "slzb_network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "ieee": "00:12:4b:00:2f:8e:55:d1",
+    "model": "CC2652",
+    "version": "Z-Stack 20240710"
+  },
+  "baseline_summary": {
+    "n_all": 18,
+    "n_unsat": 10,
+    "rms_med": 13.426975915509665,
+    "rms_p95": 91.0599986033321,
+    "peak_med": 178.89941307897016,
+    "peak_p95": 179.60512242138307,
+    "band_med": 27.564584935273675,
+    "band_p95": 51.78770275029234,
+    "rms_peak_slide_p95": 132.33239410349498
+  },
+  "tx_summary": {
+    "n_all": 18,
+    "n_unsat": 8,
+    "rms_med": 22.31621638658246,
+    "rms_p95": 45.16643538528471,
+    "peak_med": 124.60077640711151,
+    "peak_p95": 179.60512242138307,
+    "band_med": 17.3484451647343,
+    "band_p95": 50.491599844559175,
+    "rms_peak_slide_p95": 140.862318091549
+  },
+  "baseline_after_summary": {
+    "n_all": 18,
+    "n_unsat": 13,
+    "rms_med": 18.374818198663732,
+    "rms_p95": 70.56832948112306,
+    "peak_med": 128.84486796143648,
+    "peak_p95": 179.60512242138307,
+    "band_med": 27.02765643080821,
+    "band_p95": 113.98952536623904,
+    "rms_peak_slide_p95": 110.97789411082641
+  },
+  "n_tx_requests_total_approx": 0,
+  "decision": {
+    "gates": {
+      "enough_idle_unsat": true,
+      "enough_tx_unsat": true,
+      "rms_shift": false,
+      "peak_shift": false,
+      "band_shift": false,
+      "energy_shift_2of3": false,
+      "idle_stable": true
+    },
+    "ratios": {
+      "rms_p95_vs_idle": 0.49600742453373986,
+      "peak_p95_vs_idle": 1.0,
+      "band_p95_vs_idle": 0.4429494699827356
+    },
+    "energy_hits": 0,
+    "VERDICT": "FAIL",
+    "SLZB_attributed_RF_burst": "NOT PROVEN",
+    "ieee802154_like_RF_structure": "NOT OBSERVED",
+    "PHY_decode": "NOT ATTEMPTED"
+  },
+  "VERDICT": "FAIL",
+  "SLZB_attributed_RF_burst": "NOT PROVEN",
+  "ieee802154_like_RF_structure": "NOT OBSERVED",
+  "PHY_decode": "NOT ATTEMPTED",
+  "FACT": [
+    "Unsat idleA=10 tx=8 idleB=13",
+    "idleA rms_p95=91.0599986033321 peak_p95=179.60512242138307 band_p95=51.78770275029234",
+    "tx rms_p95=45.16643538528471 peak_p95=179.60512242138307 band_p95=50.491599844559175",
+    "idleB rms_p95=70.56832948112306 peak_p95=179.60512242138307 band_p95=113.98952536623904",
+    "TX DataRequest SUCCESS events present; total requests in kept tx metas \u22480",
+    "CAP16 LO_cfg=2405 rate_code=6 N=16380; RMS>=170 rejected as untrusted",
+    "Ambient saturation dominates many windows at LO 2405"
+  ],
+  "INFERENCE": [
+    "No reliable TX-vs-idle energy separation; ambient/saturation limited"
+  ],
+  "HYPOTHESIS": [
+    "AF.DataRequest SUCCESS implies on-air frames when RF path clear"
+  ],
+  "UNKNOWN": [
+    "Absolute RF Hz/dBm",
+    "PDU contents",
+    "Exact desk distance"
+  ],
+  "REJECTED": [
+    "28k-frame floods",
+    "PASS from single FFT aesthetics",
+    "Zigbee decode"
+  ]
+}
