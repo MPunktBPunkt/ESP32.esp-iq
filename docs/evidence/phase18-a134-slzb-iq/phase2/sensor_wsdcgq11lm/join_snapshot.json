@@ -1,0 +1,110 @@
+{
+  "captured_at": "2026-12-01T14:28:16.070666Z",
+  "source": "ioBroker Simple-API :8087 get/",
+  "adapter": "zigbee.0",
+  "connection": true,
+  "device": {
+    "ieee": "0x00158d0005447a81",
+    "ieee_bare": "00158d0005447a81",
+    "model": "WSDCGQ11LM",
+    "vendor": "Aqara",
+    "description": "Temperature and humidity sensor",
+    "friendly_name": "WSDCGQ11LM",
+    "object_id": "zigbee.0.00158d0005447a81"
+  },
+  "states": {
+    "available": {
+      "val": true,
+      "ack": true,
+      "ts": 1796135159605,
+      "lc": 1796135159605,
+      "q": 0,
+      "from": "system.adapter.zigbee.0",
+      "unit": null,
+      "name": "Available"
+    },
+    "link_quality": {
+      "val": 142,
+      "ack": true,
+      "ts": 1796135162076,
+      "lc": 1796135162076,
+      "q": 0,
+      "from": "system.adapter.zigbee.0",
+      "unit": null,
+      "name": "Link quality"
+    },
+    "temperature": {
+      "val": 26.07,
+      "ack": true,
+      "ts": 1796135162058,
+      "lc": 1796135162058,
+      "q": 0,
+      "from": "system.adapter.zigbee.0",
+      "unit": "\u00b0C",
+      "name": "Measured temperature value"
+    },
+    "humidity": {
+      "val": 56.84,
+      "ack": true,
+      "ts": 1796135162059,
+      "lc": 1796135162059,
+      "q": 0,
+      "from": "system.adapter.zigbee.0",
+      "unit": "%",
+      "name": "Measured relative humidity"
+    },
+    "pressure": {
+      "val": 956.2,
+      "ack": true,
+      "ts": 1796135162076,
+      "lc": 1796135162076,
+      "q": 0,
+      "from": "system.adapter.zigbee.0",
+      "unit": "hPa",
+      "name": "The measured atmospheric pressure"
+    },
+    "voltage": {
+      "val": null,
+      "ack": null,
+      "ts": 1796135158712,
+      "lc": null,
+      "q": null,
+      "from": "system.adapter.zigbee.0",
+      "unit": "mV",
+      "name": "Voltage of the battery in millivolts"
+    },
+    "battery": {
+      "val": null,
+      "ack": null,
+      "ts": 1796135158711,
+      "lc": null,
+      "q": null,
+      "from": "system.adapter.zigbee.0",
+      "unit": "%",
+      "name": "Remaining battery in %, can take up to 24 hours before reported"
+    },
+    "msg_from_zigbee": {
+      "val": "{\"type\":\"attributeReport\",\"data\":{\"measuredValue\":956,\"scale\":-1,\"scaledValue\":9562},\"linkquality\":142,\"groupID\":0,\"cluster\":\"msPressureMeasurement\",\"meta\":{\"rawData\":{\"type\":\"Buffer\",\"data\":[24,20,10,0,0,41,188,3,20,0,40,255,16,0,41,90,37]},\"zclTransactionSequenceNumber\":20,\"frameControl\":{\"frameType\":0,\"manufacturerSpecific\":false,\"direction\":1,\"disableDefaultResponse\":true,\"reservedBits\":0}},\"endpoint_id\":1}",
+      "ack": true,
+      "ts": 1796135162076,
+      "lc": 1796135162076,
+      "q": 0,
+      "from": "system.adapter.zigbee.0",
+      "unit": null,
+      "name": "Message from Zigbee"
+    }
+  },
+  "network_peers_sample": [
+    {
+      "ieee": "00158d000af29d9b",
+      "name": "WXKG11LM",
+      "available": true,
+      "lqi": 83
+    }
+  ],
+  "notes": [
+    "Interview successful per zigbee adapter log (user report).",
+    "Live attributeReport observed (pressure cluster) with LQI.",
+    "No CAP16 IQ attribution attempted in this join snapshot."
+  ]
+}

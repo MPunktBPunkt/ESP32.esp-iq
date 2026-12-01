@@ -1,0 +1,42 @@
+{
+  "phase": "2c-infra",
+  "captured_at": "2026-12-01T14:43:31.605298+00:00",
+  "slzb_ownership": {
+    "FACT": "ioBroker zigbee.0 holds ZNP on tcp://192.168.178.133:6638",
+    "policy": "Phase2c must NOT open zigpy-znp / AF.DataRequest / exclusive ZNP socket",
+    "observe_via": "http://192.168.178.113:8087 get/ (simple-api)",
+    "rf_via": "ESP-IQ .88 SerialLab CAP16 /dev/ttyACM0 only",
+    "zigbee_connection": "true",
+    "adapter_alive": "true"
+  },
+  "event_observation": {
+    "WXKG11LM": [
+      "action",
+      "single",
+      "double",
+      "hold",
+      "msg_from_zigbee",
+      "link_quality"
+    ],
+    "WSDCGQ11LM": [
+      "temperature",
+      "humidity",
+      "pressure",
+      "msg_from_zigbee",
+      "battery",
+      "link_quality"
+    ]
+  },
+  "timebases": {
+    "host_wall_s": "time.time() on CAP16 lab host",
+    "iob_lc_ms": "ioBroker state.lc (ms)",
+    "cap16": "t_cmd / t_header / t_done stamped on host; RF aperture estimate = t_cmd..t_header",
+    "sync_policy": "NOT force-synced across bases; store raw and compute deltas only"
+  },
+  "cap16_cadence_note": {
+    "N1024_after_cfg_s_typical": 0.23,
+    "N2048_after_cfg_s_typical": 0.41,
+    "N16380_after_cfg_s_typical": 2.9,
+    "LO2405_idle": "often RMS\u2248179.6 saturated / DC-flat"
+  }
+}

@@ -89,6 +89,20 @@ Evidence: `phase2/switch_wxkg11lm/` (`press_summary.json`, `active_press/`, plot
 
 RF attribution of a specific IQ burst to those presses remains **NOT PROVEN** (ambient saturation still dominates many CAP16 windows; unsaturated RMS not uniquely elevated vs idle).
 
+## Addendum — paired Aqara WSDCGQ11LM (temp/humidity)
+
+FACT: End-device `WSDCGQ11LM` (`0x00158d0005447a81`) joined zigbee.0 after interview; live states observed via Simple-API (`available=true`, LQI 142, temp 26.07 °C, humidity 56.84 %, pressure 956.2 hPa, `attributeReport` on `msPressureMeasurement`).
+
+Evidence: `phase2/sensor_wsdcgq11lm/join_snapshot.json`.
+
+No CAP16 IQ capture was run for this join; RF attribution not attempted.
+
+## Addendum — Phase 2c interim (no AF.DataRequest)
+
+FACT: Phase 2c runner + evidence under `phase2c/` with zigbee.0 retaining SLZB ZNP ownership. Interim verdict **INCOMPLETE** — sensor cadence sparse; S01 dry-run had no press; natural temp edge post-capture only; Aqara↔IQ attribution **NOT PROVEN**.
+
+Report: `phase2c/PHASE2C-REPORT.md`.
+
 ## Git commit
 
 - Phase 2 A/B/A: `bf321b1` (ESP32.esp-iq) · audit stub `9c2b09a` (technology-audit)

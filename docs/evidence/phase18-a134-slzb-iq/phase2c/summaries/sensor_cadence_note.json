@@ -1,0 +1,15 @@
+{
+  "phase": "2c-sensor-cadence",
+  "captured_at": "2026-12-01T15:02:26.229524+00:00",
+  "FACT": [
+    "WSDCGQ11LM last attributeReport age was ~636s at probe time (temp/humidity/pressure/msg lc stale)",
+    "180s CAP16+poll session: 60 caps, 13 spectrum_trust, 0 natural zigbee state edges",
+    "iobroker set device_query=true accepted but produced 0 lc changes in 20s (sleepy ED likely offline radio)",
+    "SLZB ZNP remains owned by zigbee.0 \u2014 no direct ZNP used"
+  ],
+  "INFERENCE": [
+    "Aqara WSDCGQ11LM reports on change threshold / long interval, not multi-Hz beaconing",
+    "Regular UI updates may still be sparse on RF (minutes), so coincidence with ~0.4s CAP16 cadence remains hard without event-triggered denser capture"
+  ],
+  "next": "Wait for next natural report OR use WXKG11LM press as controllable edge"
+}
