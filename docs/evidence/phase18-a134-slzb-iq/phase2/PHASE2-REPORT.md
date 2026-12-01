@@ -117,6 +117,12 @@ FACT: Pre-fix consecutive CAP16 frames were byte-identical sticky constant-rail 
 
 Report: `phase2e/PHASE2E-REPORT.md` · `summaries/forensics_latest.json`.
 
+## Addendum — Phase 2f (Sentinel → CAP16)
+
+FACT: CAP16 burst-loop Sentinel (no true continuous dump) + band-energy trigger. Controlled `.89` CW: detection_rate=1.0, capture_success_rate=1.0, false_trigger_rate=0.0 (8/8). Aqara **NOT_REACHED** (WXKG LQI=10). Verdict **PASS — measurement chain** only.
+
+Report: `phase2f/PHASE2F-REPORT.md` · `summaries/synthetic_latest.json`.
+
 ## Git commit
 
 - Phase 2 A/B/A: `bf321b1` (ESP32.esp-iq) · audit stub `9c2b09a` (technology-audit)

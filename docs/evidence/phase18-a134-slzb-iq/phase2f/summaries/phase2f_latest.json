@@ -1,0 +1,33 @@
+{
+  "phase": "2f-sentinel",
+  "utc": "20261201T211252.328987Z",
+  "baseline_stats": {
+    "n_frames": 10,
+    "n_trusted": 10,
+    "n_invalid": 0,
+    "gap_s_median": 0.009513139724731445,
+    "gap_s_p95": 0.010351896286010742,
+    "rms_median": 96.77197916237589,
+    "rms_p95": 98.99746027235592,
+    "band_peak_dbfs_median": -12.40825314167998,
+    "band_peak_dbfs_p95": -11.52421308991386,
+    "band_frac_median": 0.06503465176939571,
+    "band_frac_p95": 0.09546637730174537,
+    "unique_sha_trusted": 10
+  },
+  "synthetic_verdict": "PASS",
+  "synthetic_metrics": {
+    "n_transmitted_events": 8,
+    "n_sentinel_detections": 8,
+    "n_trusted_cap16_events": 8,
+    "detection_rate": 1.0,
+    "capture_success_rate": 1.0,
+    "false_trigger_rate": 0.0,
+    "median_latency_s": 1.3170932531356812,
+    "p95_latency_s": 1.784611165523529,
+    "missed_trigger_count": 0
+  },
+  "aqara_verdict": "NOT_REACHED",
+  "aqara_skipped": true,
+  "aqara_reason": "WXKG not live (LQI/activity gate)"
+}

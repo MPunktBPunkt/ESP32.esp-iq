@@ -1,0 +1,1595 @@
+{
+  "mode": "synthetic",
+  "started_utc": "20261201T205401.484601Z",
+  "geometry_FACT": {
+    "tx": ".89 NCO-IQ-TX CW HOLD",
+    "rx": ".88 SerialLab CAP16 burst-loop Sentinel",
+    "lo_mhz_label": 2404,
+    "tone_bb_hz": 2000000.0,
+    "rate_code": 6,
+    "NOTE": "absolute RF Hz/dBm UNKNOWN; BB relative only"
+  },
+  "thresholds": {
+    "threshold_band_peak_dbfs": -3.524213089913861,
+    "threshold_band_frac": 0.28639913190523614,
+    "threshold_rms": 197.99492054471185,
+    "from_baseline": {
+      "n_frames": 10,
+      "n_trusted": 10,
+      "n_invalid": 0,
+      "gap_s_median": 0.009513139724731445,
+      "gap_s_p95": 0.010351896286010742,
+      "rms_median": 96.77197916237589,
+      "rms_p95": 98.99746027235592,
+      "band_peak_dbfs_median": -12.40825314167998,
+      "band_peak_dbfs_p95": -11.52421308991386,
+      "band_frac_median": 0.06503465176939571,
+      "band_frac_p95": 0.09546637730174537,
+      "unique_sha_trusted": 10
+    },
+    "NOTE": "relative BB thresholds only; absolute RF sensitivity UNKNOWN"
+  },
+  "false_trigger_probe": {
+    "n_frames": 5,
+    "n_false_triggers": 0,
+    "false_trigger_rate": 0.0
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158164.9468439,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.12,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -11.190493025781905,
+          "band_power_frac": 0.10550024492368767,
+          "peak_bb_hz": 0.0,
+          "rms": 7.36486326672125,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.16,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.87973255150535,
+          "band_power_frac": 0.12282884027856443,
+          "peak_bb_hz": 0.0,
+          "rms": 2.505267887372526,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.2,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.628108107499656,
+          "band_power_frac": 0.081232652408554,
+          "peak_bb_hz": 0.0,
+          "rms": 6.452916915531301,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.07999999999999999,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.14771248162591,
+          "band_power_frac": 0.05559477815713224,
+          "peak_bb_hz": 0.0,
+          "rms": 97.13696937990447,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.24,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -20.86839472030709,
+          "band_power_frac": 0.07388393683740062,
+          "peak_bb_hz": 0.0,
+          "rms": 2.011563252485489,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.3,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.249365270352094,
+          "band_power_frac": 0.08958529175478887,
+          "peak_bb_hz": 0.0,
+          "rms": 15.996764809641979,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.33999999999999997,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -10.799833429602012,
+          "band_power_frac": 0.11150777360132469,
+          "peak_bb_hz": 0.0,
+          "rms": 7.389848664299561,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.22,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.373073528364875,
+          "band_power_frac": 0.05497846353676209,
+          "peak_bb_hz": 7812.5,
+          "rms": 53.08822716272648,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.36486326672125,
+          "band_peak_dbfs": -11.190493025781905,
+          "band_power_frac": 0.10550024492368767,
+          "peak_bb_hz": 0.0,
+          "sha256": "5dc4abffa7e16da4c85cef48f528bd92197d3801309659d20493cb8cea2ec84a",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 2.505267887372526,
+          "band_peak_dbfs": -15.87973255150535,
+          "band_power_frac": 0.12282884027856443,
+          "peak_bb_hz": 0.0,
+          "sha256": "ec40bd988b8c3dcdb46f9ce3ffb8d44247b6f7e9721548441e3aab1e1b76b45b",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 6.452916915531301,
+          "band_peak_dbfs": -16.628108107499656,
+          "band_power_frac": 0.081232652408554,
+          "peak_bb_hz": 0.0,
+          "sha256": "20eee8def975a144dc514df431d1e3f3cfe1dd5f903efa91464ad93f7a0307d6",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.13696937990447,
+          "band_peak_dbfs": -16.14771248162591,
+          "band_power_frac": 0.05559477815713224,
+          "peak_bb_hz": 0.0,
+          "sha256": "c47be6417bb8626c6df417481735cf348092ab136b3f3c35ee56c3b0bc2b994d",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 2.011563252485489,
+          "band_peak_dbfs": -20.86839472030709,
+          "band_power_frac": 0.07388393683740062,
+          "peak_bb_hz": 0.0,
+          "sha256": "40727537a626d1ef8b48dcc0b66e767690deb553d4e290d1450a4d1829a12a31",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 15.996764809641979,
+          "band_peak_dbfs": -13.249365270352094,
+          "band_power_frac": 0.08958529175478887,
+          "peak_bb_hz": 0.0,
+          "sha256": "0298b1936d52592a86de2036a8ee63f2661b22cb80c098f34ce80b5f3e62b8c4",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.389848664299561,
+          "band_peak_dbfs": -10.799833429602012,
+          "band_power_frac": 0.11150777360132469,
+          "peak_bb_hz": 0.0,
+          "sha256": "8eabec7a1fc1fa87e2d0c2a313c484fefc916e69238f966f6f283987c72d72aa",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 53.08822716272648,
+          "band_peak_dbfs": -12.373073528364875,
+          "band_power_frac": 0.05497846353676209,
+          "peak_bb_hz": 7812.5,
+          "sha256": "a6a1eba3af368eed5bbd03796d58de4ab4be0cc8f573a0fa3f9211883dfee440",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158201.4676847,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.13999999999999999,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.074636878152035,
+          "band_power_frac": 0.08733915693691699,
+          "peak_bb_hz": 0.0,
+          "rms": 4.921205311582723,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.18,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.974444312515516,
+          "band_power_frac": 0.06846958407279234,
+          "peak_bb_hz": 0.0,
+          "rms": 96.9242541119417,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.21999999999999997,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.479784181153832,
+          "band_power_frac": 0.07909882785053736,
+          "peak_bb_hz": 0.0,
+          "rms": 6.82388669949172,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.09999999999999998,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.46442899702916,
+          "band_power_frac": 0.0641653218160003,
+          "peak_bb_hz": 0.0,
+          "rms": 97.70046499057719,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.26,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.285348802069054,
+          "band_power_frac": 0.05087743177860564,
+          "peak_bb_hz": 0.0,
+          "rms": 96.50103727583709,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.31999999999999995,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.746329057508632,
+          "band_power_frac": 0.05212847498287125,
+          "peak_bb_hz": 0.0,
+          "rms": 95.3906544328374,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.36,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.458044811674096,
+          "band_power_frac": 0.05780789615331003,
+          "peak_bb_hz": 0.0,
+          "rms": 96.34449247605568,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.24,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.720217980031796,
+          "band_power_frac": 0.06782630619984743,
+          "peak_bb_hz": 0.0,
+          "rms": 98.05028754021454,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 4.921205311582723,
+          "band_peak_dbfs": -12.074636878152035,
+          "band_power_frac": 0.08733915693691699,
+          "peak_bb_hz": 0.0,
+          "sha256": "e0e05e9c6ef2a9a3da3fbc84e11006921e507271877570c5c3b58f04fd716077",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.9242541119417,
+          "band_peak_dbfs": -15.974444312515516,
+          "band_power_frac": 0.06846958407279234,
+          "peak_bb_hz": 0.0,
+          "sha256": "f7e5eaf69d3303b7848ff567ee0653fb6248f85ba7b042ba320fccbf1ab22599",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 6.82388669949172,
+          "band_peak_dbfs": -14.479784181153832,
+          "band_power_frac": 0.07909882785053736,
+          "peak_bb_hz": 0.0,
+          "sha256": "fb56e04e2eeb28e1b0fdc166e48ef73edd328d56a8c2d8ec86a3137340546cc8",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.70046499057719,
+          "band_peak_dbfs": -12.46442899702916,
+          "band_power_frac": 0.0641653218160003,
+          "peak_bb_hz": 0.0,
+          "sha256": "882fb324f6ca9bfb68c8fae0c12a74c1391bc981f2a160a34f085c23a95365d8",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.50103727583709,
+          "band_peak_dbfs": -15.285348802069054,
+          "band_power_frac": 0.05087743177860564,
+          "peak_bb_hz": 0.0,
+          "sha256": "ee26805c38e463b4453f67233d7ad356b088cc17113e49184698b0ae4ea1cf66",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.3906544328374,
+          "band_peak_dbfs": -14.746329057508632,
+          "band_power_frac": 0.05212847498287125,
+          "peak_bb_hz": 0.0,
+          "sha256": "f9b033d03ec0f79de8d5e002885a1e4878798a0b8ecdb96dc0f5212110faffc8",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.34449247605568,
+          "band_peak_dbfs": -16.458044811674096,
+          "band_power_frac": 0.05780789615331003,
+          "peak_bb_hz": 0.0,
+          "sha256": "8120430cc7eba509112dedb3283de85c1ff1c30220a6e73bfadaed0c371c5cf9",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.05028754021454,
+          "band_peak_dbfs": -12.720217980031796,
+          "band_power_frac": 0.06782630619984743,
+          "peak_bb_hz": 0.0,
+          "sha256": "2d45c92bfb3b03c11a6c6c338556c96976b788f1926ac4c6583e1ca7fa251600",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158236.8816326,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.16,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.383309997380197,
+          "band_power_frac": 0.15267954570917674,
+          "peak_bb_hz": 0.0,
+          "rms": 2.410710152112858,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.2,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.564428398031216,
+          "band_power_frac": 0.09716349214852482,
+          "peak_bb_hz": 0.0,
+          "rms": 13.567701335570812,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.24,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.032641161937097,
+          "band_power_frac": 0.05724893521490216,
+          "peak_bb_hz": 0.0,
+          "rms": 96.60409702750707,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.12,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -9.947434111180414,
+          "band_power_frac": 0.09447928446485761,
+          "peak_bb_hz": 0.0,
+          "rms": 7.36002186647567,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.28,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.448520385357497,
+          "band_power_frac": 0.06003168373979105,
+          "peak_bb_hz": 0.0,
+          "rms": 96.12152545736049,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.33999999999999997,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.124031863539095,
+          "band_power_frac": 0.059956310493763085,
+          "peak_bb_hz": 0.0,
+          "rms": 96.40653363005279,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.38,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -11.201740524836847,
+          "band_power_frac": 0.05848762093402576,
+          "peak_bb_hz": 0.0,
+          "rms": 97.37104603252833,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.26,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.042310868833688,
+          "band_power_frac": 0.059944811163998385,
+          "peak_bb_hz": 0.0,
+          "rms": 94.97619973248561,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 2.410710152112858,
+          "band_peak_dbfs": -12.383309997380197,
+          "band_power_frac": 0.15267954570917674,
+          "peak_bb_hz": 0.0,
+          "sha256": "edba1c8ee3f9b88647ed19c7336d66ca4f2ab1f6c8d8fb9edbc52d3d79ad1fb0",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 13.567701335570812,
+          "band_peak_dbfs": -13.564428398031216,
+          "band_power_frac": 0.09716349214852482,
+          "peak_bb_hz": 0.0,
+          "sha256": "7d744a2b1e12c547485b9114865d2c970daf700ebb2daee3a118b20477031d76",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.60409702750707,
+          "band_peak_dbfs": -16.032641161937097,
+          "band_power_frac": 0.05724893521490216,
+          "peak_bb_hz": 0.0,
+          "sha256": "1d4dd314ee47e64fa83d70524cbeb80797615daf90a26bb6b03918e9cd7d3eb1",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.36002186647567,
+          "band_peak_dbfs": -9.947434111180414,
+          "band_power_frac": 0.09447928446485761,
+          "peak_bb_hz": 0.0,
+          "sha256": "bfb866fd096d3cb3f67794b399fbf785a59e89c7e182586c7ad4965dc02a8558",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.12152545736049,
+          "band_peak_dbfs": -14.448520385357497,
+          "band_power_frac": 0.06003168373979105,
+          "peak_bb_hz": 0.0,
+          "sha256": "266cc97ac952d5786ab01fad27f201deb6f29cce7814e378f8726570e0b6492f",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.40653363005279,
+          "band_peak_dbfs": -14.124031863539095,
+          "band_power_frac": 0.059956310493763085,
+          "peak_bb_hz": 0.0,
+          "sha256": "db9036788e9eefdf1abff4d4b7515a42122a8c64fb38322e5fffeb5372d1cf89",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.37104603252833,
+          "band_peak_dbfs": -11.201740524836847,
+          "band_power_frac": 0.05848762093402576,
+          "peak_bb_hz": 0.0,
+          "sha256": "9678b9a27dcba61a6ea3b7fa980f78fdcef40f3c6afbb86399fb36f12ab6d4e1",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 94.97619973248561,
+          "band_peak_dbfs": -14.042310868833688,
+          "band_power_frac": 0.059944811163998385,
+          "peak_bb_hz": 0.0,
+          "sha256": "cc609180bc59cf649210df0ba55999709497a24e5505ae84d47b5ed054275ae9",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158268.7326412,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.18,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.202964718645866,
+          "band_power_frac": 0.05466571315299806,
+          "peak_bb_hz": 0.0,
+          "rms": 85.93003092542065,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.22,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.40578762921527,
+          "band_power_frac": 0.058982559419861316,
+          "peak_bb_hz": 0.0,
+          "rms": 95.9621685507823,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.26,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.329200028737656,
+          "band_power_frac": 0.05441468646372361,
+          "peak_bb_hz": 0.0,
+          "rms": 96.0876522455539,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.13999999999999999,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.97929961345759,
+          "band_power_frac": 0.05174063282023957,
+          "peak_bb_hz": 0.0,
+          "rms": 96.27912505769358,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.3,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -17.13888756774907,
+          "band_power_frac": 0.05199915615062432,
+          "peak_bb_hz": 0.0,
+          "rms": 95.83346608912906,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.36,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.114363713505051,
+          "band_power_frac": 0.07750242113505712,
+          "peak_bb_hz": 0.0,
+          "rms": 1.8637684439060556,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.4,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.063346681702937,
+          "band_power_frac": 0.06432313966927511,
+          "peak_bb_hz": 0.0,
+          "rms": 97.61483871974204,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.28,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.167809213023723,
+          "band_power_frac": 0.05776250576410972,
+          "peak_bb_hz": 0.0,
+          "rms": 96.08743373550466,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 85.93003092542065,
+          "band_peak_dbfs": -15.202964718645866,
+          "band_power_frac": 0.05466571315299806,
+          "peak_bb_hz": 0.0,
+          "sha256": "d2b7df3f7b53abdfcebf8929cc0613866beb43c93869b2d780d36e4a4e883614",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.9621685507823,
+          "band_peak_dbfs": -14.40578762921527,
+          "band_power_frac": 0.058982559419861316,
+          "peak_bb_hz": 0.0,
+          "sha256": "613ebe909c6846dc44358b29c97d78c2848815e81aa79190fac25e3497025254",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.0876522455539,
+          "band_peak_dbfs": -14.329200028737656,
+          "band_power_frac": 0.05441468646372361,
+          "peak_bb_hz": 0.0,
+          "sha256": "bb30ef19a08bcbeaaf56e7d43e9d4586a403825c817d88d998ba62ebfff9f819",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.27912505769358,
+          "band_peak_dbfs": -16.97929961345759,
+          "band_power_frac": 0.05174063282023957,
+          "peak_bb_hz": 0.0,
+          "sha256": "f1ea136ea213b96cdb5faf877ebc8ed54ef22fc05613534e4a816052ad3f4a7a",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.83346608912906,
+          "band_peak_dbfs": -17.13888756774907,
+          "band_power_frac": 0.05199915615062432,
+          "peak_bb_hz": 0.0,
+          "sha256": "73555211b17972c521b9826f904d5251e26376371ea455d19799b1d49c77351d",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 1.8637684439060556,
+          "band_peak_dbfs": -12.114363713505051,
+          "band_power_frac": 0.07750242113505712,
+          "peak_bb_hz": 0.0,
+          "sha256": "c5366391d361a4968d98296f1ca3e53011683f83be3d69bfc0cb67878eaa3c24",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.61483871974204,
+          "band_peak_dbfs": -13.063346681702937,
+          "band_power_frac": 0.06432313966927511,
+          "peak_bb_hz": 0.0,
+          "sha256": "65896648ce13b94a2c0dc38b348e227606df132c3cc1df3617de8b5a84485988",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.08743373550466,
+          "band_peak_dbfs": -14.167809213023723,
+          "band_power_frac": 0.05776250576410972,
+          "peak_bb_hz": 0.0,
+          "sha256": "ed297ddae56652db2702295b9063dc39e130f7d633a61fd5a2ab74be5c09cb24",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158304.4683254,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.2,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.674914918039299,
+          "band_power_frac": 0.06040115238316692,
+          "peak_bb_hz": 0.0,
+          "rms": 96.81643895311632,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.24000000000000002,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.8213249786246,
+          "band_power_frac": 0.059692050820694884,
+          "peak_bb_hz": 0.0,
+          "rms": 97.25568849847551,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.28,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -10.462811281642672,
+          "band_power_frac": 0.08085754323777768,
+          "peak_bb_hz": 0.0,
+          "rms": 8.30300797339434,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.16,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.580034892695938,
+          "band_power_frac": 0.06250147974234313,
+          "peak_bb_hz": 0.0,
+          "rms": 97.89484104049482,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.32,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.133685367577037,
+          "band_power_frac": 0.04408662646926009,
+          "peak_bb_hz": 0.0,
+          "rms": 9.30423815560683,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.38,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.096779453635989,
+          "band_power_frac": 0.054000103038157596,
+          "peak_bb_hz": 0.0,
+          "rms": 96.25793392624838,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.42000000000000004,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.539655565545214,
+          "band_power_frac": 0.05943654662922546,
+          "peak_bb_hz": 0.0,
+          "rms": 95.52294390616319,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.30000000000000004,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.524176548280217,
+          "band_power_frac": 0.10071346049606666,
+          "peak_bb_hz": 0.0,
+          "rms": 1.8896562600774778,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.81643895311632,
+          "band_peak_dbfs": -15.674914918039299,
+          "band_power_frac": 0.06040115238316692,
+          "peak_bb_hz": 0.0,
+          "sha256": "f7255a45c48aaf0eee3e3961638994a1c0501ba36f2b46cdd0c2af666bcb6c60",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.25568849847551,
+          "band_peak_dbfs": -13.8213249786246,
+          "band_power_frac": 0.059692050820694884,
+          "peak_bb_hz": 0.0,
+          "sha256": "7c4d7e4c1d2fb9225afa2994d1214dcdb7026dd73e4eb2f9c45fc96845361903",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 8.30300797339434,
+          "band_peak_dbfs": -10.462811281642672,
+          "band_power_frac": 0.08085754323777768,
+          "peak_bb_hz": 0.0,
+          "sha256": "956afc99d13be491aac2ae92b8cd2b4f1e61137daa05adb2082a9c7fca00e2fd",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.89484104049482,
+          "band_peak_dbfs": -15.580034892695938,
+          "band_power_frac": 0.06250147974234313,
+          "peak_bb_hz": 0.0,
+          "sha256": "3d75aaff80d0252afc57fb049d67f4b3afed01c409b53d90a4c50190fa46e401",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 9.30423815560683,
+          "band_peak_dbfs": -16.133685367577037,
+          "band_power_frac": 0.04408662646926009,
+          "peak_bb_hz": 0.0,
+          "sha256": "9594f2ce1188a96598263df5605086a1cba62f2f2a16690c18be2bc05c881389",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.25793392624838,
+          "band_peak_dbfs": -15.096779453635989,
+          "band_power_frac": 0.054000103038157596,
+          "peak_bb_hz": 0.0,
+          "sha256": "73a13646d2e81ab4c511347ce3582787044639c22b9b41db56e5ed814e7e6182",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.52294390616319,
+          "band_peak_dbfs": -16.539655565545214,
+          "band_power_frac": 0.05943654662922546,
+          "peak_bb_hz": 0.0,
+          "sha256": "8f5afd02529f36facbe28cb41972cfc73229b3f0a2f3f62f098a24ca07c627b8",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 1.8896562600774778,
+          "band_peak_dbfs": -14.524176548280217,
+          "band_power_frac": 0.10071346049606666,
+          "peak_bb_hz": 0.0,
+          "sha256": "1dc581162ce4f752f3481a108a5c8c8256612ee93cb58825f0a5b69480ecd512",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158340.0435982,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.12,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.796188682770673,
+          "band_power_frac": 0.056802814881608564,
+          "peak_bb_hz": 0.0,
+          "rms": 96.00096892821577,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.16,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.385653585023675,
+          "band_power_frac": 0.0855373547425857,
+          "peak_bb_hz": 0.0,
+          "rms": 7.213404406034643,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.2,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.205132753503452,
+          "band_power_frac": 0.06261197843953242,
+          "peak_bb_hz": 0.0,
+          "rms": 97.63407748290297,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.07999999999999999,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.04128800670672,
+          "band_power_frac": 0.050244267347968954,
+          "peak_bb_hz": 0.0,
+          "rms": 95.7809772630701,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.24,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.4976808585334,
+          "band_power_frac": 0.06262009414056541,
+          "peak_bb_hz": 0.0,
+          "rms": 98.45684333757609,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.3,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.696571267359051,
+          "band_power_frac": 0.06471726399965003,
+          "peak_bb_hz": 0.0,
+          "rms": 98.86268047065965,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.33999999999999997,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -18.10711633769025,
+          "band_power_frac": 0.075216676998259,
+          "peak_bb_hz": 0.0,
+          "rms": 6.621018850977544,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.22,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -11.950297313178917,
+          "band_power_frac": 0.06666575538590365,
+          "peak_bb_hz": 0.0,
+          "rms": 97.26050563836921,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.00096892821577,
+          "band_peak_dbfs": -12.796188682770673,
+          "band_power_frac": 0.056802814881608564,
+          "peak_bb_hz": 0.0,
+          "sha256": "cafd7fd6fe0f9c0a9e43011bcda1928e98faae3334ae21f41d645f3214d2a2e2",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.213404406034643,
+          "band_peak_dbfs": -16.385653585023675,
+          "band_power_frac": 0.0855373547425857,
+          "peak_bb_hz": 0.0,
+          "sha256": "913f09d70633142df031b0cae33c214e39b9d69715364d1c35eed14fd626e3c6",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.63407748290297,
+          "band_peak_dbfs": -15.205132753503452,
+          "band_power_frac": 0.06261197843953242,
+          "peak_bb_hz": 0.0,
+          "sha256": "6a7f2996e23565a4b7bed65f54b7d6ea0e6146a5d0676c38aa76215395a054ca",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.7809772630701,
+          "band_peak_dbfs": -16.04128800670672,
+          "band_power_frac": 0.050244267347968954,
+          "peak_bb_hz": 0.0,
+          "sha256": "6a7f9fc43788e0a80e5525871dbdaafc59536ec1cbd2865dd2304476e7427298",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.45684333757609,
+          "band_peak_dbfs": -14.4976808585334,
+          "band_power_frac": 0.06262009414056541,
+          "peak_bb_hz": 0.0,
+          "sha256": "564ab0eb325fd117d2ce4d641768cac67366dc97bbd2ab85c5d1ad56fdbef0d7",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.86268047065965,
+          "band_peak_dbfs": -13.696571267359051,
+          "band_power_frac": 0.06471726399965003,
+          "peak_bb_hz": 0.0,
+          "sha256": "cd21d3f6611e0e4de196e32683659a67641132046c2a0d03256e30283eddf757",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 6.621018850977544,
+          "band_peak_dbfs": -18.10711633769025,
+          "band_power_frac": 0.075216676998259,
+          "peak_bb_hz": 0.0,
+          "sha256": "9617b274bf21f8bb083ec4d377474103ec74b59f97e25b1b40ed28b17986d820",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.26050563836921,
+          "band_peak_dbfs": -11.950297313178917,
+          "band_power_frac": 0.06666575538590365,
+          "peak_bb_hz": 0.0,
+          "sha256": "e529ff5a6b713b67f1586bac085c1246459f2ae242fdbe8802a87474cb600258",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158375.3202016,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.13999999999999999,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -16.496858806647033,
+          "band_power_frac": 0.0497962259675815,
+          "peak_bb_hz": 0.0,
+          "rms": 95.6196102443492,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.18,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.017340012712452,
+          "band_power_frac": 0.06069414944810971,
+          "peak_bb_hz": 0.0,
+          "rms": 96.89911746163507,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.21999999999999997,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.64543363270226,
+          "band_power_frac": 0.07618561549886642,
+          "peak_bb_hz": 0.0,
+          "rms": 16.179640345778704,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.09999999999999998,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -10.850161641818676,
+          "band_power_frac": 0.06142439328501651,
+          "peak_bb_hz": 0.0,
+          "rms": 98.91161863391605,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.26,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -10.904159074934787,
+          "band_power_frac": 0.1138061112430743,
+          "peak_bb_hz": 0.0,
+          "rms": 7.331239343555767,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.31999999999999995,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.004986483381346,
+          "band_power_frac": 0.09391996948115275,
+          "peak_bb_hz": 0.0,
+          "rms": 6.963422851766221,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.36,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -14.958307962835168,
+          "band_power_frac": 0.09409137251003111,
+          "peak_bb_hz": 0.0,
+          "rms": 7.350595213994579,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.24,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.651096078009319,
+          "band_power_frac": 0.061562428628935684,
+          "peak_bb_hz": 0.0,
+          "rms": 97.24220978197302,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.6196102443492,
+          "band_peak_dbfs": -16.496858806647033,
+          "band_power_frac": 0.0497962259675815,
+          "peak_bb_hz": 0.0,
+          "sha256": "8296e6566849d80aa9c04d5313137b8cee7bebd8be5378bd0fd5f80a479fa1dc",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.89911746163507,
+          "band_peak_dbfs": -13.017340012712452,
+          "band_power_frac": 0.06069414944810971,
+          "peak_bb_hz": 0.0,
+          "sha256": "1e302b5dbb676c8ea14204df753992a25b7b6a956a86d83a936a384a60f3df8a",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 16.179640345778704,
+          "band_peak_dbfs": -13.64543363270226,
+          "band_power_frac": 0.07618561549886642,
+          "peak_bb_hz": 0.0,
+          "sha256": "5aa7aeee5b64a3b8de41a48ca4586597f3e22aea0a7a566d858d9ef4e055d7d4",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.91161863391605,
+          "band_peak_dbfs": -10.850161641818676,
+          "band_power_frac": 0.06142439328501651,
+          "peak_bb_hz": 0.0,
+          "sha256": "736dba41e689fddd2975f28a217e88976fab8c7eef4ae932d03772ed2fb3de0a",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.331239343555767,
+          "band_peak_dbfs": -10.904159074934787,
+          "band_power_frac": 0.1138061112430743,
+          "peak_bb_hz": 0.0,
+          "sha256": "dd7763a58abf9b6b908f31752009ea387ca3c95e0106fba29198b1a792d2e2e8",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 6.963422851766221,
+          "band_peak_dbfs": -13.004986483381346,
+          "band_power_frac": 0.09391996948115275,
+          "peak_bb_hz": 0.0,
+          "sha256": "f312f2d6ed12a29b8c169d7962f5c601656593bf69de7e6412afe438e17280a2",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.350595213994579,
+          "band_peak_dbfs": -14.958307962835168,
+          "band_power_frac": 0.09409137251003111,
+          "peak_bb_hz": 0.0,
+          "sha256": "6bff82d9b04632bd2ece1d72be1315cdd1c9dc08633eca0f6c8931b32ba86cea",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.24220978197302,
+          "band_peak_dbfs": -15.651096078009319,
+          "band_power_frac": 0.061562428628935684,
+          "peak_bb_hz": 0.0,
+          "sha256": "324db6cc0db5d764f4cee9d7894e0aa65011d96a32f2daa7491d088bde68280d",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "t_stim": 1796158406.287887,
+      "n_frames": 8,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.16,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -36.02808991776322,
+          "band_power_frac": 0.00038872744380796104,
+          "peak_bb_hz": -6906250.0,
+          "rms": 39.09756551124699,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.2,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.936570743153386,
+          "band_power_frac": 0.05706496090115902,
+          "peak_bb_hz": 0.0,
+          "rms": 97.51405647873285,
+          "hold_err": null
+        },
+        {
+          "attempt": 2,
+          "delay_s": 0.24,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -11.312307250674415,
+          "band_power_frac": 0.16353218822130638,
+          "peak_bb_hz": 0.0,
+          "rms": 2.458245054912142,
+          "hold_err": null
+        },
+        {
+          "attempt": 3,
+          "delay_s": 0.12,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.883767842021703,
+          "band_power_frac": 0.060315267991717485,
+          "peak_bb_hz": 0.0,
+          "rms": 97.86417864028441,
+          "hold_err": null
+        },
+        {
+          "attempt": 4,
+          "delay_s": 0.28,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.60595474975354,
+          "band_power_frac": 0.05581432332682822,
+          "peak_bb_hz": 0.0,
+          "rms": 95.9320361839894,
+          "hold_err": null
+        },
+        {
+          "attempt": 5,
+          "delay_s": 0.33999999999999997,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.966927867699914,
+          "band_power_frac": 0.06767071528964193,
+          "peak_bb_hz": 0.0,
+          "rms": 98.44786155784442,
+          "hold_err": null
+        },
+        {
+          "attempt": 6,
+          "delay_s": 0.38,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -15.74544268293447,
+          "band_power_frac": 0.06757276833294994,
+          "peak_bb_hz": 0.0,
+          "rms": 99.59717940047926,
+          "hold_err": null
+        },
+        {
+          "attempt": 7,
+          "delay_s": 0.26,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -12.38795686401522,
+          "band_power_frac": 0.09647039786610727,
+          "peak_bb_hz": 0.0,
+          "rms": 7.219629275454523,
+          "hold_err": null
+        }
+      ],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 39.09756551124699,
+          "band_peak_dbfs": -36.02808991776322,
+          "band_power_frac": 0.00038872744380796104,
+          "peak_bb_hz": -6906250.0,
+          "sha256": "2ccf0dc8597142bfefd0af856cde2e2ef60914a512dd09888cc433502e8e75bb",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.51405647873285,
+          "band_peak_dbfs": -13.936570743153386,
+          "band_power_frac": 0.05706496090115902,
+          "peak_bb_hz": 0.0,
+          "sha256": "0a9bce39d11a5846b274ea546c55bc5d60113c623320aebe4aeb0f05f0b328f6",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 2.458245054912142,
+          "band_peak_dbfs": -11.312307250674415,
+          "band_power_frac": 0.16353218822130638,
+          "peak_bb_hz": 0.0,
+          "sha256": "7acfe5485d54c17817fc086925398a2c4b81f74e6c957ff99307fcdd2d0c9057",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.86417864028441,
+          "band_peak_dbfs": -12.883767842021703,
+          "band_power_frac": 0.060315267991717485,
+          "peak_bb_hz": 0.0,
+          "sha256": "1cb6694a4b2b69bf3cb71639970baad4186439b5d7778a5d3992e4f28d952b21",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 4,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.9320361839894,
+          "band_peak_dbfs": -15.60595474975354,
+          "band_power_frac": 0.05581432332682822,
+          "peak_bb_hz": 0.0,
+          "sha256": "882e9dc0042292ce8fa0c00c51126510d461414eafae7343d74cd4c7ff5d36c5",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 5,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.44786155784442,
+          "band_peak_dbfs": -13.966927867699914,
+          "band_power_frac": 0.06767071528964193,
+          "peak_bb_hz": 0.0,
+          "sha256": "5170438204a78b65c48579746bab6ebceb6a4dade79b3542e3dc465e6dafa5b2",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 6,
+          "class": "OK",
+          "triggered": false,
+          "rms": 99.59717940047926,
+          "band_peak_dbfs": -15.74544268293447,
+          "band_power_frac": 0.06757276833294994,
+          "peak_bb_hz": 0.0,
+          "sha256": "ea61f1bef0290fb08eac05af47eb072965a5824044b177cb1afca71fa0292dd7",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 7,
+          "class": "OK",
+          "triggered": false,
+          "rms": 7.219629275454523,
+          "band_peak_dbfs": -12.38795686401522,
+          "band_power_frac": 0.09647039786610727,
+          "peak_bb_hz": 0.0,
+          "sha256": "6e9ee5653f388588a1e1be92c4ad883cf61a0d071f07984e816554b14e2bba2f",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "n_transmitted_events": 8,
+    "n_sentinel_detections": 0,
+    "n_trusted_cap16_events": 0,
+    "detection_rate": 0.0,
+    "capture_success_rate": 0.0,
+    "false_trigger_rate": 0.0,
+    "median_latency_s": null,
+    "p95_latency_s": null,
+    "missed_trigger_count": 8
+  },
+  "verdict_measurement_chain": "FAIL"
+}

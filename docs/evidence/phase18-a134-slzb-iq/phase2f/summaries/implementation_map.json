@@ -1,0 +1,9 @@
+{
+  "FACT": [
+    "No true continuous IQ dump on .88; Sentinel = CAP16 burst-loop (Phase15/16)",
+    "Phase2e constant-rail \u2192 INVALID_CAPTURE never triggers",
+    "Band energy relative BB via iqviz.spectrum (Phase16 BandTrigger pattern)",
+    "Detecting CAP16 is the high-rate snapshot (trigger_to_capture_delta=0)",
+    "WiFi settle after each CAP16 \u21d2 multi-second inter-frame gaps expected"
+  ]
+}

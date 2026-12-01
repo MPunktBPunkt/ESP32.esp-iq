@@ -1,0 +1,849 @@
+{
+  "mode": "synthetic",
+  "started_utc": "20261201T210634.390152Z",
+  "geometry_FACT": {
+    "tx": ".89 NCO-IQ-TX CW HOLD",
+    "rx": ".88 SerialLab CAP16 burst-loop Sentinel",
+    "lo_mhz_label": 2404,
+    "tone_bb_hz": 2000000.0,
+    "rate_code": 6,
+    "NOTE": "absolute RF Hz/dBm UNKNOWN; BB relative only"
+  },
+  "thresholds": {
+    "threshold_band_peak_dbfs": -3.524213089913861,
+    "threshold_band_frac": 0.28639913190523614,
+    "threshold_rms": 197.99492054471185,
+    "from_baseline": {
+      "n_frames": 10,
+      "n_trusted": 10,
+      "n_invalid": 0,
+      "gap_s_median": 0.009513139724731445,
+      "gap_s_p95": 0.010351896286010742,
+      "rms_median": 96.77197916237589,
+      "rms_p95": 98.99746027235592,
+      "band_peak_dbfs_median": -12.40825314167998,
+      "band_peak_dbfs_p95": -11.52421308991386,
+      "band_frac_median": 0.06503465176939571,
+      "band_frac_p95": 0.09546637730174537,
+      "unique_sha_trusted": 10
+    },
+    "NOTE": "relative BB thresholds only; absolute RF sensitivity UNKNOWN"
+  },
+  "false_trigger_probe": {
+    "n_frames": 4,
+    "n_false_triggers": 0,
+    "false_trigger_rate": 0.0
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159138.2993584,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.778108835220337
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.12,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9743612338440509,
+          "peak_bb_hz": 2007812.5,
+          "rms": 11.316923341007927,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t00",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 a7d53120 133",
+        "host_utc": "20261201T210540.434187Z",
+        "stamps": {
+          "t_cmd": 1796159138.4329982,
+          "t_header": 1796159140.0774672,
+          "t_done": 1796159140.425586,
+          "n_header": 2048,
+          "crc_header": "a7d53120",
+          "crc_host": "a7d53120",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "123b8dea193aa7401d547bd88741234e51601178c5551ca2f80c69e908e1ab14",
+        "crc32": "a7d53120",
+        "crc_match": true,
+        "rms": 11.316923341007927,
+        "dc_abs": 1.6496945329600408,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 24,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9743612338440509,
+        "peak_bb_hz": 2007812.5,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159140.0774672,
+        "capture_timestamp": 1796159140.425586,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t00_0000_123b8dea193aa740.bin",
+        "stimulus_timestamp": 1796159138.2993584,
+        "stimulus_to_trigger_s": 1.778108835220337,
+        "followup_sha256": "423980f3aa54bff6a41746ecc78d4c325a45830c33ecc5449cdf98ca3717a6e0",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "423980f3aa54bff6a41746ecc78d4c325a45830c33ecc5449cdf98ca3717a6e0",
+        "rms": 96.59849652686113,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -15.890395501171017,
+        "band_power_frac": 0.06372529631833261,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.316923341007927,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9743612338440509,
+          "peak_bb_hz": 2007812.5,
+          "sha256": "123b8dea193aa7401d547bd88741234e51601178c5551ca2f80c69e908e1ab14",
+          "stimulus_to_trigger_s": 1.778108835220337
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159145.9432616,
+      "n_frames": 2,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.3378281593322754
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.13999999999999999,
+          "triggered": false,
+          "class": "OK",
+          "band_peak_dbfs": -13.237982698724931,
+          "band_power_frac": 0.06200302376490882,
+          "peak_bb_hz": 0.0,
+          "rms": 97.85901948881616,
+          "hold_err": null
+        },
+        {
+          "attempt": 1,
+          "delay_s": 0.18,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9748557205558991,
+          "peak_bb_hz": 2000000.0,
+          "rms": 11.638202348569559,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 1,
+        "tag": "synth_t01",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 dcf3fc6b 132",
+        "host_utc": "20261201T210551.922851Z",
+        "stamps": {
+          "t_cmd": 1796159150.4221666,
+          "t_header": 1796159151.5664523,
+          "t_done": 1796159151.9145253,
+          "n_header": 2048,
+          "crc_header": "dcf3fc6b",
+          "crc_host": "dcf3fc6b",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "be2dd9ba7c24dfee1003db357448d3c5ce56a94a0cacc3a23fd17f10c72f1387",
+        "crc32": "dcf3fc6b",
+        "crc_match": true,
+        "rms": 11.638202348569559,
+        "dc_abs": 1.767619466561597,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 18,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9748557205558991,
+        "peak_bb_hz": 2000000.0,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159151.5664523,
+        "capture_timestamp": 1796159151.9145253,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t01_0001_be2dd9ba7c24dfee.bin",
+        "stimulus_timestamp": 1796159150.228624,
+        "stimulus_to_trigger_s": 1.3378281593322754,
+        "followup_sha256": "e25ab31ff6c8ce1b9d4db7183c7944fb33fd22f107158bfc3b8902d76dde074b",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "e25ab31ff6c8ce1b9d4db7183c7944fb33fd22f107158bfc3b8902d76dde074b",
+        "rms": 96.56449482162814,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -12.812983277125216,
+        "band_power_frac": 0.05730736769184306,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.85901948881616,
+          "band_peak_dbfs": -13.237982698724931,
+          "band_power_frac": 0.06200302376490882,
+          "peak_bb_hz": 0.0,
+          "sha256": "af201615e870a1d8bc156c563ccda69337080170d5dec558eb15255081f08ac0",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.638202348569559,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9748557205558991,
+          "peak_bb_hz": 2000000.0,
+          "sha256": "be2dd9ba7c24dfee1003db357448d3c5ce56a94a0cacc3a23fd17f10c72f1387",
+          "stimulus_to_trigger_s": 1.3378281593322754
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159156.4985435,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.7842895984649658
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.16,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9652167420201908,
+          "peak_bb_hz": 2000000.0,
+          "rms": 11.745989175831468,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t02",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 39fc5e92 133",
+        "host_utc": "20261201T210558.639558Z",
+        "stamps": {
+          "t_cmd": 1796159156.6681545,
+          "t_header": 1796159158.282833,
+          "t_done": 1796159158.6307275,
+          "n_header": 2048,
+          "crc_header": "39fc5e92",
+          "crc_host": "39fc5e92",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "46bebabc802d222d06830aef1f8c0b81026f2d2a401b7b46beebf523c910f98d",
+        "crc32": "39fc5e92",
+        "crc_match": true,
+        "rms": 11.745989175831468,
+        "dc_abs": 2.0798044517185517,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 16,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9652167420201908,
+        "peak_bb_hz": 2000000.0,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159158.282833,
+        "capture_timestamp": 1796159158.6307275,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t02_0000_46bebabc802d222d.bin",
+        "stimulus_timestamp": 1796159156.4985435,
+        "stimulus_to_trigger_s": 1.7842895984649658,
+        "followup_sha256": "230454b29b711430cf185d4a65df96124cd295a0e1b9cce0bc48548f158afbc7",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "230454b29b711430cf185d4a65df96124cd295a0e1b9cce0bc48548f158afbc7",
+        "rms": 98.7150971744254,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -12.302032671616395,
+        "band_power_frac": 0.06146876313258809,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.745989175831468,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9652167420201908,
+          "peak_bb_hz": 2000000.0,
+          "sha256": "46bebabc802d222d06830aef1f8c0b81026f2d2a401b7b46beebf523c910f98d",
+          "stimulus_to_trigger_s": 1.7842895984649658
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159163.2144992,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.2844295501708984
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.18,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9680415002294539,
+          "peak_bb_hz": 2007812.5,
+          "rms": 11.622143466245802,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t03",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 955d58ac 133",
+        "host_utc": "20261201T210604.901917Z",
+        "stamps": {
+          "t_cmd": 1796159163.4160075,
+          "t_header": 1796159164.4989288,
+          "t_done": 1796159164.8930407,
+          "n_header": 2048,
+          "crc_header": "955d58ac",
+          "crc_host": "955d58ac",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "0ed50fa93499c2530672132d323c4b94b824c05de2169ef367abb210edd449c1",
+        "crc32": "955d58ac",
+        "crc_match": true,
+        "rms": 11.622143466245802,
+        "dc_abs": 1.844065493730094,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 18,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9680415002294539,
+        "peak_bb_hz": 2007812.5,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159164.4989288,
+        "capture_timestamp": 1796159164.8930407,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t03_0000_0ed50fa93499c253.bin",
+        "stimulus_timestamp": 1796159163.2144992,
+        "stimulus_to_trigger_s": 1.2844295501708984,
+        "followup_sha256": "6b3ecfc2b06f18858a63c5923f431e1e171a9cefd080ce52e21d15f30b77f2fe",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "6b3ecfc2b06f18858a63c5923f431e1e171a9cefd080ce52e21d15f30b77f2fe",
+        "rms": 97.36571030382693,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -16.04411907302687,
+        "band_power_frac": 0.05510949322842063,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.622143466245802,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9680415002294539,
+          "peak_bb_hz": 2007812.5,
+          "sha256": "0ed50fa93499c2530672132d323c4b94b824c05de2169ef367abb210edd449c1",
+          "stimulus_to_trigger_s": 1.2844295501708984
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159169.486491,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.296358346939087
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.2,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9774215908601563,
+          "peak_bb_hz": 2000000.0,
+          "rms": 11.429407143690787,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t04",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 de673e66 133",
+        "host_utc": "20261201T210611.140250Z",
+        "stamps": {
+          "t_cmd": 1796159169.6937656,
+          "t_header": 1796159170.7828493,
+          "t_done": 1796159171.1312747,
+          "n_header": 2048,
+          "crc_header": "de673e66",
+          "crc_host": "de673e66",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "5a06e130f055106b085ed875a7778d5422dcac51f9fddc1e5fa10e435f8e7a4d",
+        "crc32": "de673e66",
+        "crc_match": true,
+        "rms": 11.429407143690787,
+        "dc_abs": 1.5925962722638882,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 22,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9774215908601563,
+        "peak_bb_hz": 2000000.0,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159170.7828493,
+        "capture_timestamp": 1796159171.1312747,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t04_0000_5a06e130f055106b.bin",
+        "stimulus_timestamp": 1796159169.486491,
+        "stimulus_to_trigger_s": 1.296358346939087,
+        "followup_sha256": "6aaaabcc353e1ef248101177a04efa94cb66e7748016fd373db37cc3a994b1d9",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "6aaaabcc353e1ef248101177a04efa94cb66e7748016fd373db37cc3a994b1d9",
+        "rms": 98.05987837078807,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -14.192315183336653,
+        "band_power_frac": 0.05788515325172342,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.429407143690787,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9774215908601563,
+          "peak_bb_hz": 2000000.0,
+          "sha256": "5a06e130f055106b085ed875a7778d5422dcac51f9fddc1e5fa10e435f8e7a4d",
+          "stimulus_to_trigger_s": 1.296358346939087
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159175.7145848,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.2194068431854248
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.12,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9678500940708358,
+          "peak_bb_hz": 2000000.0,
+          "rms": 11.624915994320132,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t05",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 7631a340 132",
+        "host_utc": "20261201T210617.291534Z",
+        "stamps": {
+          "t_cmd": 1796159175.8433928,
+          "t_header": 1796159176.9339917,
+          "t_done": 1796159177.2825437,
+          "n_header": 2048,
+          "crc_header": "7631a340",
+          "crc_host": "7631a340",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "4729207c1aca46fa2aa9870eb1a008e35ba146b79a459fa16ad5ca90923f8422",
+        "crc32": "7631a340",
+        "crc_match": true,
+        "rms": 11.624915994320132,
+        "dc_abs": 1.941126475140833,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 19,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9678500940708358,
+        "peak_bb_hz": 2000000.0,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159176.9339917,
+        "capture_timestamp": 1796159177.2825437,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t05_0000_4729207c1aca46fa.bin",
+        "stimulus_timestamp": 1796159175.7145848,
+        "stimulus_to_trigger_s": 1.2194068431854248,
+        "followup_sha256": "05028dc0def847411af6527bfb9856059b7826c2692a6f523832bb437fdd8584",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "05028dc0def847411af6527bfb9856059b7826c2692a6f523832bb437fdd8584",
+        "rms": 97.61832013398535,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -13.73316467950296,
+        "band_power_frac": 0.06373799979828323,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.624915994320132,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9678500940708358,
+          "peak_bb_hz": 2000000.0,
+          "sha256": "4729207c1aca46fa2aa9870eb1a008e35ba146b79a459fa16ad5ca90923f8422",
+          "stimulus_to_trigger_s": 1.2194068431854248
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159181.665289,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.7847843170166016
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.13999999999999999,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9772260550805872,
+          "peak_bb_hz": 2000000.0,
+          "rms": 11.249479154609782,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t06",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 b9cd4da2 133",
+        "host_utc": "20261201T210623.806580Z",
+        "stamps": {
+          "t_cmd": 1796159181.8155913,
+          "t_header": 1796159183.4500732,
+          "t_done": 1796159183.7978816,
+          "n_header": 2048,
+          "crc_header": "b9cd4da2",
+          "crc_host": "b9cd4da2",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "bdb82154685afb9a910138d70b16a181fa8985276962dfc0d957a6a2e9d5ea9b",
+        "crc32": "b9cd4da2",
+        "crc_match": true,
+        "rms": 11.249479154609782,
+        "dc_abs": 1.5944415817205506,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 14,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9772260550805872,
+        "peak_bb_hz": 2000000.0,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159183.4500732,
+        "capture_timestamp": 1796159183.7978816,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t06_0000_bdb82154685afb9a.bin",
+        "stimulus_timestamp": 1796159181.665289,
+        "stimulus_to_trigger_s": 1.7847843170166016,
+        "followup_sha256": "87652f1ae94f17ee704e3b3029e63a9bd829a2b335984e9aa0f61984029a09db",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "87652f1ae94f17ee704e3b3029e63a9bd829a2b335984e9aa0f61984029a09db",
+        "rms": 95.58444043831742,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -13.611202049602971,
+        "band_power_frac": 0.05757918269133223,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.249479154609782,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9772260550805872,
+          "peak_bb_hz": 2000000.0,
+          "sha256": "bdb82154685afb9a910138d70b16a181fa8985276962dfc0d957a6a2e9d5ea9b",
+          "stimulus_to_trigger_s": 1.7847843170166016
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "hold_reply": "HOLD 2000 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796159188.3889008,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.2619194984436035
+      ],
+      "attempts": [
+        {
+          "attempt": 0,
+          "delay_s": 0.16,
+          "triggered": true,
+          "class": "RF_ENERGY_EVENT",
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.971742190452519,
+          "peak_bb_hz": 2007812.5,
+          "rms": 11.563471242991872,
+          "hold_err": null
+        }
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t07",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 2a578a90 133",
+        "host_utc": "20261201T210630.008009Z",
+        "stamps": {
+          "t_cmd": 1796159188.5618174,
+          "t_header": 1796159189.6508203,
+          "t_done": 1796159189.9989994,
+          "n_header": 2048,
+          "crc_header": "2a578a90",
+          "crc_host": "2a578a90",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "42b2594a59a7ddac25b92bf61a84acb02ff0e95df5b9fc1e86bf0213450328a9",
+        "crc32": "2a578a90",
+        "crc_match": true,
+        "rms": 11.563471242991872,
+        "dc_abs": 1.7904292720321051,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 25,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.971742190452519,
+        "peak_bb_hz": 2007812.5,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "trigger_reasons": [
+          "band_peak&frac"
+        ],
+        "trigger_timestamp": 1796159189.6508203,
+        "capture_timestamp": 1796159189.9989994,
+        "trigger_to_capture_delta_s": 0.0,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t07_0000_42b2594a59a7ddac.bin",
+        "stimulus_timestamp": 1796159188.3889008,
+        "stimulus_to_trigger_s": 1.2619194984436035,
+        "followup_sha256": "5b6d01f50fd726134d5245378fdf8f432e9223a2f2d93f3f1f5df67417b2e97d",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "5b6d01f50fd726134d5245378fdf8f432e9223a2f2d93f3f1f5df67417b2e97d",
+        "rms": 98.29412922369143,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -9.814003097849891,
+        "band_power_frac": 0.06718265696591157,
+        "peak_bb_hz": 0.0
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 11.563471242991872,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.971742190452519,
+          "peak_bb_hz": 2007812.5,
+          "sha256": "42b2594a59a7ddac25b92bf61a84acb02ff0e95df5b9fc1e86bf0213450328a9",
+          "stimulus_to_trigger_s": 1.2619194984436035
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "n_transmitted_events": 8,
+    "n_sentinel_detections": 8,
+    "n_trusted_cap16_events": 8,
+    "detection_rate": 1.0,
+    "capture_success_rate": 1.0,
+    "false_trigger_rate": 0.0,
+    "median_latency_s": 1.3170932531356812,
+    "p95_latency_s": 1.784611165523529,
+    "missed_trigger_count": 0
+  },
+  "verdict_measurement_chain": "PASS"
+}

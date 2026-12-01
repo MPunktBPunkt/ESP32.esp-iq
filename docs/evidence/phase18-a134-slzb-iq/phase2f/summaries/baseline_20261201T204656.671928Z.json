@@ -1,0 +1,149 @@
+{
+  "mode": "baseline",
+  "started_utc": "20261201T204656.671879Z",
+  "config": {
+    "n": 2048,
+    "rate": 6,
+    "lo": 2404,
+    "f0": 1000000.0,
+    "f1": 3000000.0,
+    "port": "/dev/ttyACM0",
+    "architecture": "CAP16_burst_loop_sentinel_not_true_continuous_stream"
+  },
+  "stats": {
+    "n_frames": 10,
+    "n_trusted": 10,
+    "n_invalid": 0,
+    "gap_s_median": 0.009513139724731445,
+    "gap_s_p95": 0.010351896286010742,
+    "rms_median": 96.77197916237589,
+    "rms_p95": 98.99746027235592,
+    "band_peak_dbfs_median": -12.40825314167998,
+    "band_peak_dbfs_p95": -11.52421308991386,
+    "band_frac_median": 0.06503465176939571,
+    "band_frac_p95": 0.09546637730174537,
+    "unique_sha_trusted": 10
+  },
+  "thresholds": {
+    "threshold_band_peak_dbfs": -3.524213089913861,
+    "threshold_band_frac": 0.28639913190523614,
+    "threshold_rms": 197.99492054471185,
+    "from_baseline": {
+      "n_frames": 10,
+      "n_trusted": 10,
+      "n_invalid": 0,
+      "gap_s_median": 0.009513139724731445,
+      "gap_s_p95": 0.010351896286010742,
+      "rms_median": 96.77197916237589,
+      "rms_p95": 98.99746027235592,
+      "band_peak_dbfs_median": -12.40825314167998,
+      "band_peak_dbfs_p95": -11.52421308991386,
+      "band_frac_median": 0.06503465176939571,
+      "band_frac_p95": 0.09546637730174537,
+      "unique_sha_trusted": 10
+    },
+    "NOTE": "relative BB thresholds only; absolute RF sensitivity UNKNOWN"
+  },
+  "frames_compact": [
+    {
+      "seq": 0,
+      "class": "OK",
+      "sha256": "dfad713ccca3f85a6c00013633d757223ccd06e25030bc1e089fb13e60204d4e",
+      "rms": 2.849410575013717,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -21.80703478383593,
+      "band_power_frac": 0.07495495072707788,
+      "gap_since_prev_s": null
+    },
+    {
+      "seq": 1,
+      "class": "OK",
+      "sha256": "22eab9f43d3fc5b65b78aa7a9248557073dff45ee30f990af66d1195731aed97",
+      "rms": 97.94364211754636,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -14.25798451269678,
+      "band_power_frac": 0.06079869299620325,
+      "gap_since_prev_s": 0.009914875030517578
+    },
+    {
+      "seq": 2,
+      "class": "OK",
+      "sha256": "1be8510870805b2d3ca719c7095ff551851befc0284b85bfa24b2fa6816ca217",
+      "rms": 98.76718106075266,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -11.997709533788017,
+      "band_power_frac": 0.06352798962094863,
+      "gap_since_prev_s": 0.00954127311706543
+    },
+    {
+      "seq": 3,
+      "class": "OK",
+      "sha256": "d62a85666310a108e5f5aa78165bdb55dbf4d47f2c0bbe247b7fb3e10b30a48d",
+      "rms": 95.7046925892025,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -13.827721389890094,
+      "band_power_frac": 0.05673018119914603,
+      "gap_since_prev_s": 0.008953571319580078
+    },
+    {
+      "seq": 4,
+      "class": "OK",
+      "sha256": "044b53a750d77adeadc99d98d8fe46823277b473d925fb5051b79fda8b6ed97a",
+      "rms": 99.18587053639494,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -12.250554289146054,
+      "band_power_frac": 0.06500808448544637,
+      "gap_since_prev_s": 0.009513139724731445
+    },
+    {
+      "seq": 5,
+      "class": "OK",
+      "sha256": "1b06f25603e82c918a65e477fb6dd828c4336e23a73be3dee09ff5106c1c6f3d",
+      "rms": 96.56833517967989,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -11.136806908562276,
+      "band_power_frac": 0.06506121905334507,
+      "gap_since_prev_s": 0.010643243789672852
+    },
+    {
+      "seq": 6,
+      "class": "OK",
+      "sha256": "c8653d443bc6487f19c08f320f6afb7913d432a83024bc7b0d09c0e721068e5d",
+      "rms": 98.54510735492529,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -13.61088025869321,
+      "band_power_frac": 0.064180699878693,
+      "gap_since_prev_s": 0.008727312088012695
+    },
+    {
+      "seq": 7,
+      "class": "OK",
+      "sha256": "fa7fba7ddbbfe14b092bf213975e9418a87b45183f1b5e92a2298fb1cc004584",
+      "rms": 96.97562314507188,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -12.556645309047427,
+      "band_power_frac": 0.06512055428291215,
+      "gap_since_prev_s": 0.009104728698730469
+    },
+    {
+      "seq": 8,
+      "class": "OK",
+      "sha256": "8238ac04958ef91e72cb5cea6b3b5144e787d9f5dfa0707252c2b9066a74b885",
+      "rms": 6.619654388164839,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -12.259860974312533,
+      "band_power_frac": 0.09481429420631371,
+      "gap_since_prev_s": 0.009516239166259766
+    },
+    {
+      "seq": 9,
+      "class": "OK",
+      "sha256": "576b6024502c03d0553be9d3494834f046ab8ebf9d539c61b6f324213c02b150",
+      "rms": 6.767627446158661,
+      "spectrum_trust": true,
+      "band_peak_dbfs": -12.091939809391835,
+      "band_power_frac": 0.09599989983437127,
+      "gap_since_prev_s": 0.008592605590820312
+    }
+  ]
+}

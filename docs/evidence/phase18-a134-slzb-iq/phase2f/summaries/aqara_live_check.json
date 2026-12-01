@@ -1,0 +1,15 @@
+{
+  "channel": "11",
+  "lqi": {
+    "val": 10,
+    "lc": 1796155771733
+  },
+  "action": {
+    "val": "",
+    "lc": 1796154021455,
+    "ts": 1796154021455
+  },
+  "live": false,
+  "action_age_s": 5537.223879814148,
+  "ok_for_aqara": false
+}

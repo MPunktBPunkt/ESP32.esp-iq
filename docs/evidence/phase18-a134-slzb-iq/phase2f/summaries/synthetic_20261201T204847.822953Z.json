@@ -1,0 +1,518 @@
+{
+  "mode": "synthetic",
+  "started_utc": "20261201T204847.822599Z",
+  "geometry_FACT": {
+    "tx": ".89 NCO-IQ-TX CW HOLD",
+    "rx": ".88 SerialLab CAP16 burst-loop Sentinel",
+    "lo_mhz_label": 2404,
+    "tone_bb_hz": 2000000.0,
+    "rate_code": 6,
+    "NOTE": "absolute RF Hz/dBm UNKNOWN; BB relative only"
+  },
+  "thresholds": {
+    "threshold_band_peak_dbfs": -3.524213089913861,
+    "threshold_band_frac": 0.28639913190523614,
+    "threshold_rms": 197.99492054471185,
+    "from_baseline": {
+      "n_frames": 10,
+      "n_trusted": 10,
+      "n_invalid": 0,
+      "gap_s_median": 0.009513139724731445,
+      "gap_s_p95": 0.010351896286010742,
+      "rms_median": 96.77197916237589,
+      "rms_p95": 98.99746027235592,
+      "band_peak_dbfs_median": -12.40825314167998,
+      "band_peak_dbfs_p95": -11.52421308991386,
+      "band_frac_median": 0.06503465176939571,
+      "band_frac_p95": 0.09546637730174537,
+      "unique_sha_trusted": 10
+    },
+    "NOTE": "relative BB thresholds only; absolute RF sensitivity UNKNOWN"
+  },
+  "false_trigger_probe": {
+    "n_frames": 6,
+    "n_false_triggers": 0,
+    "false_trigger_rate": 0.0
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158037.3581665,
+      "n_frames": 1,
+      "n_events": 1,
+      "n_trusted_events": 1,
+      "detected": true,
+      "latencies_s": [
+        1.7788362503051758
+      ],
+      "event": {
+        "seq": 0,
+        "tag": "synth_t00",
+        "class": "RF_ENERGY_EVENT",
+        "header": "DATA 2048 31fa4019 133",
+        "host_utc": "20261201T204719.493276Z",
+        "stamps": {
+          "t_cmd": 1796158037.4924924,
+          "t_header": 1796158039.1370027,
+          "t_done": 1796158039.4847531,
+          "n_header": 2048,
+          "crc_header": "31fa4019",
+          "crc_host": "31fa4019",
+          "crc_match": true,
+          "err": null
+        },
+        "lo_mhz": 2404,
+        "rate": 6,
+        "n": 2048,
+        "fs_hz": 16000000.0,
+        "sha256": "09550027d954bbdee53e14b869480505f37357c9ff9b4d043ecb8f2e95059b18",
+        "crc32": "31fa4019",
+        "crc_match": true,
+        "rms": 27.397901735922225,
+        "dc_abs": 1.280465327706922,
+        "flat_dc": false,
+        "saturated": false,
+        "spectrum_trust": true,
+        "raw_unique_I": 57,
+        "band_f0_hz": 1000000.0,
+        "band_f1_hz": 3000000.0,
+        "band_peak_dbfs": 0.0,
+        "band_power_frac": 0.9963141574423425,
+        "peak_bb_hz": 2000000.0,
+        "peak_dbfs": 0.0,
+        "triggered": true,
+        "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2f/raw/synth_t00_0000_09550027d954bbde.bin",
+        "trigger_reasons": [
+          "band_peak>=-3.5&frac>=0.286"
+        ],
+        "trigger_timestamp": 1796158039.1370027,
+        "capture_timestamp": 1796158039.4847531,
+        "trigger_to_capture_delta_s": 0.0,
+        "stimulus_timestamp": 1796158037.3581665,
+        "stimulus_to_trigger_s": 1.7788362503051758,
+        "followup_sha256": "6f3040fa562f900d8306bed0e288b4dbc5d7e7ddcc3967fd33957c29e531311d",
+        "followup_trust": true,
+        "followup_class": "OK"
+      },
+      "followup": {
+        "class": "OK",
+        "sha256": "6f3040fa562f900d8306bed0e288b4dbc5d7e7ddcc3967fd33957c29e531311d",
+        "rms": 97.18885901381006,
+        "spectrum_trust": true,
+        "band_peak_dbfs": -16.232624230182857,
+        "band_power_frac": 0.05863439397158967
+      },
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "RF_ENERGY_EVENT",
+          "triggered": true,
+          "rms": 27.397901735922225,
+          "band_peak_dbfs": 0.0,
+          "band_power_frac": 0.9963141574423425,
+          "sha256": "09550027d954bbdee53e14b869480505f37357c9ff9b4d043ecb8f2e95059b18",
+          "stimulus_to_trigger_s": 1.7788362503051758
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158044.5666564,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.74731252323627,
+          "band_peak_dbfs": -15.82756194892778,
+          "band_power_frac": 0.05957141508136044,
+          "sha256": "04823556538c5118d987ed315140f9ca35406428732f88f8c139b8b9d8d1f653",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.84099705670889,
+          "band_peak_dbfs": -15.59804972170144,
+          "band_power_frac": 0.056482509345514846,
+          "sha256": "ec558fb0bf346542edc4060377181289895507a291ec224abecac84cdd6f8e41",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 85.1801686592161,
+          "band_peak_dbfs": -13.111079771147672,
+          "band_power_frac": 0.0524540152213294,
+          "sha256": "cd8e4f35e71de55c30f0fd25e5bb2e74da2af1698cf7e225454c49b34179ed40",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.02895129995399,
+          "band_peak_dbfs": -14.85882359955038,
+          "band_power_frac": 0.06330998968536415,
+          "sha256": "345395e767dd3c7a7d57766342ce440aab4ed3e4efbdb5192b20b645cb831367",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158055.0820286,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.29415620699555,
+          "band_peak_dbfs": -13.477352813504451,
+          "band_power_frac": 0.061208274626080104,
+          "sha256": "e1686c48d51240dd552bba75c60ebaa17bf356d04f805a2704f583d6088944e9",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.2977008290695,
+          "band_peak_dbfs": -12.368831352387367,
+          "band_power_frac": 0.06120857744184025,
+          "sha256": "730895baaacf770c2a08e0a65c048d3df2bfb8425ff4ae4a8be804e52e9b2598",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.78023041871688,
+          "band_peak_dbfs": -16.57455244211193,
+          "band_power_frac": 0.054588721742802965,
+          "sha256": "91208f149d7a4c5ad253a724855e80f12b3172f5f175090548e632bdeb859ba4",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.0839555930523,
+          "band_peak_dbfs": -14.546638099291933,
+          "band_power_frac": 0.057674749765146374,
+          "sha256": "3fb4f273916b99d301d96a9add3b7f6cd22ef02b2337235982e0a8ef8075726f",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158065.5151606,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.73201393298524,
+          "band_peak_dbfs": -13.644705347843377,
+          "band_power_frac": 0.05343470151353253,
+          "sha256": "adfb59826efb70f215f53ee791438cfb01d983beb9666e69204954a625c7f6d6",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 94.52866732009132,
+          "band_peak_dbfs": -17.167325883913705,
+          "band_power_frac": 0.04614815688235968,
+          "sha256": "9b6d8a8659bd6fb2686cd6c162cd048c55259522c0da62a3be6009e5ce43d500",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.57069025562963,
+          "band_peak_dbfs": -14.264273693636246,
+          "band_power_frac": 0.05654819072707555,
+          "sha256": "67f46925c4a7aa3eb211e31327e7127e120fff68f446d6cde7b346158a263fd9",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.42129137118782,
+          "band_peak_dbfs": -17.882697162524458,
+          "band_power_frac": 0.04268886847105058,
+          "sha256": "2379c6415712927bbf102c417c29e0624b574c3db94112acf8138544f8a0cf4b",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158081.6243627,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.78614624763583,
+          "band_peak_dbfs": -14.998387489948492,
+          "band_power_frac": 0.052430125459736854,
+          "sha256": "1f1bf8f1c9b0c609198453d7a1e46dab106319388d3179860564cdb4580ddc3f",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 6.228204182888516,
+          "band_peak_dbfs": -12.222201984266007,
+          "band_power_frac": 0.08366497947075922,
+          "sha256": "ba9a36f27eb8b4147ebe3c16b9f1a2bd9d82abc0bd42f41a344e61bd4b89cfc1",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 96.48658777826974,
+          "band_peak_dbfs": -14.711873077847716,
+          "band_power_frac": 0.05391677319103999,
+          "sha256": "3056d8084b0d555010b03fd4e9c3d074eb49c820e229aa6b27d0bdb84d7f71ae",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.72469527324833,
+          "band_peak_dbfs": -14.796528269917852,
+          "band_power_frac": 0.0495813826571078,
+          "sha256": "84032b6b65a6b70eccfc4da2445938f67b08ca5edd86a3497314a72f212ecc82",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158091.9483612,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.00239355535898,
+          "band_peak_dbfs": -15.889895337660832,
+          "band_power_frac": 0.05320823618628568,
+          "sha256": "591c5b8b2f717174106f46f18c021b5d3832d33c42d335d4575693e856615a74",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 97.0739263034557,
+          "band_peak_dbfs": -14.492221666086927,
+          "band_power_frac": 0.05890987527194054,
+          "sha256": "6602873f12bd91693bc1a9027eb4d3483f0ebc70cb50baf8c003cec68054b678",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.78473433711267,
+          "band_peak_dbfs": -12.030700556539145,
+          "band_power_frac": 0.05896975448962197,
+          "sha256": "2627facf4135f2def238dfbe361108214c122939a2b697b8edd85b6ef65acf22",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.41779788039415,
+          "band_peak_dbfs": -16.907064022321784,
+          "band_power_frac": 0.04683268830959453,
+          "sha256": "1b1df362b84c4172693cfcc3574781326dde721367a4118421f9aaca9c797e38",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158107.0185394,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 95.2122064538602,
+          "band_peak_dbfs": -18.40079976683135,
+          "band_power_frac": 0.040795778105140755,
+          "sha256": "4e0d51b62aae1243fc06379015baf1888337c0a7b63d7d526250076f1e01dcb3",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 5.080840620040153,
+          "band_peak_dbfs": -6.901187842155444,
+          "band_power_frac": 0.09344055191428488,
+          "sha256": "84078c73614fe14d989413bc64e6626e490a8a1609090e3eb7f0db9a3701041f",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 94.51007510776299,
+          "band_peak_dbfs": -14.356966958870299,
+          "band_power_frac": 0.05188810456630568,
+          "sha256": "267f517b9c3cb1362b471179efe2c2d8f2fbbb89c9d05b1d08e04af5e26f474c",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 94.59855042328873,
+          "band_peak_dbfs": -15.708012332471203,
+          "band_power_frac": 0.05634732812463339,
+          "sha256": "c8ca9ac55605ccae9af74bff2b089373c63b77604fcf304c7ce7bb4026cdeb4c",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "hold_reply": "HOLD 1800 nco=1 play=80082000",
+      "hold_err": null,
+      "t_stim": 1796158117.3698115,
+      "n_frames": 4,
+      "n_events": 0,
+      "n_trusted_events": 0,
+      "detected": false,
+      "latencies_s": [],
+      "event": null,
+      "followup": null,
+      "frames_compact": [
+        {
+          "seq": 0,
+          "class": "OK",
+          "triggered": false,
+          "rms": 93.54180528478965,
+          "band_peak_dbfs": -18.563900019756105,
+          "band_power_frac": 0.03845648819276877,
+          "sha256": "c2b97ea169ba636b18fb017d66666820d3a1cc85fb2eb70243c54911d8262611",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 1,
+          "class": "OK",
+          "triggered": false,
+          "rms": 98.12165599397515,
+          "band_peak_dbfs": -12.34622886532198,
+          "band_power_frac": 0.06260133681478336,
+          "sha256": "d584de878f33289ef36e765a655678e77d1e920552c920165d52bebb26848836",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 2,
+          "class": "OK",
+          "triggered": false,
+          "rms": 5.673230726402726,
+          "band_peak_dbfs": -5.98341546075056,
+          "band_power_frac": 0.09667950618046443,
+          "sha256": "323bc36d52e2108701c155c1f7caeee516c98ff279b07e3017d3a6414d0d33ef",
+          "stimulus_to_trigger_s": null
+        },
+        {
+          "seq": 3,
+          "class": "OK",
+          "triggered": false,
+          "rms": 5.867015851350668,
+          "band_peak_dbfs": -11.708963072669576,
+          "band_power_frac": 0.09428266062140028,
+          "sha256": "be4c66269607591eb1b387d2402cf328bfb8693ed293146f4e381c1296d5448d",
+          "stimulus_to_trigger_s": null
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "n_transmitted_events": 8,
+    "n_sentinel_detections": 1,
+    "n_trusted_cap16_events": 1,
+    "detection_rate": 0.125,
+    "capture_success_rate": 0.125,
+    "false_trigger_rate": 0.0,
+    "median_latency_s": 1.7788362503051758,
+    "p95_latency_s": 1.7788362503051758,
+    "missed_trigger_count": 7
+  },
+  "verdict_measurement_chain": "FAIL"
+}
