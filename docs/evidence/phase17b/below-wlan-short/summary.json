@@ -1,0 +1,446 @@
+{
+  "safe_lower_wlan_bound_mhz": 2412,
+  "fact": "Programmable Wi-Fi TX grid lower edge = CH1 / 2412 MHz",
+  "bb_hz": 2000000.0,
+  "points": [
+    {
+      "series": "wifi_grid",
+      "tx_rf_mhz": 2412,
+      "bb_offset_mhz": 2.0,
+      "expected_peak_mhz": 2.0,
+      "measured_peak_mhz": 0.01171875,
+      "frequency_error_khz": -1988.28125,
+      "peak_level_dbfs": 0.0,
+      "amplitude_db_proxy": 6.020599913279624,
+      "rms": 2.0,
+      "noise_floor_dbfs": -211.9039117853839,
+      "snr_estimate_db": 211.9039117853839,
+      "trust": true,
+      "status": "FREQUENCY_ERROR",
+      "capture_id": "28296fdc-9e30-496c-b2c7-2d755466d107",
+      "tx_program": {
+        "method": "FREQ",
+        "reply": "OK freq=2412 ch=1",
+        "ok": true,
+        "channel": 1
+      },
+      "rx_lo_mhz_label": 2412,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "FREQUENCY_ERROR",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 2.0,
+          "noise_floor_dbfs": -211.9039117853839,
+          "snr_estimate_db": 211.9039117853839,
+          "measurement_trust": true,
+          "capture_id": "28296fdc-9e30-496c-b2c7-2d755466d107",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.9518728256225586
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "3c170f33-82fd-44c3-a2e7-b1caa9256b74",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.9486303329467773
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "OK",
+          "measured_peak_mhz": 1.158203125,
+          "frequency_error_khz": -841.796875,
+          "peak_level_dbfs": 0.0,
+          "rms": 26.104827654325298,
+          "noise_floor_dbfs": -18.069562045438104,
+          "snr_estimate_db": 18.069562045438104,
+          "measurement_trust": true,
+          "capture_id": "e0ee992d-5110-4f11-8bac-ccc14255565f",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.276849031448364
+          }
+        }
+      ],
+      "elapsed_s": 15.395148992538452,
+      "note": "amplitude_db_proxy = 20*log10(rms); relative only; NOT dBm"
+    },
+    {
+      "series": "below_wlan",
+      "tx_rf_mhz": 2407,
+      "bb_offset_mhz": 2.0,
+      "expected_peak_mhz": 2.0,
+      "measured_peak_mhz": 2.623046875,
+      "frequency_error_khz": 623.046875,
+      "peak_level_dbfs": 0.0,
+      "amplitude_db_proxy": 30.55882662381235,
+      "rms": 33.72417476188207,
+      "noise_floor_dbfs": -20.818582193682968,
+      "snr_estimate_db": 20.818582193682968,
+      "trust": true,
+      "status": "OK",
+      "capture_id": "f04172c6-07f8-48fd-bed6-44d33fc97723",
+      "tx_program": {
+        "method": "FREQ_EXPERIMENTAL",
+        "reply": "OK freq=2407 ch=1",
+        "ok": true,
+        "channel": null,
+        "note": "Outside Wi-Fi grid or nonstandard; RX LO may not match TX RF"
+      },
+      "rx_lo_mhz_label": 2412,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "312e32e0-cfc5-4bd6-8e11-af6a91f4ee6e",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.9503073692321777
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "OK",
+          "measured_peak_mhz": 2.623046875,
+          "frequency_error_khz": 623.046875,
+          "peak_level_dbfs": 0.0,
+          "rms": 33.72417476188207,
+          "noise_floor_dbfs": -20.818582193682968,
+          "snr_estimate_db": 20.818582193682968,
+          "measurement_trust": true,
+          "capture_id": "f04172c6-07f8-48fd-bed6-44d33fc97723",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.270624399185181
+          }
+        }
+      ],
+      "elapsed_s": 11.107008934020996,
+      "note": "amplitude_db_proxy = 20*log10(rms); relative only; NOT dBm"
+    },
+    {
+      "series": "below_wlan",
+      "tx_rf_mhz": 2400,
+      "bb_offset_mhz": 2.0,
+      "expected_peak_mhz": 2.0,
+      "measured_peak_mhz": 1.158203125,
+      "frequency_error_khz": -841.796875,
+      "peak_level_dbfs": 0.0,
+      "amplitude_db_proxy": 18.285481626957004,
+      "rms": 8.208694280009567,
+      "noise_floor_dbfs": -22.364325712718024,
+      "snr_estimate_db": 22.364325712718024,
+      "trust": true,
+      "status": "OK",
+      "capture_id": "51c29315-47b6-4bf1-a1b2-8aa3930631e7",
+      "tx_program": {
+        "method": "FREQ_EXPERIMENTAL",
+        "reply": "OK freq=2400 ch=1",
+        "ok": true,
+        "channel": null,
+        "note": "Outside Wi-Fi grid or nonstandard; RX LO may not match TX RF"
+      },
+      "rx_lo_mhz_label": 2412,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "a8912c5b-5330-4d35-9820-4056cd0eaf1b",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.949631690979004
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "OK",
+          "measured_peak_mhz": 1.158203125,
+          "frequency_error_khz": -841.796875,
+          "peak_level_dbfs": 0.0,
+          "rms": 8.208694280009567,
+          "noise_floor_dbfs": -22.364325712718024,
+          "snr_estimate_db": 22.364325712718024,
+          "measurement_trust": true,
+          "capture_id": "51c29315-47b6-4bf1-a1b2-8aa3930631e7",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.269649982452393
+          }
+        }
+      ],
+      "elapsed_s": 11.121800422668457,
+      "note": "amplitude_db_proxy = 20*log10(rms); relative only; NOT dBm"
+    },
+    {
+      "series": "below_wlan",
+      "tx_rf_mhz": 2390,
+      "bb_offset_mhz": 2.0,
+      "expected_peak_mhz": 2.0,
+      "measured_peak_mhz": 1.158203125,
+      "frequency_error_khz": -841.796875,
+      "peak_level_dbfs": 0.0,
+      "amplitude_db_proxy": 30.48285278086693,
+      "rms": 33.43048205825232,
+      "noise_floor_dbfs": -18.987307019991896,
+      "snr_estimate_db": 18.987307019991896,
+      "trust": true,
+      "status": "OK",
+      "capture_id": "a202f1f2-f0dc-41e6-ac6a-15db95e6d4b1",
+      "tx_program": {
+        "method": "FREQ_EXPERIMENTAL",
+        "reply": "OK freq=2390 ch=1",
+        "ok": true,
+        "channel": null,
+        "note": "Outside Wi-Fi grid or nonstandard; RX LO may not match TX RF"
+      },
+      "rx_lo_mhz_label": 2412,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "370fee94-0089-4928-aaa1-90fb061e8fe5",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.951862335205078
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "OK",
+          "measured_peak_mhz": 1.158203125,
+          "frequency_error_khz": -841.796875,
+          "peak_level_dbfs": 0.0,
+          "rms": 33.43048205825232,
+          "noise_floor_dbfs": -18.987307019991896,
+          "snr_estimate_db": 18.987307019991896,
+          "measurement_trust": true,
+          "capture_id": "a202f1f2-f0dc-41e6-ac6a-15db95e6d4b1",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.271190404891968
+          }
+        }
+      ],
+      "elapsed_s": 11.119732141494751,
+      "note": "amplitude_db_proxy = 20*log10(rms); relative only; NOT dBm"
+    },
+    {
+      "series": "below_wlan",
+      "tx_rf_mhz": 2380,
+      "bb_offset_mhz": 2.0,
+      "expected_peak_mhz": 2.0,
+      "measured_peak_mhz": 2.623046875,
+      "frequency_error_khz": 623.046875,
+      "peak_level_dbfs": 0.0,
+      "amplitude_db_proxy": 17.2654958560582,
+      "rms": 7.299192087361801,
+      "noise_floor_dbfs": -18.213156053291954,
+      "snr_estimate_db": 18.213156053291954,
+      "trust": true,
+      "status": "OK",
+      "capture_id": "7316eafb-3ff6-449f-9d24-95d52ccdbaee",
+      "tx_program": {
+        "method": "FREQ_EXPERIMENTAL",
+        "reply": "OK freq=2380 ch=1",
+        "ok": true,
+        "channel": null,
+        "note": "Outside Wi-Fi grid or nonstandard; RX LO may not match TX RF"
+      },
+      "rx_lo_mhz_label": 2412,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "39e4384f-7330-4872-8585-281cfb27f385",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 4.007929086685181
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "FREQUENCY_ERROR",
+          "measured_peak_mhz": 5.869140625,
+          "frequency_error_khz": 3869.140625,
+          "peak_level_dbfs": 0.0,
+          "rms": 42.52755624642733,
+          "noise_floor_dbfs": -23.443219584165476,
+          "snr_estimate_db": 23.443219584165476,
+          "measurement_trust": true,
+          "capture_id": "6b96d37a-c073-450e-a739-9539cd3c8938",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.243200302124023
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "b4251b68-b799-4c2b-99bc-f597995fe2ef",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.9472641944885254
+          }
+        },
+        {
+          "attempt": 4,
+          "status": "OK",
+          "measured_peak_mhz": 2.623046875,
+          "frequency_error_khz": 623.046875,
+          "peak_level_dbfs": 0.0,
+          "rms": 7.299192087361801,
+          "noise_floor_dbfs": -18.213156053291954,
+          "snr_estimate_db": 18.213156053291954,
+          "measurement_trust": true,
+          "capture_id": "7316eafb-3ff6-449f-9d24-95d52ccdbaee",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.280896902084351
+          }
+        }
+      ],
+      "elapsed_s": 22.018656730651855,
+      "note": "amplitude_db_proxy = 20*log10(rms); relative only; NOT dBm"
+    },
+    {
+      "series": "below_wlan",
+      "tx_rf_mhz": 2350,
+      "bb_offset_mhz": 2.0,
+      "expected_peak_mhz": 2.0,
+      "measured_peak_mhz": 0.865234375,
+      "frequency_error_khz": -1134.765625,
+      "peak_level_dbfs": 0.0,
+      "amplitude_db_proxy": 30.442908239635482,
+      "rms": 33.27709541659367,
+      "noise_floor_dbfs": -20.424846158640207,
+      "snr_estimate_db": 20.424846158640207,
+      "trust": true,
+      "status": "FREQUENCY_ERROR",
+      "capture_id": "61333708-3abc-4b56-8935-154cfe08c238",
+      "tx_program": {
+        "method": "FREQ_EXPERIMENTAL",
+        "reply": "OK freq=2350 ch=1",
+        "ok": true,
+        "channel": null,
+        "note": "Outside Wi-Fi grid or nonstandard; RX LO may not match TX RF"
+      },
+      "rx_lo_mhz_label": 2412,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "09092016-40f0-4fe7-a78b-b99aeccabb71",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.9432051181793213
+          }
+        },
+        {
+          "attempt": 2,
+          "status": "FREQUENCY_ERROR",
+          "measured_peak_mhz": 0.865234375,
+          "frequency_error_khz": -1134.765625,
+          "peak_level_dbfs": 0.0,
+          "rms": 33.27709541659367,
+          "noise_floor_dbfs": -20.424846158640207,
+          "snr_estimate_db": 20.424846158640207,
+          "measurement_trust": true,
+          "capture_id": "61333708-3abc-4b56-8935-154cfe08c238",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.272387266159058
+          }
+        },
+        {
+          "attempt": 3,
+          "status": "RX_SATURATION",
+          "measured_peak_mhz": 0.01171875,
+          "frequency_error_khz": -1988.28125,
+          "peak_level_dbfs": 0.0,
+          "rms": 179.60512242138307,
+          "noise_floor_dbfs": -211.9039188680931,
+          "snr_estimate_db": null,
+          "measurement_trust": false,
+          "capture_id": "1b7ea1f0-7c8c-42f1-878b-12b9663e7cb2",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 3.952312707901001
+          }
+        },
+        {
+          "attempt": 4,
+          "status": "FREQUENCY_ERROR",
+          "measured_peak_mhz": 0.865234375,
+          "frequency_error_khz": -1134.765625,
+          "peak_level_dbfs": 0.0,
+          "rms": 62.313019941361006,
+          "noise_floor_dbfs": -19.60261504775714,
+          "snr_estimate_db": 19.60261504775714,
+          "measurement_trust": true,
+          "capture_id": "2a4a01c6-638d-4e53-b32a-d51eef9d5b96",
+          "hold": {
+            "reply": "HOLD 1800 nco=1 play=80082000",
+            "capture_s": 6.269646167755127
+          }
+        }
+      ],
+      "elapsed_s": 22.099494695663452,
+      "note": "amplitude_db_proxy = 20*log10(rms); relative only; NOT dBm"
+    }
+  ]
+}
