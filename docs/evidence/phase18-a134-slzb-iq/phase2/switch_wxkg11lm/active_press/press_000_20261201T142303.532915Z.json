@@ -1,0 +1,34 @@
+{
+  "tag": "press",
+  "index": 0,
+  "timestamp_utc": "20261201T142303.532915Z",
+  "metrics": {
+    "rms": 9.055385138137417,
+    "peak_env": 9.055385138137417,
+    "rms_peak_slide64": 9.055385138137417,
+    "saturated": false,
+    "spectrum_trust": true,
+    "burst_samples": 0,
+    "burst_start_sample": 0,
+    "burst_duration_s": 0.0,
+    "band_power_pm2mhz": 6.00132143223206e-13,
+    "spectrum_peak_bb_hz": 0.0,
+    "spectrum_peak_dbfs": 0.0,
+    "burst_spectrum_peak_bb_hz": 0.0,
+    "burst_occ6db_width_hz": 0.0,
+    "burst_occ6db_lo_hz": 0.0,
+    "burst_occ6db_hi_hz": 0.0,
+    "fs_hz": 16000000.0,
+    "n": 16380
+  },
+  "clicks": [],
+  "lo_mhz_configured": 2405,
+  "sample_rate_hz": 16000000,
+  "plots": {
+    "power": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_000_20261201T142303.532915Z_power.png",
+    "spectrum": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_000_20261201T142303.532915Z_spectrum.png",
+    "burst_fft": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_000_20261201T142303.532915Z_burst_fft.png",
+    "waterfall": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_000_20261201T142303.532915Z_waterfall.png",
+    "iq": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_000_20261201T142303.532915Z_iq.png"
+  }
+}

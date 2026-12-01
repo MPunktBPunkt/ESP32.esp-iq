@@ -81,6 +81,15 @@ See `summary.json` keys of the same names. Core FACT: controlled few-shot ZNP TX
 - `docs/evidence/phase18-a134-slzb-iq/phase2/{baseline,tx,baseline_after,cw89,plots}/`
 - `docs/evidence/phase18-a134-slzb-iq/phase2/PHASE2-REPORT.md`
 
+## Addendum — paired Aqara WXKG11LM traffic (Phase 2b)
+
+FACT: End-device `WXKG11LM` (`0x00158d000af29d9b`) joined and produced confirmed `action`/`msg_from_zigbee` events (single/double/hold) with LQI while CAP16 ran at LO cfg 2405.
+
+Evidence: `phase2/switch_wxkg11lm/` (`press_summary.json`, `active_press/`, plots).
+
+RF attribution of a specific IQ burst to those presses remains **NOT PROVEN** (ambient saturation still dominates many CAP16 windows; unsaturated RMS not uniquely elevated vs idle).
+
 ## Git commit
 
-Filled after push.
+- Phase 2 A/B/A: `bf321b1` (ESP32.esp-iq) · audit stub `9c2b09a` (technology-audit)
+- Switch addendum: see follow-up commit after this report update

@@ -1,0 +1,31 @@
+{
+  "audit_id": "A-2026-134",
+  "phase": "2b-switch-traffic",
+  "device": "WXKG11LM 0x00158d000af29d9b",
+  "idle": {
+    "n_all": 8,
+    "n_unsat": 2,
+    "rms_med": 25.266549406994326,
+    "rms_p95": 31.17154977381062,
+    "peak_p95": 55.74971573849301,
+    "band_p95": 50.413731472879356
+  },
+  "active": {
+    "n_all": 18,
+    "n_unsat": 3,
+    "rms_med": 108.49191633318082,
+    "rms_p95": 117.36470636765563,
+    "peak_p95": 179.60512242138307,
+    "band_p95": 53.9077665481426
+  },
+  "ratios": {
+    "rms": 3.7651225947790974,
+    "peak": 3.2216329723341124,
+    "band": 1.0693072100235805
+  },
+  "click_events": [],
+  "VERDICT": "PARTIAL",
+  "SLZB_attributed_RF_burst": "NOT PROVEN",
+  "note": "Traffic source = paired end-device button presses via live network (not AF.DataRequest flood)",
+  "PHY_decode": "NOT ATTEMPTED"
+}

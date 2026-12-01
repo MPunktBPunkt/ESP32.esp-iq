@@ -1,0 +1,155 @@
+{
+  "tag": "press",
+  "index": 2,
+  "timestamp_utc": "20261201T142311.000382Z",
+  "metrics": {
+    "rms": 2.4391120103979236,
+    "peak_env": 7.0710678118654755,
+    "rms_peak_slide64": 3.1991209730174317,
+    "saturated": false,
+    "spectrum_trust": true,
+    "burst_samples": 0,
+    "burst_start_sample": 0,
+    "burst_duration_s": 0.0,
+    "band_power_pm2mhz": 130.47725989062542,
+    "spectrum_peak_bb_hz": 1953.125,
+    "spectrum_peak_dbfs": 0.0,
+    "burst_spectrum_peak_bb_hz": 1953.125,
+    "burst_occ6db_width_hz": 15121093.75,
+    "burst_occ6db_lo_hz": -7923828.125,
+    "burst_occ6db_hi_hz": 7197265.625,
+    "fs_hz": 16000000.0,
+    "n": 16380
+  },
+  "clicks": [
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "double",
+      "lc": 1796134987819,
+      "wall": 1796134987.8259804
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.msg_from_zigbee",
+      "val": "{\"type\":\"attributeReport\",\"data\":{\"presentValue\":2},\"linkquality\":65,\"groupID\":0,\"cluster\":\"genMultistateInput\",\"meta\":{\"rawData\":{\"type\":\"Buffer\",\"data\":[24,9,10,85,0,33,2,0]},\"zclTransactionSequenceNumber\":9,\"frameControl\":{\"frameType\":0,\"manufacturerSpecific\":false,\"direction\":1,\"disableDefaultResponse\":true,\"reservedBits\":0}},\"endpoint_id\":1}",
+      "lc": 1796134987819,
+      "wall": 1796134987.8304796
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.double",
+      "val": true,
+      "lc": 1796134987900,
+      "wall": 1796134987.935823
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "",
+      "lc": 1796134988119,
+      "wall": 1796134988.1488903
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.double",
+      "val": false,
+      "lc": 1796134988160,
+      "wall": 1796134988.2587187
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "double",
+      "lc": 1796134989058,
+      "wall": 1796134989.1112473
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.double",
+      "val": true,
+      "lc": 1796134989099,
+      "wall": 1796134989.1142738
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.msg_from_zigbee",
+      "val": "{\"type\":\"attributeReport\",\"data\":{\"presentValue\":2},\"linkquality\":102,\"groupID\":0,\"cluster\":\"genMultistateInput\",\"meta\":{\"rawData\":{\"type\":\"Buffer\",\"data\":[24,10,10,85,0,33,2,0]},\"zclTransactionSequenceNumber\":10,\"frameControl\":{\"frameType\":0,\"manufacturerSpecific\":false,\"direction\":1,\"disableDefaultResponse\":true,\"reservedBits\":0}},\"endpoint_id\":1}",
+      "lc": 1796134989017,
+      "wall": 1796134989.1158547
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "",
+      "lc": 1796134989319,
+      "wall": 1796134989.3247452
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.double",
+      "val": false,
+      "lc": 1796134989360,
+      "wall": 1796134989.4343765
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "single",
+      "lc": 1796134992074,
+      "wall": 1796134992.0796802
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.msg_from_zigbee",
+      "val": "{\"type\":\"attributeReport\",\"data\":{\"presentValue\":1},\"linkquality\":109,\"groupID\":0,\"cluster\":\"genMultistateInput\",\"meta\":{\"rawData\":{\"type\":\"Buffer\",\"data\":[24,11,10,85,0,33,1,0]},\"zclTransactionSequenceNumber\":11,\"frameControl\":{\"frameType\":0,\"manufacturerSpecific\":false,\"direction\":1,\"disableDefaultResponse\":true,\"reservedBits\":0}},\"endpoint_id\":1}",
+      "lc": 1796134992073,
+      "wall": 1796134992.0845313
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.single",
+      "val": true,
+      "lc": 1796134992115,
+      "wall": 1796134992.1897173
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "",
+      "lc": 1796134992374,
+      "wall": 1796134992.4014904
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.single",
+      "val": false,
+      "lc": 1796134992415,
+      "wall": 1796134992.5107412
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "double",
+      "lc": 1796134993443,
+      "wall": 1796134993.4692864
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.msg_from_zigbee",
+      "val": "{\"type\":\"attributeReport\",\"data\":{\"presentValue\":2},\"linkquality\":102,\"groupID\":0,\"cluster\":\"genMultistateInput\",\"meta\":{\"rawData\":{\"type\":\"Buffer\",\"data\":[24,12,10,85,0,33,2,0]},\"zclTransactionSequenceNumber\":12,\"frameControl\":{\"frameType\":0,\"manufacturerSpecific\":false,\"direction\":1,\"disableDefaultResponse\":true,\"reservedBits\":0}},\"endpoint_id\":1}",
+      "lc": 1796134993443,
+      "wall": 1796134993.473594
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.double",
+      "val": true,
+      "lc": 1796134993524,
+      "wall": 1796134993.578299
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.action",
+      "val": "",
+      "lc": 1796134993742,
+      "wall": 1796134993.7879858
+    },
+    {
+      "id": "zigbee.0.00158d000af29d9b.double",
+      "val": false,
+      "lc": 1796134993783,
+      "wall": 1796134993.7903664
+    }
+  ],
+  "lo_mhz_configured": 2405,
+  "sample_rate_hz": 16000000,
+  "plots": {
+    "power": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_002_20261201T142311.000382Z_power.png",
+    "spectrum": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_002_20261201T142311.000382Z_spectrum.png",
+    "burst_fft": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_002_20261201T142311.000382Z_burst_fft.png",
+    "waterfall": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_002_20261201T142311.000382Z_waterfall.png",
+    "iq": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/press_002_20261201T142311.000382Z_iq.png"
+  }
+}

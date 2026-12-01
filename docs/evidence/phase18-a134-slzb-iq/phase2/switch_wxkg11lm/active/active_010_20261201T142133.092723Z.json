@@ -1,0 +1,35 @@
+{
+  "tag": "active",
+  "index": 10,
+  "timestamp_utc": "20261201T142133.092723Z",
+  "wall_s": 2.9802064895629883,
+  "lo_mhz_configured": 2405,
+  "rate_code": 6,
+  "samples": 16380,
+  "sample_rate_hz": 16000000,
+  "metrics": {
+    "rms": 179.60512242138307,
+    "peak_env": 179.60512242138307,
+    "rms_peak_slide64": 179.60512242138307,
+    "saturated": true,
+    "spectrum_trust": false,
+    "burst_samples": 0,
+    "burst_start_sample": 0,
+    "burst_duration_s": 0.0,
+    "band_power_pm2mhz": 6.001321432230928e-13,
+    "spectrum_peak_bb_hz": 0.0,
+    "spectrum_peak_dbfs": 0.0,
+    "burst_spectrum_peak_bb_hz": 0.0,
+    "burst_occ6db_width_hz": 0.0,
+    "burst_occ6db_lo_hz": 0.0,
+    "burst_occ6db_hi_hz": 0.0,
+    "fs_hz": 16000000.0,
+    "n": 16380
+  },
+  "device": {
+    "ieee": "0x00158d000af29d9b",
+    "model": "WXKG11LM",
+    "vendor": "Aqara"
+  },
+  "clicks_so_far": []
+}

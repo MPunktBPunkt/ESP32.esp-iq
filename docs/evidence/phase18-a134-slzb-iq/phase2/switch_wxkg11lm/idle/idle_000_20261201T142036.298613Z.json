@@ -1,0 +1,42 @@
+{
+  "tag": "idle",
+  "index": 0,
+  "timestamp_utc": "20261201T142036.298613Z",
+  "wall_s": 2.979199171066284,
+  "lo_mhz_configured": 2405,
+  "rate_code": 6,
+  "samples": 16380,
+  "sample_rate_hz": 16000000,
+  "metrics": {
+    "rms": 31.827660925679098,
+    "peak_env": 31.827660925679098,
+    "rms_peak_slide64": 31.827660925679098,
+    "saturated": false,
+    "spectrum_trust": true,
+    "burst_samples": 0,
+    "burst_start_sample": 0,
+    "burst_duration_s": 0.0,
+    "band_power_pm2mhz": 6.001321432211654e-13,
+    "spectrum_peak_bb_hz": 0.0,
+    "spectrum_peak_dbfs": 0.0,
+    "burst_spectrum_peak_bb_hz": 0.0,
+    "burst_occ6db_width_hz": 0.0,
+    "burst_occ6db_lo_hz": 0.0,
+    "burst_occ6db_hi_hz": 0.0,
+    "fs_hz": 16000000.0,
+    "n": 16380
+  },
+  "device": {
+    "ieee": "0x00158d000af29d9b",
+    "model": "WXKG11LM",
+    "vendor": "Aqara"
+  },
+  "clicks_so_far": [],
+  "plots": {
+    "power": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/idle_000_20261201T142036.298613Z_power.png",
+    "spectrum": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/idle_000_20261201T142036.298613Z_spectrum.png",
+    "burst_fft": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/idle_000_20261201T142036.298613Z_burst_fft.png",
+    "waterfall": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/idle_000_20261201T142036.298613Z_waterfall.png",
+    "iq": "docs/evidence/phase18-a134-slzb-iq/phase2/switch_wxkg11lm/plots/idle_000_20261201T142036.298613Z_iq.png"
+  }
+}
