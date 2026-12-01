@@ -176,4 +176,4 @@ Restore live WXKG (LQI) on CH11, then arm Sentinel for press trials with this ch
 
 ## Git
 
-COMMIT: _(filled after commit)_
+COMMIT: 360aba9
