@@ -1,0 +1,6 @@
+{
+  "requested_s": 180,
+  "method": "zigbee.0.info.pairingMode",
+  "ok": true,
+  "response": "{\"id\":\"zigbee.0.info.pairingMode\",\"value\":false,\"val\":false}"
+}

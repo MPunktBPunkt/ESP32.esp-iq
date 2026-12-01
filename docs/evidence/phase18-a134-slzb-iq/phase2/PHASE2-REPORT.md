@@ -103,6 +103,14 @@ FACT: Phase 2c guided WXKG presses: **5/5** live trials with coordinator `action
 
 Report: `phase2c/PHASE2C-REPORT.md` · summary `phase2c/summaries/wxkg_guided_summary.json`.
 
+
+
+## Addendum — Phase 2d (CH11 vs CH25)
+
+FACT: Idle CAP16 sat_frac=0.75 at both LO labels 2405 and 2475. zigbee.0 channel moved 11→25 (PAN kept) then restored to 11. Armed CH25 press: no coordinator event (WXKG not live). Verdict **FAIL** — CH25 RF environment **NOT IMPROVED**; RF burst **NOT PROVEN**.
+
+Report: `phase2d/PHASE2D-REPORT.md`.
+
 ## Git commit
 
 - Phase 2 A/B/A: `bf321b1` (ESP32.esp-iq) · audit stub `9c2b09a` (technology-audit)

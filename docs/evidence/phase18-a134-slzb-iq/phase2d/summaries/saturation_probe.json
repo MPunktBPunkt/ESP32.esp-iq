@@ -1,0 +1,228 @@
+{
+  "dwell_2475": [
+    {
+      "lo": 2475,
+      "rms": 25.54747227895061,
+      "sat": false,
+      "trust": true,
+      "dc": 1.8763273627020784,
+      "flat": false,
+      "clip": 0.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    }
+  ],
+  "pause1s_2475": [
+    {
+      "lo": 2475,
+      "rms": 23.706539182259394,
+      "sat": false,
+      "trust": false,
+      "dc": 23.706539182259394,
+      "flat": true,
+      "clip": 0.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    }
+  ],
+  "reopen_2475": [
+    {
+      "lo": 2475,
+      "rms": 36.113448358523584,
+      "sat": false,
+      "trust": true,
+      "dc": 3.6515440366226795,
+      "flat": false,
+      "clip": 0.0
+    },
+    {
+      "lo": 2475,
+      "rms": 18.598975106171846,
+      "sat": false,
+      "trust": true,
+      "dc": 1.7640387237000723,
+      "flat": false,
+      "clip": 0.0
+    },
+    {
+      "lo": 2475,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    }
+  ],
+  "losweep": [
+    {
+      "lo": 2465,
+      "rms": 24.413111231467404,
+      "sat": false,
+      "trust": false,
+      "dc": 24.413111231467404,
+      "flat": true,
+      "clip": 0.0
+    },
+    {
+      "lo": 2470,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 34.02524482140063,
+      "sat": false,
+      "trust": true,
+      "dc": 0.6395405219678356,
+      "flat": false,
+      "clip": 0.0
+    },
+    {
+      "lo": 2480,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2465,
+      "rms": 18.240526222535358,
+      "sat": false,
+      "trust": true,
+      "dc": 0.6213340054673474,
+      "flat": false,
+      "clip": 0.0
+    },
+    {
+      "lo": 2470,
+      "rms": 179.60512242138307,
+      "sat": true,
+      "trust": false,
+      "dc": 179.60512242138307,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 18.51365363978029,
+      "sat": false,
+      "trust": true,
+      "dc": 0.9991242627289447,
+      "flat": false,
+      "clip": 0.0
+    },
+    {
+      "lo": 2480,
+      "rms": 18.03941268878369,
+      "sat": false,
+      "trust": true,
+      "dc": 0.3448251037672726,
+      "flat": false,
+      "clip": 0.0
+    }
+  ],
+  "N16380_2475": [
+    {
+      "lo": 2475,
+      "rms": 24.16609194718914,
+      "sat": false,
+      "trust": false,
+      "dc": 24.16609194718914,
+      "flat": true,
+      "clip": 0.0
+    },
+    {
+      "lo": 2475,
+      "rms": 178.89941307897013,
+      "sat": true,
+      "trust": false,
+      "dc": 178.89941307897016,
+      "flat": true,
+      "clip": 1.0
+    },
+    {
+      "lo": 2475,
+      "rms": 178.89941307897013,
+      "sat": true,
+      "trust": false,
+      "dc": 178.89941307897016,
+      "flat": true,
+      "clip": 1.0
+    }
+  ]
+}

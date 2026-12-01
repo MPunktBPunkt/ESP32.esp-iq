@@ -1,0 +1,15 @@
+{
+  "t_arm_start_host_s": 1796155602.8654459,
+  "t_announce_host_s": 1796155608.2619827,
+  "t_countdown_end_host_s": 1796155613.9575014,
+  "t_coordinator_event_iob_s": null,
+  "event_timestamp_source": null,
+  "dt_announce_to_coord_s": null,
+  "dt_countdown_end_to_coord_s": null,
+  "nearest_cap": null,
+  "NOTE": [
+    "t_press absolute unknown; countdown end is cue proxy only",
+    "dt_event_minus_t_cmd mirrors Phase2c ~0.93s class measurement when positive",
+    "Do NOT interpret host/iob deltas as RF air latency"
+  ]
+}

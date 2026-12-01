@@ -1,0 +1,23 @@
+{
+  "coordinator": {
+    "channel": "11",
+    "panID": "5706",
+    "extPanID": "46ced2f6532b931e",
+    "port": "tcp://192.168.178.133:6638",
+    "wall_host_s": 1796155338.3123932,
+    "raw_native_subset": {
+      "channel": "11",
+      "panID": "5706",
+      "extPanID": "46ced2f6532b931e",
+      "port": "tcp://192.168.178.133:6638",
+      "adapterType": "zstack",
+      "transmitPower": null,
+      "disableLed": false
+    }
+  },
+  "connection": true,
+  "wxkg": {
+    "available": true,
+    "lqi": 214
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ch11_sat_frac": 0.75,
+  "ch25_sat_frac": 0.75,
+  "ch11_n_trust": 1,
+  "ch25_n_trust": 1,
+  "ch11_rms_med_all": 179.60512242138307,
+  "ch25_rms_med_all": 179.60512242138307,
+  "ch11_band_med_trust": 11.800752753630313,
+  "ch25_band_med_trust": 17.357690323098385,
+  "CH25_RF_environment": "NOT IMPROVED"
+}

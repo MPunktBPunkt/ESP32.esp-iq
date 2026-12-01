@@ -1,0 +1,26 @@
+{
+  "before": {
+    "channel": "11",
+    "panID": "5706",
+    "extPanID": "46ced2f6532b931e",
+    "enabled": true
+  },
+  "after": {
+    "channel": "25",
+    "panID": "5706",
+    "extPanID": "46ced2f6532b931e",
+    "port": "tcp://192.168.178.133:6638",
+    "wall_host_s": 1796155433.2795794,
+    "raw_native_subset": {
+      "channel": "25",
+      "panID": "5706",
+      "extPanID": "46ced2f6532b931e",
+      "port": "tcp://192.168.178.133:6638",
+      "adapterType": "zstack",
+      "transmitPower": null,
+      "disableLed": false
+    }
+  },
+  "connection_after": true,
+  "elapsed_s": 60.25803208351135
+}
