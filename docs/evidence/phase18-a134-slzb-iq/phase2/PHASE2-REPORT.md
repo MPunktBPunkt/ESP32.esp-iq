@@ -97,11 +97,11 @@ Evidence: `phase2/sensor_wsdcgq11lm/join_snapshot.json`.
 
 No CAP16 IQ capture was run for this join; RF attribution not attempted.
 
-## Addendum — Phase 2c interim (no AF.DataRequest)
+## Addendum — Phase 2c (no AF.DataRequest)
 
-FACT: Phase 2c runner + evidence under `phase2c/` with zigbee.0 retaining SLZB ZNP ownership. Interim verdict **INCOMPLETE** — sensor cadence sparse; S01 dry-run had no press; natural temp edge post-capture only; Aqara↔IQ attribution **NOT PROVEN**.
+FACT: Phase 2c guided WXKG presses: **5/5** live trials with coordinator `action=single` while zigbee.0 retains SLZB ZNP. Best trusted CAP16 proximity +0.93 s (`S_20261201T193606`). Strict event-in-RF-window coincidence **0/5**. Verdict **PARTIAL** — coordinator observation proven; Aqara-attributed RF burst **NOT PROVEN**.
 
-Report: `phase2c/PHASE2C-REPORT.md`.
+Report: `phase2c/PHASE2C-REPORT.md` · summary `phase2c/summaries/wxkg_guided_summary.json`.
 
 ## Git commit
 

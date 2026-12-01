@@ -1,0 +1,96 @@
+{
+  "phase": "2c-wxkg-guided",
+  "captured_at": "2026-12-01T19:41:00Z",
+  "device": "WXKG11LM",
+  "ieee": "0x00158d000af29d9b",
+  "slzb_policy": "zigbee.0 owns ZNP; observe via ioBroker only",
+  "VERDICT": "PARTIAL",
+  "Aqara_coordinator_events": "PROVEN",
+  "Aqara_attributed_RF_burst": "NOT PROVEN",
+  "strict_event_in_rf_window": false,
+  "trials": [
+    {
+      "id": "S01",
+      "coord_event": false,
+      "observed": null,
+      "n_single": 0,
+      "note": "dry-run / no press"
+    },
+    {
+      "id": "S_20261201T193304",
+      "coord_event": true,
+      "observed": "single",
+      "n_single": 13,
+      "los": [2400, 2405, 2410],
+      "nearest_cap_dt_s": -0.674,
+      "nearest_trust": false,
+      "nearest_sat": false,
+      "press_n_trust": 0
+    },
+    {
+      "id": "S_20261201T193409",
+      "coord_event": true,
+      "observed": "single",
+      "n_single": 3,
+      "los": [2400],
+      "nearest_cap_dt_s": -2.097,
+      "nearest_trust": false,
+      "nearest_sat": true,
+      "press_rms_med_trust": 37.95,
+      "pre_rms_med_trust": 18.35,
+      "post_rms_med_trust": 7.91
+    },
+    {
+      "id": "S_20261201T193606",
+      "coord_event": true,
+      "observed": "single",
+      "n_single": 2,
+      "los": [2400],
+      "nearest_cap_dt_s": 0.928,
+      "nearest_trust": true,
+      "nearest_sat": false,
+      "nearest_rms": 52.7,
+      "press_rms_med_trust": 38.72,
+      "pre_rms_med_trust": 18.7,
+      "post_rms_med_trust": 22.09,
+      "note": "best proximity: trusted press-tag CAP16 ~0.93s after action.lc"
+    },
+    {
+      "id": "S_20261201T193730",
+      "coord_event": true,
+      "observed": "single",
+      "n_single": 1,
+      "los": [2400],
+      "nearest_cap_dt_s": -0.839,
+      "nearest_trust": false,
+      "nearest_sat": true,
+      "press_rms_med_trust": 18.15,
+      "pre_rms_med_trust": 18.88,
+      "post_rms_med_trust": 58.5
+    },
+    {
+      "id": "S_20261201T193937",
+      "coord_event": true,
+      "observed": "single",
+      "n_single": 6,
+      "los": [2400],
+      "nearest_cap_dt_s": 1.671,
+      "nearest_trust": false,
+      "nearest_sat": true,
+      "press_n_trust": 0
+    }
+  ],
+  "FACT": [
+    "5/5 live guided trials produced coordinator observed=single while zigbee.0 retained SLZB ZNP",
+    "0/5 live trials had event_in_rf_window_est or event_in_cmd_done_window true",
+    "Best trusted proximity: S_20261201T193606 nearest CAP16 +0.928s, rms=52.7, spectrum_trust=true",
+    "Ambient saturation (RMS~179.6) frequently blanks LO2400 CAP16 around the press moment"
+  ],
+  "INFERENCE": [
+    "ioBroker action.lc lags air TX; CAP16 N=2048 aperture (~0.13 ms RF) plus USB cadence (~few s/cap) makes strict coincidence rare",
+    "Occasional press-window rms_med ~2x pre (193409, 193606) is ambient-compatible and not unique attribution"
+  ],
+  "REJECTED": [
+    "Claiming Aqara-attributed RF burst from these CAP16 trials"
+  ]
+}
