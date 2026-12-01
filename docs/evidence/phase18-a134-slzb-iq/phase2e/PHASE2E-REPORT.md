@@ -216,4 +216,4 @@ Phase 2f / Zigbee RF attribution may resume **only after** using the restored CA
 
 ## Git
 
-COMMIT: _(filled after commit)_
+COMMIT: 534ee51
