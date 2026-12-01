@@ -1,0 +1,27 @@
+{
+  "tag": "slzb_tx",
+  "index": 1,
+  "timestamp_utc": "20261201T122850.553098Z",
+  "lo_mhz_configured": 2405,
+  "lo_note": "configured nominal center only; not absolute RF measurement",
+  "rate_code": 6,
+  "samples": 16380,
+  "sample_rate_hz": 16000000,
+  "capture_wall_s": 5.005807399749756,
+  "metrics": {
+    "n": 16380,
+    "fs_hz": 16000000.0,
+    "rms": 26.207830247854673,
+    "peak_env": 96.46242791885346,
+    "burst_samples": 2,
+    "burst_start_sample": 4698,
+    "burst_duration_s": 1.25e-07,
+    "spectrum_peak_bb_hz": 1158203.125,
+    "spectrum_peak_dbfs": 0.0,
+    "occ6db_lo_hz": -7966796.875,
+    "occ6db_hi_hz": 7845703.125,
+    "occ6db_width_hz": 15812500.0
+  },
+  "ieee802154_channel_expected": 11,
+  "ieee802154_fc_mhz_nominal": 2405
+}

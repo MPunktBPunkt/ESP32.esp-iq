@@ -1,0 +1,33 @@
+{
+  "tag": "slzb_tx",
+  "index": 16,
+  "attempt": 0,
+  "timestamp_utc": "20261201T124906.534732Z",
+  "lo_mhz_configured": 2405,
+  "lo_note": "configured nominal center only; not absolute RF measurement",
+  "rate_code": 6,
+  "samples": 16380,
+  "sample_rate_hz": 16000000,
+  "capture_wall_s": 2.9239888191223145,
+  "metrics": {
+    "n": 16380,
+    "fs_hz": 16000000.0,
+    "rms": 18.3268336796849,
+    "peak_env": 58.189346103904626,
+    "saturated": false,
+    "spectrum_trust": true,
+    "burst_samples": 0,
+    "burst_start_sample": 0,
+    "burst_duration_s": 0.0,
+    "band_power_pm2mhz": 30.34430042465217,
+    "spectrum_peak_bb_hz": 0.0,
+    "spectrum_peak_dbfs": 0.0,
+    "occ6db_lo_hz": -7923828.125,
+    "occ6db_hi_hz": 3501953.125,
+    "occ6db_width_hz": 11425781.25
+  },
+  "ieee802154_channel_expected": 11,
+  "ieee802154_fc_mhz_nominal": 2405,
+  "iq_path": "docs/evidence/phase18-a134-slzb-iq/captures/slzb_tx_16_a0_20261201T124906.534732Z.f32iq",
+  "spectrum_path": "docs/evidence/phase18-a134-slzb-iq/spectrum/slzb_tx_16_a0_20261201T124906.534732Z_spectrum.png"
+}

@@ -1,0 +1,27 @@
+{
+  "tag": "baseline",
+  "index": 2,
+  "timestamp_utc": "20261201T122828.379369Z",
+  "lo_mhz_configured": 2405,
+  "lo_note": "configured nominal center only; not absolute RF measurement",
+  "rate_code": 6,
+  "samples": 16380,
+  "sample_rate_hz": 16000000,
+  "capture_wall_s": 2.9237756729125977,
+  "metrics": {
+    "n": 16380,
+    "fs_hz": 16000000.0,
+    "rms": 18.950207875123123,
+    "peak_env": 68.35202996254024,
+    "burst_samples": 2,
+    "burst_start_sample": 688,
+    "burst_duration_s": 1.25e-07,
+    "spectrum_peak_bb_hz": 1158203.125,
+    "spectrum_peak_dbfs": 0.0,
+    "occ6db_lo_hz": -7925781.25,
+    "occ6db_hi_hz": 7197265.625,
+    "occ6db_width_hz": 15123046.875
+  },
+  "ieee802154_channel_expected": 11,
+  "ieee802154_fc_mhz_nominal": 2405
+}

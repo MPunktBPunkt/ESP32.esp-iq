@@ -1,0 +1,27 @@
+{
+  "tag": "cw89",
+  "index": 1,
+  "timestamp_utc": "20261201T125050.220719Z",
+  "lo_mhz_configured": 2405,
+  "tx_method": {
+    "FREQ_2405": "OK freq=2405 ch=1"
+  },
+  "metrics": {
+    "n": 16380,
+    "fs_hz": 16000000.0,
+    "rms": 61.38604847599288,
+    "peak_env": 179.60512242138307,
+    "saturated": false,
+    "spectrum_trust": true,
+    "burst_samples": 23,
+    "burst_start_sample": 956,
+    "burst_duration_s": 1.4375e-06,
+    "band_power_pm2mhz": 18.060065298677888,
+    "spectrum_peak_bb_hz": 853515.625,
+    "spectrum_peak_dbfs": 0.0,
+    "occ6db_lo_hz": 566406.25,
+    "occ6db_hi_hz": 1355468.75,
+    "occ6db_width_hz": 789062.5
+  },
+  "note": "instrument control only; not SLZB calibration"
+}
