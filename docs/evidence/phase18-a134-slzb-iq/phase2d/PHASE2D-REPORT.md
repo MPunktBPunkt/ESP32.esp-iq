@@ -182,4 +182,14 @@ RTL: NOT USED
 
 ## Commit
 
-See git commit after this report is added.
+```
+VERDICT: FAIL
+CH25 RF environment: NOT IMPROVED
+WXKG11LM RF burst: NOT PROVEN
+Temporal attribution: NOT PROVEN
+802.15.4-like structure: NOT OBSERVED
+PHY decode: NOT ATTEMPTED
+RTL: NOT USED
+COMMIT: 50450c8
+PUSH: YES
+```
