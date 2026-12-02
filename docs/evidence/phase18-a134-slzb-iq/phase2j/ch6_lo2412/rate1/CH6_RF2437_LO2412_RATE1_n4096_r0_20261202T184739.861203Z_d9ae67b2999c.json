@@ -1,0 +1,38 @@
+{
+  "capture_id": "CH6_RF2437_LO2412_RATE1_n4096_r0_20261202T184739.861203Z_d9ae67b2999c",
+  "rf_expected_mhz": 2437.0,
+  "wifi_channel": 6,
+  "wifi_source": "Fritz_WLAN_AP_EXTERNAL_RF",
+  "anchor_class": "EXTERNAL_RF",
+  "lo_mhz": 2412,
+  "rate": 1,
+  "sample_rate_hz": 40000000.0,
+  "sample_count": 4096,
+  "capture_timestamp_utc": "20261202T184739.861203Z",
+  "esp_mac": "68B6B329339C",
+  "firmware_version": "0.3.1",
+  "firmware_commit": "3460c5b",
+  "raw_sha256": "d9ae67b2999cf72879d03388ce6b4c712821565770511f31d9659e9000b47e8c",
+  "raw_crc32": "43f39287",
+  "bytes": 8192,
+  "header": "DATA 4096 43f39287 106",
+  "stamps": {
+    "t_cmd": 1796237254.8110597,
+    "t_dump_start": 1796237258.9924037,
+    "t_header": 1796237259.1512384,
+    "t_done": 1796237259.8611937
+  },
+  "wifich_at_capture": {
+    "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "rms": 13.827224546953557,
+  "uniq_iq": 1364,
+  "constant_rail": false,
+  "expected_bb_mhz_under_H0": 25.0,
+  "file": "ch6_lo2412/rate1/CH6_RF2437_LO2412_RATE1_n4096_r0_20261202T184739.861203Z_d9ae67b2999c.bin"
+}

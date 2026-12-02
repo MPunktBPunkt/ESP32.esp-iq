@@ -1,0 +1,39 @@
+{
+  "utc": "20261202T184615.545296Z",
+  "wifich": {
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "status": {
+    "name": "Esp-iq",
+    "version": "0.3.1",
+    "mac": "68B6B329339C",
+    "ip": "192.168.178.88",
+    "rssi": -44,
+    "uptime": "4s"
+  },
+  "git_head": null,
+  "mode": "phase2j_prime_CH6_fixed_multi_LO",
+  "rf_external": {
+    "source": "Fritz_WLAN_AP",
+    "channel": 6,
+    "mhz": 2437,
+    "class": "EXTERNAL_RF"
+  },
+  "plan_los": [
+    2437,
+    2412,
+    2405,
+    2462
+  ],
+  "plan_rates": [
+    0,
+    1,
+    6
+  ],
+  "n": 4096,
+  "reps": 3
+}
