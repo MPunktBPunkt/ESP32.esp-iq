@@ -1,0 +1,106 @@
+{
+  "mode": "sensor",
+  "utc": "20261202T090744.033658Z",
+  "link": {
+    "utc": "20261202T082139.626536Z",
+    "devices": {
+      "WSDCGQ11LM": {
+        "prefix": "zigbee.0.00158d0005447a81",
+        "link_quality": {
+          "val": 255,
+          "lc": 1796192020417,
+          "age_s": 7679.211432373047
+        },
+        "available": {
+          "val": true,
+          "lc": 1796155770763,
+          "age_s": 43928.86722436523
+        },
+        "temperature": {
+          "val": 25.15,
+          "lc": 1796198990914,
+          "age_s": 708.72427734375
+        },
+        "action": {
+          "error": "HTTP Error 404: Not Found"
+        },
+        "msg_from_zigbee": {
+          "val": "(omitted)",
+          "lc": 1796199001683,
+          "age_s": 698.2413542480468
+        },
+        "live_gate": true
+      },
+      "WXKG11LM": {
+        "prefix": "zigbee.0.00158d000af29d9b",
+        "link_quality": {
+          "val": 10,
+          "lc": 1796155771733,
+          "age_s": 43928.192680419925
+        },
+        "available": {
+          "val": true,
+          "lc": 1796155770761,
+          "age_s": 43929.165912841796
+        },
+        "temperature": {
+          "error": "HTTP Error 404: Not Found"
+        },
+        "action": {
+          "val": "",
+          "lc": 1796154021455,
+          "age_s": 45678.71342797852
+        },
+        "msg_from_zigbee": {
+          "val": "(omitted)",
+          "lc": 1796154021155,
+          "age_s": 45679.01470336914
+        },
+        "live_gate": false
+      }
+    },
+    "primary_stimulus": "WSDCGQ11LM"
+  },
+  "n_coord_edges": 2,
+  "n_rf_events": 1,
+  "n_attribution_candidates": 0,
+  "coord_edges": [
+    {
+      "lc": 1796201553358,
+      "host_s": 1796201554.0899997,
+      "lqi": 255
+    },
+    {
+      "lc": 1796202209031,
+      "host_s": 1796202212.886057,
+      "lqi": 255
+    }
+  ],
+  "events": [
+    {
+      "host_s": 1796200371.106202,
+      "utc": "20261202T083251.106207Z",
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=46 ok=43 rail=3 incomplete=0 timeout=0 trigger_dump=45 elapsed_ms=555 energy_base=3595 energy_last=31202 mult_x100=800 err=ok",
+        "triggered": "1",
+        "dumps": "46",
+        "ok": "43",
+        "rail": "3",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "45",
+        "elapsed_ms": "555",
+        "energy_base": "3595",
+        "energy_last": "31202",
+        "mult_x100": "800",
+        "err": "ok"
+      },
+      "header": "DATA 2048 ea179853 131",
+      "sha256": "068a80e674006d9568e25096180ce0031307c99d65e7fb859c35c290044cba3f",
+      "nearest_coord": null,
+      "raw_path": "docs/evidence/phase18-a134-slzb-iq/phase2g/events/sensor_evt_20261202T083251.106207Z_068a80e674006d95.bin"
+    }
+  ],
+  "verdict_sensor_attribution": "FAIL",
+  "NOTE": "RF ENERGY EVENT \u2260 Zigbee decode; WSDCGQ is primary ground truth"
+}

@@ -1,0 +1,104 @@
+{
+  "phase": "2g-sensor-interim",
+  "utc": "20261202T102351.5480Z",
+  "local_wall": "2026-12-02T11:23+01:00 approx push time",
+  "goal": "WSDCGQ coordinator msg_from_zigbee \u2194 on-device SENTINEL RF ENERGY coincidence |\u0394t|<2s; PASS if \u22652 candidates",
+  "params": {
+    "lo_mhz_label": 2405,
+    "zigbee_ch": 11,
+    "sentinel_count": 60,
+    "mult_x100": 800,
+    "n": 2048,
+    "rate": 6
+  },
+  "runs": {
+    "overnight_partial": {
+      "path": "sensor_overnight_partial.log",
+      "n_lines": 2186,
+      "n_sentinel_none": 2112,
+      "n_coord_edges": 12,
+      "n_rf_events": 7,
+      "n_attribution_candidates_lt_2s": 0,
+      "coord_edges_local": [
+        "2026-12-02T07:11:23",
+        "2026-12-02T07:13:40",
+        "2026-12-02T07:26:33",
+        "2026-12-02T07:28:30",
+        "2026-12-02T07:30:31",
+        "2026-12-02T07:52:22",
+        "2026-12-02T07:59:55",
+        "2026-12-02T08:19:46",
+        "2026-12-02T08:51:31",
+        "2026-12-02T09:09:51",
+        "2026-12-02T09:09:52",
+        "2026-12-02T09:12:57"
+      ],
+      "rf_deltas_s": [
+        null,
+        null,
+        97.87505722045898,
+        390.1683497428894,
+        1000.6528687477112,
+        850.4072737693787,
+        940.2120263576508
+      ],
+      "notes": [
+        "overnight STOPPED 2026-12-02T09:21:38+01:00 for guided WSDCGQ near-field catch"
+      ],
+      "planned_h": 8,
+      "started_local": "2026-12-02T06:55:40+01:00",
+      "stopped_local": "2026-12-02T09:21:38+01:00",
+      "stop_reason": "interrupted for guided near-field catch"
+    },
+    "guided_45min": {
+      "path": "sensor_guided_45min.log",
+      "n_lines": 751,
+      "n_sentinel_none": 684,
+      "n_coord_edges": 2,
+      "n_rf_events": 1,
+      "n_attribution_candidates_lt_2s": 0,
+      "coord_edges_local": [
+        "2026-12-02T09:52:34",
+        "2026-12-02T10:03:32"
+      ],
+      "rf_deltas_s": [
+        null
+      ],
+      "notes": [
+        "sensor verdict FAIL",
+        "\"cadence_verdict\": null,",
+        "\"short89_verdict\": null,",
+        "\"sensor_verdict\": \"FAIL\",",
+        "\"measurement_chain_verdict\": \"FAIL\""
+      ],
+      "planned_h": 0.75,
+      "ended_local": "2026-12-02T10:07:44+01:00",
+      "sensor_verdict": "FAIL",
+      "summary_json": "summaries/sensor_20261202T090744.033726Z.json"
+    },
+    "rearm_4h": {
+      "status": "ARMED",
+      "pid": 3573592,
+      "log": "/tmp/phase2g_sensor_rearm.log",
+      "planned_h": 4,
+      "started_local": "2026-12-02T11:22+01:00",
+      "eta_end_local": "~15:22+01:00",
+      "note": "live head snapshotted at push; final summary pending run end"
+    }
+  },
+  "combined_closed_runs": {
+    "n_coord_edges": 14,
+    "n_rf_events": 8,
+    "n_attribution_candidates_lt_2s": 0
+  },
+  "wxkg_note": "WXKG presses ~07:10 not ground-truthed (arm polls only WSDCGQ); iob last WXKG action 2026-12-01T20:40 LQI=10",
+  "live_wsdcgq_at_push": {
+    "temperature": 25.6,
+    "temp_lc_local": "2026-12-02T11:19:27",
+    "msg_lc_local": "2026-12-02T11:19:27",
+    "lqi": 255
+  },
+  "verdict_sensor_attribution_interim": "FAIL",
+  "verdict_measurement_chain": "PASS (unchanged; \u22642ms .89)",
+  "NOTE": "RF ENERGY EVENT \u2260 Zigbee decode; no |\u0394t|<2s coincidence yet despite live WSDCGQ COORD EDGEs"
+}

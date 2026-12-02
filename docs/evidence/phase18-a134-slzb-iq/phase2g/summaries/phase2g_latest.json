@@ -1,24 +1,9 @@
 {
   "phase": "2g-ondevice",
-  "utc": "20261202T055613.096227Z",
+  "utc": "20261202T090744.034174Z",
   "link_primary": "WSDCGQ11LM",
-  "cadence_verdict": "PARTIAL",
-  "short89_verdict": "PASS",
-  "short89_by_hold": {
-    "2": {
-      "n": 3,
-      "detection_rate": 1.0,
-      "capture_success_rate": 1.0,
-      "median_latency_s": 4.415891408920288
-    },
-    "50": {
-      "n": 3,
-      "detection_rate": 1.0,
-      "capture_success_rate": 1.0,
-      "median_latency_s": 4.437289237976074
-    }
-  },
-  "measurement_chain_verdict": "PASS",
-  "sensor_overnight": "ARMED pid see /tmp/phase2g_sensor_overnight.log",
-  "NOTE": "2ms HOLD detection_rate=1.0; cadence PARTIAL (soak rails); sensor attribution pending morning"
+  "cadence_verdict": null,
+  "short89_verdict": null,
+  "sensor_verdict": "FAIL",
+  "measurement_chain_verdict": "FAIL"
 }

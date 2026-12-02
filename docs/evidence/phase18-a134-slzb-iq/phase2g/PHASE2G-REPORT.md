@@ -5,7 +5,7 @@ audit_id: A-2026-134
 phase: 2g
 title: On-device CAP16 cadence + energy latch (WSDCGQ primary ground truth)
 date: 2026-12-02
-status: PASS — measurement chain (cadence PARTIAL) / sensor overnight ARMED
+status: PASS — measurement chain / sensor attribution FAIL interim (0 coincidences) / 4h rearm ARMED
 product_repo: ESP32.esp-iq
 ```
 
@@ -15,7 +15,7 @@ product_repo: ESP32.esp-iq
 |------|--------|
 | **PASS — measurement chain** | **YES** (critical ≤2 ms `.89` pulse) |
 | Dump cadence without WiFi teardown | **PARTIAL** (dense OK, soak rails at high N) |
-| Sensor / Aqara attribution | **ARMED overnight** (WSDCGQ); not closed at report time |
+| Sensor / Aqara attribution | **FAIL interim** — 0× `|Δt|<2 s` despite live WSDCGQ; **4 h rearm ARMED** |
 
 No Zigbee decode. No absolute dBm.
 
@@ -84,12 +84,25 @@ Median host latency ~4.4 s includes on-device baseline dumps before trip (not 
 
 **FACT:** ≤2 ms controlled RF pulse **can** trip on-device Sentinel and latch trusted CAP16 — the Phase2f 2 s HOLD limitation is addressed for the measurement chain.
 
-## Sensor overnight
+## Sensor attribution (interim 2026-12-02 ~11:23 local)
 
-Primary stimulus: WSDCGQ reports (minute-scale) while Sentinel armed (`mult_x100=800`, LO label 2405).  
-Process started under `/tmp/phase2g_sensor_overnight.log` for 8 h. Attribution Δt vs coordinator `msg_from_zigbee` to be evaluated when the run finishes (user returns).
+Primary stimulus: WSDCGQ `msg_from_zigbee` edges while on-device Sentinel armed (`mult_x100=800`, LO label **2405** / Zigbee Ch11).  
+Pass rule (unchanged): ≥2 RF ENERGY events with `|host_s − nearest_coord_host_s| < 2 s`.
 
-Initial overly sensitive `mult=300` produced ambient false trips; baseline=8-dump mean + `mult=800` idle SENTINEL showed `triggered=0` on 40 dumps.
+| Run | Window (local) | COORD | RF | `|Δt|<2 s` | Verdict |
+|-----|----------------|------:|---:|----------:|---------|
+| Overnight partial | 06:55→09:21 (stopped early) | 12 | 7 | **0** | FAIL path |
+| Guided 45 min | 09:21→10:07 | 2 | 1 (`delta=None`) | **0** | **FAIL** (`sensor_20261202T090744…json`) |
+| Rearm 4 h | 11:22→~15:22 | (live) | (live) | — | **ARMED** `/tmp/phase2g_sensor_rearm.log` |
+| **Closed combined** | | **14** | **8** | **0** | **FAIL interim** |
+
+**FACT:** WSDCGQ stayed live (LQI 255; last msg at push ~11:19, 25.6 °C). Coordinator edges and ambient/unrelated RF trips both exist; they do **not** coincide within 2 s.  
+**FACT:** WXKG presses ~07:10 were **not** ground-truthed — arm polls only WSDCGQ; iob last WXKG `action` remains 2026-12-01 20:40, LQI=10.  
+**FACT:** Initial `mult=300` false-tripped; `mult=800` + 8-dump baseline is the armed threshold.
+
+RF Δt samples (overnight, seconds): `None, None, ~98, ~390, ~1001, ~850, ~940` — all outside attribution window.
+
+Parallel-eval pack: `summaries/sensor_interim_latest.json` + `logs/sensor_*.log` + `events/sensor_evt_*.bin`.
 
 ## Root-Cause Classification
 
@@ -107,7 +120,7 @@ Initial overly sensitive `mult=300` produced ambient false trips; baseline=8-dum
 - Soak rails at high N share Phase2e dump-state class; periodic WiFi restore or longer settle may be needed for multi-hour arms
 
 ### UNKNOWN
-- Absolute RF Hz/dBm; SRAM_OWNER fine bits; overnight WSDCGQ Δt distribution (pending)
+- Absolute RF Hz/dBm; SRAM_OWNER fine bits; why on-device latch misses WSDCGQ air time (channel/SNR/duty/threshold class still open)
 
 ### REJECTED
 - Continuous DMA stream invention
@@ -129,8 +142,13 @@ Initial overly sensitive `mult=300` produced ambient false trips; baseline=8-dum
 | `summaries/short89_latest.json` | ≤2 ms validation |
 | `summaries/link_check_latest.json` | Device LQI |
 | `summaries/phase2g_latest.json` | Rollup |
-| `raw/short89_*` | Latched CAP16 |
-| `scripts/live_a134_phase2g_ondevice.py` | Frozen script |
+| `summaries/sensor_interim_latest.json` | Attribution interim counts |
+| `summaries/sensor_20261202T090744.033726Z.json` | Guided FAIL summary |
+| `logs/sensor_overnight_partial.log` | Overnight arm transcript |
+| `logs/sensor_guided_45min.log` | Guided arm transcript |
+| `events/sensor_evt_*.bin` | Latched CAP16 on RF trip |
+| `raw/short89_*` | Latched CAP16 (`.89`) |
+| `host/analyzer/tests/live_a134_phase2g_ondevice.py` | Host script |
 
 ## Impact on A-134
 
@@ -139,13 +157,13 @@ Initial overly sensitive `mult=300` produced ambient false trips; baseline=8-dum
 | CAP16 trust (2e) | retained |
 | Host Sentinel (2f) | superseded for ms pulses |
 | On-device ms detection | **PASS** under controlled `.89` |
-| WSDCGQ RF attribution | overnight armed |
+| WSDCGQ RF attribution | **FAIL interim** (0 coincidences); 4 h rearm armed |
 | Decoder | not started |
 
 ## Next Step
 
-In the morning: evaluate `/tmp/phase2g_sensor_overnight.log` + `phase2g/summaries/sensor_*.json` for coordinator↔RF Δt. If candidates ≥2 with small Δt → PARTIAL/PASS sensor attribution; else tighten thr / LO / settle and retry. Only then consider decoder.
+Finish/evaluate 4 h rearm (`/tmp/phase2g_sensor_rearm.log`). If still 0× `|Δt|<2 s`: diagnose miss class (LO/true Hz vs Ch11, threshold, inter-command gap, WiFi restore gap) before any decoder. Do not invent Zigbee decode from unattributed energy trips.
 
 ## Git
 
-COMMIT: e4343e2
+COMMIT: (set after this interim push)
