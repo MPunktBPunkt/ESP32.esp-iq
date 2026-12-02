@@ -1,0 +1,1001 @@
+{
+  "mode": "slzb",
+  "utc": "20261202T135153.718966Z",
+  "steps": [
+    {
+      "disable_zigbee0": {
+        "before": true,
+        "requested": false,
+        "utc": "20261202T135157.973398Z"
+      }
+    },
+    {
+      "enable_zigbee0": {
+        "before": false,
+        "requested": true,
+        "utc": "20261202T135406.959283Z"
+      }
+    }
+  ],
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "ieee": "00:12:4b:00:2f:8e:55:d1",
+    "nominal_center_mhz": 2405,
+    "model": "CC2652"
+  },
+  "znp_connect_error": null,
+  "tx_stats_final": {
+    "tx_ok": 6396,
+    "tx_fail": 0
+  },
+  "nominal_center_mhz": 2405.0,
+  "rate": 0,
+  "n": 4096,
+  "los": [
+    2405,
+    2410,
+    2425,
+    2430,
+    2445,
+    2462,
+    2465
+  ],
+  "per_lo_tx": [
+    {
+      "lo": 2405,
+      "delta_lo_minus_nominal_mhz": 0.0,
+      "n_tx_caps": 4,
+      "n_trusted": 4,
+      "median_total_energy": 9952.686889648438,
+      "median_cand_ratio_pm2mhz": 4.485028887854485,
+      "median_obw90_hz": 12382812.5,
+      "sentinel": {
+        "raw": "SENTINEL triggered=0 dumps=80 ok=75 rail=5 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=1203 energy_base=9581 energy_last=11779 mult_x100=500 err=ok",
+        "triggered": "0",
+        "dumps": "80",
+        "ok": "75",
+        "rail": "5",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "-1",
+        "elapsed_ms": "1203",
+        "energy_base": "9581",
+        "energy_last": "11779",
+        "mult_x100": "500",
+        "err": "ok"
+      },
+      "sentinel_triggered": false,
+      "sentinel_latched_trusted": false,
+      "sentinel_wall_s": 1.283200740814209,
+      "tx_ok_snapshot": 922,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 0cd5d997 55",
+          "stamps": {
+            "t_cmd": 1796219530.0201492,
+            "t_dump_start": 1796219530.0322099,
+            "t_header": 1796219530.2017195,
+            "t_done": 1796219530.910361
+          },
+          "sha": "3a63a58d64975e50c5809a75ba4ab0bdfb1df97015462747221de03f61fdba28",
+          "tx_ok_at_capture": 234,
+          "rail": false,
+          "trust": true,
+          "total_energy": 10015.63623046875,
+          "rms": 100.07815061475083,
+          "cand_pm2mhz_energy": 2.779126895837797,
+          "outside_pm2mhz_energy": 0.6187112606180754,
+          "cand_to_outside_ratio": 4.491799443025372,
+          "dc_energy": 1.506091918677404,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -774437.7344044064,
+          "obw90_hz": 12363281.25,
+          "energy_beyond_8mhz": 0.3045327533685992,
+          "energy_beyond_20mhz": 0.005592108082303704,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 fc684235 53",
+          "stamps": {
+            "t_cmd": 1796219530.9277477,
+            "t_dump_start": 1796219530.9419978,
+            "t_header": 1796219531.1118882,
+            "t_done": 1796219531.815853
+          },
+          "sha": "74af61325915749972abb38835dcad25e60740fee229079d874635390cbd9938",
+          "tx_ok_at_capture": 264,
+          "rail": false,
+          "trust": true,
+          "total_energy": 10022.469482421875,
+          "rms": 100.11228437320705,
+          "cand_pm2mhz_energy": 3.249576036450354,
+          "outside_pm2mhz_energy": 1.0328474491805442,
+          "cand_to_outside_ratio": 3.146230393489911,
+          "dc_energy": 1.521779309296233,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -465318.8960600242,
+          "obw90_hz": 16425781.25,
+          "energy_beyond_8mhz": 0.4671885989838418,
+          "energy_beyond_20mhz": 0.017871686892531595,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 8b0745e7 54",
+          "stamps": {
+            "t_cmd": 1796219531.8325963,
+            "t_dump_start": 1796219535.9481473,
+            "t_header": 1796219536.1137938,
+            "t_done": 1796219536.8207424
+          },
+          "sha": "8e291a8ca68dacefc31b3c7898bbba64b98655409b3b63e0fde1681fff165410",
+          "tx_ok_at_capture": 547,
+          "rail": false,
+          "trust": true,
+          "total_energy": 9889.737548828125,
+          "rms": 99.44715958149898,
+          "cand_pm2mhz_energy": 2.988107851397386,
+          "outside_pm2mhz_energy": 0.6431512701232219,
+          "cand_to_outside_ratio": 4.646042059164234,
+          "dc_energy": 1.4855366781345054,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -583417.6925865927,
+          "obw90_hz": 11835937.5,
+          "energy_beyond_8mhz": 0.3140521606345416,
+          "energy_beyond_20mhz": 0.005555844901537941,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 d8a5c102 55",
+          "stamps": {
+            "t_cmd": 1796219536.8393981,
+            "t_dump_start": 1796219540.9539473,
+            "t_header": 1796219541.0108335,
+            "t_done": 1796219541.7176201
+          },
+          "sha": "8772e9d99267dc6f33c238773742c0fc558e548b49e7a6d3def453e6384ebcdb",
+          "tx_ok_at_capture": 861,
+          "rail": false,
+          "trust": true,
+          "total_energy": 9792.76123046875,
+          "rms": 98.95838130481293,
+          "cand_pm2mhz_energy": 2.7871899963499223,
+          "outside_pm2mhz_energy": 0.6223825847669886,
+          "cand_to_outside_ratio": 4.478258332683597,
+          "dc_energy": 1.5026372525529637,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -804819.4966606946,
+          "obw90_hz": 12402343.75,
+          "energy_beyond_8mhz": 0.310203731084282,
+          "energy_beyond_20mhz": 0.00565763202552497,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "lo": 2410,
+      "delta_lo_minus_nominal_mhz": 5.0,
+      "n_tx_caps": 4,
+      "n_trusted": 3,
+      "median_total_energy": 9.294189453125,
+      "median_cand_ratio_pm2mhz": 0.1548075116151416,
+      "median_obw90_hz": 33105468.75,
+      "sentinel": {
+        "raw": "SENTINEL triggered=0 dumps=80 ok=74 rail=6 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=1325 energy_base=6404 energy_last=27135 mult_x100=500 err=ok",
+        "triggered": "0",
+        "dumps": "80",
+        "ok": "74",
+        "rail": "6",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "-1",
+        "elapsed_ms": "1325",
+        "energy_base": "6404",
+        "energy_last": "27135",
+        "mult_x100": "500",
+        "err": "ok"
+      },
+      "sentinel_triggered": false,
+      "sentinel_latched_trusted": false,
+      "sentinel_wall_s": 5.363394737243652,
+      "tx_ok_snapshot": 1569,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 9e1561a0 56",
+          "stamps": {
+            "t_cmd": 1796219543.0321124,
+            "t_dump_start": 1796219543.046442,
+            "t_header": 1796219543.088672,
+            "t_done": 1796219543.7946646
+          },
+          "sha": "b5b893442cc6025a59e7eb693bcce8fdaf9255665fa08b97d87dcddcaf8a1811",
+          "tx_ok_at_capture": 965,
+          "rail": false,
+          "trust": true,
+          "total_energy": 9.294189453125,
+          "rms": 3.0486373108529983,
+          "cand_pm2mhz_energy": 0.17047898793676672,
+          "outside_pm2mhz_energy": 1.1833352956976226,
+          "cand_to_outside_ratio": 0.14406651145841354,
+          "dc_energy": 1.4638965006092344,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": 8050298.764987222,
+          "obw90_hz": 33105468.75,
+          "energy_beyond_8mhz": 0.755591888160848,
+          "energy_beyond_20mhz": 0.42126112537888954,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 7aca33b5 56",
+          "stamps": {
+            "t_cmd": 1796219543.8146124,
+            "t_dump_start": 1796219543.8282106,
+            "t_header": 1796219543.8708267,
+            "t_done": 1796219544.5766778
+          },
+          "sha": "9b7bbbec5b3844d6afb8d926c7c70b9eea842e5c4827b1fd2d87e60f319442a4",
+          "tx_ok_at_capture": 1017,
+          "rail": false,
+          "trust": true,
+          "total_energy": 9656.74853515625,
+          "rms": 98.2687566582393,
+          "cand_pm2mhz_energy": 2.9281153070194845,
+          "outside_pm2mhz_energy": 0.619988505176068,
+          "cand_to_outside_ratio": 4.722854186123889,
+          "dc_energy": 1.4931209387906037,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -645870.7337447143,
+          "obw90_hz": 11542968.75,
+          "energy_beyond_8mhz": 0.2963164564989037,
+          "energy_beyond_20mhz": 0.005952666440906213,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "ERR incomplete",
+          "stamps": {
+            "t_cmd": 1796219544.594481,
+            "t_dump_start": 1796219544.609405,
+            "t_header": 1796219547.3278797,
+            "t_done": 1796219547.3278806
+          },
+          "sha": null,
+          "tx_ok_at_capture": 1193,
+          "rail": true,
+          "trust": false
+        },
+        {
+          "header": "DATA 4096 109b655b 56",
+          "stamps": {
+            "t_cmd": 1796219547.3278894,
+            "t_dump_start": 1796219547.344509,
+            "t_header": 1796219547.4052153,
+            "t_done": 1796219548.108703
+          },
+          "sha": "fb83d0fb5c613a15ab31a06c0c82457004d87f00fdb847ff308dd473ed3ea2da",
+          "tx_ok_at_capture": 1246,
+          "rail": false,
+          "trust": true,
+          "total_energy": 8.88427734375,
+          "rms": 2.98065049003569,
+          "cand_pm2mhz_energy": 0.1595396812606246,
+          "outside_pm2mhz_energy": 1.0305680880476096,
+          "cand_to_outside_ratio": 0.1548075116151416,
+          "dc_energy": 1.519291367041542,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": 7298839.33399295,
+          "obw90_hz": 34062500.0,
+          "energy_beyond_8mhz": 0.6429914412236758,
+          "energy_beyond_20mhz": 0.37241834728713624,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "lo": 2425,
+      "delta_lo_minus_nominal_mhz": 20.0,
+      "n_tx_caps": 4,
+      "n_trusted": 4,
+      "median_total_energy": 268.2122802734375,
+      "median_cand_ratio_pm2mhz": 0.28446007068344,
+      "median_obw90_hz": 18769531.25,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=39 ok=36 rail=3 incomplete=0 timeout=0 trigger_dump=38 elapsed_ms=298 energy_base=900 energy_last=13318 mult_x100=500 err=ok",
+        "triggered": "1",
+        "dumps": "39",
+        "ok": "36",
+        "rail": "3",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "38",
+        "elapsed_ms": "298",
+        "energy_base": "900",
+        "energy_last": "13318",
+        "mult_x100": "500",
+        "err": "ok"
+      },
+      "sentinel_triggered": true,
+      "sentinel_latched_trusted": true,
+      "sentinel_wall_s": 4.470020055770874,
+      "tx_ok_snapshot": 2256,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 572d1400 56",
+          "stamps": {
+            "t_cmd": 1796219553.4955595,
+            "t_dump_start": 1796219553.5113575,
+            "t_header": 1796219556.0500658,
+            "t_done": 1796219556.7613692
+          },
+          "sha": "0be7136d3134cd5aafb9ebe4c9d32a482fe4cd6b33b1148498cf91f578304233",
+          "tx_ok_at_capture": 1773,
+          "rail": false,
+          "trust": true,
+          "total_energy": 824.046630859375,
+          "rms": 28.70621240880404,
+          "cand_pm2mhz_energy": 24.281449463916395,
+          "outside_pm2mhz_energy": 69.46464189388035,
+          "cand_to_outside_ratio": 0.34955120766347064,
+          "dc_energy": 1.4326663017681414,
+          "peak_bb_hz": -937500.0,
+          "centroid_bb_hz": 296369.70409207087,
+          "obw90_hz": 18144531.25,
+          "energy_beyond_8mhz": 16.5699592646191,
+          "energy_beyond_20mhz": 0.016918027169865305,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 0de7ac84 52",
+          "stamps": {
+            "t_cmd": 1796219556.7777593,
+            "t_dump_start": 1796219556.7861855,
+            "t_header": 1796219556.8956218,
+            "t_done": 1796219557.6059062
+          },
+          "sha": "5eb8311207d9bef4e784d28731ec218a337ad68cb37316ec5deaa00da1ad251f",
+          "tx_ok_at_capture": 1831,
+          "rail": false,
+          "trust": true,
+          "total_energy": 268.800537109375,
+          "rms": 16.39513760568587,
+          "cand_pm2mhz_energy": 20.784198562903363,
+          "outside_pm2mhz_energy": 83.97022183673863,
+          "cand_to_outside_ratio": 0.2475186811261926,
+          "dc_energy": 1.0718046676233361,
+          "peak_bb_hz": 1406250.0,
+          "centroid_bb_hz": -305594.5234074802,
+          "obw90_hz": 18652343.75,
+          "energy_beyond_8mhz": 22.85364674921894,
+          "energy_beyond_20mhz": 0.054731764579135964,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 c7621d1e 52",
+          "stamps": {
+            "t_cmd": 1796219557.6232643,
+            "t_dump_start": 1796219557.6313584,
+            "t_header": 1796219557.7396767,
+            "t_done": 1796219558.4508245
+          },
+          "sha": "885c5009282bc1272b89ac09133d9ebcd18d5826d0d78669fcda0da4a181234e",
+          "tx_ok_at_capture": 1878,
+          "rail": false,
+          "trust": true,
+          "total_energy": 267.6240234375,
+          "rms": 16.359218301541794,
+          "cand_pm2mhz_energy": 25.183580897785777,
+          "outside_pm2mhz_energy": 107.01455421922722,
+          "cand_to_outside_ratio": 0.23532855957326468,
+          "dc_energy": 0.7112409822280967,
+          "peak_bb_hz": 2597656.25,
+          "centroid_bb_hz": 346432.2730921471,
+          "obw90_hz": 18925781.25,
+          "energy_beyond_8mhz": 31.326034717556148,
+          "energy_beyond_20mhz": 0.07598815911300075,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 414eb4d8 53",
+          "stamps": {
+            "t_cmd": 1796219558.4674191,
+            "t_dump_start": 1796219558.476285,
+            "t_header": 1796219558.6389928,
+            "t_done": 1796219559.3491983
+          },
+          "sha": "ee323fe10e57b1d6e89f08e14742a2adc9724b3c82aebd0f2317c28b5efd9fd7",
+          "tx_ok_at_capture": 1928,
+          "rail": false,
+          "trust": true,
+          "total_energy": 251.011962890625,
+          "rms": 15.843357058736794,
+          "cand_pm2mhz_energy": 27.74231719472171,
+          "outside_pm2mhz_energy": 86.31671173474561,
+          "cand_to_outside_ratio": 0.32140146024068733,
+          "dc_energy": 0.636917078430756,
+          "peak_bb_hz": 2578125.0,
+          "centroid_bb_hz": -191057.06187380306,
+          "obw90_hz": 18886718.75,
+          "energy_beyond_8mhz": 27.82953861617517,
+          "energy_beyond_20mhz": 0.06748064332936951,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "lo": 2430,
+      "delta_lo_minus_nominal_mhz": 25.0,
+      "n_tx_caps": 4,
+      "n_trusted": 3,
+      "median_total_energy": 257.17919921875,
+      "median_cand_ratio_pm2mhz": 0.23014216914289154,
+      "median_obw90_hz": 18515625.0,
+      "sentinel": {
+        "raw": "SENTINEL triggered=0 dumps=80 ok=0 rail=80 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=1647 energy_base=0 energy_last=0 mult_x100=500 err=incomplete",
+        "triggered": "0",
+        "dumps": "80",
+        "ok": "0",
+        "rail": "80",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "-1",
+        "elapsed_ms": "1647",
+        "energy_base": "0",
+        "energy_last": "0",
+        "mult_x100": "500",
+        "err": "incomplete"
+      },
+      "sentinel_triggered": false,
+      "sentinel_latched_trusted": false,
+      "sentinel_wall_s": 4.18955135345459,
+      "tx_ok_snapshot": 3288,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 ffb5fbe3 53",
+          "stamps": {
+            "t_cmd": 1796219564.548085,
+            "t_dump_start": 1796219568.6835601,
+            "t_header": 1796219568.7884953,
+            "t_done": 1796219569.498112
+          },
+          "sha": "17e5f0ce589a11df3c89064139ebbcf7a0ab74d2ee44b48baeabc3c43b064675",
+          "tx_ok_at_capture": 2580,
+          "rail": false,
+          "trust": true,
+          "total_energy": 36.80029296875,
+          "rms": 6.066324502427314,
+          "cand_pm2mhz_energy": 1.0590361949774612,
+          "outside_pm2mhz_energy": 4.601660786120091,
+          "cand_to_outside_ratio": 0.23014216914289154,
+          "dc_energy": 1.4646037153520595,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": 458918.3090299351,
+          "obw90_hz": 18515625.0,
+          "energy_beyond_8mhz": 1.2841011709886767,
+          "energy_beyond_20mhz": 0.02817636618488389,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "ERR incomplete",
+          "stamps": {
+            "t_cmd": 1796219569.5146272,
+            "t_dump_start": 1796219569.5244446,
+            "t_header": 1796219572.23222,
+            "t_done": 1796219572.2322218
+          },
+          "sha": null,
+          "tx_ok_at_capture": 2756,
+          "rail": true,
+          "trust": false
+        },
+        {
+          "header": "DATA 4096 676b6437 56",
+          "stamps": {
+            "t_cmd": 1796219572.2322333,
+            "t_dump_start": 1796219572.2475624,
+            "t_header": 1796219574.7860978,
+            "t_done": 1796219575.4974792
+          },
+          "sha": "0964d5b3c350af879051d358d64a8b2bf0693a201870192b758e3be9f33340ae",
+          "tx_ok_at_capture": 2970,
+          "rail": false,
+          "trust": true,
+          "total_energy": 857.60400390625,
+          "rms": 29.284876709766937,
+          "cand_pm2mhz_energy": 17.419002288367583,
+          "outside_pm2mhz_energy": 70.44107371719761,
+          "cand_to_outside_ratio": 0.2472847355833941,
+          "dc_energy": 0.8346514211457281,
+          "peak_bb_hz": -4472656.25,
+          "centroid_bb_hz": 273640.26219891425,
+          "obw90_hz": 18398437.5,
+          "energy_beyond_8mhz": 16.926043482551897,
+          "energy_beyond_20mhz": 0.014012664895416135,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 aacca2d3 53",
+          "stamps": {
+            "t_cmd": 1796219575.5140903,
+            "t_dump_start": 1796219575.5224516,
+            "t_header": 1796219575.6309292,
+            "t_done": 1796219576.3421116
+          },
+          "sha": "2c99cf702b1b8b25f64828b620e6dedbaa1445bcbe11507cf4c69472d71c4a41",
+          "tx_ok_at_capture": 3021,
+          "rail": false,
+          "trust": true,
+          "total_energy": 257.17919921875,
+          "rms": 16.036807638016676,
+          "cand_pm2mhz_energy": 19.060490737220913,
+          "outside_pm2mhz_energy": 84.49880608885745,
+          "cand_to_outside_ratio": 0.22557112484142366,
+          "dc_energy": 0.8883272055402318,
+          "peak_bb_hz": -957031.25,
+          "centroid_bb_hz": 64834.63091221809,
+          "obw90_hz": 18710937.5,
+          "energy_beyond_8mhz": 23.15572931235495,
+          "energy_beyond_20mhz": 0.056993787821912265,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "lo": 2445,
+      "delta_lo_minus_nominal_mhz": 40.0,
+      "n_tx_caps": 4,
+      "n_trusted": 3,
+      "median_total_energy": 132.94189453125,
+      "median_cand_ratio_pm2mhz": 0.25654202092076767,
+      "median_obw90_hz": 18652343.75,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=39 ok=35 rail=4 incomplete=0 timeout=0 trigger_dump=38 elapsed_ms=332 energy_base=550 energy_last=17668 mult_x100=500 err=ok",
+        "triggered": "1",
+        "dumps": "39",
+        "ok": "35",
+        "rail": "4",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "38",
+        "elapsed_ms": "332",
+        "energy_base": "550",
+        "energy_last": "17668",
+        "mult_x100": "500",
+        "err": "ok"
+      },
+      "sentinel_triggered": true,
+      "sentinel_latched_trusted": true,
+      "sentinel_wall_s": 4.524850130081177,
+      "tx_ok_snapshot": 3961,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 566ef003 56",
+          "stamps": {
+            "t_cmd": 1796219580.5489519,
+            "t_dump_start": 1796219580.5659027,
+            "t_header": 1796219580.6386697,
+            "t_done": 1796219581.3499582
+          },
+          "sha": "0ed17c9fa19fa6118b340818252d2756f703b3e7aa7ef7c3f8124993809f4812",
+          "tx_ok_at_capture": 3342,
+          "rail": false,
+          "trust": true,
+          "total_energy": 132.94189453125,
+          "rms": 11.530043127900694,
+          "cand_pm2mhz_energy": 13.763115159358271,
+          "outside_pm2mhz_energy": 53.648580103798956,
+          "cand_to_outside_ratio": 0.25654202092076767,
+          "dc_energy": 0.9267876266042356,
+          "peak_bb_hz": -5234375.0,
+          "centroid_bb_hz": -4626176.052157005,
+          "obw90_hz": 11152343.75,
+          "energy_beyond_8mhz": 13.25131013648822,
+          "energy_beyond_20mhz": 0.07073932656038748,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "ERR incomplete",
+          "stamps": {
+            "t_cmd": 1796219581.3668568,
+            "t_dump_start": 1796219581.3755765,
+            "t_header": 1796219584.084048,
+            "t_done": 1796219584.0840487
+          },
+          "sha": null,
+          "tx_ok_at_capture": 3518,
+          "rail": true,
+          "trust": false
+        },
+        {
+          "header": "DATA 4096 959bf5fb 56",
+          "stamps": {
+            "t_cmd": 1796219584.084056,
+            "t_dump_start": 1796219584.0982375,
+            "t_header": 1796219584.1809008,
+            "t_done": 1796219584.892668
+          },
+          "sha": "a631c23acc3764157a1c675a0e68497de3aaf7c128a5a14ebadced8515ac29ae",
+          "tx_ok_at_capture": 3569,
+          "rail": false,
+          "trust": true,
+          "total_energy": 499.2431640625,
+          "rms": 22.34375,
+          "cand_pm2mhz_energy": 11.270519131541405,
+          "outside_pm2mhz_energy": 46.68359003852942,
+          "cand_to_outside_ratio": 0.24142357351350863,
+          "dc_energy": 1.655787617873923,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -225677.5894526734,
+          "obw90_hz": 18730468.75,
+          "energy_beyond_8mhz": 13.991017242522599,
+          "energy_beyond_20mhz": 0.0175481416107885,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 84d91290 54",
+          "stamps": {
+            "t_cmd": 1796219584.9104493,
+            "t_dump_start": 1796219584.9186015,
+            "t_header": 1796219585.0907989,
+            "t_done": 1796219585.8011725
+          },
+          "sha": "5cf420b0a0dd615fe2f2f1f9eebf37c3379ae372959dee6876f2a0a93e94bc34",
+          "tx_ok_at_capture": 3621,
+          "rail": false,
+          "trust": true,
+          "total_energy": 33.52392578125,
+          "rms": 5.78998495518339,
+          "cand_pm2mhz_energy": 2.5521874353709144,
+          "outside_pm2mhz_energy": 9.525651623668768,
+          "cand_to_outside_ratio": 0.26792785797765184,
+          "dc_energy": 1.4393122425291993,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": 63974.44802829204,
+          "obw90_hz": 18652343.75,
+          "energy_beyond_8mhz": 2.4661205609488945,
+          "energy_beyond_20mhz": 0.056810804625780933,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "lo": 2462,
+      "delta_lo_minus_nominal_mhz": 57.0,
+      "n_tx_caps": 4,
+      "n_trusted": 4,
+      "median_total_energy": 242.5159912109375,
+      "median_cand_ratio_pm2mhz": 0.26432647605433246,
+      "median_obw90_hz": 18496093.75,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=11 ok=10 rail=1 incomplete=0 timeout=0 trigger_dump=10 elapsed_ms=77 energy_base=199 energy_last=2724 mult_x100=500 err=ok",
+        "triggered": "1",
+        "dumps": "11",
+        "ok": "10",
+        "rail": "1",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "10",
+        "elapsed_ms": "77",
+        "energy_base": "199",
+        "energy_last": "2724",
+        "mult_x100": "500",
+        "err": "ok"
+      },
+      "sentinel_triggered": true,
+      "sentinel_latched_trusted": true,
+      "sentinel_wall_s": 4.252497434616089,
+      "tx_ok_snapshot": 5300,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 c9133ab6 56",
+          "stamps": {
+            "t_cmd": 1796219591.055883,
+            "t_dump_start": 1796219595.1977642,
+            "t_header": 1796219595.356489,
+            "t_done": 1796219596.0663126
+          },
+          "sha": "71dd39cdb2883e64990837e5c157f1d2f4627c97d368c6e2e78a376161611ff3",
+          "tx_ok_at_capture": 4290,
+          "rail": false,
+          "trust": true,
+          "total_energy": 420.8232421875,
+          "rms": 20.51397675214389,
+          "cand_pm2mhz_energy": 9.957190511764628,
+          "outside_pm2mhz_energy": 31.01612799845968,
+          "cand_to_outside_ratio": 0.3210326741061657,
+          "dc_energy": 1.0040358906828373,
+          "peak_bb_hz": 1250000.0,
+          "centroid_bb_hz": -351409.0436609894,
+          "obw90_hz": 18359375.0,
+          "energy_beyond_8mhz": 7.9628688477901,
+          "energy_beyond_20mhz": 0.01420282096632984,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 5742806c 56",
+          "stamps": {
+            "t_cmd": 1796219596.0841963,
+            "t_dump_start": 1796219600.2026935,
+            "t_header": 1796219600.307532,
+            "t_done": 1796219601.0176246
+          },
+          "sha": "0bbff4a237f6fd1c184c5297fa91f99a7a32e794e7e48049ace909fa43e99f38",
+          "tx_ok_at_capture": 4607,
+          "rail": false,
+          "trust": true,
+          "total_energy": 9.2958984375,
+          "rms": 3.048917584569973,
+          "cand_pm2mhz_energy": 0.6807918197766314,
+          "outside_pm2mhz_energy": 7.28764109955803,
+          "cand_to_outside_ratio": 0.09341730890368888,
+          "dc_energy": 1.4708261823063127,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -10633825.39304022,
+          "obw90_hz": 31171875.0,
+          "energy_beyond_8mhz": 5.548603118832545,
+          "energy_beyond_20mhz": 0.7184490382809222,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 c2e21e00 53",
+          "stamps": {
+            "t_cmd": 1796219601.0368745,
+            "t_dump_start": 1796219601.0436943,
+            "t_header": 1796219601.151264,
+            "t_done": 1796219601.8622088
+          },
+          "sha": "4512c7a36c00a6b2e28973a2043203258a957274fb04bd72b9a81076edd33f7c",
+          "tx_ok_at_capture": 4665,
+          "rail": false,
+          "trust": true,
+          "total_energy": 214.480712890625,
+          "rms": 14.645160050017378,
+          "cand_pm2mhz_energy": 9.394223817780919,
+          "outside_pm2mhz_energy": 34.430693263294685,
+          "cand_to_outside_ratio": 0.2728444572969363,
+          "dc_energy": 1.549389214194457,
+          "peak_bb_hz": 0.0,
+          "centroid_bb_hz": -432573.9522623973,
+          "obw90_hz": 18613281.25,
+          "energy_beyond_8mhz": 9.599310712364336,
+          "energy_beyond_20mhz": 0.029877887629252996,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 99800352 54",
+          "stamps": {
+            "t_cmd": 1796219601.8802907,
+            "t_dump_start": 1796219605.9846718,
+            "t_header": 1796219606.143033,
+            "t_done": 1796219606.8534791
+          },
+          "sha": "6db0bdbfbe21aa7cc90064b517e70f738a8562f6af443e7c304b505052625922",
+          "tx_ok_at_capture": 4981,
+          "rail": false,
+          "trust": true,
+          "total_energy": 270.55126953125,
+          "rms": 16.44844276918791,
+          "cand_pm2mhz_energy": 14.166918086180186,
+          "outside_pm2mhz_energy": 55.38095244494063,
+          "cand_to_outside_ratio": 0.2558084948117286,
+          "dc_energy": 0.7008815377081038,
+          "peak_bb_hz": -5781250.0,
+          "centroid_bb_hz": -142291.366748538,
+          "obw90_hz": 18378906.25,
+          "energy_beyond_8mhz": 15.236551952272901,
+          "energy_beyond_20mhz": 0.03723707894735054,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "lo": 2465,
+      "delta_lo_minus_nominal_mhz": 60.0,
+      "n_tx_caps": 4,
+      "n_trusted": 4,
+      "median_total_energy": 483.916259765625,
+      "median_cand_ratio_pm2mhz": 0.37487909342463727,
+      "median_obw90_hz": 17695312.5,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=36 ok=36 rail=0 incomplete=0 timeout=0 trigger_dump=35 elapsed_ms=236 energy_base=385 energy_last=19203 mult_x100=500 err=ok",
+        "triggered": "1",
+        "dumps": "36",
+        "ok": "36",
+        "rail": "0",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "35",
+        "elapsed_ms": "236",
+        "energy_base": "385",
+        "energy_last": "19203",
+        "mult_x100": "500",
+        "err": "ok"
+      },
+      "sentinel_triggered": true,
+      "sentinel_latched_trusted": true,
+      "sentinel_wall_s": 4.470391035079956,
+      "tx_ok_snapshot": 6395,
+      "tx_fail_snapshot": 0,
+      "caps": [
+        {
+          "header": "DATA 4096 dbde0d5c 53",
+          "stamps": {
+            "t_cmd": 1796219611.835502,
+            "t_dump_start": 1796219611.850778,
+            "t_header": 1796219612.0129879,
+            "t_done": 1796219612.7245076
+          },
+          "sha": "2f7b56c9bb04face3d73287520419225505510d7cfa135accdbdb4acb423ece6",
+          "tx_ok_at_capture": 5350,
+          "rail": false,
+          "trust": true,
+          "total_energy": 312.28759765625,
+          "rms": 17.67166086298201,
+          "cand_pm2mhz_energy": 26.57778344252706,
+          "outside_pm2mhz_energy": 100.55797039370552,
+          "cand_to_outside_ratio": 0.26430310136998064,
+          "dc_energy": 1.6221388318878962,
+          "peak_bb_hz": 4199218.75,
+          "centroid_bb_hz": -59075.01714858696,
+          "obw90_hz": 18828125.0,
+          "energy_beyond_8mhz": 31.495171951976403,
+          "energy_beyond_20mhz": 0.05609870758189206,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 b8d0d904 55",
+          "stamps": {
+            "t_cmd": 1796219612.7441785,
+            "t_dump_start": 1796219616.8467162,
+            "t_header": 1796219617.0049977,
+            "t_done": 1796219617.715808
+          },
+          "sha": "9765274fbc390d9324dfe599915dd650049bfbc16f3bda43c24480b529bcded4",
+          "tx_ok_at_capture": 5681,
+          "rail": false,
+          "trust": true,
+          "total_energy": 267.155029296875,
+          "rms": 16.344877769407606,
+          "cand_pm2mhz_energy": 25.085642466886156,
+          "outside_pm2mhz_energy": 79.21785078805101,
+          "cand_to_outside_ratio": 0.31666653686431495,
+          "dc_energy": 1.1413378397803353,
+          "peak_bb_hz": 6250000.0,
+          "centroid_bb_hz": 74333.19478530365,
+          "obw90_hz": 18222656.25,
+          "energy_beyond_8mhz": 23.476190519101632,
+          "energy_beyond_20mhz": 0.055562045051921964,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 cc7250c3 56",
+          "stamps": {
+            "t_cmd": 1796219617.7355907,
+            "t_dump_start": 1796219621.8698337,
+            "t_header": 1796219621.960257,
+            "t_done": 1796219622.6705837
+          },
+          "sha": "872c653d7fd0bb27302b227479b75a8bfe0e72626c10f8f7937861653abb8cd9",
+          "tx_ok_at_capture": 5995,
+          "rail": false,
+          "trust": true,
+          "total_energy": 1689.159912109375,
+          "rms": 41.09939065374784,
+          "cand_pm2mhz_energy": 25.747104683543405,
+          "outside_pm2mhz_energy": 59.44955227014317,
+          "cand_to_outside_ratio": 0.4330916499849596,
+          "dc_energy": 0.2949271452102787,
+          "peak_bb_hz": 1250000.0,
+          "centroid_bb_hz": -717419.2805086055,
+          "obw90_hz": 16796875.0,
+          "energy_beyond_8mhz": 10.817496319506564,
+          "energy_beyond_20mhz": 0.007516016606245035,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "header": "DATA 4096 da5a4058 53",
+          "stamps": {
+            "t_cmd": 1796219622.6865385,
+            "t_dump_start": 1796219622.6968744,
+            "t_header": 1796219622.859123,
+            "t_done": 1796219623.5704613
+          },
+          "sha": "36624488a50b4e5e8f63e9f86c73cd7aeda31f19bf47046bd7b67f94d0029be7",
+          "tx_ok_at_capture": 6057,
+          "rail": false,
+          "trust": true,
+          "total_energy": 655.544921875,
+          "rms": 25.603611500626236,
+          "cand_pm2mhz_energy": 33.60110935719466,
+          "outside_pm2mhz_energy": 54.59761985018848,
+          "cand_to_outside_ratio": 0.6154317614832556,
+          "dc_energy": 2.4949460619523722,
+          "peak_bb_hz": -1250000.0,
+          "centroid_bb_hz": -259657.95724616898,
+          "obw90_hz": 17167968.75,
+          "energy_beyond_8mhz": 12.253683550462954,
+          "energy_beyond_20mhz": 0.020464215392695002,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    }
+  ],
+  "idle_after_tx_stop": {
+    "2405": {
+      "median_total_energy": 9417.7529296875,
+      "median_cand_ratio_pm2mhz": 4.573198858629769,
+      "n_trusted": 2
+    }
+  },
+  "contrasts": [
+    {
+      "lo": 2405,
+      "energy_tx_over_idle": 1.0568005939372938,
+      "ratio_tx": 4.485028887854485,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": false
+    },
+    {
+      "lo": 2410,
+      "energy_tx_over_idle": 0.0009868797283720417,
+      "ratio_tx": 0.1548075116151416,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": false
+    },
+    {
+      "lo": 2425,
+      "energy_tx_over_idle": 0.028479434773443068,
+      "ratio_tx": 0.28446007068344,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": true
+    },
+    {
+      "lo": 2430,
+      "energy_tx_over_idle": 0.027307915289224275,
+      "ratio_tx": 0.23014216914289154,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": false
+    },
+    {
+      "lo": 2445,
+      "energy_tx_over_idle": 0.014116094945767628,
+      "ratio_tx": 0.25654202092076767,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": true
+    },
+    {
+      "lo": 2462,
+      "energy_tx_over_idle": 0.025750940061981926,
+      "ratio_tx": 0.26432647605433246,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": true
+    },
+    {
+      "lo": 2465,
+      "energy_tx_over_idle": 0.05138340996822926,
+      "ratio_tx": 0.37487909342463727,
+      "ratio_idle": 4.573198858629769,
+      "sentinel_latched": true
+    }
+  ],
+  "best_lo_by_energy": {
+    "lo": 2405,
+    "E": 9952.686889648438
+  },
+  "best_lo_by_cand_ratio": {
+    "lo": 2405,
+    "ratio": 4.485028887854485
+  },
+  "sentinel_latch_los": [
+    2425,
+    2445,
+    2462,
+    2465
+  ],
+  "verdict": "PARTIAL",
+  "NOTE": "AF.DataRequest Status\u2260RF proof; contrast TX vs idle + sentinel latch are evidence. Do not equate best LO with absolute RF calibration from one point."
+}

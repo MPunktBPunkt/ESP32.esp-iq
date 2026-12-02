@@ -1,0 +1,13 @@
+
+=== Phase2i SLZB CH11 controlled stimulus ===
+  disabling zigbee.0 …
+  network {'channel': 11, 'pan_id': 5706, 'ieee': '00:12:4b:00:2f:8e:55:d1', 'nominal_center_mhz': 2405, 'model': 'CC2652'} tx_ok 52 cerr None
+  LO=2405 trust=4/4 E≈9952.7 ratio≈4.49 obw≈12.38MHz SENT trig=False latch=False tx_ok=922
+  LO=2410 trust=3/4 E≈9.3 ratio≈0.15 obw≈33.11MHz SENT trig=False latch=False tx_ok=1569
+  LO=2425 trust=4/4 E≈268.2 ratio≈0.28 obw≈18.77MHz SENT trig=True latch=True tx_ok=2256
+  LO=2430 trust=3/4 E≈257.2 ratio≈0.23 obw≈18.52MHz SENT trig=False latch=False tx_ok=3288
+  LO=2445 trust=3/4 E≈132.9 ratio≈0.26 obw≈18.65MHz SENT trig=True latch=True tx_ok=3961
+  LO=2462 trust=4/4 E≈242.5 ratio≈0.26 obw≈18.5MHz SENT trig=True latch=True tx_ok=5300
+  LO=2465 trust=4/4 E≈483.9 ratio≈0.37 obw≈17.7MHz SENT trig=True latch=True tx_ok=6395
+  re-enabling zigbee.0 …
+SLZB verdict PARTIAL bestE {'lo': 2405, 'E': 9952.686889648438} latch [2425, 2445, 2462, 2465]

@@ -1,0 +1,71 @@
+{
+  "mode": "bw",
+  "utc": "20261202T134249.028791Z",
+  "rows": [
+    {
+      "rate": 0,
+      "sample_rate_hz": 80000000.0,
+      "nominal_nyquist_mhz": 40.0,
+      "lo": 2437,
+      "header": "DATA 4096 9f8c13d9 56",
+      "host_ms": 773.9877700805664,
+      "sha": "f224df16f82aba5f",
+      "rail": false,
+      "trust": true,
+      "total_energy": 330.107177734375,
+      "rms": 18.168851855149654,
+      "cand_pm2mhz_energy": 120.71767056663006,
+      "outside_pm2mhz_energy": 5.883294847889369,
+      "cand_to_outside_ratio": 20.518718454156264,
+      "dc_energy": 1.617808852679301,
+      "peak_bb_hz": -4804687.5,
+      "centroid_bb_hz": -6135.2179052702595,
+      "obw90_hz": 18515625.0,
+      "energy_beyond_8mhz": 23.775806758410212,
+      "energy_beyond_20mhz": 0.057717729294571286,
+      "nyquist_hz": 40000000.0
+    },
+    {
+      "rate": 1,
+      "sample_rate_hz": 40000000.0,
+      "nominal_nyquist_mhz": 20.0,
+      "lo": 2437,
+      "header": "ERR incomplete",
+      "host_ms": 227.51927375793457,
+      "sha": null,
+      "rail": true,
+      "trust": false
+    },
+    {
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "nominal_nyquist_mhz": 8.0,
+      "lo": 2437,
+      "header": "DATA 4096 7acef5c0 261",
+      "host_ms": 794.954776763916,
+      "sha": "c9e769e760f6b837",
+      "rail": false,
+      "trust": true,
+      "total_energy": 757.714599609375,
+      "rms": 27.526616203401662,
+      "cand_pm2mhz_energy": 100.50946843296326,
+      "outside_pm2mhz_energy": 1e-18,
+      "cand_to_outside_ratio": 1.0050946843296326e+20,
+      "dc_energy": 1.017480919456318,
+      "peak_bb_hz": -699218.75,
+      "centroid_bb_hz": -16195.293838719932,
+      "obw90_hz": 14953125.0,
+      "energy_beyond_8mhz": 0.0,
+      "energy_beyond_20mhz": 0.0,
+      "nyquist_hz": 8000000.0
+    }
+  ],
+  "digital_bw_selectable": true,
+  "analog_filter_bw_register": "NOT_EXPOSED_IN_CAP16_PATH",
+  "FACT": [
+    "Accepted rate codes: 0=80MS/s, 1=40MS/s, 6=16MS/s (IqCaptureTypes / dump_once)",
+    "Digital Nyquist = fs/2; not an independent analog channel filter control"
+  ],
+  "NOTE": "rate0 shows more energy beyond \u00b18 MHz than rate6 \u2014 digital BW follows rate code",
+  "verdict": "PASS"
+}

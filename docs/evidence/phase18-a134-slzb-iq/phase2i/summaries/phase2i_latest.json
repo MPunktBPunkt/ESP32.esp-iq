@@ -1,0 +1,24 @@
+{
+  "phase": "2i",
+  "utc": "20261202T135454.022557Z",
+  "verdict": "PARTIAL",
+  "digital_bw_selectable": true,
+  "analog_bw_register": "NOT_EXPOSED",
+  "short89": "PASS",
+  "slzb_stack_tx": "PASS",
+  "slzb_esp_rf_attribution": "NOT_PROVEN",
+  "slzb_tx_ok": 6396,
+  "lo2405_tx_over_idle": 1.0568005939372938,
+  "best_lo_energy": {
+    "lo": 2405,
+    "E": 9952.686889648438
+  },
+  "sentinel_latch_los": [
+    2425,
+    2445,
+    2462,
+    2465
+  ],
+  "decoder": "NOT_STARTED",
+  "NOTE": "Confirmed ZNP CH11 TX; ESP energy contrast ~1.06 at LO2405 \u2014 ambient-dominated; latches at WLAN-adjacent LOs not SLZB-attributed"
+}

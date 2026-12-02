@@ -1,0 +1,49 @@
+
+=== Phase2i SLZB CH11 controlled stimulus ===
+  disabling zigbee.0 …
+  network {} tx_ok None
+  LO=2405 trust=4/4 E≈9717.5 ratio≈4.62 obw≈12.19MHz SENT trig=False latch=False tx_ok=None
+  LO=2410 trust=4/4 E≈9391.3 ratio≈4.48 obw≈12.89MHz SENT trig=False latch=False tx_ok=None
+  LO=2425 trust=4/4 E≈253.8 ratio≈0.27 obw≈18.66MHz SENT trig=True latch=True tx_ok=None
+  LO=2430 trust=4/4 E≈1110.2 ratio≈0.23 obw≈18.39MHz SENT trig=False latch=False tx_ok=None
+  LO=2445 trust=4/4 E≈782.1 ratio≈0.23 obw≈15.71MHz SENT trig=True latch=True tx_ok=None
+  LO=2462 trust=4/4 E≈211.9 ratio≈0.29 obw≈18.41MHz SENT trig=True latch=True tx_ok=None
+  LO=2465 trust=4/4 E≈232.1 ratio≈0.28 obw≈18.26MHz SENT trig=True latch=True tx_ok=None
+Exception in thread Thread-6 (run):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/martin/projects/esp-iq/host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py", line 364, in run
+    loop.run_until_complete(runner())
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/martin/projects/esp-iq/host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py", line 362, in runner
+    await task
+  File "/home/martin/projects/esp-iq/host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py", line 300, in znp_probe_and_flood
+    await znp.connect()
+  File "/home/martin/projects/esp-iq/.venv-lab/lib/python3.13/site-packages/zigpy_znp/api.py", line 748, in connect
+    self.version = await self.detect_zstack_version()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/martin/projects/esp-iq/.venv-lab/lib/python3.13/site-packages/zigpy_znp/api.py", line 86, in detect_zstack_version
+    await self.nvram.read(
+    ...<3 lines>...
+    )
+  File "/home/martin/projects/esp-iq/.venv-lab/lib/python3.13/site-packages/zigpy_znp/nvram.py", line 329, in read
+    read_rsp = await self.znp.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "/home/martin/projects/esp-iq/.venv-lab/lib/python3.13/site-packages/zigpy_znp/api.py", line 1080, in request
+    raise InvalidCommandResponse(
+        f"Expected SRSP response {partial_response}, got {response}", response
+    )
+zigpy_znp.exceptions.InvalidCommandResponse: Expected SRSP response SYS.NVRead.Rsp(Status=<Status.SUCCESS: 0>, Value=None), got SYS.NVRead.Rsp(Status=<Status.INVALID_MSG_POINTER: 5>, Value=b'')
+  re-enabling zigbee.0 …
+SLZB verdict PASS bestE {'lo': 2405, 'E': 9717.480712890625} latch [2425, 2445, 2462, 2465]

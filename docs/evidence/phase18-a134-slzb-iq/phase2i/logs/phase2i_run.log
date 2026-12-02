@@ -1,0 +1,9 @@
+
+=== Phase2i BW/rate capability ===
+  rate=0 fs=80MS trust=True E>8MHz=23.775806758410212 E>20MHz=0.057717729294571286 rms=18.168851855149654
+  rate=1 fs=40MS trust=False E>8MHz=None E>20MHz=None rms=None
+  rate=6 fs=16MS trust=True E>8MHz=0.0 E>20MHz=0.0 rms=27.526616203401662
+BW verdict PASS selectable= True rate0 shows more energy beyond ±8 MHz than rate6 — digital BW follows rate code
+
+=== Phase2i .89 regression ===
+short89 FAIL

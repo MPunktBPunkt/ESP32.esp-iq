@@ -1,0 +1,24 @@
+{
+  "mode": "short89",
+  "utc": "20261202T134523.886547Z",
+  "phase2g_short89": {
+    "verdict": "PASS",
+    "by_hold": {
+      "2": {
+        "n": 3,
+        "detection_rate": 0.6666666666666666,
+        "capture_success_rate": 0.6666666666666666,
+        "median_latency_s": 4.144971609115601
+      },
+      "50": {
+        "n": 3,
+        "detection_rate": 0.0,
+        "capture_success_rate": 0.0,
+        "median_latency_s": null
+      }
+    }
+  },
+  "verdict": "PASS",
+  "NOTE": "retry after BW test; 2ms gate PASS, 50ms rail-soak FAIL (PARTIAL soak class)",
+  "log": "docs/evidence/phase18-a134-slzb-iq/phase2i/logs/short89_retry.log"
+}
