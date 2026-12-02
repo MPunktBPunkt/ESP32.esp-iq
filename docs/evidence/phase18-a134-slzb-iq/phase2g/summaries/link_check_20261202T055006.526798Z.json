@@ -1,0 +1,60 @@
+{
+  "utc": "20261202T055005.919627Z",
+  "devices": {
+    "WSDCGQ11LM": {
+      "prefix": "zigbee.0.00158d0005447a81",
+      "link_quality": {
+        "val": 189,
+        "lc": 1796188589541,
+        "age_s": 2016.397017578125
+      },
+      "available": {
+        "val": true,
+        "lc": 1796155770763,
+        "age_s": 34835.177201416016
+      },
+      "temperature": {
+        "val": 26.55,
+        "lc": 1796188589541,
+        "age_s": 2016.4019309082032
+      },
+      "action": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "msg_from_zigbee": {
+        "val": "(omitted)",
+        "lc": 1796188589541,
+        "age_s": 2016.69985546875
+      },
+      "live_gate": false
+    },
+    "WXKG11LM": {
+      "prefix": "zigbee.0.00158d000af29d9b",
+      "link_quality": {
+        "val": 10,
+        "lc": 1796155771733,
+        "age_s": 34834.510276123045
+      },
+      "available": {
+        "val": true,
+        "lc": 1796155770761,
+        "age_s": 34835.484567626954
+      },
+      "temperature": {
+        "error": "HTTP Error 404: Not Found"
+      },
+      "action": {
+        "val": "",
+        "lc": 1796154021455,
+        "age_s": 36585.07012109375
+      },
+      "msg_from_zigbee": {
+        "val": "(omitted)",
+        "lc": 1796154021155,
+        "age_s": 36585.37177148437
+      },
+      "live_gate": false
+    }
+  },
+  "primary_stimulus": null
+}

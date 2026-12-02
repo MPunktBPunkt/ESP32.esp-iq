@@ -21,9 +21,19 @@ public:
     /**
      * Run one CAP16 snapshot into outPayload (must hold samples*2 bytes).
      * On success fills crc32, durationUs; returns IQ_OK.
+     * cfg.restoreWifi=false skips WiFi teardown (Phase 2g cadence).
      */
     IqCaptureError capture(const IqCaptureConfig& cfg, uint8_t* outPayload, uint32_t* crc32,
                            uint32_t* durationUs);
+
+    /**
+     * Phase 2g: prepare once, dump `count` times without WiFi cycle between dumps,
+     * then restore WiFi. Optional energy trigger (mult_x100 / 100 vs first OK baseline).
+     * On trigger, last OK packed payload remains in outPayload.
+     */
+    IqCaptureError cadence(const IqCaptureConfig& cfg, uint16_t count, uint16_t energyMultX100,
+                           uint8_t* outPayload, uint32_t* crc32, uint32_t* durationUs,
+                           IqCadenceStats* stats);
 
     /** Provenance string for status / VERSION. */
     static const char* upstreamPin() {

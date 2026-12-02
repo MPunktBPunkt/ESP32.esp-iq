@@ -37,6 +37,24 @@ struct IqCaptureConfig {
     uint16_t samples = IQ_CAP16_DEFAULT_SAMPLES;
     uint8_t rateCode = IQ_RATE_80MS;  // ESP-SDR rate argument
     uint16_t freqMhz = 2442;          // lab default from A-2026-121
+    /** Phase 2g: when false, skip WiFi disconnect/stop/start after dump (cadence experiment). */
+    bool restoreWifi = true;
+};
+
+/** Phase 2g cadence / sentinel telemetry (no absolute dBm). */
+struct IqCadenceStats {
+    uint16_t dumps = 0;
+    uint16_t ok = 0;
+    uint16_t rail = 0;
+    uint16_t incomplete = 0;
+    uint16_t timeout = 0;
+    int16_t first_rail_dump = -1;  // 0-based; -1 = none
+    uint32_t elapsed_ms = 0;
+    uint32_t energy_sum_ok = 0;  // sum of mean I²+Q² over OK dumps (relative)
+    uint32_t energy_last = 0;
+    uint32_t energy_baseline = 0;  // first-OK mean energy (sentinel)
+    int16_t trigger_dump = -1;
+    bool triggered = false;
 };
 
 struct IqCaptureResult {

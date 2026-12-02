@@ -43,7 +43,9 @@ static void handleLine(const String& raw) {
     if (s.length() == 0) return;
 
     if (s.equalsIgnoreCase("IQ HELP") || s.equalsIgnoreCase("HELP IQ")) {
-        reply("IQ HELP|STATUS|CFG <n> <rate> <freq>|CAP | DUMP | CAP16 <n> <rate>\n");
+        reply("IQ HELP|STATUS|CFG <n> <rate> <freq>|CAP|DUMP|CAP16 <n> <rate>|"
+              "CAP16NW <n> <rate>|CADENCE <n> <rate> <freq> <count>|"
+              "SENTINEL <n> <rate> <freq> <count> <mult_x100>\n");
         return;
     }
     if (s.equalsIgnoreCase("IQ STATUS")) {
@@ -105,6 +107,7 @@ static void handleLine(const String& raw) {
         IqCaptureConfig cfg = ctrl_->config();
         cfg.samples = (uint16_t)n;
         cfg.rateCode = (uint8_t)rate;
+        cfg.restoreWifi = true;
         ctrl_->configure(cfg);
         IqCaptureError e = ctrl_->capture();
         if (e != IQ_OK) {
@@ -114,6 +117,88 @@ static void handleLine(const String& raw) {
             return;
         }
         sendCap16Framing(ctrl_->last());
+        return;
+    }
+    /* Phase 2g: single dump without WiFi teardown (follow with CAP16 to restore). */
+    if (s.startsWith("CAP16NW ")) {
+        unsigned n = 0, rate = 0;
+        if (sscanf(s.c_str() + 8, "%u %u", &n, &rate) != 2) {
+            reply("ERR parse\n");
+            return;
+        }
+        IqCaptureConfig cfg = ctrl_->config();
+        cfg.samples = (uint16_t)n;
+        cfg.rateCode = (uint8_t)rate;
+        cfg.restoreWifi = false;
+        ctrl_->configure(cfg);
+        IqCaptureError e = ctrl_->capture();
+        cfg.restoreWifi = true;
+        ctrl_->configure(cfg);
+        if (e != IQ_OK) {
+            char err[64];
+            snprintf(err, sizeof(err), "ERR %s\n", iqErrorName(e));
+            reply(err);
+            return;
+        }
+        sendCap16Framing(ctrl_->last());
+        return;
+    }
+    /* Phase 2g: dense dumps without WiFi cycle; stats only (optional DATA if last OK). */
+    if (s.startsWith("IQ CADENCE ") || s.startsWith("CADENCE ")) {
+        const char* p = s.startsWith("IQ ") ? s.c_str() + 11 : s.c_str() + 8;
+        unsigned n = 0, rate = 0, freq = 0, count = 0;
+        if (sscanf(p, "%u %u %u %u", &n, &rate, &freq, &count) != 4) {
+            reply("ERR parse\n");
+            return;
+        }
+        IqCaptureConfig cfg = ctrl_->config();
+        cfg.samples = (uint16_t)n;
+        cfg.rateCode = (uint8_t)rate;
+        cfg.freqMhz = (uint16_t)freq;
+        cfg.restoreWifi = true;
+        ctrl_->configure(cfg);
+        IqCaptureError e = ctrl_->cadence((uint16_t)count, 0);
+        const IqCadenceStats& st = ctrl_->cadenceStats();
+        char buf[256];
+        snprintf(buf, sizeof(buf),
+                 "CADENCE dumps=%u ok=%u rail=%u incomplete=%u timeout=%u "
+                 "first_rail=%d elapsed_ms=%lu energy_base=%lu energy_last=%lu err=%s\n",
+                 (unsigned)st.dumps, (unsigned)st.ok, (unsigned)st.rail, (unsigned)st.incomplete,
+                 (unsigned)st.timeout, (int)st.first_rail_dump, (unsigned long)st.elapsed_ms,
+                 (unsigned long)st.energy_baseline, (unsigned long)st.energy_last, iqErrorName(e));
+        reply(buf);
+        return;
+    }
+    /* Phase 2g on-device energy latch: CADENCE with threshold, then DATA if triggered. */
+    if (s.startsWith("IQ SENTINEL ") || s.startsWith("SENTINEL ")) {
+        const char* p = s.startsWith("IQ ") ? s.c_str() + 12 : s.c_str() + 9;
+        unsigned n = 0, rate = 0, freq = 0, count = 0, mult = 0;
+        if (sscanf(p, "%u %u %u %u %u", &n, &rate, &freq, &count, &mult) != 5) {
+            reply("ERR parse\n");
+            return;
+        }
+        if (mult < 110) mult = 250; /* default 2.5× baseline if too low */
+        IqCaptureConfig cfg = ctrl_->config();
+        cfg.samples = (uint16_t)n;
+        cfg.rateCode = (uint8_t)rate;
+        cfg.freqMhz = (uint16_t)freq;
+        cfg.restoreWifi = true;
+        ctrl_->configure(cfg);
+        IqCaptureError e = ctrl_->cadence((uint16_t)count, (uint16_t)mult);
+        const IqCadenceStats& st = ctrl_->cadenceStats();
+        char buf[288];
+        snprintf(buf, sizeof(buf),
+                 "SENTINEL triggered=%d dumps=%u ok=%u rail=%u incomplete=%u timeout=%u "
+                 "trigger_dump=%d elapsed_ms=%lu energy_base=%lu energy_last=%lu mult_x100=%u "
+                 "err=%s\n",
+                 st.triggered ? 1 : 0, (unsigned)st.dumps, (unsigned)st.ok, (unsigned)st.rail,
+                 (unsigned)st.incomplete, (unsigned)st.timeout, (int)st.trigger_dump,
+                 (unsigned long)st.elapsed_ms, (unsigned long)st.energy_baseline,
+                 (unsigned long)st.energy_last, mult, iqErrorName(e));
+        reply(buf);
+        if (st.triggered && e == IQ_OK) {
+            sendCap16Framing(ctrl_->last());
+        }
         return;
     }
 }

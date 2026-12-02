@@ -18,16 +18,23 @@ public:
     /** Run one capture; stores packed CAP16 + metadata in last_. */
     IqCaptureError capture();
 
+    /** Phase 2g dense dumps; last_ holds latched payload if triggered or last OK. */
+    IqCaptureError cadence(uint16_t count, uint16_t energyMultX100);
+
     const IqCaptureResult& last() const { return last_; }
+    const IqCadenceStats& cadenceStats() const { return cadenceStats_; }
     bool busy() const { return busy_; }
     bool supported() const { return adapter_.supported(); }
 
     EspSdrCaptureAdapter& adapter() { return adapter_; }
 
 private:
+    bool ensurePayload(size_t need);
+
     EspSdrCaptureAdapter adapter_;
     IqCaptureConfig cfg_{};
     IqCaptureResult last_{};
+    IqCadenceStats cadenceStats_{};
     uint8_t* payloadBuf_ = nullptr;
     size_t payloadCap_ = 0;
     bool busy_ = false;

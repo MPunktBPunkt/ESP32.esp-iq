@@ -123,6 +123,12 @@ FACT: CAP16 burst-loop Sentinel (no true continuous dump) + band-energy trigger.
 
 Report: `phase2f/PHASE2F-REPORT.md` · `summaries/synthetic_latest.json`.
 
+## Addendum — Phase 2g (on-device)
+
+FACT: On-device `IQ CADENCE`/`IQ SENTINEL` without per-dump WiFi teardown. ≤2 ms `.89` HOLD detection_rate=1.0 with latched trusted CAP16. Cadence soak rails at high N → PARTIAL. WSDCGQ LQI≈200 primary; overnight sensor arm running. Verdict **PASS — measurement chain**.
+
+Report: `phase2g/PHASE2G-REPORT.md`.
+
 ## Git commit
 
 - Phase 2 A/B/A: `bf321b1` (ESP32.esp-iq) · audit stub `9c2b09a` (technology-audit)

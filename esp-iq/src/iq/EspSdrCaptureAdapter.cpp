@@ -155,6 +155,29 @@ bool EspSdrCaptureAdapter::supported() const {
     return true;
 }
 
+static uint32_t packed_mean_energy(const uint8_t* payload, unsigned nSamples) {
+    /* Relative int8 wire energy; NOT dBm. */
+    uint64_t acc = 0;
+    for (unsigned j = 0; j < nSamples; j++) {
+        int32_t i = (int8_t)payload[2 * j];
+        int32_t q = (int8_t)payload[2 * j + 1];
+        acc += (uint64_t)(i * i + q * q);
+    }
+    return nSamples ? (uint32_t)(acc / nSamples) : 0;
+}
+
+static void wifi_cycle_restore(uint8_t pri, wifi_second_chan_t sec, bool haveChan) {
+    /* Dump prep (set_chanfreq/pbus) leaves STA radio unusable until WiFi is
+     * cycled. Soft reconnect alone is insufficient (MEASURED Phase 2). */
+    (void)esp_wifi_disconnect();
+    (void)esp_wifi_stop();
+    (void)esp_wifi_start();
+    if (haveChan) {
+        (void)esp_wifi_set_channel(pri, sec);
+    }
+    (void)esp_wifi_connect();
+}
+
 IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig& cfg, uint8_t* outPayload,
                                              uint32_t* crc32, uint32_t* durationUs) {
     if (!begun_) return IQ_ERR_NOT_READY;
@@ -215,18 +238,127 @@ IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig& cfg, uint8_t
 
     _lock_release(&phyLock);
 
-    /* Dump prep (set_chanfreq/pbus) leaves STA radio unusable until WiFi is
-     * cycled. Soft reconnect alone is insufficient (MEASURED Phase 2). */
-    (void)esp_wifi_disconnect();
-    (void)esp_wifi_stop();
-    (void)esp_wifi_start();
-    if (haveChan) {
-        (void)esp_wifi_set_channel(pri, sec);
+    if (cfg.restoreWifi) {
+        wifi_cycle_restore(pri, sec, haveChan);
     }
-    (void)esp_wifi_connect();
 
     if (!prepOk) return IQ_ERR_NOT_READY;
     return err;
+}
+
+IqCaptureError EspSdrCaptureAdapter::cadence(const IqCaptureConfig& cfg, uint16_t count,
+                                             uint16_t energyMultX100, uint8_t* outPayload,
+                                             uint32_t* crc32, uint32_t* durationUs,
+                                             IqCadenceStats* stats) {
+    if (!begun_) return IQ_ERR_NOT_READY;
+    if (!outPayload || !crc32 || !durationUs || !stats) return IQ_ERR_NO_MEM;
+    if (cfg.samples < 256 || cfg.samples > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
+    if (cfg.rateCode != 0 && cfg.rateCode != 1 && cfg.rateCode != 6) return IQ_ERR_BAD_RATE;
+    if (count < 1 || count > 2000) return IQ_ERR_BAD_SAMPLES;
+
+    *stats = IqCadenceStats{};
+    wait_sta_assoc(2500);
+
+    uint8_t pri = 0;
+    wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+    bool haveChan = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1;
+
+    _lock_t phyLock = phy_get_lock();
+    _lock_acquire(&phyLock);
+
+    uint16_t freqUsed = cfg.freqMhz;
+    bool prepOk = prepare_rx(cfg.freqMhz, &freqUsed);
+    IqCaptureError lastErr = IQ_ERR_NOT_READY;
+    const int64_t t0 = esp_timer_get_time();
+
+    if (prepOk) {
+        for (uint16_t i = 0; i < count; i++) {
+            stats->dumps = (uint16_t)(i + 1);
+            /* Phase 2g MEASURED: dump_once×N under one prepare without rail-retry
+             * collapses to constant IQ from dump0. Re-prepare + Phase2e rail retry
+             * per dump; still no WiFi teardown between dumps. */
+            bool gotOk = false;
+            uint32_t elapsed = 0;
+            IqCaptureError err = IQ_ERR_INCOMPLETE;
+            for (unsigned attempt = 1; attempt <= 3; attempt++) {
+                if (attempt > 1 || i > 0) {
+                    _lock_release(&phyLock);
+                    esp_rom_delay_us(2000);
+                    _lock_acquire(&phyLock);
+                    (void)prepare_rx(cfg.freqMhz, &freqUsed);
+                }
+                err = dump_once(cfg.samples, cfg.rateCode, &elapsed);
+                if (err == IQ_ERR_TIMEOUT) {
+                    break;
+                }
+                if (err != IQ_OK) {
+                    continue;
+                }
+                pack_iq8_to(IQ_BUFFER, cfg.samples, outPayload);
+                if (!packed_iq_is_constant(outPayload, cfg.samples)) {
+                    gotOk = true;
+                    break;
+                }
+                err = IQ_ERR_INCOMPLETE;
+            }
+
+            if (err == IQ_ERR_TIMEOUT) {
+                stats->timeout++;
+                lastErr = err;
+                continue;
+            }
+            if (!gotOk) {
+                if (err == IQ_ERR_INCOMPLETE) {
+                    stats->rail++;
+                    if (stats->first_rail_dump < 0) stats->first_rail_dump = (int16_t)i;
+                } else {
+                    stats->incomplete++;
+                }
+                lastErr = err;
+                /* Phase 2e: rails never count as energy events. */
+                continue;
+            }
+
+            uint32_t eMean = packed_mean_energy(outPayload, cfg.samples);
+            stats->energy_last = eMean;
+            stats->ok++;
+            stats->energy_sum_ok += eMean;
+            /* Baseline = mean of first 8 OK dumps (more stable than first-only). */
+            if (stats->ok <= 8) {
+                stats->energy_baseline =
+                    stats->energy_sum_ok / (stats->ok ? stats->ok : 1);
+                if (stats->energy_baseline == 0) stats->energy_baseline = 1;
+            }
+
+            *crc32 = esp_rom_crc32_le(0, outPayload, (size_t)cfg.samples * 2u);
+            *durationUs = elapsed;
+            lastErr = IQ_OK;
+
+            if (energyMultX100 > 0 && stats->ok >= 8) {
+                const uint32_t thr =
+                    (uint32_t)(((uint64_t)stats->energy_baseline * energyMultX100) / 100u);
+                if (eMean >= thr && eMean > stats->energy_baseline) {
+                    stats->triggered = true;
+                    stats->trigger_dump = (int16_t)i;
+                    DiagLog::printf(
+                        "[IQ] cadence TRIGGER dump=%u energy=%lu baseline=%lu thr=%lu\n",
+                        (unsigned)i, (unsigned long)eMean, (unsigned long)stats->energy_baseline,
+                        (unsigned long)thr);
+                    break;
+                }
+            }
+        }
+    }
+
+    _lock_release(&phyLock);
+    stats->elapsed_ms = (uint32_t)((esp_timer_get_time() - t0) / 1000);
+    /* Always restore WiFi after cadence batch. */
+    wifi_cycle_restore(pri, sec, haveChan);
+
+    if (!prepOk) return IQ_ERR_NOT_READY;
+    if (stats->triggered) return IQ_OK;
+    if (stats->ok > 0) return IQ_OK;
+    return lastErr;
 }
 
 #else  /* !S3 */
@@ -241,6 +373,11 @@ bool EspSdrCaptureAdapter::supported() const {
 }
 
 IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig&, uint8_t*, uint32_t*, uint32_t*) {
+    return IQ_ERR_UNSUPPORTED_TARGET;
+}
+
+IqCaptureError EspSdrCaptureAdapter::cadence(const IqCaptureConfig&, uint16_t, uint16_t, uint8_t*,
+                                             uint32_t*, uint32_t*, IqCadenceStats*) {
     return IQ_ERR_UNSUPPORTED_TARGET;
 }
 

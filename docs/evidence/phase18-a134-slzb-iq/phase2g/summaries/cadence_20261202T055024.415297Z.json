@@ -1,0 +1,69 @@
+{
+  "mode": "cadence",
+  "utc": "20261202T055024.415207Z",
+  "config": {
+    "n": 2048,
+    "rate": 6,
+    "lo": 2412,
+    "counts": [
+      20,
+      50,
+      100
+    ]
+  },
+  "rows": [
+    {
+      "raw": "CADENCE dumps=20 ok=15 rail=5 incomplete=0 timeout=0 first_rail=3 elapsed_ms=173 energy_base=360 energy_last=357 err=ok",
+      "dumps": "20",
+      "ok": "15",
+      "rail": "5",
+      "incomplete": "0",
+      "timeout": "0",
+      "first_rail": "3",
+      "elapsed_ms": "173",
+      "energy_base": "360",
+      "energy_last": "357",
+      "err": "ok",
+      "count_requested": 20,
+      "dumps_per_s": 115.60693641618498,
+      "ok_per_s": 86.70520231213874,
+      "rail_frac": 0.25
+    },
+    {
+      "raw": "CADENCE dumps=50 ok=49 rail=1 incomplete=0 timeout=0 first_rail=0 elapsed_ms=300 energy_base=12 energy_last=14 err=ok",
+      "dumps": "50",
+      "ok": "49",
+      "rail": "1",
+      "incomplete": "0",
+      "timeout": "0",
+      "first_rail": "0",
+      "elapsed_ms": "300",
+      "energy_base": "12",
+      "energy_last": "14",
+      "err": "ok",
+      "count_requested": 50,
+      "dumps_per_s": 166.66666666666669,
+      "ok_per_s": 163.33333333333334,
+      "rail_frac": 0.02
+    },
+    {
+      "raw": "CADENCE dumps=100 ok=0 rail=100 incomplete=0 timeout=0 first_rail=0 elapsed_ms=1676 energy_base=0 energy_last=0 err=incomplete",
+      "dumps": "100",
+      "ok": "0",
+      "rail": "100",
+      "incomplete": "0",
+      "timeout": "0",
+      "first_rail": "0",
+      "elapsed_ms": "1676",
+      "energy_base": "0",
+      "energy_last": "0",
+      "err": "incomplete",
+      "count_requested": 100,
+      "dumps_per_s": 59.66587112171838,
+      "ok_per_s": 0.0,
+      "rail_frac": 1.0
+    }
+  ],
+  "FACT_NOTE": "CADENCE runs prepare_rx once then dump_once\u00d7N without WiFi cycle; restores WiFi at end",
+  "verdict": "PARTIAL"
+}

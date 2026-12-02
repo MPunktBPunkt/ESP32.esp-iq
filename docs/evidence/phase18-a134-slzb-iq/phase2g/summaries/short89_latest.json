@@ -1,0 +1,178 @@
+{
+  "mode": "short89",
+  "utc": "20261202T055537.997292Z",
+  "by_hold_ms": {
+    "2": {
+      "n": 3,
+      "detection_rate": 1.0,
+      "capture_success_rate": 1.0,
+      "median_latency_s": 4.415891408920288
+    },
+    "50": {
+      "n": 3,
+      "detection_rate": 1.0,
+      "capture_success_rate": 1.0,
+      "median_latency_s": 4.437289237976074
+    }
+  },
+  "trials": [
+    {
+      "hold_ms": 2,
+      "trial": 0,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=14 ok=9 rail=5 incomplete=0 timeout=0 trigger_dump=13 elapsed_ms=143 energy_base=378 energy_last=2037 mult_x100=300 err=ok",
+        "triggered": "1",
+        "dumps": "14",
+        "ok": "9",
+        "rail": "5",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "13",
+        "elapsed_ms": "143",
+        "energy_base": "378",
+        "energy_last": "2037",
+        "mult_x100": "300",
+        "err": "ok"
+      },
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "header": "DATA 2048 f921bda1 129",
+      "sha256": "5b5860c4349470b059546d07580be3e8ddb54a6a61f2fdb4f85c997463cd817a",
+      "crc_match": true,
+      "t_cmd": 1796190911.8225777,
+      "latency_s": 0.36074066162109375
+    },
+    {
+      "hold_ms": 2,
+      "trial": 1,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=19 ok=17 rail=2 incomplete=0 timeout=0 trigger_dump=18 elapsed_ms=146 energy_base=1743 energy_last=20473 mult_x100=300 err=ok",
+        "triggered": "1",
+        "dumps": "19",
+        "ok": "17",
+        "rail": "2",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "18",
+        "elapsed_ms": "146",
+        "energy_base": "1743",
+        "energy_last": "20473",
+        "mult_x100": "300",
+        "err": "ok"
+      },
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "header": "DATA 2048 2f69b0e8 132",
+      "sha256": "639a70cfe99fb9b8912730b0437d363fd0af2c3447d2f045276290e1b3abd11e",
+      "crc_match": true,
+      "t_cmd": 1796190912.78455,
+      "latency_s": 4.469988822937012
+    },
+    {
+      "hold_ms": 2,
+      "trial": 2,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=21 ok=18 rail=3 incomplete=0 timeout=0 trigger_dump=20 elapsed_ms=162 energy_base=1044 energy_last=6040 mult_x100=300 err=ok",
+        "triggered": "1",
+        "dumps": "21",
+        "ok": "18",
+        "rail": "3",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "20",
+        "elapsed_ms": "162",
+        "energy_base": "1044",
+        "energy_last": "6040",
+        "mult_x100": "300",
+        "err": "ok"
+      },
+      "hold_reply": "ERR command",
+      "hold_err": null,
+      "header": "DATA 2048 cf84b078 129",
+      "sha256": "21153a45d3415ab2de9649178e4dc144de487620217846252cda9987992c948c",
+      "crc_match": true,
+      "t_cmd": 1796190917.860626,
+      "latency_s": 4.415891408920288
+    },
+    {
+      "hold_ms": 50,
+      "trial": 0,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=11 ok=9 rail=2 incomplete=0 timeout=0 trigger_dump=10 elapsed_ms=87 energy_base=356 energy_last=18889 mult_x100=300 err=ok",
+        "triggered": "1",
+        "dumps": "11",
+        "ok": "9",
+        "rail": "2",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "10",
+        "elapsed_ms": "87",
+        "energy_base": "356",
+        "energy_last": "18889",
+        "mult_x100": "300",
+        "err": "ok"
+      },
+      "hold_reply": "HOLD 50 nco=1 play=80082000",
+      "hold_err": null,
+      "header": "DATA 2048 d82ab148 133",
+      "sha256": "df431ea07fa667c522adc1b337e89538bc50ae5d8bf548d966b597e9618c1614",
+      "crc_match": true,
+      "t_cmd": 1796190922.8775463,
+      "latency_s": 4.362891674041748
+    },
+    {
+      "hold_ms": 50,
+      "trial": 1,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=15 ok=11 rail=4 incomplete=0 timeout=0 trigger_dump=14 elapsed_ms=138 energy_base=4782 energy_last=18461 mult_x100=300 err=ok",
+        "triggered": "1",
+        "dumps": "15",
+        "ok": "11",
+        "rail": "4",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "14",
+        "elapsed_ms": "138",
+        "energy_base": "4782",
+        "energy_last": "18461",
+        "mult_x100": "300",
+        "err": "ok"
+      },
+      "hold_reply": "HOLD 50 nco=1 play=80082000",
+      "hold_err": null,
+      "header": "DATA 2048 e5749f71 130",
+      "sha256": "3123e27f73d2cbf0f3b165d29e77b578d57c5c36dd53b68f0470dac906a1fa5b",
+      "crc_match": true,
+      "t_cmd": 1796190927.8413253,
+      "latency_s": 4.437289237976074
+    },
+    {
+      "hold_ms": 50,
+      "trial": 2,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=16 ok=11 rail=5 incomplete=0 timeout=0 trigger_dump=15 elapsed_ms=150 energy_base=3409 energy_last=14889 mult_x100=300 err=ok",
+        "triggered": "1",
+        "dumps": "16",
+        "ok": "11",
+        "rail": "5",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "15",
+        "elapsed_ms": "150",
+        "energy_base": "3409",
+        "energy_last": "14889",
+        "mult_x100": "300",
+        "err": "ok"
+      },
+      "hold_reply": "HOLD 50 nco=1 play=80082000",
+      "hold_err": null,
+      "header": "DATA 2048 2fd89906 132",
+      "sha256": "3440325b9fa6781ac68643e4731a78ac99022ecc00e05f6752f02a06a4088b32",
+      "crc_match": true,
+      "t_cmd": 1796190932.8793736,
+      "latency_s": 4.510391712188721
+    }
+  ],
+  "verdict_short_pulse": "PASS",
+  "NOTE": "1\u20132 ms HOLD is the Zigbee-relevant gate; 2 s HOLD is reference only"
+}
