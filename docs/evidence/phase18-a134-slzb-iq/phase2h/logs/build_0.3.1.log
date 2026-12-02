@@ -1,0 +1,5 @@
+FW_VERSION=0.3.1
+==> iq.0.3.1.esp32s3.bin (esp32:esp32:esp32s3:PSRAM=enabled,FlashSize=8M,PartitionScheme=min_spiffs)
+Sketch uses 1281787 bytes (65%) of program storage space. Maximum is 1966080 bytes.
+Global variables use 52732 bytes (16%) of dynamic memory, leaving 274948 bytes for local variables. Maximum is 327680 bytes.
+-rw-rw-r-- 1 martin martin 1281936 Dec  2 13:21 /home/martin/projects/esp-iq/iq.0.3.1.esp32s3.bin

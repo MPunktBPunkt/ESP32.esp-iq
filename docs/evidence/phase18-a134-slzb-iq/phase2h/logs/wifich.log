@@ -1,0 +1,9 @@
+{
+  "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+  "utc": "20261202T122155.772567Z",
+  "ok": true,
+  "chan": 6,
+  "mhz": 2437,
+  "sec": 0,
+  "mode": 1
+}

@@ -1,0 +1,222 @@
+
+=== Phase2h TEST0 — Phase2g .89 regression + duty ===
+  cadence count=30 ok=29 rail=1 duty=0.0097
+  cadence count=60 ok=60 rail=0 duty=0.0137
+FREQ OK freq=2412 ch=1
+CH OK
+  hold=2 trial=0 trig=True latch=True
+  hold=2 trial=1 trig=True latch=True
+  hold=2 trial=2 trig=True latch=True
+  hold=50 trial=0 trig=True latch=True
+  hold=50 trial=1 trig=True latch=True
+  hold=50 trial=2 trig=True latch=True
+TEST0 verdict PASS
+
+=== Phase2h TEST1 — WLAN LO sweep ===
+  WIFICH chan=6 mhz=2437.0
+  LO=2410 trust=True rail=OK ratio=105.906 rms=98.4
+  LO=2412 trust=True rail=OK ratio=220.808 rms=19.1
+  LO=2414 trust=True rail=OK ratio=216.184 rms=17.1
+  LO=2416 trust=True rail=OK ratio=206.73 rms=16.7
+  LO=2418 trust=True rail=OK ratio=279.774 rms=16.5
+  LO=2420 trust=True rail=OK ratio=138.673 rms=23.3
+  LO=2422 trust=True rail=OK ratio=257.793 rms=23.1
+  LO=2424 trust=True rail=OK ratio=209.618 rms=20.5
+  LO=2426 trust=True rail=OK ratio=24.036 rms=35.6
+  LO=2428 trust=True rail=OK ratio=286.146 rms=50.7
+  LO=2430 trust=True rail=OK ratio=162.648 rms=6.1
+  LO=2432 trust=True rail=OK ratio=254.526 rms=15.7
+  LO=2434 trust=True rail=OK ratio=239.284 rms=16.1
+  LO=2436 trust=True rail=OK ratio=242.052 rms=11.4
+  LO=2438 trust=True rail=OK ratio=241.313 rms=16.2
+  LO=2440 trust=True rail=OK ratio=242.146 rms=15.8
+  LO=2442 trust=True rail=OK ratio=256.07 rms=16.3
+  LO=2444 trust=True rail=OK ratio=146.864 rms=6.2
+  LO=2446 trust=True rail=OK ratio=253.21 rms=16.0
+  LO=2448 trust=True rail=OK ratio=281.442 rms=20.0
+  LO=2450 trust=False rail=OK ratio=593557.281 rms=170.1
+  LO=2452 trust=True rail=OK ratio=263.43 rms=15.2
+  LO=2454 trust=True rail=OK ratio=153.55 rms=33.9
+  LO=2456 trust=True rail=OK ratio=241.741 rms=15.1
+  LO=2458 trust=True rail=OK ratio=149.911 rms=6.5
+  LO=2460 trust=True rail=OK ratio=210.561 rms=15.9
+  LO=2462 trust=True rail=OK ratio=388.834 rms=59.1
+  LO=2464 trust=True rail=OK ratio=274.922 rms=52.3
+SWEEP verdict PASS best_lo {'esp_lo_label_mhz': 2462, 'candidate_to_outside_ratio': 388.8341622806242, 'total_energy': 3495.873779296875, 'delta_lo_minus_known_mhz': 25.0}
+
+=== Phase2h TEST1B — multi-point mapping ===
+MAP verdict PARTIAL {'type': 'constant_offset_hypothesis', 'RF_approx_label_plus_b': True, 'b_mhz': -25.0, 'a': 1.0, 'NOTE': 'single point — cannot separate scale from offset; INFERENCE only'}
+
+=== Phase2h TEST2 — Zigbee CH11 target + optional wideband ===
+  target {'zigbee_ch11_rf_mhz': 2405.0, 'nominal_label_mhz': 2405, 'empirically_corrected_label_mhz': 2430.0, 'estimated_correction_mhz': 25.0, 'method': 'single_point_offset_INFERENCE', 'uncertainty_mhz': 10.0, 'NOTE': 'single WLAN point — treat as INFERENCE with large uncertainty'}
+  probe rate=0 LO=2405 trust=True rms=97.0191694371852
+  probe rate=0 LO=2425 trust=True rms=16.502751901198177
+  probe rate=0 LO=2430 trust=True rms=22.907012052467145
+  probe rate=0 LO=2435 trust=True rms=18.68271782456985
+  probe rate=1 LO=2405 trust=True rms=13.105733627166776
+  probe rate=1 LO=2425 trust=True rms=5.582128290356645
+  probe rate=1 LO=2430 trust=True rms=16.12858033168527
+  probe rate=1 LO=2435 trust=True rms=22.53132043158201
+  probe rate=6 LO=2405 trust=True rms=96.24952820501251
+  probe rate=6 LO=2425 trust=True rms=16.53894256274415
+  probe rate=6 LO=2430 trust=True rms=16.632172148899404
+  probe rate=6 LO=2435 trust=True rms=16.075520622401317
+
+=== Phase2h TEST3 — near-field WSDCGQ attribution ===
+  LO=2430 hours=0.3 mults=[500, 650, 800]
+  --- mult_x100=500 until 360s ---
+  RF_ENERGY sha=cdbe5a24fb4e delta=None trust=True
+  RF_ENERGY sha=ff72c779bbe8 delta=None trust=True
+  RF_ENERGY sha=7ef98414d9e3 delta=None trust=True
+  RF_ENERGY sha=27f84ffbd057 delta=None trust=True
+    none dumps=80 rail=1 ms=691
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=043af85a5637 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=c5cf7bec78fc delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=24b586d2e3be delta=None trust=True
+  RF_ENERGY sha=90a36c0c5835 delta=None trust=True
+  RF_ENERGY sha=78edf83ebf62 delta=None trust=True
+  RF_ENERGY sha=401040392982 delta=None trust=True
+  RF_ENERGY sha=3ded0baafff1 delta=None trust=True
+  RF_ENERGY sha=449c1c1e2144 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=0d4a2a620ea8 delta=None trust=True
+    none dumps=80 rail=0 ms=674
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=9eeeb9ad4146 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=c3b6b674a4d4 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=6b1b96015d48 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=2af0449b4346 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1638
+  RF_ENERGY sha=a37274d384d8 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=812e51826fbf delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=fe96592a91f4 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=9e0e1f7a61f7 delta=None trust=True
+    none dumps=80 rail=0 ms=528
+  RF_ENERGY sha=01889d78552b delta=None trust=True
+  RF_ENERGY sha=a4b51bdb2711 delta=None trust=True
+  RF_ENERGY sha=7ac148e9294d delta=None trust=True
+  RF_ENERGY sha=82c68624a6dc delta=None trust=True
+  RF_ENERGY sha=f9e450739fa2 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=8cbadb2d4827 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=19269852c78d delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=518
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+  RF_ENERGY sha=745242b3fc29 delta=None trust=True
+  RF_ENERGY sha=eaa8ca18e513 delta=None trust=True
+  RF_ENERGY sha=156b0938a57b delta=None trust=True
+  RF_ENERGY sha=2e71f99f86b7 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=518
+  RF_ENERGY sha=7dac864ac698 delta=None trust=True
+  RF_ENERGY sha=e39c29f480b1 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=3f9c0090bb8f delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=d31fe4b4032e delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=defa3da1d0ad delta=None trust=True
+  RF_ENERGY sha=28bf9f3cc36a delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=d15057322c2e delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=6a8373fa03c8 delta=None trust=True
+  RF_ENERGY sha=edb5e0f04b53 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=775a8915f77a delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=5f49d9eab565 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=0bfeb6c04272 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=c5b82dd548b7 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=12bab42362e1 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=cb5ff1cc53f5 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=b6272dec889d delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=5d04cbbbabbc delta=None trust=True
+  RF_ENERGY sha=c5292db1941e delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=702ad0b68acc delta=None trust=True
+  RF_ENERGY sha=9052e4c8aae7 delta=None trust=True
+  RF_ENERGY sha=c2b2f28c5f7c delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=60a436efa66c delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=af4f25e2397b delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=25e6f9dc7525 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=48bcb99505b9 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=b92dac7479f6 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+  RF_ENERGY sha=47a1ea4d37b9 delta=None trust=True
+  RF_ENERGY sha=784b71c737f9 delta=None trust=True
+    none dumps=None rail=None ms=None
+  --- mult_x100=650 until 360s ---
+    none dumps=80 rail=1 ms=550
+  RF_ENERGY sha=d525447f05b2 delta=None trust=True
+    none dumps=80 rail=80 ms=1638
+    none dumps=80 rail=1 ms=718
+  RF_ENERGY sha=aaa603a75a93 delta=None trust=True
+  RF_ENERGY sha=179605fdcc3a delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=bc505fb40832 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=768b7fdace65 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=21d95c35b052 delta=None trust=True
+  RF_ENERGY sha=6af5a471508c delta=None trust=True
+  RF_ENERGY sha=44e753da2dd0 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=d58757b5d8e8 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=bb5650a6f0b8 delta=None trust=True
+    none dumps=80 rail=0 ms=527
+  RF_ENERGY sha=365202d8505e delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=fffbc566a785 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=8fb9db5fc518 delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+  RF_ENERGY sha=da2bd4053afe delta=None trust=True
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519
+    none dumps=80 rail=80 ms=1637
+    none dumps=80 rail=0 ms=519

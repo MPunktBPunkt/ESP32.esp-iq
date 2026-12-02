@@ -1,0 +1,38 @@
+{
+  "mode": "map",
+  "utc": "20261202T122449.253815Z",
+  "points": [
+    {
+      "known_rf_mhz": 2437.0,
+      "best_lo_mhz": 2462,
+      "delta_mhz": 25.0,
+      "source": "sweep"
+    }
+  ],
+  "mapping": {
+    "n_points": 1,
+    "points": [
+      {
+        "known_rf_mhz": 2437.0,
+        "best_lo_mhz": 2462,
+        "delta_mhz": 25.0,
+        "source": "sweep"
+      }
+    ],
+    "model": {
+      "type": "constant_offset_hypothesis",
+      "RF_approx_label_plus_b": true,
+      "b_mhz": -25.0,
+      "a": 1.0,
+      "NOTE": "single point \u2014 cannot separate scale from offset; INFERENCE only"
+    }
+  },
+  "fritz_multi": [],
+  "hyp30": {
+    "claim": "systematic ~30 MHz LO offset",
+    "classification": "HYPOTHESIS",
+    "median_RF_minus_bestLO_mhz": -25.0
+  },
+  "verdict": "PARTIAL",
+  "NOTE": "empirical LO-label-to-known-RF mapping \u2014 not absolute frequency calibration"
+}

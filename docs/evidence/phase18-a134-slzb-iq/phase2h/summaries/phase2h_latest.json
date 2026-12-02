@@ -1,0 +1,24 @@
+{
+  "phase": "2h",
+  "utc": "20261202T123519.834172Z",
+  "verdict": "PARTIAL",
+  "frequency_anchor": "PASS",
+  "wlan_points": 1,
+  "known_wifi_mhz": 2437,
+  "best_lo_ratio_mhz": 2462,
+  "delta_lo_minus_rf_mhz_ratio": 25,
+  "best_lo_energy_mhz": 2410,
+  "delta_lo_minus_rf_mhz_energy": -27,
+  "empirical_mapping": "INFERENCE RF\u2248label-25 (ratio); single point PARTIAL",
+  "zigbee_ch11_target_lo_mhz": 2430,
+  "wsdcgq_attribution": "NOT_PROVEN",
+  "test0": ".89 PASS pre+post",
+  "sensor_log_interim": {
+    "n_rf_lines": 74,
+    "n_coord": 0,
+    "note": "pipeline may still be in TEST3"
+  },
+  "c6_h2": "NOT_USED",
+  "rtl_sdr": "UNAVAILABLE",
+  "decoder": "NOT_STARTED"
+}

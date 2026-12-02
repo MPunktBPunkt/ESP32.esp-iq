@@ -1,0 +1,23 @@
+
+=== Phase2g short .89 HOLD vs on-device SENTINEL ===
+TX NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000
+FREQ OK freq=2412 ch=1
+CH OK
+  hold=2ms t=0 trig=1 dumps=12 rail=2 sha=20635c6a96
+  hold=2ms t=1 trig=1 dumps=10 rail=0 sha=3a93d49524
+  hold=2ms t=2 trig=1 dumps=27 rail=3 sha=c1d80ae914
+hold=2 detection_rate=3/3
+  hold=50ms t=0 trig=1 dumps=9 rail=0 sha=04b55924fd
+  hold=50ms t=1 trig=1 dumps=8 rail=0 sha=f99afb375b
+  hold=50ms t=2 trig=1 dumps=9 rail=0 sha=846c723aee
+hold=50 detection_rate=3/3
+short_pulse verdict PASS {'2': {'n': 3, 'detection_rate': 1.0, 'capture_success_rate': 1.0, 'median_latency_s': 0.40659213066101074}, '50': {'n': 3, 'detection_rate': 1.0, 'capture_success_rate': 1.0, 'median_latency_s': 3.9982197284698486}}
+{
+  "phase": "2g-ondevice",
+  "utc": "20261202T121845.138070Z",
+  "link_primary": null,
+  "cadence_verdict": null,
+  "short89_verdict": "PASS",
+  "sensor_verdict": null,
+  "measurement_chain_verdict": "PARTIAL"
+}

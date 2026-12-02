@@ -14,6 +14,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <esp_wifi.h>
+
 namespace IqSerialLab {
 
 static IqCaptureController* ctrl_ = nullptr;
@@ -45,7 +47,25 @@ static void handleLine(const String& raw) {
     if (s.equalsIgnoreCase("IQ HELP") || s.equalsIgnoreCase("HELP IQ")) {
         reply("IQ HELP|STATUS|CFG <n> <rate> <freq>|CAP|DUMP|CAP16 <n> <rate>|"
               "CAP16NW <n> <rate>|CADENCE <n> <rate> <freq> <count>|"
-              "SENTINEL <n> <rate> <freq> <count> <mult_x100>\n");
+              "SENTINEL <n> <rate> <freq> <count> <mult_x100>|WIFICH\n");
+        return;
+    }
+    /* Phase 2h: report STA primary channel as independent WLAN frequency anchor. */
+    if (s.equalsIgnoreCase("IQ WIFICH") || s.equalsIgnoreCase("WIFICH")) {
+        uint8_t pri = 0;
+        wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+        wifi_mode_t mode = WIFI_MODE_NULL;
+        (void)esp_wifi_get_mode(&mode);
+        bool ok = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1 && pri <= 14;
+        uint16_t mhz = 0;
+        if (ok) {
+            mhz = (pri == 14) ? 2484 : (uint16_t)(2407 + 5 * pri);
+        }
+        char buf[128];
+        snprintf(buf, sizeof(buf),
+                 "WIFICH ok=%d chan=%u mhz=%u sec=%d mode=%d\n", ok ? 1 : 0, (unsigned)pri,
+                 (unsigned)mhz, (int)sec, (int)mode);
+        reply(buf);
         return;
     }
     if (s.equalsIgnoreCase("IQ STATUS")) {
