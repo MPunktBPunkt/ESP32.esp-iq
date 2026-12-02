@@ -8,6 +8,7 @@ date: 2026-12-02
 status: PASS — Fall B (stimulus visible both LOs; DESENSE NOT_SUPPORTED)
 product_repo: ESP32.esp-iq
 head_before: 3120fbb
+commit: 7f35ea1
 rx: /dev/ttyACM0 (.88)
 tx: /dev/ttyACM1 (.89 NCO-IQ-TX)
 ```
@@ -227,6 +228,9 @@ RAW:
 COUNT: 268
 TOTAL_SIZE: 2195456 bytes
 COMMITTED: YES
+
+COMMIT:
+HEAD: 7f35ea1
 
 NEXT_STEP:
 SLZB RF forensics with off-DC LO + longer/stacked captures (not WSDCGQ)
