@@ -110,10 +110,14 @@ Artefacts: `r500_forensics/`.
 | Field | Value |
 |-------|-------|
 | Requested | few cm / antenna-to-antenna, fixed |
-| **operator_confirmed** | **false** |
+| **operator_confirmed (capture session)** | **false** (documentation at capture time) |
+| **operator_confirmed (post-session FACT)** | **true** — `.88/.89` already directly adjacent to SLZB-06 + temp sensor |
 | Agent can relocate antennas | **false** |
-| Actual | current lab placement unchanged |
-| **Blocker** | Physical positioning requires human operator |
+| Actual | current lab placement = physical nearfield (operator-confirmed later) |
+| Prior caveat | `GEOMETRY_NOT_OPERATOR_CONFIRMED` — **documentation gap**, superseded |
+
+**GEOMETRY:** `PHYSICALLY_NEARFIELD` / `PHYSICALLY_CONFIRMED` (see addendum).  
+**NOT claimed:** absolute dBm, coupling dB, nearfield gain.
 
 Zigbee CH11 RF nominal **2405 MHz** (not WLAN CH11/2462).
 
@@ -137,8 +141,11 @@ Zigbee CH11 RF nominal **2405 MHz** (not WLAN CH11/2462).
 
 **FACT:** No reproducible Off-DC TX−Idle Zigbee lobe at LO2403/2407 under current placement.  
 **REJECTED:** «SLZB sendet nicht» (`tx_ok` proves protocol TX).  
-**UNKNOWN:** Outcome under operator-confirmed few-cm nearfield.  
-**HYPOTHESIS:** Coupling/timing/CAP aperture remain limiting.
+**REJECTED:** “too far” as primary miss explanation (operator nearfield FACT).  
+**HYPOTHESIS:** Timing/CAP aperture / low on-air duty remain limiting.
+
+Offline per-dump tail forensics: `PHASE2F-ADDENDUM-DUMP-DISTRIBUTION.md`  
+→ `SLZB_BURST_IN_APERTURE: WEAK_PARTIAL` (Off-DC decision metric = Fall B / NOT_OBSERVED).
 
 ---
 
@@ -155,6 +162,7 @@ Zigbee CH11 RF nominal **2405 MHz** (not WLAN CH11/2462).
 | RX passband | PARTIAL |
 | −540 kHz artifact | CHARACTERIZED |
 | Controlled `.89` RF stimulus | PROVEN |
+| SLZB nearfield geometry | **PHYSICALLY_CONFIRMED** |
 | SLZB CH11 RF at `.88` | **NOT_PROVEN** |
 | WSDCGQ RF attribution | **NOT_STARTED** |
 | Zigbee demodulation | NOT_DONE |
@@ -175,7 +183,8 @@ New captures under `phase2f-rf-anchor/` (WLAN + SLZB). r500 forensics reused Pha
 
 **Gate B:** Do **not** start WSDCGQ attribution.
 
-Next: operator-confirmed mechanical nearfield (document distance/orientation), then repeat LO2403/2407 IDLE/TX. Optionally refine detectors to ignore LO2405 ±500 kHz near-DC windows.
+Geometry no longer blocks interpretation (“too far” rejected as primary).  
+Next: address aperture/airtime hypotheses if pursuing SLZB RF (see addendum TEST 8/9 prep); do **not** auto-start large RF series. WSDCGQ still gated.
 
 ---
 
@@ -190,7 +199,8 @@ EXTERNAL_RF_2462: PROVEN
 LOCAL_AFFINE_CAL: PARTIAL (a≈1, b≈0; local only; wide-offset UNKNOWN)
 
 R500_ANOMALY: CHARACTERIZED — LO2405 ±500kHz overlaps −540kHz artifact; not Off-DC Zigbee metric
-SLZB_NEARFIELD: GEOMETRY_NOT_OPERATOR_CONFIRMED; RF_NOT_OBSERVED at current placement
+SLZB_NEARFIELD_GEOMETRY: PHYSICALLY_CONFIRMED (.88/.89 adjacent; prior GEOMETRY_NOT_OPERATOR_CONFIRMED superseded)
+SLZB_BURST_IN_APERTURE: WEAK_PARTIAL (Off-DC Fall B / NOT_OBSERVED) — see addendum
 
 SLZB_CH11_RF: NOT_PROVEN
 WSDCGQ_NEXT: NO (Gate B)
@@ -199,4 +209,5 @@ RAW_COUNT: 54
 RAW_SIZE: 442368 bytes
 
 REPORT: docs/evidence/phase18-a134-slzb-iq/phase2f-rf-anchor/PHASE2F-REPORT.md
+ADDENDUM: docs/evidence/phase18-a134-slzb-iq/phase2f-rf-anchor/PHASE2F-ADDENDUM-DUMP-DISTRIBUTION.md
 ```
