@@ -167,6 +167,7 @@ Nearfield geometry + confirmed SLZB CH11 TX still yields **no** CAP16 contrast a
 | `forensics/summaries/floor_forensics_latest.json` | machine summary |
 | `RAW-PIPELINE-AUDIT-REPORT.md` | CAP16 decode/FFT audit + WLAN/BT raw IQ |
 | `raw_pipeline_audit/` | synthetic + live raw bins/sidecars |
+| `raw_pipeline_audit/PHASE2I-FREQUENCY-ANCHOR-REPORT.md` | offline EXTERNAL_RF anchor / H25 / −540 kHz |
 | `logs/nearfield_reposition_short.log` | transcript |
 | `logs/slzb_run2.log` | transcript |
 | `host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py` | harness |

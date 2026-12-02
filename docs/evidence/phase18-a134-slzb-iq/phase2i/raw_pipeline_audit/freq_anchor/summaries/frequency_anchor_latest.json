@@ -1,0 +1,4494 @@
+{
+  "utc": "20261202T175911.648871Z",
+  "head_ref": "e6de2d5",
+  "inventory": [
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2402_lo2402_r6_n4096_1_3875bae28143.bin",
+      "sha256": "3875bae28143d575ea0d758d6457e297c6f19e5c1e5e3a0cb938d7db96c83b3b",
+      "utc": "20261202T173052.745112Z",
+      "tag": "BT_ADV_2402",
+      "lo_mhz": 2402,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 66.99874102420227,
+      "peak_excl_dc_hz": -539062.5,
+      "peak_excl_dc_db": -9.17389888221373,
+      "dc_mag": 37.43669244805951,
+      "total_psd_energy": 0.7900442484920638,
+      "time_mean_mag2": 4488.831298828125,
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.6517095850839041,
+          "centroid_hz": -205781.75425183462,
+          "obw90_hz": 1742187.5,
+          "flatness": 0.014968615434912813,
+          "peak_to_floor": 15461.411395837766,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.8249026384633578
+        },
+        {
+          "f0": 2000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.763794113217924,
+          "centroid_hz": 102517.69945946256,
+          "obw90_hz": 2359375.0,
+          "flatness": 0.023051677064983518,
+          "peak_to_floor": 18646.342284929815,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9667738416876742
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2402.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.7183784045076841,
+          "centroid_hz": -11385.92429810301,
+          "frac_of_total": 0.9092888225929543,
+          "obw90_hz": 2167968.75,
+          "peak_hz": -539062.5
+        },
+        "near0_pm5": {
+          "energy": 0.7625886078941899,
+          "centroid_hz": -19317.619009971288,
+          "frac_of_total": 0.9652479710468398,
+          "obw90_hz": 2191406.25,
+          "peak_hz": -539062.5
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.2778153732480781,
+          "centroid_hz": -538139.9764789303,
+          "frac_of_total": 0.3516453335092773,
+          "obw90_hz": 11718.75,
+          "peak_hz": -539062.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.27122773083025625,
+          "centroid_hz": 538105.7440646032,
+          "frac_of_total": 0.3433070126742158,
+          "obw90_hz": 11718.75,
+          "peak_hz": 539062.5
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2402_lo2402_r6_n4096_2_d0f87bc98874.bin",
+      "sha256": "d0f87bc98874ab15a910478a99bee199dd32a45345226d00da0880b55a6e57b8",
+      "utc": "20261202T173057.385624Z",
+      "tag": "BT_ADV_2402",
+      "lo_mhz": 2402,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 67.17158605136736,
+      "peak_excl_dc_hz": -531250.0,
+      "peak_excl_dc_db": -10.06297221150236,
+      "dc_mag": 37.467988815402464,
+      "total_psd_energy": 0.795369269214759,
+      "time_mean_mag2": 4512.02197265625,
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.6609034046441433,
+          "centroid_hz": -204667.28554924956,
+          "obw90_hz": 1738281.25,
+          "flatness": 0.03542760254534313,
+          "peak_to_floor": 5183.731503183003,
+          "peak_hz": -531250.0,
+          "frac_of_total": 0.8309390747477969
+        },
+        {
+          "f0": -500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.7677786239619333,
+          "centroid_hz": -54228.96134186449,
+          "obw90_hz": 2277343.75,
+          "flatness": 0.037994759237132386,
+          "peak_to_floor": 9950.939119211718,
+          "peak_hz": -531250.0,
+          "frac_of_total": 0.9653108985715968
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2402.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.7219638148849756,
+          "centroid_hz": -17193.535191913183,
+          "frac_of_total": 0.9077089634073314,
+          "obw90_hz": 2160156.25,
+          "peak_hz": -531250.0
+        },
+        "near0_pm5": {
+          "energy": 0.7674165438064281,
+          "centroid_hz": -32363.504129877918,
+          "frac_of_total": 0.9648556632871576,
+          "obw90_hz": 2234375.0,
+          "peak_hz": -531250.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.2789812079676085,
+          "centroid_hz": -534271.577846557,
+          "frac_of_total": 0.3507568355551845,
+          "obw90_hz": 58593.75,
+          "peak_hz": -531250.0
+        },
+        "p540k_pm250k": {
+          "energy": 0.27008953078952713,
+          "centroid_hz": 534507.4269903162,
+          "frac_of_total": 0.33957752863167234,
+          "obw90_hz": 58593.75,
+          "peak_hz": 531250.0
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2426_lo2426_r6_n4096_0_9740a4c9301b.bin",
+      "sha256": "9740a4c9301bfbe88b92d4cc676c062f33dc30aa136af1d4795149533def6a90",
+      "utc": "20261202T173058.283370Z",
+      "tag": "BT_ADV_2426",
+      "lo_mhz": 2426,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 9.46102459187825,
+      "peak_excl_dc_hz": 535156.25,
+      "peak_excl_dc_db": -34.77918568169991,
+      "dc_mag": 0.547387291877618,
+      "total_psd_energy": 0.02261996843800881,
+      "time_mean_mag2": 89.510986328125,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.007129380836962435,
+          "centroid_hz": -6223104.882648767,
+          "obw90_hz": 3414062.5,
+          "flatness": 0.44163321993300364,
+          "peak_to_floor": 66.13848772053075,
+          "peak_hz": -6968750.0,
+          "frac_of_total": 0.3151808481298668
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.014607296975414016,
+          "centroid_hz": -3497253.1490392797,
+          "obw90_hz": 8777343.75,
+          "flatness": 0.4684574820584594,
+          "peak_to_floor": 103.66736824652878,
+          "peak_hz": 535156.25,
+          "frac_of_total": 0.6457699981079137
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2426.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.0050601752320862175,
+          "centroid_hz": 94223.27397448903,
+          "frac_of_total": 0.22370390329915307,
+          "obw90_hz": 3558593.75,
+          "peak_hz": 535156.25
+        },
+        "near0_pm5": {
+          "energy": 0.011370446344415542,
+          "centroid_hz": -39183.59730011017,
+          "frac_of_total": 0.5026729535709493,
+          "obw90_hz": 8871093.75,
+          "peak_hz": 535156.25
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0005540138767677547,
+          "centroid_hz": -563862.5465578983,
+          "frac_of_total": 0.024492248001408944,
+          "obw90_hz": 453125.0,
+          "peak_hz": -757812.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.0009997597434058046,
+          "centroid_hz": 525796.8338137534,
+          "frac_of_total": 0.0441981051452701,
+          "obw90_hz": 410156.25,
+          "peak_hz": 535156.25
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2426_lo2426_r6_n4096_1_52a32de5f59e.bin",
+      "sha256": "52a32de5f59e5c6cd458c47e6563e999a5e1f41441d9e99a91104444211cd484",
+      "utc": "20261202T173102.923527Z",
+      "tag": "BT_ADV_2426",
+      "lo_mhz": 2426,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 13.445391941223766,
+      "peak_excl_dc_hz": 535156.25,
+      "peak_excl_dc_db": -32.94668183621384,
+      "dc_mag": 2.629216633537004,
+      "total_psd_energy": 0.04497036390455123,
+      "time_mean_mag2": 180.778564453125,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.014574287671226902,
+          "centroid_hz": -6289910.850257036,
+          "obw90_hz": 3339843.75,
+          "flatness": 0.4824937857833039,
+          "peak_to_floor": 59.10571579726905,
+          "peak_hz": -6968750.0,
+          "frac_of_total": 0.32408649621249586
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.029601433491576873,
+          "centroid_hz": -3585987.200106623,
+          "obw90_hz": 8808593.75,
+          "flatness": 0.4907427555711513,
+          "peak_to_floor": 75.81516932134329,
+          "peak_hz": 535156.25,
+          "frac_of_total": 0.6582431388459602
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2426.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.010132981132325481,
+          "centroid_hz": 33705.95507079483,
+          "frac_of_total": 0.22532575350807804,
+          "obw90_hz": 3558593.75,
+          "peak_hz": 535156.25
+        },
+        "near0_pm5": {
+          "energy": 0.022784722049721824,
+          "centroid_hz": -111457.88942263616,
+          "frac_of_total": 0.5066608333008373,
+          "obw90_hz": 8976562.5,
+          "peak_hz": 535156.25
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0010870547823062125,
+          "centroid_hz": -543859.9911003095,
+          "frac_of_total": 0.02417269258957891,
+          "obw90_hz": 460937.5,
+          "peak_hz": -312500.0
+        },
+        "p540k_pm250k": {
+          "energy": 0.0018050988521444867,
+          "centroid_hz": 545902.3077529512,
+          "frac_of_total": 0.040139743053353445,
+          "obw90_hz": 425781.25,
+          "peak_hz": 535156.25
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2426_lo2426_r6_n4096_2_81a9b07f06ab.bin",
+      "sha256": "81a9b07f06ab10255f2319bb01a59b8a6688e2274fba8bb9cc7ee6e73e4a0bc0",
+      "utc": "20261202T173103.714972Z",
+      "tag": "BT_ADV_2426",
+      "lo_mhz": 2426,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 10.383656027623411,
+      "peak_excl_dc_hz": -6968750.0,
+      "peak_excl_dc_db": -35.78839300873979,
+      "dc_mag": 1.0014529401870573,
+      "total_psd_energy": 0.02740680764520851,
+      "time_mean_mag2": 107.8203125,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.008301317414255258,
+          "centroid_hz": -6282365.545598919,
+          "obw90_hz": 3410156.25,
+          "flatness": 0.4815078298670495,
+          "peak_to_floor": 54.795060635773964,
+          "peak_hz": -6968750.0,
+          "frac_of_total": 0.3028925339178116
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.016973043971725638,
+          "centroid_hz": -3600382.215333339,
+          "obw90_hz": 8792968.75,
+          "flatness": 0.4925783835739706,
+          "peak_to_floor": 67.60387094782098,
+          "peak_hz": -6968750.0,
+          "frac_of_total": 0.6193002917905693
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2426.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.00569700069955122,
+          "centroid_hz": -6902.731207278483,
+          "frac_of_total": 0.2078680878598138,
+          "obw90_hz": 3628906.25,
+          "peak_hz": 535156.25
+        },
+        "near0_pm5": {
+          "energy": 0.013452791101545422,
+          "centroid_hz": -113334.91566221262,
+          "frac_of_total": 0.49085582223573393,
+          "obw90_hz": 8925781.25,
+          "peak_hz": 535156.25
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0007849160451737223,
+          "centroid_hz": -501996.79842042405,
+          "frac_of_total": 0.028639455398627865,
+          "obw90_hz": 429687.5,
+          "peak_hz": -417968.75
+        },
+        "p540k_pm250k": {
+          "energy": 0.0009125518709558556,
+          "centroid_hz": 550291.3351728801,
+          "frac_of_total": 0.033296540143207654,
+          "obw90_hz": 406250.0,
+          "peak_hz": 535156.25
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2480_lo2480_r6_n4096_0_3d153ef972da.bin",
+      "sha256": "3d153ef972da837a6e89b7d86f3132e932c55aebea99d257c34c0ea108673420",
+      "utc": "20261202T173109.537516Z",
+      "tag": "BT_ADV_2480",
+      "lo_mhz": 2480,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 9.190156928747191,
+      "peak_excl_dc_hz": -4000000.0,
+      "peak_excl_dc_db": -30.21217843805223,
+      "dc_mag": 3.7386035202293453,
+      "total_psd_energy": 0.017870372762654966,
+      "time_mean_mag2": 84.458984375,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.006082897327145147,
+          "centroid_hz": -5825409.52536199,
+          "obw90_hz": 3648437.5,
+          "flatness": 0.4248101031066734,
+          "peak_to_floor": 313.3501615361019,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.34039006393067667
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.01148541629960748,
+          "centroid_hz": -3577482.2350585205,
+          "obw90_hz": 8796875.0,
+          "flatness": 0.45772244795519484,
+          "peak_to_floor": 387.4964187789601,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.6427071473074921
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2480.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.0036414107123839464,
+          "centroid_hz": -36454.96643982733,
+          "frac_of_total": 0.20376803331118368,
+          "obw90_hz": 3621093.75,
+          "peak_hz": -527343.75
+        },
+        "near0_pm5": {
+          "energy": 0.009821074434101169,
+          "centroid_hz": -537084.5120672863,
+          "frac_of_total": 0.5495730035707477,
+          "obw90_hz": 8917968.75,
+          "peak_hz": -4000000.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0005658804501501064,
+          "centroid_hz": -519952.67945545923,
+          "frac_of_total": 0.03166584478487591,
+          "obw90_hz": 414062.5,
+          "peak_hz": -527343.75
+        },
+        "p540k_pm250k": {
+          "energy": 0.00034953799165135036,
+          "centroid_hz": 527941.9267647712,
+          "frac_of_total": 0.019559636292635463,
+          "obw90_hz": 429687.5,
+          "peak_hz": 335937.5
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/BT_ADV_2480_lo2480_r6_n4096_1_55cd0e4ff964.bin",
+      "sha256": "55cd0e4ff96425bfc140ea827c7b761bd9c485efa493301527b5cd18c3458aa3",
+      "utc": "20261202T173114.232716Z",
+      "tag": "BT_ADV_2480",
+      "lo_mhz": 2480,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 13.21720772622285,
+      "peak_excl_dc_hz": -4000000.0,
+      "peak_excl_dc_db": -26.46821935781402,
+      "dc_mag": 5.653584969461063,
+      "total_psd_energy": 0.036406832989247316,
+      "time_mean_mag2": 174.694580078125,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.012492312065543573,
+          "centroid_hz": -5633923.291479758,
+          "obw90_hz": 3457031.25,
+          "flatness": 0.4402141185043523,
+          "peak_to_floor": 353.68904515154856,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.34313097404635967
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.023781161717619927,
+          "centroid_hz": -3487794.501701011,
+          "obw90_hz": 8812500.0,
+          "flatness": 0.4700203869832616,
+          "peak_to_floor": 427.95520588230477,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.6532059991222978
+        },
+        null
+      ],
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2480.0,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.007271302595299156,
+          "centroid_hz": 52022.812644192716,
+          "frac_of_total": 0.19972356830506846,
+          "obw90_hz": 3574218.75,
+          "peak_hz": 1523437.5
+        },
+        "near0_pm5": {
+          "energy": 0.020549787929834012,
+          "centroid_hz": -774817.3120763667,
+          "frac_of_total": 0.5644486554461727,
+          "obw90_hz": 8628906.25,
+          "peak_hz": -4000000.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0007856078244984311,
+          "centroid_hz": -550266.2708500844,
+          "frac_of_total": 0.021578581820903203,
+          "obw90_hz": 445312.5,
+          "peak_hz": -617187.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.0011026622710461086,
+          "centroid_hz": 526198.4830124332,
+          "frac_of_total": 0.03028723403026508,
+          "obw90_hz": 433593.75,
+          "peak_hz": 335937.5
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH1_lo2412_r6_n4096_0_46d9db182409.bin",
+      "sha256": "46d9db182409ba52001958e2aaf41f9321c83868a381120b6da558a0d9ef14cb",
+      "utc": "20261202T173048.463243Z",
+      "tag": "WLAN_CH1",
+      "lo_mhz": 2412,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 176.4081806249536,
+      "peak_excl_dc_hz": -50781.25,
+      "peak_excl_dc_db": -63.85306659475419,
+      "dc_mag": 172.96494290711658,
+      "total_psd_energy": 0.01133649361069372,
+      "time_mean_mag2": 31119.84619140625,
+      "best_lobes": [
+        {
+          "f0": 1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.01133507486384846,
+          "centroid_hz": 43.53155956245331,
+          "obw90_hz": 7812.5,
+          "flatness": 0.0002115541919618952,
+          "peak_to_floor": 4800252.224182895,
+          "peak_hz": 0.0,
+          "frac_of_total": 0.9998748513522804
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.011335972944980826,
+          "centroid_hz": -405.21428091875737,
+          "obw90_hz": 7812.5,
+          "flatness": 0.00014304680616174497,
+          "peak_to_floor": 15084504.63241197,
+          "peak_hz": 0.0,
+          "frac_of_total": 0.9999540717146963
+        },
+        null
+      ],
+      "tx_source": "Ambient 2.4GHz (STA still on Ch6 per WIFICH); CH1 AP NOT confirmed",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2412.0,
+      "dominant_likely_rf_mhz": 2437.0,
+      "evidence": "Tag aspirational; WIFICH still Ch6; LO=2412 observes ambient possibly Ch6 at BB\u2248+25 under H0",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.011335189019795305,
+          "centroid_hz": -10.77277309186491,
+          "frac_of_total": 0.9998849211278886,
+          "obw90_hz": 7812.5,
+          "peak_hz": 0.0
+        },
+        "near0_pm5": {
+          "energy": 0.011335586599933771,
+          "centroid_hz": 17.26456170728619,
+          "frac_of_total": 0.9999199919489131,
+          "obw90_hz": 7812.5,
+          "peak_hz": 0.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 9.033928752328466e-07,
+          "centroid_hz": -449768.9375108882,
+          "frac_of_total": 7.968891495520939e-05,
+          "obw90_hz": 363281.25,
+          "peak_hz": -292968.75
+        },
+        "p540k_pm250k": {
+          "energy": 7.835662174701909e-07,
+          "centroid_hz": 452115.17737001955,
+          "frac_of_total": 6.91189219858116e-05,
+          "obw90_hz": 367187.5,
+          "peak_hz": 292968.75
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH1_lo2412_r6_n4096_1_a6306dc398e0.bin",
+      "sha256": "a6306dc398e0c33ee442087e7b2e6b6bbd6df7543fe4cddc52eaa89945314913",
+      "utc": "20261202T173049.233958Z",
+      "tag": "WLAN_CH1",
+      "lo_mhz": 2412,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 10.386418321388515,
+      "peak_excl_dc_hz": -7921875.0,
+      "peak_excl_dc_db": -33.22950541443342,
+      "dc_mag": 1.2225077724794782,
+      "total_psd_energy": 0.02851128839318149,
+      "time_mean_mag2": 107.877685546875,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.008547024748200894,
+          "centroid_hz": -6229794.182669676,
+          "obw90_hz": 3449218.75,
+          "flatness": 0.48056065092183575,
+          "peak_to_floor": 100.46907086029312,
+          "peak_hz": -7921875.0,
+          "frac_of_total": 0.29977686838750245
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.017286779398293085,
+          "centroid_hz": -3524355.896702909,
+          "obw90_hz": 8800781.25,
+          "flatness": 0.492915516425951,
+          "peak_to_floor": 120.87553204409254,
+          "peak_hz": -7921875.0,
+          "frac_of_total": 0.6063135120343155
+        },
+        null
+      ],
+      "tx_source": "Ambient 2.4GHz (STA still on Ch6 per WIFICH); CH1 AP NOT confirmed",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2412.0,
+      "dominant_likely_rf_mhz": 2437.0,
+      "evidence": "Tag aspirational; WIFICH still Ch6; LO=2412 observes ambient possibly Ch6 at BB\u2248+25 under H0",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.006264416682242018,
+          "centroid_hz": -23956.003301222296,
+          "frac_of_total": 0.21971706770502034,
+          "obw90_hz": 3539062.5,
+          "peak_hz": -890625.0
+        },
+        "near0_pm5": {
+          "energy": 0.014757657199539868,
+          "centroid_hz": -18506.423456957764,
+          "frac_of_total": 0.517607517276181,
+          "obw90_hz": 9179687.5,
+          "peak_hz": -890625.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0007691524701266704,
+          "centroid_hz": -539055.4365277448,
+          "frac_of_total": 0.02697712076423085,
+          "obw90_hz": 441406.25,
+          "peak_hz": -597656.25
+        },
+        "p540k_pm250k": {
+          "energy": 0.0008408287619156136,
+          "centroid_hz": 549811.4385527534,
+          "frac_of_total": 0.029491082630860654,
+          "obw90_hz": 429687.5,
+          "peak_hz": 582031.25
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r0_n4096_0_f9b8faee8508.bin",
+      "sha256": "f9b8faee85089ee2f387724040bb0cb9553453a1b13a0ba15514b399560396bc",
+      "utc": "20261202T173031.038832Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rms": 13.096490614139729,
+      "peak_excl_dc_hz": 10996093.75,
+      "peak_excl_dc_db": -39.41381447747776,
+      "dc_mag": 2.1100330880359452,
+      "total_psd_energy": 0.00873095757589043,
+      "time_mean_mag2": 171.51806640625,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.0021447929497459793,
+          "centroid_hz": -5992558.9261319265,
+          "obw90_hz": 3554687.5,
+          "flatness": 0.5063743270509642,
+          "peak_to_floor": 16.93144710088748,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.24565380499254594
+        },
+        {
+          "f0": -2500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.004716429101251089,
+          "centroid_hz": -2808281.52362066,
+          "obw90_hz": 8867187.5,
+          "flatness": 0.515000153542697,
+          "peak_to_floor": 18.356762143729068,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.5401960850519976
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.006459135765798056,
+          "centroid_hz": -3308883.4453435186,
+          "obw90_hz": 12675781.25,
+          "flatness": 0.4767933267802416,
+          "peak_to_floor": 23.647719331524407,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.7397969477751491
+        }
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.0018809362306979164,
+          "centroid_hz": -110728.16731665467,
+          "frac_of_total": 0.21543298250491022,
+          "obw90_hz": 3515625.0,
+          "peak_hz": -546875.0
+        },
+        "near0_pm5": {
+          "energy": 0.0041900407599797,
+          "centroid_hz": -314605.11595769814,
+          "frac_of_total": 0.4799062100072542,
+          "obw90_hz": 8925781.25,
+          "peak_hz": -5000000.0
+        },
+        "m25_pm5": {
+          "energy": 1.9507923160356454e-06,
+          "centroid_hz": -25052669.023017168,
+          "frac_of_total": 0.0002234339474312121,
+          "obw90_hz": 8964843.75,
+          "peak_hz": -20566406.25
+        },
+        "p25_pm5": {
+          "energy": 1.9605725601706965e-06,
+          "centroid_hz": 24992523.089988023,
+          "frac_of_total": 0.00022455412744011035,
+          "obw90_hz": 9042968.75,
+          "peak_hz": 21328125.0
+        },
+        "m30_pm5": {
+          "energy": 2.3172112630541945e-05,
+          "centroid_hz": -31826409.325395647,
+          "frac_of_total": 0.002654017320451672,
+          "obw90_hz": 1992187.5,
+          "peak_hz": -32109375.0
+        },
+        "p30_pm5": {
+          "energy": 1.8994709061227153e-06,
+          "centroid_hz": 29925988.114841036,
+          "frac_of_total": 0.00021755585107501762,
+          "obw90_hz": 8789062.5,
+          "peak_hz": 34179687.5
+        },
+        "p32_pm5": {
+          "energy": 1.9991147385349567e-06,
+          "centroid_hz": 32069968.39480307,
+          "frac_of_total": 0.00022896855484160066,
+          "obw90_hz": 8984375.0,
+          "peak_hz": 35410156.25
+        },
+        "m32_pm5": {
+          "energy": 2.322035607691183e-05,
+          "centroid_hz": -31980170.05240647,
+          "frac_of_total": 0.0026595428823331206,
+          "obw90_hz": 1835937.5,
+          "peak_hz": -32109375.0
+        },
+        "p7_17": {
+          "energy": 0.0013016031584549453,
+          "centroid_hz": 9052383.837124396,
+          "frac_of_total": 0.1490790840685308,
+          "obw90_hz": 3925781.25,
+          "peak_hz": 10996093.75
+        },
+        "m7_17": {
+          "energy": 0.001512884671627118,
+          "centroid_hz": -8661270.048135603,
+          "frac_of_total": 0.17327820671180227,
+          "obw90_hz": 3144531.25,
+          "peak_hz": -7148437.5
+        },
+        "m540k_pm250k": {
+          "energy": 0.00031273889132055503,
+          "centroid_hz": -542002.0219150131,
+          "frac_of_total": 0.03581954082380938,
+          "obw90_hz": 429687.5,
+          "peak_hz": -546875.0
+        },
+        "p540k_pm250k": {
+          "energy": 0.00028114846607640533,
+          "centroid_hz": 467653.4306517255,
+          "frac_of_total": 0.032201332286021594,
+          "obw90_hz": 332031.25,
+          "peak_hz": 488281.25
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r0_n4096_1_fbb8f6fa9e2e.bin",
+      "sha256": "fbb8f6fa9e2eec17ea1216b99161aacc7a5dd320601fa6a03275b399e856452f",
+      "utc": "20261202T173036.812758Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rms": 9.375820276614467,
+      "peak_excl_dc_hz": -7148437.5,
+      "peak_excl_dc_db": -42.06318206006286,
+      "dc_mag": 0.35111165278194456,
+      "total_psd_energy": 0.004418423690084475,
+      "time_mean_mag2": 87.906005859375,
+      "best_lobes": [
+        {
+          "f0": -7000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.0009530322806509541,
+          "centroid_hz": -6923285.924362114,
+          "obw90_hz": 3808593.75,
+          "flatness": 0.48878144557274966,
+          "peak_to_floor": 21.929421132222934,
+          "peak_hz": -7148437.5,
+          "frac_of_total": 0.2156950866413477
+        },
+        {
+          "f0": -2500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.0023448425859925346,
+          "centroid_hz": -2595512.94296146,
+          "obw90_hz": 9062500.0,
+          "flatness": 0.5016065971734511,
+          "peak_to_floor": 24.139050140695595,
+          "peak_hz": -7148437.5,
+          "frac_of_total": 0.5306966353757948
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.0031860234222634495,
+          "centroid_hz": -3197837.8216513246,
+          "obw90_hz": 12480468.75,
+          "flatness": 0.45497676161308104,
+          "peak_to_floor": 28.437801292734708,
+          "peak_hz": -7148437.5,
+          "frac_of_total": 0.7210769373279674
+        }
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.0009786811955359185,
+          "centroid_hz": -44945.27916313924,
+          "frac_of_total": 0.22150007880235842,
+          "obw90_hz": 3437500.0,
+          "peak_hz": -703125.0
+        },
+        "near0_pm5": {
+          "energy": 0.0021273853755999312,
+          "centroid_hz": -356777.47461677063,
+          "frac_of_total": 0.48148061951914306,
+          "obw90_hz": 8847656.25,
+          "peak_hz": -3046875.0
+        },
+        "m25_pm5": {
+          "energy": 1.85672043724397e-06,
+          "centroid_hz": -25051045.290728282,
+          "frac_of_total": 0.0004202223615201718,
+          "obw90_hz": 8710937.5,
+          "peak_hz": -26093750.0
+        },
+        "p25_pm5": {
+          "energy": 1.725587545323713e-06,
+          "centroid_hz": 24748728.79825103,
+          "frac_of_total": 0.0003905437020890864,
+          "obw90_hz": 8750000.0,
+          "peak_hz": 26757812.5
+        },
+        "m30_pm5": {
+          "energy": 1.8400369931897422e-06,
+          "centroid_hz": -29854312.32255163,
+          "frac_of_total": 0.00041644648006913137,
+          "obw90_hz": 9218750.0,
+          "peak_hz": -34550781.25
+        },
+        "p30_pm5": {
+          "energy": 1.6404841353328515e-06,
+          "centroid_hz": 29939848.134002574,
+          "frac_of_total": 0.00037128266784697766,
+          "obw90_hz": 9003906.25,
+          "peak_hz": 26757812.5
+        },
+        "p32_pm5": {
+          "energy": 1.5824314945834788e-06,
+          "centroid_hz": 32037081.503172763,
+          "frac_of_total": 0.0003581439005350853,
+          "obw90_hz": 9042968.75,
+          "peak_hz": 35273437.5
+        },
+        "m32_pm5": {
+          "energy": 1.8641434433857555e-06,
+          "centroid_hz": -32262948.665631425,
+          "frac_of_total": 0.0004219023738192286,
+          "obw90_hz": 8984375.0,
+          "peak_hz": -34550781.25
+        },
+        "p7_17": {
+          "energy": 0.0006045299410595821,
+          "centroid_hz": 8940903.120732555,
+          "frac_of_total": 0.13682027425668275,
+          "obw90_hz": 3984375.0,
+          "peak_hz": 10996093.75
+        },
+        "m7_17": {
+          "energy": 0.0007491959682960046,
+          "centroid_hz": -8609142.527954925,
+          "frac_of_total": 0.16956182132947076,
+          "obw90_hz": 3281250.0,
+          "peak_hz": -7148437.5
+        },
+        "m540k_pm250k": {
+          "energy": 0.00015787948177772612,
+          "centroid_hz": -580510.1822470634,
+          "frac_of_total": 0.03573208294442846,
+          "obw90_hz": 371093.75,
+          "peak_hz": -703125.0
+        },
+        "p540k_pm250k": {
+          "energy": 0.00015190610592281492,
+          "centroid_hz": 549465.5641035993,
+          "frac_of_total": 0.034380158304807264,
+          "obw90_hz": 449218.75,
+          "peak_hz": 781250.0
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r0_n4096_2_1d24c4bfc153.bin",
+      "sha256": "1d24c4bfc153394cd62e5751a60f17b35b9c12d5d817db868855e955f250c103",
+      "utc": "20261202T173042.081145Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rms": 15.423473827963498,
+      "peak_excl_dc_hz": -5976562.5,
+      "peak_excl_dc_db": -35.9518863010405,
+      "dc_mag": 2.8452093236610096,
+      "total_psd_energy": 0.012247219980384399,
+      "time_mean_mag2": 237.883544921875,
+      "best_lobes": [
+        {
+          "f0": -5000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.0028332776786910334,
+          "centroid_hz": -5086132.771943452,
+          "obw90_hz": 3632812.5,
+          "flatness": 0.47132203527907524,
+          "peak_to_floor": 36.26555818987742,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.23134047426509166
+        },
+        {
+          "f0": -2500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.006855571618436474,
+          "centroid_hz": -2578630.2114368565,
+          "obw90_hz": 9042968.75,
+          "flatness": 0.4998213255249585,
+          "peak_to_floor": 33.48967398588596,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.559765532865141
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.008972281596430681,
+          "centroid_hz": -2996352.021569006,
+          "obw90_hz": 12578125.0,
+          "flatness": 0.44890049298878165,
+          "peak_to_floor": 42.52829719949847,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.7325974066605335
+        }
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.0029020118315874867,
+          "centroid_hz": -41473.83424036101,
+          "frac_of_total": 0.23695269916237777,
+          "obw90_hz": 3652343.75,
+          "peak_hz": 1054687.5
+        },
+        "near0_pm5": {
+          "energy": 0.006133340351199371,
+          "centroid_hz": -180774.40410856137,
+          "frac_of_total": 0.5007944954873642,
+          "obw90_hz": 9179687.5,
+          "peak_hz": -5000000.0
+        },
+        "m25_pm5": {
+          "energy": 2.119344812724549e-06,
+          "centroid_hz": -25007048.854261804,
+          "frac_of_total": 0.0001730470111681647,
+          "obw90_hz": 8691406.25,
+          "peak_hz": -23535156.25
+        },
+        "p25_pm5": {
+          "energy": 2.1912707975865614e-06,
+          "centroid_hz": 24963051.39368289,
+          "frac_of_total": 0.00017891985292141252,
+          "obw90_hz": 8847656.25,
+          "peak_hz": 21152343.75
+        },
+        "m30_pm5": {
+          "energy": 2.0298947981085915e-06,
+          "centroid_hz": -29663276.312306076,
+          "frac_of_total": 0.0001657433116543792,
+          "obw90_hz": 8847656.25,
+          "peak_hz": -25683593.75
+        },
+        "p30_pm5": {
+          "energy": 1.921134141686084e-06,
+          "centroid_hz": 29927563.717189573,
+          "frac_of_total": 0.00015686287539237834,
+          "obw90_hz": 9160156.25,
+          "peak_hz": 34648437.5
+        },
+        "p32_pm5": {
+          "energy": 1.8790918013984567e-06,
+          "centroid_hz": 32082697.51155133,
+          "frac_of_total": 0.0001534300685713231,
+          "obw90_hz": 8945312.5,
+          "peak_hz": 34648437.5
+        },
+        "m32_pm5": {
+          "energy": 1.9427008468751383e-06,
+          "centroid_hz": -31902455.271199204,
+          "frac_of_total": 0.00015862382238472403,
+          "obw90_hz": 9218750.0,
+          "peak_hz": -36015625.0
+        },
+        "p7_17": {
+          "energy": 0.0017590299015931238,
+          "centroid_hz": 9000717.079340052,
+          "frac_of_total": 0.14362687241761407,
+          "obw90_hz": 3945312.5,
+          "peak_hz": 10996093.75
+        },
+        "m7_17": {
+          "energy": 0.001705931144285549,
+          "centroid_hz": -8745290.467473097,
+          "frac_of_total": 0.13929129606701207,
+          "obw90_hz": 3339843.75,
+          "peak_hz": -7148437.5
+        },
+        "m540k_pm250k": {
+          "energy": 0.0005505830998253747,
+          "centroid_hz": -482675.59495069145,
+          "frac_of_total": 0.0449557614468597,
+          "obw90_hz": 410156.25,
+          "peak_hz": -390625.0
+        },
+        "p540k_pm250k": {
+          "energy": 0.00025743508279647554,
+          "centroid_hz": 528008.0132719971,
+          "frac_of_total": 0.021019879058985884,
+          "obw90_hz": 429687.5,
+          "peak_hz": 527343.75
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r6_n4096_0_62f0a28db6dd.bin",
+      "sha256": "62f0a28db6dd4f08b599d5569b321a763d68452d254ec9f73ab1c2d7626279b4",
+      "utc": "20261202T173013.750406Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 9.286483162707507,
+      "peak_excl_dc_hz": -5972656.25,
+      "peak_excl_dc_db": -37.595036556888694,
+      "dc_mag": 0.6549422540034362,
+      "total_psd_energy": 0.021928305237125814,
+      "time_mean_mag2": 86.23876953125,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.006872707790962501,
+          "centroid_hz": -6233078.643330126,
+          "obw90_hz": 3429687.5,
+          "flatness": 0.4727046722449656,
+          "peak_to_floor": 44.79532452491084,
+          "peak_hz": -5972656.25,
+          "frac_of_total": 0.31341718918280254
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.013710218430839891,
+          "centroid_hz": -3565029.9596711886,
+          "obw90_hz": 8890625.0,
+          "flatness": 0.47102021601888544,
+          "peak_to_floor": 57.46300201269631,
+          "peak_hz": -5972656.25,
+          "frac_of_total": 0.6252292770728011
+        },
+        null
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.004836602895285716,
+          "centroid_hz": 673.2187342433972,
+          "frac_of_total": 0.22056437298661294,
+          "obw90_hz": 3617187.5,
+          "peak_hz": -695312.5
+        },
+        "near0_pm5": {
+          "energy": 0.011310619176771387,
+          "centroid_hz": -157925.2198385403,
+          "frac_of_total": 0.5157999696949627,
+          "obw90_hz": 9277343.75,
+          "peak_hz": -5000000.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0007509104772618115,
+          "centroid_hz": -595040.2699390905,
+          "frac_of_total": 0.03424389022050273,
+          "obw90_hz": 417968.75,
+          "peak_hz": -695312.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.0005385115105660926,
+          "centroid_hz": 542449.0881253625,
+          "frac_of_total": 0.02455782627716999,
+          "obw90_hz": 433593.75,
+          "peak_hz": 472656.25
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r6_n4096_1_7156a7808b9f.bin",
+      "sha256": "7156a7808b9f1fe86daf696cd82b023952e3c9af3e8060d0de8b404eb1f56434",
+      "utc": "20261202T173014.714291Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 9.43596065674423,
+      "peak_excl_dc_hz": -5000000.0,
+      "peak_excl_dc_db": -32.9832487664276,
+      "dc_mag": 0.7190291235918561,
+      "total_psd_energy": 0.022765718017844862,
+      "time_mean_mag2": 89.037353515625,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.007449033915531549,
+          "centroid_hz": -6120858.618925058,
+          "obw90_hz": 3265625.0,
+          "flatness": 0.42675037945454675,
+          "peak_to_floor": 139.6515388124188,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.327203996363859
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.014303599490762226,
+          "centroid_hz": -3613178.1204411653,
+          "obw90_hz": 8773437.5,
+          "flatness": 0.46262531893864095,
+          "peak_to_floor": 162.49882433976907,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.628295557361748
+        },
+        null
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.004878521407056675,
+          "centroid_hz": -47419.40541666579,
+          "frac_of_total": 0.21429244635432346,
+          "obw90_hz": 3597656.25,
+          "peak_hz": 1058593.75
+        },
+        "near0_pm5": {
+          "energy": 0.011744550245923316,
+          "centroid_hz": -280496.3067776745,
+          "frac_of_total": 0.5158875391813855,
+          "obw90_hz": 9429687.5,
+          "peak_hz": -5000000.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.0007821932796371344,
+          "centroid_hz": -568372.905780861,
+          "frac_of_total": 0.03435838390970203,
+          "obw90_hz": 417968.75,
+          "peak_hz": -695312.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.0005661073959643451,
+          "centroid_hz": 524256.1054994882,
+          "frac_of_total": 0.024866661157825244,
+          "obw90_hz": 449218.75,
+          "peak_hz": 484375.0
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r6_n4096_2_176197b170d3.bin",
+      "sha256": "176197b170d38305e02eb877c226d1afd026b2a1390419e6976497338518e774",
+      "utc": "20261202T173019.915401Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 69.38112655943438,
+      "peak_excl_dc_hz": -5500000.0,
+      "peak_excl_dc_db": -22.270124659013163,
+      "dc_mag": 1.9719355711422584,
+      "total_psd_energy": 0.913650004654138,
+      "time_mean_mag2": 4813.74072265625,
+      "best_lobes": [
+        {
+          "f0": -5000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.7227254447549583,
+          "centroid_hz": -5035238.428020891,
+          "obw90_hz": 3117187.5,
+          "flatness": 0.5466125470839065,
+          "peak_to_floor": 13.112268149088719,
+          "peak_hz": -5500000.0,
+          "frac_of_total": 0.7910309648917977
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.8914347304044511,
+          "centroid_hz": -4691646.195771486,
+          "obw90_hz": 5109375.0,
+          "flatness": 0.2937491269976892,
+          "peak_to_floor": 49.18134647040157,
+          "peak_hz": -5500000.0,
+          "frac_of_total": 0.9756851374853366
+        },
+        null
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.05931194159784447,
+          "centroid_hz": -769970.0798823087,
+          "frac_of_total": 0.0649175737927096,
+          "obw90_hz": 2832031.25,
+          "peak_hz": -1812500.0
+        },
+        "near0_pm5": {
+          "energy": 0.45766964747627265,
+          "centroid_hz": -3390849.925242754,
+          "frac_of_total": 0.5009244734251639,
+          "obw90_hz": 3500000.0,
+          "peak_hz": -4472656.25
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.008029478589482983,
+          "centroid_hz": -516965.52234220033,
+          "frac_of_total": 0.00878835281407626,
+          "obw90_hz": 425781.25,
+          "peak_hz": -472656.25
+        },
+        "p540k_pm250k": {
+          "energy": 0.005416059288325066,
+          "centroid_hz": 517066.3364956856,
+          "frac_of_total": 0.00592793658483624,
+          "obw90_hz": 398437.5,
+          "peak_hz": 585937.5
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/WLAN_CH6_lo2437_r6_n4096_3_d16eecd41b12.bin",
+      "sha256": "d16eecd41b12ed0f0705c288963005eda98a56457a6fd9d15efee12c3ab91264",
+      "utc": "20261202T173025.808165Z",
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 28.542200800963123,
+      "peak_excl_dc_hz": -5000000.0,
+      "peak_excl_dc_db": -24.91423515013195,
+      "dc_mag": 4.201809262384627,
+      "total_psd_energy": 0.19887690153831467,
+      "time_mean_mag2": 814.6572265625,
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.06264340371208092,
+          "centroid_hz": -6094764.408527937,
+          "obw90_hz": 3515625.0,
+          "flatness": 0.44824696737775277,
+          "peak_to_floor": 97.94497965496787,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.3149858190042867
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.1243741124927222,
+          "centroid_hz": -3546410.9021201157,
+          "obw90_hz": 8773437.5,
+          "flatness": 0.47186592568767904,
+          "peak_to_floor": 116.65179616106668,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.625382392478399
+        },
+        null
+      ],
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "class": "EXTERNAL_RF",
+      "anchor_ok": true,
+      "expected_rf_mhz": 2437.0,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.043241746545627444,
+          "centroid_hz": -68287.75279799456,
+          "frac_of_total": 0.2174297075786687,
+          "obw90_hz": 3597656.25,
+          "peak_hz": -695312.5
+        },
+        "near0_pm5": {
+          "energy": 0.10586261477118811,
+          "centroid_hz": -278973.6687610247,
+          "frac_of_total": 0.5323022128378903,
+          "obw90_hz": 9394531.25,
+          "peak_hz": -5000000.0
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.006447355950836485,
+          "centroid_hz": -582692.71862564,
+          "frac_of_total": 0.03241882743026529,
+          "obw90_hz": 433593.75,
+          "peak_hz": -695312.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.00502286561503862,
+          "centroid_hz": 547668.4339439545,
+          "frac_of_total": 0.02525615381266858,
+          "obw90_hz": 429687.5,
+          "peak_hz": 390625.0
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/ZIGBEE_CH11_LABEL_lo2405_r0_n4096_0_5fa6c1e5ea7e.bin",
+      "sha256": "5fa6c1e5ea7e84e839dbf5681e69d48775adeafc4b79c352e524f4e5f8059025",
+      "utc": "20261202T173122.033825Z",
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rms": 100.12042675456205,
+      "peak_excl_dc_hz": -546875.0,
+      "peak_excl_dc_db": -11.357616070128206,
+      "dc_mag": 55.27286611578443,
+      "total_psd_energy": 0.35726359041663086,
+      "time_mean_mag2": 10024.099853515625,
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.27577528146966956,
+          "centroid_hz": -325536.34578758245,
+          "obw90_hz": 1738281.25,
+          "flatness": 0.0018081975371126277,
+          "peak_to_floor": 59667.59151471256,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.7719098415488355
+        },
+        {
+          "f0": -2500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.31791912482309365,
+          "centroid_hz": -380715.9571985764,
+          "obw90_hz": 2929687.5,
+          "flatness": 0.003937402452203121,
+          "peak_to_floor": 46084.82602750622,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.8898727252120632
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.3472177848118105,
+          "centroid_hz": -1022013.4969620873,
+          "obw90_hz": 7460937.5,
+          "flatness": 0.008744745703082977,
+          "peak_to_floor": 32588.05131871649,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.9718812499390009
+        }
+      ],
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2405.0,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 0.2927681700330137,
+          "centroid_hz": -105456.65624061337,
+          "frac_of_total": 0.8194738503624049,
+          "obw90_hz": 2304687.5,
+          "peak_hz": -546875.0
+        },
+        "near0_pm5": {
+          "energy": 0.31760359820907813,
+          "centroid_hz": -220135.24893849817,
+          "frac_of_total": 0.8889895492532492,
+          "obw90_hz": 2617187.5,
+          "peak_hz": -546875.0
+        },
+        "m25_pm5": {
+          "energy": 0.00019317189085744078,
+          "centroid_hz": -23280557.995531216,
+          "frac_of_total": 0.0005406985095575206,
+          "obw90_hz": 7519531.25,
+          "peak_hz": -20546875.0
+        },
+        "p25_pm5": {
+          "energy": 0.00026688993774058524,
+          "centroid_hz": 23703431.72625975,
+          "frac_of_total": 0.000747039286677228,
+          "obw90_hz": 8125000.0,
+          "peak_hz": 20546875.0
+        },
+        "m30_pm5": {
+          "energy": 7.10040286761474e-05,
+          "centroid_hz": -28781727.94267343,
+          "frac_of_total": 0.0001987440942228243,
+          "obw90_hz": 8144531.25,
+          "peak_hz": -25371093.75
+        },
+        "p30_pm5": {
+          "energy": 0.0001246859194237908,
+          "centroid_hz": 29043407.039718423,
+          "frac_of_total": 0.00034900259295492594,
+          "obw90_hz": 8242187.5,
+          "peak_hz": 26484375.0
+        },
+        "p32_pm5": {
+          "energy": 9.877921565059364e-05,
+          "centroid_hz": 31114777.95028384,
+          "frac_of_total": 0.00027648833606413705,
+          "obw90_hz": 8339843.75,
+          "peak_hz": 28105468.75
+        },
+        "m32_pm5": {
+          "energy": 5.31660387139975e-05,
+          "centroid_hz": -31148824.852334473,
+          "frac_of_total": 0.00014881460115204225,
+          "obw90_hz": 8457031.25,
+          "peak_hz": -28613281.25
+        },
+        "p7_17": {
+          "energy": 0.004982030050354504,
+          "centroid_hz": 10770326.232949218,
+          "frac_of_total": 0.013944969999726529,
+          "obw90_hz": 7050781.25,
+          "peak_hz": 10234375.0
+        },
+        "m7_17": {
+          "energy": 0.029255062989959158,
+          "centroid_hz": -9878752.776351955,
+          "frac_of_total": 0.0818864943831604,
+          "obw90_hz": 5683593.75,
+          "peak_hz": -9726562.5
+        },
+        "m540k_pm250k": {
+          "energy": 0.12557815886876952,
+          "centroid_hz": -540553.684659888,
+          "frac_of_total": 0.3515000191380369,
+          "obw90_hz": 19531.25,
+          "peak_hz": -546875.0
+        },
+        "p540k_pm250k": {
+          "energy": 0.09687267581055525,
+          "centroid_hz": 540537.6025565278,
+          "frac_of_total": 0.27115182853529807,
+          "obw90_hz": 19531.25,
+          "peak_hz": 546875.0
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/ZIGBEE_CH11_LABEL_lo2405_r0_n4096_1_517bd9553de3.bin",
+      "sha256": "517bd9553de31d3c2bec4326c340a466ed5be8131421bbe5c897d195bd6bf27a",
+      "utc": "20261202T173127.176925Z",
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rms": 28.323250925145405,
+      "peak_excl_dc_hz": -6386718.75,
+      "peak_excl_dc_db": -26.675595939680097,
+      "dc_mag": 0.31607245274978973,
+      "total_psd_energy": 0.041162953209002616,
+      "time_mean_mag2": 802.20654296875,
+      "best_lobes": [
+        {
+          "f0": -7000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.04097680476210935,
+          "centroid_hz": -6759954.1703774985,
+          "obw90_hz": 1523437.5,
+          "flatness": 0.06769443116915258,
+          "peak_to_floor": 98.92598467048361,
+          "peak_hz": -6386718.75,
+          "frac_of_total": 0.9954777674490918
+        },
+        {
+          "f0": -5000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.04113609663315721,
+          "centroid_hz": -6755998.77743199,
+          "obw90_hz": 1542968.75,
+          "flatness": 0.00400146933819482,
+          "peak_to_floor": 22416.54274010952,
+          "peak_hz": -6386718.75,
+          "frac_of_total": 0.9993475546880943
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.04113972526697255,
+          "centroid_hz": -6755638.510090737,
+          "obw90_hz": 1542968.75,
+          "flatness": 0.0013764980829875637,
+          "peak_to_floor": 122924.6908217304,
+          "peak_hz": -6386718.75,
+          "frac_of_total": 0.9994357075909465
+        }
+      ],
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2405.0,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 3.0736980803625527e-06,
+          "centroid_hz": -54403.29043265433,
+          "frac_of_total": 7.467146647025107e-05,
+          "obw90_hz": 3652343.75,
+          "peak_hz": 19531.25
+        },
+        "near0_pm5": {
+          "energy": 0.0001224032666399973,
+          "centroid_hz": -4380608.2550986195,
+          "frac_of_total": 0.0029736269411599673,
+          "obw90_hz": 996093.75,
+          "peak_hz": -4765625.0
+        },
+        "m25_pm5": {
+          "energy": 1.7043894558270198e-06,
+          "centroid_hz": -25289339.941215243,
+          "frac_of_total": 4.140590805458191e-05,
+          "obw90_hz": 9042968.75,
+          "peak_hz": -26894531.25
+        },
+        "p25_pm5": {
+          "energy": 1.8542818344397185e-06,
+          "centroid_hz": 24627763.385193653,
+          "frac_of_total": 4.5047346943857626e-05,
+          "obw90_hz": 8789062.5,
+          "peak_hz": 22558593.75
+        },
+        "m30_pm5": {
+          "energy": 1.909451644608983e-06,
+          "centroid_hz": -30040094.406950936,
+          "frac_of_total": 4.6387625176304715e-05,
+          "obw90_hz": 9042968.75,
+          "peak_hz": -31894531.25
+        },
+        "p30_pm5": {
+          "energy": 1.8218633921280954e-06,
+          "centroid_hz": 30132461.33403679,
+          "frac_of_total": 4.425978337554366e-05,
+          "obw90_hz": 9218750.0,
+          "peak_hz": 33828125.0
+        },
+        "p32_pm5": {
+          "energy": 1.8991653204472024e-06,
+          "centroid_hz": 32422144.944375034,
+          "frac_of_total": 4.613773241206226e-05,
+          "obw90_hz": 8847656.25,
+          "peak_hz": 36582031.25
+        },
+        "m32_pm5": {
+          "energy": 1.8849632815051925e-06,
+          "centroid_hz": -32008994.91469296,
+          "frac_of_total": 4.5792712489174326e-05,
+          "obw90_hz": 8691406.25,
+          "peak_hz": -31894531.25
+        },
+        "p7_17": {
+          "energy": 5.840375777168502e-06,
+          "centroid_hz": 9008729.84420763,
+          "frac_of_total": 0.00014188427510325406,
+          "obw90_hz": 6738281.25,
+          "peak_hz": 7382812.5
+        },
+        "m7_17": {
+          "energy": 0.013626748972267759,
+          "centroid_hz": -7367052.64996419,
+          "frac_of_total": 0.3310440070487337,
+          "obw90_hz": 703125.0,
+          "peak_hz": -7265625.0
+        },
+        "m540k_pm250k": {
+          "energy": 3.124983576346125e-07,
+          "centroid_hz": -549695.5614487453,
+          "frac_of_total": 7.591738038034331e-06,
+          "obw90_hz": 449218.75,
+          "peak_hz": -566406.25
+        },
+        "p540k_pm250k": {
+          "energy": 2.431744171559433e-07,
+          "centroid_hz": 542962.0084655469,
+          "frac_of_total": 5.907603760139333e-06,
+          "obw90_hz": 449218.75,
+          "peak_hz": 761718.75
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_0_964621d555b4.bin",
+      "sha256": "964621d555b4a15891aa6c28d1fd7262031dd8e1d33459d0a82d6c9732bfb831",
+      "utc": "20261202T173120.234856Z",
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 100.22105693868056,
+      "peak_excl_dc_hz": -539062.5,
+      "peak_excl_dc_db": -4.497900364708601,
+      "dc_mag": 55.47873248148716,
+      "total_psd_energy": 1.7846293421017287,
+      "time_mean_mag2": 10044.26025390625,
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 1.3887899168681987,
+          "centroid_hz": -326750.3689949282,
+          "obw90_hz": 1738281.25,
+          "flatness": 0.01756159741164967,
+          "peak_to_floor": 17027.419643005473,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.778195160252517
+        },
+        {
+          "f0": 2000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.6526427715946013,
+          "centroid_hz": 191450.5379284072,
+          "obw90_hz": 4710937.5,
+          "flatness": 0.02612538386140816,
+          "peak_to_floor": 22608.27096267395,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9260425863268117
+        },
+        null
+      ],
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2405.0,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 1.4723892202813091,
+          "centroid_hz": -107619.2262345833,
+          "frac_of_total": 0.8250392311421376,
+          "obw90_hz": 2308593.75,
+          "peak_hz": -539062.5
+        },
+        "near0_pm5": {
+          "energy": 1.6284106545115427,
+          "centroid_hz": -187631.80988046413,
+          "frac_of_total": 0.9124643510533061,
+          "obw90_hz": 3609375.0,
+          "peak_hz": -539062.5
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.6291781548819894,
+          "centroid_hz": -539748.5701272159,
+          "frac_of_total": 0.35255396739191597,
+          "obw90_hz": 15625.0,
+          "peak_hz": -539062.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.4826970342695066,
+          "centroid_hz": 539406.8792388474,
+          "frac_of_total": 0.2704746710602899,
+          "obw90_hz": 15625.0,
+          "peak_hz": 539062.5
+        }
+      }
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2i/raw_pipeline_audit/raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_1_a7e010aa07a6.bin",
+      "sha256": "a7e010aa07a6cb0fbe939da9c8aa983e016bf21e5d75101efdbdd70cfc85e0b0",
+      "utc": "20261202T173121.134355Z",
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rms": 99.92972750614867,
+      "peak_excl_dc_hz": -539062.5,
+      "peak_excl_dc_db": -4.456486479178609,
+      "dc_mag": 55.24087114401734,
+      "total_psd_energy": 1.778752947962663,
+      "time_mean_mag2": 9985.950439453125,
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 1.3908046461598647,
+          "centroid_hz": -328556.27211573574,
+          "obw90_hz": 1742187.5,
+          "flatness": 0.0053885565860864225,
+          "peak_to_floor": 53719.93772958634,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.7818987160374665
+        },
+        {
+          "f0": 2000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.6566406864279104,
+          "centroid_hz": 181904.64246419078,
+          "obw90_hz": 4683593.75,
+          "flatness": 0.012557644989646899,
+          "peak_to_floor": 47161.225684306504,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9313495099616748
+        },
+        null
+      ],
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "class": "UNKNOWN",
+      "anchor_ok": false,
+      "expected_rf_mhz": 2405.0,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "regions_summary": {
+        "near0_pm2": {
+          "energy": 1.47649684928265,
+          "centroid_hz": -104753.76635842522,
+          "frac_of_total": 0.8300741544652341,
+          "obw90_hz": 2363281.25,
+          "peak_hz": -539062.5
+        },
+        "near0_pm5": {
+          "energy": 1.6363960938847146,
+          "centroid_hz": -179546.66653403125,
+          "frac_of_total": 0.9199681696994515,
+          "obw90_hz": 3597656.25,
+          "peak_hz": -539062.5
+        },
+        "m25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p25_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p30_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m32_pm5": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "p7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m7_17": {
+          "skipped": true,
+          "reason": "outside_nyquist"
+        },
+        "m540k_pm250k": {
+          "energy": 0.6324245546714719,
+          "centroid_hz": -540378.6140759609,
+          "frac_of_total": 0.35554378442258344,
+          "obw90_hz": 3906.25,
+          "peak_hz": -539062.5
+        },
+        "p540k_pm250k": {
+          "energy": 0.4857520875285048,
+          "centroid_hz": 540402.8543602516,
+          "frac_of_total": 0.2730857526251032,
+          "obw90_hz": 3906.25,
+          "peak_hz": 539062.5
+        }
+      }
+    }
+  ],
+  "anchor_table": [
+    {
+      "RAW_tag": "BT_ADV_2402",
+      "LO": 2402,
+      "rate": 6,
+      "file": "BT_ADV_2402_lo2402_r6_n4096_1_3875bae28143.bin",
+      "expected_RF_MHz": 2402.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": -539.1,
+      "rms": 67.0
+    },
+    {
+      "RAW_tag": "BT_ADV_2402",
+      "LO": 2402,
+      "rate": 6,
+      "file": "BT_ADV_2402_lo2402_r6_n4096_2_d0f87bc98874.bin",
+      "expected_RF_MHz": 2402.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": -531.2,
+      "rms": 67.2
+    },
+    {
+      "RAW_tag": "BT_ADV_2426",
+      "LO": 2426,
+      "rate": 6,
+      "file": "BT_ADV_2426_lo2426_r6_n4096_0_9740a4c9301b.bin",
+      "expected_RF_MHz": 2426.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": 535.2,
+      "rms": 9.5
+    },
+    {
+      "RAW_tag": "BT_ADV_2426",
+      "LO": 2426,
+      "rate": 6,
+      "file": "BT_ADV_2426_lo2426_r6_n4096_1_52a32de5f59e.bin",
+      "expected_RF_MHz": 2426.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": 535.2,
+      "rms": 13.4
+    },
+    {
+      "RAW_tag": "BT_ADV_2426",
+      "LO": 2426,
+      "rate": 6,
+      "file": "BT_ADV_2426_lo2426_r6_n4096_2_81a9b07f06ab.bin",
+      "expected_RF_MHz": 2426.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": -6968.8,
+      "rms": 10.4
+    },
+    {
+      "RAW_tag": "BT_ADV_2480",
+      "LO": 2480,
+      "rate": 6,
+      "file": "BT_ADV_2480_lo2480_r6_n4096_0_3d153ef972da.bin",
+      "expected_RF_MHz": 2480.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": -4000.0,
+      "rms": 9.2
+    },
+    {
+      "RAW_tag": "BT_ADV_2480",
+      "LO": 2480,
+      "rate": 6,
+      "file": "BT_ADV_2480_lo2480_r6_n4096_1_55cd0e4ff964.bin",
+      "expected_RF_MHz": 2480.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "NOT_CONFIRMED (ambient RX only at BLE-adv LO labels)",
+      "anchor_ok": false,
+      "evidence": "Script RX-only; ACM2/.89 NCO not used; no phone/BLE advertiser log; tag\u2260proof of BLE on air",
+      "peak_excl_dc_kHz": -4000.0,
+      "rms": 13.2
+    },
+    {
+      "RAW_tag": "WLAN_CH1",
+      "LO": 2412,
+      "rate": 6,
+      "file": "WLAN_CH1_lo2412_r6_n4096_0_46d9db182409.bin",
+      "expected_RF_MHz": 2412.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Ambient 2.4GHz (STA still on Ch6 per WIFICH); CH1 AP NOT confirmed",
+      "anchor_ok": false,
+      "evidence": "Tag aspirational; WIFICH still Ch6; LO=2412 observes ambient possibly Ch6 at BB\u2248+25 under H0",
+      "peak_excl_dc_kHz": -50.8,
+      "rms": 176.4
+    },
+    {
+      "RAW_tag": "WLAN_CH1",
+      "LO": 2412,
+      "rate": 6,
+      "file": "WLAN_CH1_lo2412_r6_n4096_1_a6306dc398e0.bin",
+      "expected_RF_MHz": 2412.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Ambient 2.4GHz (STA still on Ch6 per WIFICH); CH1 AP NOT confirmed",
+      "anchor_ok": false,
+      "evidence": "Tag aspirational; WIFICH still Ch6; LO=2412 observes ambient possibly Ch6 at BB\u2248+25 under H0",
+      "peak_excl_dc_kHz": -7921.9,
+      "rms": 10.4
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 0,
+      "file": "WLAN_CH6_lo2437_r0_n4096_0_f9b8faee8508.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": 10996.1,
+      "rms": 13.1
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 0,
+      "file": "WLAN_CH6_lo2437_r0_n4096_1_fbb8f6fa9e2e.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": -7148.4,
+      "rms": 9.4
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 0,
+      "file": "WLAN_CH6_lo2437_r0_n4096_2_1d24c4bfc153.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": -5976.6,
+      "rms": 15.4
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 6,
+      "file": "WLAN_CH6_lo2437_r6_n4096_0_62f0a28db6dd.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": -5972.7,
+      "rms": 9.3
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 6,
+      "file": "WLAN_CH6_lo2437_r6_n4096_1_7156a7808b9f.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": -5000.0,
+      "rms": 9.4
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 6,
+      "file": "WLAN_CH6_lo2437_r6_n4096_2_176197b170d3.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": -5500.0,
+      "rms": 69.4
+    },
+    {
+      "RAW_tag": "WLAN_CH6",
+      "LO": 2437,
+      "rate": 6,
+      "file": "WLAN_CH6_lo2437_r6_n4096_3_d16eecd41b12.bin",
+      "expected_RF_MHz": 2437.0,
+      "source_class": "EXTERNAL_RF",
+      "tx_source": "Fritz_WLAN_AP_CH6_ambient (+ possible STA self traffic)",
+      "anchor_ok": true,
+      "evidence": "WIFICH chan=6 mhz=2437; capture LO set to 2437; no NCO TX; RAW-PIPELINE-AUDIT-REPORT",
+      "peak_excl_dc_kHz": -5000.0,
+      "rms": 28.5
+    },
+    {
+      "RAW_tag": "ZIGBEE_CH11_LABEL",
+      "LO": 2405,
+      "rate": 0,
+      "file": "ZIGBEE_CH11_LABEL_lo2405_r0_n4096_0_5fa6c1e5ea7e.bin",
+      "expected_RF_MHz": 2405.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "anchor_ok": false,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "peak_excl_dc_kHz": -546.9,
+      "rms": 100.1
+    },
+    {
+      "RAW_tag": "ZIGBEE_CH11_LABEL",
+      "LO": 2405,
+      "rate": 0,
+      "file": "ZIGBEE_CH11_LABEL_lo2405_r0_n4096_1_517bd9553de3.bin",
+      "expected_RF_MHz": 2405.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "anchor_ok": false,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "peak_excl_dc_kHz": -6386.7,
+      "rms": 28.3
+    },
+    {
+      "RAW_tag": "ZIGBEE_CH11_LABEL",
+      "LO": 2405,
+      "rate": 6,
+      "file": "ZIGBEE_CH11_LABEL_lo2405_r6_n4096_0_964621d555b4.bin",
+      "expected_RF_MHz": 2405.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "anchor_ok": false,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "peak_excl_dc_kHz": -539.1,
+      "rms": 100.2
+    },
+    {
+      "RAW_tag": "ZIGBEE_CH11_LABEL",
+      "LO": 2405,
+      "rate": 6,
+      "file": "ZIGBEE_CH11_LABEL_lo2405_r6_n4096_1_a7e010aa07a6.bin",
+      "expected_RF_MHz": 2405.0,
+      "source_class": "UNKNOWN",
+      "tx_source": "Ambient only (no SLZB/ZNP TX in this session)",
+      "anchor_ok": false,
+      "evidence": "LO label 2405 for Zigbee CH11 nominal; no zigbee.0 disable / no SLZB flood in RAW-PIPELINE capture",
+      "peak_excl_dc_kHz": -539.1,
+      "rms": 99.9
+    }
+  ],
+  "groups": {
+    "WLAN_CH6_r6": {
+      "key": {
+        "tag": "WLAN_CH6",
+        "lo": 2437,
+        "rate": 6
+      },
+      "n_caps": 4,
+      "peak_excl_dc_hz": -5000000.0,
+      "peak_excl_dc_db": -28.83175776375363,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.01438642924916007,
+          "centroid_hz": -249056.4474386974,
+          "obw90_hz": 3421875.0,
+          "flatness": 0.6931995715811997,
+          "peak_to_floor": 19.027417703527703,
+          "peak_hz": -695312.5,
+          "frac_of_total": 0.20715866892413212
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.037430393391400515,
+          "centroid_hz": -1333692.3451485613,
+          "obw90_hz": 7996093.75,
+          "flatness": 0.60968998471017,
+          "peak_to_floor": 153.94154368907886,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.5389822823979667
+        },
+        "m25_pm5": {
+          "skipped": true
+        },
+        "p25_pm5": {
+          "skipped": true
+        },
+        "m30_pm5": {
+          "skipped": true
+        },
+        "p30_pm5": {
+          "skipped": true
+        },
+        "p32_pm5": {
+          "skipped": true
+        },
+        "m32_pm5": {
+          "skipped": true
+        },
+        "p7_17": {
+          "skipped": true
+        },
+        "m7_17": {
+          "skipped": true
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.002293684980074915,
+          "centroid_hz": -550388.5289557365,
+          "obw90_hz": 433593.75,
+          "flatness": 0.6740472785877295,
+          "peak_to_floor": 16.759993404705092,
+          "peak_hz": -695312.5,
+          "frac_of_total": 0.033028121097619496
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.001815400166970353,
+          "centroid_hz": 526631.5329326054,
+          "obw90_hz": 437500.0,
+          "flatness": 0.7480459075725764,
+          "peak_to_floor": 4.808823634670523,
+          "peak_hz": 585937.5,
+          "frac_of_total": 0.026141016345399407
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.030666205070281255,
+          "centroid_hz": -6031016.594380593,
+          "obw90_hz": 3476562.5,
+          "flatness": 0.620087592163041,
+          "peak_to_floor": 69.52311642041195,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.44158075039258493
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.0546055815249919,
+          "centroid_hz": -3986397.7010686435,
+          "obw90_hz": 8183593.75,
+          "flatness": 0.6244200015850927,
+          "peak_to_floor": 99.42342173151549,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.7862979331863004
+        },
+        null
+      ],
+      "median_rms": 18.989080728853676
+    },
+    "WLAN_CH6_r0": {
+      "key": {
+        "tag": "WLAN_CH6",
+        "lo": 2437,
+        "rate": 0
+      },
+      "n_caps": 3,
+      "peak_excl_dc_hz": -5976562.5,
+      "peak_excl_dc_db": -39.71566446802166,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.0014445029212283396,
+          "centroid_hz": -77315.7535294848,
+          "obw90_hz": 3496093.75,
+          "flatness": 0.6820134779084306,
+          "peak_to_floor": 8.268804180477748,
+          "peak_hz": -703125.0,
+          "frac_of_total": 0.2150094440770455
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.0032889275293692816,
+          "centroid_hz": -241557.34432396002,
+          "obw90_hz": 9082031.25,
+          "flatness": 0.6496951476433371,
+          "peak_to_floor": 14.350997004988887,
+          "peak_hz": -5000000.0,
+          "frac_of_total": 0.4895458979744059
+        },
+        "m25_pm5": {
+          "f0": -25000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.6336316430428548e-06,
+          "centroid_hz": -25004018.719719,
+          "obw90_hz": 8750000.0,
+          "flatness": 0.756525660944675,
+          "peak_to_floor": 5.4669032915160996,
+          "peak_hz": -20820312.5,
+          "frac_of_total": 0.00024316062379342983
+        },
+        "p25_pm5": {
+          "f0": 25000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.6506102024919168e-06,
+          "centroid_hz": 24888424.899640948,
+          "obw90_hz": 8906250.0,
+          "flatness": 0.7642415691868847,
+          "peak_to_floor": 3.77332784914476,
+          "peak_hz": 23339843.75,
+          "frac_of_total": 0.0002456878257635495
+        },
+        "m30_pm5": {
+          "f0": -30000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.8715602823499268e-06,
+          "centroid_hz": -30207089.12501167,
+          "obw90_hz": 8847656.25,
+          "flatness": 0.7435010174861391,
+          "peak_to_floor": 6.35966221951376,
+          "peak_hz": -32148437.5,
+          "frac_of_total": 0.0002785755085372557
+        },
+        "p30_pm5": {
+          "f0": 30000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.527005794085918e-06,
+          "centroid_hz": 29873507.467430856,
+          "obw90_hz": 9003906.25,
+          "flatness": 0.7556703302430902,
+          "peak_to_floor": 5.9808222605350645,
+          "peak_hz": 30429687.5,
+          "frac_of_total": 0.00022728972165016577
+        },
+        "p32_pm5": {
+          "f0": 32000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.5204565103788013e-06,
+          "centroid_hz": 31996446.94331603,
+          "obw90_hz": 9003906.25,
+          "flatness": 0.7665938857667028,
+          "peak_to_floor": 5.868418971624401,
+          "peak_hz": 30429687.5,
+          "frac_of_total": 0.00022631488260465345
+        },
+        "m32_pm5": {
+          "f0": -32000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.8517829355648336e-06,
+          "centroid_hz": -32064063.59952502,
+          "obw90_hz": 8710937.5,
+          "flatness": 0.7469631017914308,
+          "peak_to_floor": 6.326727629004405,
+          "peak_hz": -32148437.5,
+          "frac_of_total": 0.0002756317164028889
+        },
+        "p7_17": {
+          "f0": 12000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.0009514258577992146,
+          "centroid_hz": 9087064.323721707,
+          "obw90_hz": 3847656.25,
+          "flatness": 0.08784729760633289,
+          "peak_to_floor": 491.42888031491924,
+          "peak_hz": 10996093.75,
+          "frac_of_total": 0.14161656702776484
+        },
+        "m7_17": {
+          "f0": -12000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.0011235758157100884,
+          "centroid_hz": -8660554.105414143,
+          "obw90_hz": 3261718.75,
+          "flatness": 0.09284138115955726,
+          "peak_to_floor": 293.18998621932946,
+          "peak_hz": -7148437.5,
+          "frac_of_total": 0.16724051434164694
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.00022681937493637875,
+          "centroid_hz": -529333.7060127843,
+          "obw90_hz": 429687.5,
+          "flatness": 0.6105465842037147,
+          "peak_to_floor": 5.883425871042431,
+          "peak_hz": -703125.0,
+          "frac_of_total": 0.033761307778805594
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.0001902035513726329,
+          "centroid_hz": 504965.46616965556,
+          "obw90_hz": 449218.75,
+          "flatness": 0.703056869975228,
+          "peak_to_floor": 4.1097931240319205,
+          "peak_hz": 410156.25,
+          "frac_of_total": 0.02831116451279575
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.0015916682860160937,
+          "centroid_hz": -5977820.626770463,
+          "obw90_hz": 3398437.5,
+          "flatness": 0.6247211847718511,
+          "peak_to_floor": 21.89286470402467,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.23691451799929397
+        },
+        {
+          "f0": -2500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.003619751836504246,
+          "centroid_hz": -2742034.8117828574,
+          "obw90_hz": 8945312.5,
+          "flatness": 0.6440326756479123,
+          "peak_to_floor": 21.905546852050957,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.5387879931747233
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.004965006746806452,
+          "centroid_hz": -3177003.9645167184,
+          "obw90_hz": 12910156.25,
+          "flatness": 0.5869762255261096,
+          "peak_to_floor": 26.08050916688432,
+          "peak_hz": -5976562.5,
+          "frac_of_total": 0.7390247017028267
+        }
+      ],
+      "median_rms": 13.096490614139729
+    },
+    "LO2405_r6": {
+      "key": {
+        "tag": "ZIGBEE_CH11_LABEL",
+        "lo": 2405,
+        "rate": 6
+      },
+      "n_caps": 2,
+      "peak_excl_dc_hz": -539062.5,
+      "peak_excl_dc_db": -4.477144057299112,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 1.4744430347819795,
+          "centroid_hz": -106184.50058595254,
+          "obw90_hz": 2335937.5,
+          "flatness": 0.01597319204426831,
+          "peak_to_floor": 20106.773811656985,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.8275525412432444
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 1.6324033741981285,
+          "centroid_hz": -183579.3504210796,
+          "obw90_hz": 3605468.75,
+          "flatness": 0.023046484797253814,
+          "peak_to_floor": 31205.112672875548,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.91621007308123
+        },
+        "m25_pm5": {
+          "skipped": true
+        },
+        "p25_pm5": {
+          "skipped": true
+        },
+        "m30_pm5": {
+          "skipped": true
+        },
+        "p30_pm5": {
+          "skipped": true
+        },
+        "p32_pm5": {
+          "skipped": true
+        },
+        "m32_pm5": {
+          "skipped": true
+        },
+        "p7_17": {
+          "skipped": true
+        },
+        "m7_17": {
+          "skipped": true
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.6308013547767306,
+          "centroid_hz": -540064.4027270442,
+          "obw90_hz": 7812.5,
+          "flatness": 0.016068937240663612,
+          "peak_to_floor": 7139.469571304975,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.35404641064505704
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.4842245608990058,
+          "centroid_hz": 539906.4377427059,
+          "obw90_hz": 7812.5,
+          "flatness": 0.017673851203970567,
+          "peak_to_floor": 5866.241777167697,
+          "peak_hz": 539062.5,
+          "frac_of_total": 0.27177805886791656
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 1.3897972815140316,
+          "centroid_hz": -327653.9750403357,
+          "obw90_hz": 1738281.25,
+          "flatness": 0.014370568918977148,
+          "peak_to_floor": 24435.890717223105,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.7800438843674656
+        },
+        {
+          "f0": 2000000.0,
+          "half_hz": 5000000.0,
+          "energy": 1.6546417290112558,
+          "centroid_hz": 186671.82404215148,
+          "obw90_hz": 4691406.25,
+          "flatness": 0.02569376917376419,
+          "peak_to_floor": 27193.338151448268,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9286916723051659
+        },
+        null
+      ],
+      "median_rms": 100.07539222241462
+    },
+    "LO2405_r0": {
+      "key": {
+        "tag": "ZIGBEE_CH11_LABEL",
+        "lo": 2405,
+        "rate": 0
+      },
+      "n_caps": 2,
+      "peak_excl_dc_hz": -546875.0,
+      "peak_excl_dc_db": -14.36791585193691,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.14638562186554704,
+          "centroid_hz": -105456.1202500206,
+          "obw90_hz": 2304687.5,
+          "flatness": 0.001762325561635566,
+          "peak_to_floor": 58759.73285321044,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.73481862193947
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.15886300073785908,
+          "centroid_hz": -221738.0623197015,
+          "obw90_hz": 2617187.5,
+          "flatness": 0.0037656925657375087,
+          "peak_to_floor": 50794.237078026985,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.7974518931004192
+        },
+        "m25_pm5": {
+          "f0": -25000000.0,
+          "half_hz": 5000000.0,
+          "energy": 9.74381401566339e-05,
+          "centroid_hz": -23298126.817974746,
+          "obw90_hz": 7558593.75,
+          "flatness": 0.4884264102747848,
+          "peak_to_floor": 38.99112742650258,
+          "peak_hz": -20546875.0,
+          "frac_of_total": 0.0004891147023988843
+        },
+        "p25_pm5": {
+          "f0": 25000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.00013437210978751248,
+          "centroid_hz": 23709809.431450464,
+          "obw90_hz": 8125000.0,
+          "flatness": 0.4452887040862089,
+          "peak_to_floor": 33.34497979139037,
+          "peak_hz": 20546875.0,
+          "frac_of_total": 0.0006745138442069773
+        },
+        "m30_pm5": {
+          "f0": -30000000.0,
+          "half_hz": 5000000.0,
+          "energy": 3.645674016037819e-05,
+          "centroid_hz": -28814681.930113964,
+          "obw90_hz": 8183593.75,
+          "flatness": 0.5476636032495361,
+          "peak_to_floor": 15.49053236447616,
+          "peak_hz": -25371093.75,
+          "frac_of_total": 0.00018300357114074908
+        },
+        "p30_pm5": {
+          "f0": 30000000.0,
+          "half_hz": 5000000.0,
+          "energy": 6.325389140795945e-05,
+          "centroid_hz": 29059090.72420561,
+          "obw90_hz": 8261718.75,
+          "flatness": 0.5915387559180524,
+          "peak_to_floor": 15.94234376376536,
+          "peak_hz": 26484375.0,
+          "frac_of_total": 0.00031751846065453706
+        },
+        "p32_pm5": {
+          "f0": 32000000.0,
+          "half_hz": 5000000.0,
+          "energy": 5.033919048552042e-05,
+          "centroid_hz": 31139439.710160468,
+          "obw90_hz": 8398437.5,
+          "flatness": 0.6287135618561331,
+          "peak_to_floor": 13.261350869512553,
+          "peak_hz": 28105468.75,
+          "frac_of_total": 0.00025268994393515986
+        },
+        "m32_pm5": {
+          "f0": -32000000.0,
+          "half_hz": 5000000.0,
+          "energy": 2.7525500997751353e-05,
+          "centroid_hz": -31178277.340474978,
+          "obw90_hz": 8476562.5,
+          "flatness": 0.575631567502975,
+          "peak_to_floor": 17.179276373296958,
+          "peak_hz": -28613281.25,
+          "frac_of_total": 0.00013817102016985423
+        },
+        "p7_17": {
+          "f0": 12000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.002493935213065836,
+          "centroid_hz": 10768263.552085647,
+          "obw90_hz": 7050781.25,
+          "flatness": 0.32555553401067544,
+          "peak_to_floor": 34.76451955528303,
+          "peak_hz": 10234375.0,
+          "frac_of_total": 0.012518921005469799
+        },
+        "m7_17": {
+          "f0": -12000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.021440905981113458,
+          "centroid_hz": -9080598.371261796,
+          "obw90_hz": 4355468.75,
+          "flatness": 0.08525012397914349,
+          "peak_to_floor": 510.4267301369805,
+          "peak_hz": -9726562.5,
+          "frac_of_total": 0.10762789941655895
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.06278923568356358,
+          "centroid_hz": -540553.7074091813,
+          "obw90_hz": 19531.25,
+          "flatness": 0.0014460292524106683,
+          "peak_to_floor": 34756.97259170622,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.31518600699737076
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.0484364594924862,
+          "centroid_hz": 540537.6086423721,
+          "obw90_hz": 19531.25,
+          "flatness": 0.001300261426608225,
+          "peak_to_floor": 49315.52430281481,
+          "peak_hz": 546875.0,
+          "frac_of_total": 0.24313871787617494
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.13788941838221289,
+          "centroid_hz": -325545.42075759085,
+          "obw90_hz": 1738281.25,
+          "flatness": 0.0018706667120604449,
+          "peak_to_floor": 58759.73285321044,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.6921698395264323
+        },
+        {
+          "f0": -2500000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.17828267831546019,
+          "centroid_hz": -1064328.0918174095,
+          "obw90_hz": 8769531.25,
+          "flatness": 0.008290261874939196,
+          "peak_to_floor": 32915.48567504752,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.894933739570207
+        },
+        {
+          "f0": -4000000.0,
+          "half_hz": 8000000.0,
+          "energy": 0.19417875503939153,
+          "centroid_hz": -1629391.3683880924,
+          "obw90_hz": 10800781.25,
+          "flatness": 0.01495733885390205,
+          "peak_to_floor": 19356.126492662486,
+          "peak_hz": -546875.0,
+          "frac_of_total": 0.9747280051795159
+        }
+      ],
+      "median_rms": 64.22183883985373
+    },
+    "WLAN_CH1_r6": {
+      "key": {
+        "tag": "WLAN_CH1",
+        "lo": 2412,
+        "rate": 6
+      },
+      "n_caps": 2,
+      "peak_excl_dc_hz": -7921875.0,
+      "peak_excl_dc_db": -36.239804065238836,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.00879980285101866,
+          "centroid_hz": -8533.85585348083,
+          "obw90_hz": 2769531.25,
+          "flatness": 0.18902085406815536,
+          "peak_to_floor": 1976.6293737530011,
+          "peak_hz": 0.0,
+          "frac_of_total": 0.44167089903086076
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.013046621899736818,
+          "centroid_hz": -10459.249586993546,
+          "obw90_hz": 8382812.5,
+          "flatness": 0.2920098408242615,
+          "peak_to_floor": 2131.326667551354,
+          "peak_hz": 0.0,
+          "frac_of_total": 0.6548229910747869
+        },
+        "m25_pm5": {
+          "skipped": true
+        },
+        "p25_pm5": {
+          "skipped": true
+        },
+        "m30_pm5": {
+          "skipped": true
+        },
+        "p30_pm5": {
+          "skipped": true
+        },
+        "p32_pm5": {
+          "skipped": true
+        },
+        "m32_pm5": {
+          "skipped": true
+        },
+        "p7_17": {
+          "skipped": true
+        },
+        "m7_17": {
+          "skipped": true
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.0003850279315009516,
+          "centroid_hz": -538950.6898581304,
+          "obw90_hz": 441406.25,
+          "flatness": 0.5545662441795004,
+          "peak_to_floor": 10.406946189946785,
+          "peak_hz": -597656.25,
+          "frac_of_total": 0.01932493665336291
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.00042080616406654184,
+          "centroid_hz": 549720.4804152868,
+          "obw90_hz": 429687.5,
+          "flatness": 0.5451859045104331,
+          "peak_to_floor": 7.535466158519828,
+          "peak_hz": 582031.25,
+          "frac_of_total": 0.021120681900218097
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": 1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.008684327533208313,
+          "centroid_hz": 304081.78315555525,
+          "obw90_hz": 2722656.25,
+          "flatness": 0.1818248370596601,
+          "peak_to_floor": 2048.567474423908,
+          "peak_hz": 0.0,
+          "frac_of_total": 0.4358750774316
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.014311376171636952,
+          "centroid_hz": -2128703.6157380543,
+          "obw90_hz": 8972656.25,
+          "flatness": 0.3023360857081757,
+          "peak_to_floor": 1872.26975110758,
+          "peak_hz": 0.0,
+          "frac_of_total": 0.7183022718928327
+        },
+        null
+      ],
+      "median_rms": 93.39729947317105
+    },
+    "BT2402": {
+      "key": {
+        "tag": "BT_ADV_2402",
+        "lo": 2402,
+        "rate": 6
+      },
+      "n_caps": 2,
+      "peak_excl_dc_hz": -539062.5,
+      "peak_excl_dc_db": -11.576957982204437,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.7201711096963298,
+          "centroid_hz": -14296.958120350304,
+          "obw90_hz": 2171875.0,
+          "flatness": 0.0366440632632914,
+          "peak_to_floor": 3809.4646129769762,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9084962398176109
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.765002575850309,
+          "centroid_hz": -25861.14473502288,
+          "obw90_hz": 2214843.75,
+          "flatness": 0.03996228511099927,
+          "peak_to_floor": 7887.257576567375,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9650511583335377
+        },
+        "m25_pm5": {
+          "skipped": true
+        },
+        "p25_pm5": {
+          "skipped": true
+        },
+        "m30_pm5": {
+          "skipped": true
+        },
+        "p30_pm5": {
+          "skipped": true
+        },
+        "p32_pm5": {
+          "skipped": true
+        },
+        "m32_pm5": {
+          "skipped": true
+        },
+        "p7_17": {
+          "skipped": true
+        },
+        "m7_17": {
+          "skipped": true
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.2783982906078432,
+          "centroid_hz": -536201.727287451,
+          "obw90_hz": 31250.0,
+          "flatness": 0.042171607908705916,
+          "peak_to_floor": 1172.5455346109661,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.3511995924073168
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.27065863080989166,
+          "centroid_hz": 536310.3685258334,
+          "obw90_hz": 31250.0,
+          "flatness": 0.043808140166569635,
+          "peak_to_floor": 1068.8057394825726,
+          "peak_hz": 539062.5,
+          "frac_of_total": 0.3414360074353072
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -1000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.6563064948640237,
+          "centroid_hz": -205220.61691305187,
+          "obw90_hz": 1742187.5,
+          "flatness": 0.03388494174114505,
+          "peak_to_floor": 4542.957904842404,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.8279309940706447
+        },
+        {
+          "f0": 2000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.7656470598018048,
+          "centroid_hz": 95737.3672800339,
+          "obw90_hz": 2355468.75,
+          "flatness": 0.042868808137466796,
+          "peak_to_floor": 7081.113371357935,
+          "peak_hz": -539062.5,
+          "frac_of_total": 0.9658641751828302
+        },
+        null
+      ],
+      "median_rms": 67.08516353778481
+    },
+    "BT2426": {
+      "key": {
+        "tag": "BT_ADV_2426",
+        "lo": 2426,
+        "rate": 6
+      },
+      "n_caps": 3,
+      "peak_excl_dc_hz": 535156.25,
+      "peak_excl_dc_db": -34.77918568169991,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.0055497370259739364,
+          "centroid_hz": 63830.83361414092,
+          "obw90_hz": 3613281.25,
+          "flatness": 0.6705053362435411,
+          "peak_to_floor": 87.05993723253975,
+          "peak_hz": 535156.25,
+          "frac_of_total": 0.21766241934640235
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.012539339512964511,
+          "centroid_hz": -21920.071991552435,
+          "obw90_hz": 8929687.5,
+          "flatness": 0.6977853475600523,
+          "peak_to_floor": 91.29788184873262,
+          "peak_hz": 535156.25,
+          "frac_of_total": 0.49179681174511425
+        },
+        "m25_pm5": {
+          "skipped": true
+        },
+        "p25_pm5": {
+          "skipped": true
+        },
+        "m30_pm5": {
+          "skipped": true
+        },
+        "p30_pm5": {
+          "skipped": true
+        },
+        "p32_pm5": {
+          "skipped": true
+        },
+        "m32_pm5": {
+          "skipped": true
+        },
+        "p7_17": {
+          "skipped": true
+        },
+        "m7_17": {
+          "skipped": true
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.0006448053721788356,
+          "centroid_hz": -549634.8271035971,
+          "obw90_hz": 453125.0,
+          "flatness": 0.7668686234599691,
+          "peak_to_floor": 4.802577580162589,
+          "peak_hz": -378906.25,
+          "frac_of_total": 0.025289468070133006
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.001069525646821773,
+          "centroid_hz": 541165.6686978566,
+          "obw90_hz": 421875.0,
+          "flatness": 0.4173288743023773,
+          "peak_to_floor": 89.13308356365613,
+          "peak_hz": 535156.25,
+          "frac_of_total": 0.04194712988214052
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.008052723038857313,
+          "centroid_hz": -6269600.814484724,
+          "obw90_hz": 3378906.25,
+          "flatness": 0.6185510197405585,
+          "peak_to_floor": 51.496390262532145,
+          "peak_hz": -6968750.0,
+          "frac_of_total": 0.3158303124563992
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.016231011210028762,
+          "centroid_hz": -3571728.9345404836,
+          "obw90_hz": 8796875.0,
+          "flatness": 0.6459205932777033,
+          "peak_to_floor": 77.5105563041079,
+          "peak_hz": 535156.25,
+          "frac_of_total": 0.6365853286162589
+        },
+        null
+      ],
+      "median_rms": 10.383656027623411
+    },
+    "BT2480": {
+      "key": {
+        "tag": "BT_ADV_2480",
+        "lo": 2480,
+        "rate": 6
+      },
+      "n_caps": 2,
+      "peak_excl_dc_hz": -4000000.0,
+      "peak_excl_dc_db": -27.948657657332294,
+      "regions": {
+        "near0_pm2": {
+          "f0": 0,
+          "half_hz": 2000000.0,
+          "energy": 0.005456356653841551,
+          "centroid_hz": 22499.088939506146,
+          "obw90_hz": 3578125.0,
+          "flatness": 0.7260523968831184,
+          "peak_to_floor": 23.198579081960634,
+          "peak_hz": 1523437.5,
+          "frac_of_total": 0.20105517880865928
+        },
+        "near0_pm5": {
+          "f0": 0,
+          "half_hz": 5000000.0,
+          "energy": 0.015185431181967593,
+          "centroid_hz": -697941.2755536443,
+          "obw90_hz": 8726562.5,
+          "flatness": 0.6071332109475374,
+          "peak_to_floor": 411.28935350968936,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.559550955934587
+        },
+        "m25_pm5": {
+          "skipped": true
+        },
+        "p25_pm5": {
+          "skipped": true
+        },
+        "m30_pm5": {
+          "skipped": true
+        },
+        "p30_pm5": {
+          "skipped": true
+        },
+        "p32_pm5": {
+          "skipped": true
+        },
+        "m32_pm5": {
+          "skipped": true
+        },
+        "p7_17": {
+          "skipped": true
+        },
+        "m7_17": {
+          "skipped": true
+        },
+        "m540k_pm250k": {
+          "f0": -540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.0006757441373242689,
+          "centroid_hz": -537573.6940324884,
+          "obw90_hz": 433593.75,
+          "flatness": 0.7236794285147496,
+          "peak_to_floor": 11.323885054725318,
+          "peak_hz": -527343.75,
+          "frac_of_total": 0.024899739327520033
+        },
+        "p540k_pm250k": {
+          "f0": 540000.0,
+          "half_hz": 250000.0,
+          "energy": 0.0007261001313487297,
+          "centroid_hz": 526618.1219860669,
+          "obw90_hz": 433593.75,
+          "flatness": 0.7449611930164606,
+          "peak_to_floor": 5.845738403468808,
+          "peak_hz": 335937.5,
+          "frac_of_total": 0.026755250985752217
+        }
+      },
+      "best_lobes": [
+        {
+          "f0": -6000000.0,
+          "half_hz": 2000000.0,
+          "energy": 0.009287604696344359,
+          "centroid_hz": -5696630.04625399,
+          "obw90_hz": 3484375.0,
+          "flatness": 0.5701775676859657,
+          "peak_to_floor": 285.11397756017664,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.34222854945029485
+        },
+        {
+          "f0": -3000000.0,
+          "half_hz": 5000000.0,
+          "energy": 0.017633289008613703,
+          "centroid_hz": -3517003.486878875,
+          "obw90_hz": 8800781.25,
+          "flatness": 0.6101159253903737,
+          "peak_to_floor": 356.9072443157519,
+          "peak_hz": -4000000.0,
+          "frac_of_total": 0.6497493289987833
+        },
+        null
+      ],
+      "median_rms": 11.20368232748502
+    }
+  },
+  "hypothesis_scores": {
+    "WLAN_RF2437_at_LO2437_r0": {
+      "H0_BBeq_RF_minus_L": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.005304667171287379,
+        "centroid_mhz": -0.5342294973923165,
+        "frac_total": 0.7895820235118515,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 13.984375
+      },
+      "H25_tune_Lm25": {
+        "bb_mhz": 25.0,
+        "band_energy": 2.841554297075123e-06,
+        "centroid_mhz": 24.31287651669453,
+        "frac_total": 0.00042295588382010925,
+        "energy_over_near0": 0.0005356706095446724,
+        "obw90_mhz": 14.27734375
+      },
+      "H30_tune_Lm30": {
+        "bb_mhz": 30.0,
+        "band_energy": 2.5237507050294595e-06,
+        "centroid_mhz": 29.88193367405828,
+        "frac_total": 0.00037565187865179787,
+        "energy_over_near0": 0.0004757604244597641,
+        "obw90_mhz": 14.47265625
+      },
+      "Halt_tune_Lp25": {
+        "bb_mhz": -25.0,
+        "band_energy": 2.9697371481308414e-06,
+        "centroid_mhz": -25.25405185666203,
+        "frac_total": 0.0004420354738580889,
+        "energy_over_near0": 0.0005598347742164041,
+        "obw90_mhz": 14.6484375
+      },
+      "Halt_tune_Lp30": {
+        "bb_mhz": -30.0,
+        "band_energy": 2.869872586004865e-06,
+        "centroid_mhz": -30.156156133148503,
+        "frac_total": 0.00042717096671853594,
+        "energy_over_near0": 0.0005410089819656643,
+        "obw90_mhz": 14.3359375
+      },
+      "BB0_identity_peak": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.005304667171287379,
+        "centroid_mhz": -0.5342294973923165,
+        "frac_total": 0.7895820235118515,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 13.984375
+      },
+      "empirical_best_lobe_5mhz": {
+        "f0": -2500000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.003619751836504246,
+        "centroid_hz": -2742034.8117828574,
+        "obw90_hz": 8945312.5,
+        "flatness": 0.6440326756479123,
+        "peak_to_floor": 21.905546852050957,
+        "peak_hz": -5976562.5,
+        "frac_of_total": 0.5387879931747233
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 0.0032889275293692816,
+        "centroid_hz": -241557.34432396002,
+        "obw90_hz": 9082031.25,
+        "flatness": 0.6496951476433371,
+        "peak_to_floor": 14.350997004988887,
+        "peak_hz": -5000000.0,
+        "frac_of_total": 0.4895458979744059
+      },
+      "m25": {
+        "f0": -25000000.0,
+        "half_hz": 5000000.0,
+        "energy": 1.6336316430428548e-06,
+        "centroid_hz": -25004018.719719,
+        "obw90_hz": 8750000.0,
+        "flatness": 0.756525660944675,
+        "peak_to_floor": 5.4669032915160996,
+        "peak_hz": -20820312.5,
+        "frac_of_total": 0.00024316062379342983
+      },
+      "p25": {
+        "f0": 25000000.0,
+        "half_hz": 5000000.0,
+        "energy": 1.6506102024919168e-06,
+        "centroid_hz": 24888424.899640948,
+        "obw90_hz": 8906250.0,
+        "flatness": 0.7642415691868847,
+        "peak_to_floor": 3.77332784914476,
+        "peak_hz": 23339843.75,
+        "frac_of_total": 0.0002456878257635495
+      },
+      "m540k": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.00022681937493637875,
+        "centroid_hz": -529333.7060127843,
+        "obw90_hz": 429687.5,
+        "flatness": 0.6105465842037147,
+        "peak_to_floor": 5.883425871042431,
+        "peak_hz": -703125.0,
+        "frac_of_total": 0.033761307778805594
+      }
+    },
+    "WLAN_RF2437_at_LO2437_r6": {
+      "H0_BBeq_RF_minus_L": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.06944642637392512,
+        "centroid_mhz": -1.9693264392420162,
+        "frac_total": 1.0,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 13.94921875
+      },
+      "H25_tune_Lm25": {
+        "bb_mhz": 25.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "H30_tune_Lm30": {
+        "bb_mhz": 30.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "Halt_tune_Lp25": {
+        "bb_mhz": -25.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "Halt_tune_Lp30": {
+        "bb_mhz": -30.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "BB0_identity_peak": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.06944642637392512,
+        "centroid_mhz": -1.9693264392420162,
+        "frac_total": 1.0,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 13.94921875
+      },
+      "empirical_best_lobe_5mhz": {
+        "f0": -3000000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.0546055815249919,
+        "centroid_hz": -3986397.7010686435,
+        "obw90_hz": 8183593.75,
+        "flatness": 0.6244200015850927,
+        "peak_to_floor": 99.42342173151549,
+        "peak_hz": -5000000.0,
+        "frac_of_total": 0.7862979331863004
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 0.037430393391400515,
+        "centroid_hz": -1333692.3451485613,
+        "obw90_hz": 7996093.75,
+        "flatness": 0.60968998471017,
+        "peak_to_floor": 153.94154368907886,
+        "peak_hz": -5000000.0,
+        "frac_of_total": 0.5389822823979667
+      },
+      "m25": {
+        "skipped": true
+      },
+      "p25": {
+        "skipped": true
+      },
+      "m540k": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.002293684980074915,
+        "centroid_hz": -550388.5289557365,
+        "obw90_hz": 433593.75,
+        "flatness": 0.6740472785877295,
+        "peak_to_floor": 16.759993404705092,
+        "peak_hz": -695312.5,
+        "frac_of_total": 0.033028121097619496
+      }
+    },
+    "WLAN_RF2437_at_LO2405_r0": {
+      "H0_BBeq_RF_minus_L": {
+        "bb_mhz": 32.0,
+        "band_energy": 9.080768788564638e-05,
+        "centroid_mhz": 29.667204685198968,
+        "frac_total": 0.0004558315169431604,
+        "energy_over_near0": 0.0004972526592350768,
+        "obw90_mhz": 12.421875
+      },
+      "H25_tune_Lm25": {
+        "bb_mhz": 57.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "H30_tune_Lm30": {
+        "bb_mhz": 62.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "Halt_tune_Lp25": {
+        "bb_mhz": 7.0,
+        "band_energy": 0.13113178491347505,
+        "centroid_mhz": 0.3348283359929428,
+        "frac_total": 0.6582482367775582,
+        "energy_over_near0": 0.718062867546861,
+        "obw90_mhz": 1.7578125
+      },
+      "Halt_tune_Lp30": {
+        "bb_mhz": 2.0,
+        "band_energy": 0.16178498745204292,
+        "centroid_mhz": -0.2100081552577795,
+        "frac_total": 0.8121195238641435,
+        "energy_over_near0": 0.8859163481416861,
+        "obw90_mhz": 3.61328125
+      },
+      "BB0_identity_peak": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.18261880796240637,
+        "centroid_mhz": -1.0371455227828206,
+        "frac_total": 0.9167000084913884,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 10.703125
+      },
+      "empirical_best_lobe_5mhz": {
+        "f0": -2500000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.17828267831546019,
+        "centroid_hz": -1064328.0918174095,
+        "obw90_hz": 8769531.25,
+        "flatness": 0.008290261874939196,
+        "peak_to_floor": 32915.48567504752,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.894933739570207
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 0.15886300073785908,
+        "centroid_hz": -221738.0623197015,
+        "obw90_hz": 2617187.5,
+        "flatness": 0.0037656925657375087,
+        "peak_to_floor": 50794.237078026985,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.7974518931004192
+      },
+      "m25": {
+        "f0": -25000000.0,
+        "half_hz": 5000000.0,
+        "energy": 9.74381401566339e-05,
+        "centroid_hz": -23298126.817974746,
+        "obw90_hz": 7558593.75,
+        "flatness": 0.4884264102747848,
+        "peak_to_floor": 38.99112742650258,
+        "peak_hz": -20546875.0,
+        "frac_of_total": 0.0004891147023988843
+      },
+      "p25": {
+        "f0": 25000000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.00013437210978751248,
+        "centroid_hz": 23709809.431450464,
+        "obw90_hz": 8125000.0,
+        "flatness": 0.4452887040862089,
+        "peak_to_floor": 33.34497979139037,
+        "peak_hz": 20546875.0,
+        "frac_of_total": 0.0006745138442069773
+      },
+      "m540k": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.06278923568356358,
+        "centroid_hz": -540553.7074091813,
+        "obw90_hz": 19531.25,
+        "flatness": 0.0014460292524106683,
+        "peak_to_floor": 34756.97259170622,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.31518600699737076
+      }
+    },
+    "WLAN_RF2437_at_LO2405_r6": {
+      "H0_BBeq_RF_minus_L": {
+        "bb_mhz": 32.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "H25_tune_Lm25": {
+        "bb_mhz": 57.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "H30_tune_Lm30": {
+        "bb_mhz": 62.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "Halt_tune_Lp25": {
+        "bb_mhz": 7.0,
+        "band_energy": 1.4180526872678452,
+        "centroid_mhz": 0.6555489894281376,
+        "frac_total": 0.7959026407139833,
+        "energy_over_near0": 0.7959026407139833,
+        "obw90_mhz": 3.703125
+      },
+      "Halt_tune_Lp30": {
+        "bb_mhz": 2.0,
+        "band_energy": 1.7477265272093483,
+        "centroid_mhz": 0.1599802038945493,
+        "frac_total": 0.9809368655630638,
+        "energy_over_near0": 0.9809368655630638,
+        "obw90_mhz": 6.80859375
+      },
+      "BB0_identity_peak": {
+        "bb_mhz": 0.0,
+        "band_energy": 1.7816911450321957,
+        "centroid_mhz": 0.02707285696518723,
+        "frac_total": 1.0,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 9.078125
+      },
+      "empirical_best_lobe_5mhz": {
+        "f0": 2000000.0,
+        "half_hz": 5000000.0,
+        "energy": 1.6546417290112558,
+        "centroid_hz": 186671.82404215148,
+        "obw90_hz": 4691406.25,
+        "flatness": 0.02569376917376419,
+        "peak_to_floor": 27193.338151448268,
+        "peak_hz": -539062.5,
+        "frac_of_total": 0.9286916723051659
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 1.6324033741981285,
+        "centroid_hz": -183579.3504210796,
+        "obw90_hz": 3605468.75,
+        "flatness": 0.023046484797253814,
+        "peak_to_floor": 31205.112672875548,
+        "peak_hz": -539062.5,
+        "frac_of_total": 0.91621007308123
+      },
+      "m25": {
+        "skipped": true
+      },
+      "p25": {
+        "skipped": true
+      },
+      "m540k": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.6308013547767306,
+        "centroid_hz": -540064.4027270442,
+        "obw90_hz": 7812.5,
+        "flatness": 0.016068937240663612,
+        "peak_to_floor": 7139.469571304975,
+        "peak_hz": -539062.5,
+        "frac_of_total": 0.35404641064505704
+      }
+    },
+    "WLAN_RF2437_at_LO2412_r6": {
+      "H0_BBeq_RF_minus_L": {
+        "bb_mhz": 25.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "H25_tune_Lm25": {
+        "bb_mhz": 50.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "H30_tune_Lm30": {
+        "bb_mhz": 55.0,
+        "status": "OUTSIDE_NYQUIST"
+      },
+      "Halt_tune_Lp25": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.01992389100193761,
+        "centroid_mhz": 0.0018593925521602926,
+        "frac_total": 1.0,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 14.4140625
+      },
+      "Halt_tune_Lp30": {
+        "bb_mhz": -5.0,
+        "band_energy": 0.014960618694536439,
+        "centroid_mhz": -1.9299325261311406,
+        "frac_total": 0.7508884029269941,
+        "energy_over_near0": 0.7508884029269941,
+        "obw90_mhz": 9.90234375
+      },
+      "BB0_identity_peak": {
+        "bb_mhz": 0.0,
+        "band_energy": 0.01992389100193761,
+        "centroid_mhz": 0.0018593925521602926,
+        "frac_total": 1.0,
+        "energy_over_near0": 1.0,
+        "obw90_mhz": 14.4140625
+      },
+      "empirical_best_lobe_5mhz": {
+        "f0": -3000000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.014311376171636952,
+        "centroid_hz": -2128703.6157380543,
+        "obw90_hz": 8972656.25,
+        "flatness": 0.3023360857081757,
+        "peak_to_floor": 1872.26975110758,
+        "peak_hz": 0.0,
+        "frac_of_total": 0.7183022718928327
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 0.013046621899736818,
+        "centroid_hz": -10459.249586993546,
+        "obw90_hz": 8382812.5,
+        "flatness": 0.2920098408242615,
+        "peak_to_floor": 2131.326667551354,
+        "peak_hz": 0.0,
+        "frac_of_total": 0.6548229910747869
+      },
+      "m25": {
+        "skipped": true
+      },
+      "p25": {
+        "skipped": true
+      },
+      "m540k": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0003850279315009516,
+        "centroid_hz": -538950.6898581304,
+        "obw90_hz": 441406.25,
+        "flatness": 0.5545662441795004,
+        "peak_to_floor": 10.406946189946785,
+        "peak_hz": -597656.25,
+        "frac_of_total": 0.01932493665336291
+      }
+    },
+    "verdicts_r0_ranked": {
+      "LO2437": {
+        "ranked": [
+          [
+            "H0_BBeq_RF_minus_L",
+            0.005304667171287379,
+            0.7895820235118515,
+            1.0
+          ],
+          [
+            "BB0_identity_peak",
+            0.005304667171287379,
+            0.7895820235118515,
+            1.0
+          ],
+          [
+            "Halt_tune_Lp25",
+            2.9697371481308414e-06,
+            0.0004420354738580889,
+            0.0005598347742164041
+          ],
+          [
+            "Halt_tune_Lp30",
+            2.869872586004865e-06,
+            0.00042717096671853594,
+            0.0005410089819656643
+          ],
+          [
+            "H25_tune_Lm25",
+            2.841554297075123e-06,
+            0.00042295588382010925,
+            0.0005356706095446724
+          ],
+          [
+            "H30_tune_Lm30",
+            2.5237507050294595e-06,
+            0.00037565187865179787,
+            0.0004757604244597641
+          ]
+        ],
+        "winner": "H0_BBeq_RF_minus_L"
+      },
+      "LO2405": {
+        "ranked": [
+          [
+            "BB0_identity_peak",
+            0.18261880796240637,
+            0.9167000084913884,
+            1.0
+          ],
+          [
+            "Halt_tune_Lp30",
+            0.16178498745204292,
+            0.8121195238641435,
+            0.8859163481416861
+          ],
+          [
+            "Halt_tune_Lp25",
+            0.13113178491347505,
+            0.6582482367775582,
+            0.718062867546861
+          ],
+          [
+            "H0_BBeq_RF_minus_L",
+            9.080768788564638e-05,
+            0.0004558315169431604,
+            0.0004972526592350768
+          ]
+        ],
+        "winner": "BB0_identity_peak"
+      }
+    },
+    "H0_at_LO2437": "SUPPORTED",
+    "H25_at_LO2437": "NOT_SUPPORTED",
+    "H30_at_LO2437": "NOT_SUPPORTED",
+    "H0_at_LO2405": "NOT_SUPPORTED",
+    "H25_at_LO2405": "UNKNOWN",
+    "NOTE": "Single external RF (2437) cannot identify affine RF=a*LO+b; support is relative band-energy only."
+  },
+  "spur_m540kHz": {
+    "WLAN_CH6_r6": {
+      "peak_excl_dc_hz": -5000000.0,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.002293684980074915,
+        "centroid_hz": -550388.5289557365,
+        "obw90_hz": 433593.75,
+        "flatness": 0.6740472785877295,
+        "peak_to_floor": 16.759993404705092,
+        "peak_hz": -695312.5,
+        "frac_of_total": 0.033028121097619496
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.001815400166970353,
+        "centroid_hz": 526631.5329326054,
+        "obw90_hz": 437500.0,
+        "flatness": 0.7480459075725764,
+        "peak_to_floor": 4.808823634670523,
+        "peak_hz": 585937.5,
+        "frac_of_total": 0.026141016345399407
+      },
+      "median_rms": 18.989080728853676,
+      "near0_frac": 0.5389822823979667
+    },
+    "WLAN_CH6_r0": {
+      "peak_excl_dc_hz": -5976562.5,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.00022681937493637875,
+        "centroid_hz": -529333.7060127843,
+        "obw90_hz": 429687.5,
+        "flatness": 0.6105465842037147,
+        "peak_to_floor": 5.883425871042431,
+        "peak_hz": -703125.0,
+        "frac_of_total": 0.033761307778805594
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0001902035513726329,
+        "centroid_hz": 504965.46616965556,
+        "obw90_hz": 449218.75,
+        "flatness": 0.703056869975228,
+        "peak_to_floor": 4.1097931240319205,
+        "peak_hz": 410156.25,
+        "frac_of_total": 0.02831116451279575
+      },
+      "median_rms": 13.096490614139729,
+      "near0_frac": 0.4895458979744059
+    },
+    "LO2405_r6": {
+      "peak_excl_dc_hz": -539062.5,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.6308013547767306,
+        "centroid_hz": -540064.4027270442,
+        "obw90_hz": 7812.5,
+        "flatness": 0.016068937240663612,
+        "peak_to_floor": 7139.469571304975,
+        "peak_hz": -539062.5,
+        "frac_of_total": 0.35404641064505704
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.4842245608990058,
+        "centroid_hz": 539906.4377427059,
+        "obw90_hz": 7812.5,
+        "flatness": 0.017673851203970567,
+        "peak_to_floor": 5866.241777167697,
+        "peak_hz": 539062.5,
+        "frac_of_total": 0.27177805886791656
+      },
+      "median_rms": 100.07539222241462,
+      "near0_frac": 0.91621007308123
+    },
+    "LO2405_r0": {
+      "peak_excl_dc_hz": -546875.0,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.06278923568356358,
+        "centroid_hz": -540553.7074091813,
+        "obw90_hz": 19531.25,
+        "flatness": 0.0014460292524106683,
+        "peak_to_floor": 34756.97259170622,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.31518600699737076
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0484364594924862,
+        "centroid_hz": 540537.6086423721,
+        "obw90_hz": 19531.25,
+        "flatness": 0.001300261426608225,
+        "peak_to_floor": 49315.52430281481,
+        "peak_hz": 546875.0,
+        "frac_of_total": 0.24313871787617494
+      },
+      "median_rms": 64.22183883985373,
+      "near0_frac": 0.7974518931004192
+    },
+    "WLAN_CH1_r6": {
+      "peak_excl_dc_hz": -7921875.0,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0003850279315009516,
+        "centroid_hz": -538950.6898581304,
+        "obw90_hz": 441406.25,
+        "flatness": 0.5545662441795004,
+        "peak_to_floor": 10.406946189946785,
+        "peak_hz": -597656.25,
+        "frac_of_total": 0.01932493665336291
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.00042080616406654184,
+        "centroid_hz": 549720.4804152868,
+        "obw90_hz": 429687.5,
+        "flatness": 0.5451859045104331,
+        "peak_to_floor": 7.535466158519828,
+        "peak_hz": 582031.25,
+        "frac_of_total": 0.021120681900218097
+      },
+      "median_rms": 93.39729947317105,
+      "near0_frac": 0.6548229910747869
+    },
+    "BT2402": {
+      "peak_excl_dc_hz": -539062.5,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.2783982906078432,
+        "centroid_hz": -536201.727287451,
+        "obw90_hz": 31250.0,
+        "flatness": 0.042171607908705916,
+        "peak_to_floor": 1172.5455346109661,
+        "peak_hz": -539062.5,
+        "frac_of_total": 0.3511995924073168
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.27065863080989166,
+        "centroid_hz": 536310.3685258334,
+        "obw90_hz": 31250.0,
+        "flatness": 0.043808140166569635,
+        "peak_to_floor": 1068.8057394825726,
+        "peak_hz": 539062.5,
+        "frac_of_total": 0.3414360074353072
+      },
+      "median_rms": 67.08516353778481,
+      "near0_frac": 0.9650511583335377
+    },
+    "BT2426": {
+      "peak_excl_dc_hz": 535156.25,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0006448053721788356,
+        "centroid_hz": -549634.8271035971,
+        "obw90_hz": 453125.0,
+        "flatness": 0.7668686234599691,
+        "peak_to_floor": 4.802577580162589,
+        "peak_hz": -378906.25,
+        "frac_of_total": 0.025289468070133006
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.001069525646821773,
+        "centroid_hz": 541165.6686978566,
+        "obw90_hz": 421875.0,
+        "flatness": 0.4173288743023773,
+        "peak_to_floor": 89.13308356365613,
+        "peak_hz": 535156.25,
+        "frac_of_total": 0.04194712988214052
+      },
+      "median_rms": 10.383656027623411,
+      "near0_frac": 0.49179681174511425
+    },
+    "BT2480": {
+      "peak_excl_dc_hz": -4000000.0,
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0006757441373242689,
+        "centroid_hz": -537573.6940324884,
+        "obw90_hz": 433593.75,
+        "flatness": 0.7236794285147496,
+        "peak_to_floor": 11.323885054725318,
+        "peak_hz": -527343.75,
+        "frac_of_total": 0.024899739327520033
+      },
+      "p540": {
+        "f0": 540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.0007261001313487297,
+        "centroid_hz": 526618.1219860669,
+        "obw90_hz": 433593.75,
+        "flatness": 0.7449611930164606,
+        "peak_to_floor": 5.845738403468808,
+        "peak_hz": 335937.5,
+        "frac_of_total": 0.026755250985752217
+      },
+      "median_rms": 11.20368232748502,
+      "near0_frac": 0.559550955934587
+    }
+  },
+  "spur_peaks_near_m540": [
+    [
+      "BT_ADV_2402",
+      2402,
+      6,
+      -539062.5,
+      66.99874102420227
+    ],
+    [
+      "BT_ADV_2402",
+      2402,
+      6,
+      -531250.0,
+      67.17158605136736
+    ],
+    [
+      "ZIGBEE_CH11_LABEL",
+      2405,
+      0,
+      -546875.0,
+      100.12042675456205
+    ],
+    [
+      "ZIGBEE_CH11_LABEL",
+      2405,
+      6,
+      -539062.5,
+      100.22105693868056
+    ],
+    [
+      "ZIGBEE_CH11_LABEL",
+      2405,
+      6,
+      -539062.5,
+      99.92972750614867
+    ]
+  ],
+  "spur_class": "FIXED-BB ARTIFACT candidate (strong when LO2405 high-floor; weak on quiet WLAN@2437)",
+  "shape_cmp": {
+    "lo2405_r0": {
+      "p32": {
+        "f0": 32000000.0,
+        "half_hz": 5000000.0,
+        "energy": 5.033919048552042e-05,
+        "centroid_hz": 31139439.710160468,
+        "obw90_hz": 8398437.5,
+        "flatness": 0.6287135618561331,
+        "peak_to_floor": 13.261350869512553,
+        "peak_hz": 28105468.75,
+        "frac_of_total": 0.00025268994393515986
+      },
+      "m32": {
+        "f0": -32000000.0,
+        "half_hz": 5000000.0,
+        "energy": 2.7525500997751353e-05,
+        "centroid_hz": -31178277.340474978,
+        "obw90_hz": 8476562.5,
+        "flatness": 0.575631567502975,
+        "peak_to_floor": 17.179276373296958,
+        "peak_hz": -28613281.25,
+        "frac_of_total": 0.00013817102016985423
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 0.15886300073785908,
+        "centroid_hz": -221738.0623197015,
+        "obw90_hz": 2617187.5,
+        "flatness": 0.0037656925657375087,
+        "peak_to_floor": 50794.237078026985,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.7974518931004192
+      },
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.06278923568356358,
+        "centroid_hz": -540553.7074091813,
+        "obw90_hz": 19531.25,
+        "flatness": 0.0014460292524106683,
+        "peak_to_floor": 34756.97259170622,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.31518600699737076
+      },
+      "best5": {
+        "f0": -2500000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.17828267831546019,
+        "centroid_hz": -1064328.0918174095,
+        "obw90_hz": 8769531.25,
+        "flatness": 0.008290261874939196,
+        "peak_to_floor": 32915.48567504752,
+        "peak_hz": -546875.0,
+        "frac_of_total": 0.894933739570207
+      }
+    },
+    "wlan2437_r0": {
+      "p32": {
+        "f0": 32000000.0,
+        "half_hz": 5000000.0,
+        "energy": 1.5204565103788013e-06,
+        "centroid_hz": 31996446.94331603,
+        "obw90_hz": 9003906.25,
+        "flatness": 0.7665938857667028,
+        "peak_to_floor": 5.868418971624401,
+        "peak_hz": 30429687.5,
+        "frac_of_total": 0.00022631488260465345
+      },
+      "near0": {
+        "f0": 0,
+        "half_hz": 5000000.0,
+        "energy": 0.0032889275293692816,
+        "centroid_hz": -241557.34432396002,
+        "obw90_hz": 9082031.25,
+        "flatness": 0.6496951476433371,
+        "peak_to_floor": 14.350997004988887,
+        "peak_hz": -5000000.0,
+        "frac_of_total": 0.4895458979744059
+      },
+      "m25": {
+        "f0": -25000000.0,
+        "half_hz": 5000000.0,
+        "energy": 1.6336316430428548e-06,
+        "centroid_hz": -25004018.719719,
+        "obw90_hz": 8750000.0,
+        "flatness": 0.756525660944675,
+        "peak_to_floor": 5.4669032915160996,
+        "peak_hz": -20820312.5,
+        "frac_of_total": 0.00024316062379342983
+      },
+      "p25": {
+        "f0": 25000000.0,
+        "half_hz": 5000000.0,
+        "energy": 1.6506102024919168e-06,
+        "centroid_hz": 24888424.899640948,
+        "obw90_hz": 8906250.0,
+        "flatness": 0.7642415691868847,
+        "peak_to_floor": 3.77332784914476,
+        "peak_hz": 23339843.75,
+        "frac_of_total": 0.0002456878257635495
+      },
+      "m540": {
+        "f0": -540000.0,
+        "half_hz": 250000.0,
+        "energy": 0.00022681937493637875,
+        "centroid_hz": -529333.7060127843,
+        "obw90_hz": 429687.5,
+        "flatness": 0.6105465842037147,
+        "peak_to_floor": 5.883425871042431,
+        "peak_hz": -703125.0,
+        "frac_of_total": 0.033761307778805594
+      },
+      "best5": {
+        "f0": -2500000.0,
+        "half_hz": 5000000.0,
+        "energy": 0.003619751836504246,
+        "centroid_hz": -2742034.8117828574,
+        "obw90_hz": 8945312.5,
+        "flatness": 0.6440326756479123,
+        "peak_to_floor": 21.905546852050957,
+        "peak_hz": -5976562.5,
+        "frac_of_total": 0.5387879931747233
+      }
+    }
+  },
+  "tx_idle": {
+    "available": false,
+    "note": "raw_pipeline_audit has no SLZB TX/idle pair; ambient-only"
+  }
+}
