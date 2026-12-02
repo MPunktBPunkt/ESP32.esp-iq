@@ -152,7 +152,7 @@ Note: first attempt aborted (wrong ESP); ZNP connect needs ~12 s after disable
 
 ## Remaining blocker
 
-Nearfield geometry + confirmed SLZB CH11 TX still yields **no** CAP16 contrast at LO2405. Stronger residual ambient / wrong absolute LO / aperture still open. Next: LO sweep under same nearfield TX, or move Fritz off overlapping 2.4 GHz channel; then revisit WSDCGQ.
+Nearfield geometry + confirmed SLZB CH11 TX still yields **no** CAP16 contrast at LO2405. Floor forensics (`PHASE2I-FLOOR-FORENSICS-REPORT.md`) show available LO2405 IQ is **not** Phase‑2e rail; TX vs ambient proxy lacks a discriminating Δ(f) lobe; dominant shared feature ≈−540 kHz; WLAN@+32 MHz is not the dominant PSD mass. **LO sweep deferred** until paired TX/idle IQ is saved and a non-total-energy metric is used.
 
 ## Evidence
 
@@ -163,6 +163,8 @@ Nearfield geometry + confirmed SLZB CH11 TX still yields **no** CAP16 contrast a
 | `summaries/slzb_latest.json` | confirmed-TX LO search |
 | `summaries/slzb_ambient_without_znp_TX.json` | aborted non-TX run (negative control) |
 | `summaries/nearfield_reposition_short.json` | nearfield TX/idle FAIL |
+| `PHASE2I-FLOOR-FORENSICS-REPORT.md` | floor/rail/TX−idle forensics |
+| `forensics/summaries/floor_forensics_latest.json` | machine summary |
 | `logs/nearfield_reposition_short.log` | transcript |
 | `logs/slzb_run2.log` | transcript |
 | `host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py` | harness |
