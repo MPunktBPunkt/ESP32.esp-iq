@@ -166,4 +166,4 @@ Finish/evaluate 4 h rearm (`/tmp/phase2g_sensor_rearm.log`). If still 0× `|Δ
 
 ## Git
 
-COMMIT: (set after this interim push)
+COMMIT: c130286
