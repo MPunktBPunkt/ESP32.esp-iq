@@ -1,0 +1,6 @@
+{
+  "utc": "20261202T211418.850529Z",
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "wide_offset_mapping": "UNKNOWN",
+  "absolute_rf_calibration": "PARTIAL_single_anchor"
+}

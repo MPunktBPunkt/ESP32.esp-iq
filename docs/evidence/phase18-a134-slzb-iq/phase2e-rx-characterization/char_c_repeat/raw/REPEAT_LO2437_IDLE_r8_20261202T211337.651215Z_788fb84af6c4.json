@@ -1,0 +1,12 @@
+{
+  "capture_type": "IDLE",
+  "lo_mhz": 2437,
+  "rate": 6,
+  "sample_count": 4096,
+  "timestamp": "20261202T211337.651215Z",
+  "raw_sha256": "788fb84af6c4035351be3650960b6049255495673c3f0ecdbb989726f0344a9b",
+  "rms": 9.534950613565075,
+  "firmware_commit": "652fe94",
+  "rep": 8,
+  "file": "raw/REPEAT_LO2437_IDLE_r8_20261202T211337.651215Z_788fb84af6c4.bin"
+}

@@ -1,0 +1,21 @@
+{
+  "capture_type": "WLAN_AMBIENT",
+  "lo_mhz": 2437,
+  "rf_reference_mhz": 2437,
+  "expected_bb_mhz": 0,
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "raw_sha256": "b597bf264023306ab2d993cdc2b5fea4534684f24c839dd6956526b3838f2904",
+  "timestamp": "20261202T211418.847347Z",
+  "metrics": {
+    "energy": 0.001838448827641111,
+    "peak_hz": 1062500.0,
+    "peak_db": -42.41253860611784,
+    "frac": 0.21563127165068172,
+    "centroid_hz": -76685.58234340869,
+    "floor": 1.234079113194372e-06,
+    "peak_to_floor_db": 16.674031374523956
+  },
+  "firmware_commit": "652fe94",
+  "anchor_class": "EXTERNAL_RF",
+  "file": "raw/ANCHOR_WLAN_LO2437_20261202T211418.847347Z_b597bf264023.bin"
+}

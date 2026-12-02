@@ -1,0 +1,30 @@
+{
+  "capture_type": "IDLE",
+  "lo_mhz": 2437,
+  "rate": 6,
+  "sample_count": 4096,
+  "timestamp": "20261202T211109.649896Z",
+  "raw_sha256": "b81eedeff0b09068aa38fb7f7afe7417a37bb67258b338d96e7babadba9eb552",
+  "rms": 14.395968063467459,
+  "dc_pm100k": {
+    "energy": 0.0005957515896877142,
+    "peak_hz": 58593.75,
+    "peak_db": -43.637452346892324,
+    "centroid_hz": 17313.49167394395
+  },
+  "m540": {
+    "energy": 0.001625499352202203,
+    "peak_hz": -695312.5,
+    "peak_db": -35.43459317577189,
+    "centroid_hz": -567469.3351123625
+  },
+  "near_pm1M": {
+    "energy": 0.005760437554423417,
+    "peak_hz": -695312.5,
+    "peak_db": -35.43459317577189,
+    "centroid_hz": -76391.45269570909
+  },
+  "peak_excl_dc_hz": -5968750.0,
+  "firmware_commit": "652fe94",
+  "file": "raw/FLOOR_LO2437_IDLE_r0_20261202T211109.649896Z_b81eedeff0b0.bin"
+}

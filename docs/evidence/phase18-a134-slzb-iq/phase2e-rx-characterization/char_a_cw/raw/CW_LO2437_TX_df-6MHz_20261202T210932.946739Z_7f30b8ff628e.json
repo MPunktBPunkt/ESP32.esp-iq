@@ -1,0 +1,28 @@
+{
+  "capture_type": "TX",
+  "lo_mhz": 2437,
+  "tx_offset_hz": -6000000.0,
+  "tx_offset_mhz": -6,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T210932.946739Z",
+  "raw_sha256": "7f30b8ff628e792ea0b78ff4880c47e52970ea9e9d96e0640a84ef1058c60ef3",
+  "header": "DATA 4096 b5f42bcb 261",
+  "rms": 77.17413535614604,
+  "metrics": {
+    "energy": 0.6935100670859862,
+    "peak_hz": -5996093.75,
+    "peak_db": -6.70181329875874,
+    "centroid_hz": -6014264.037710908,
+    "floor": 2.3466327597985796e-05,
+    "peak_to_floor_db": 39.59373540846035,
+    "obw90_hz": 2187500.0
+  },
+  "tx_state": "ON",
+  "tx_amp": 500,
+  "firmware_commit": "652fe94",
+  "tx_offset_note": "relative only",
+  "tx_mode": "START",
+  "file": "raw/CW_LO2437_TX_df-6MHz_20261202T210932.946739Z_7f30b8ff628e.bin"
+}

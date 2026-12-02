@@ -1,0 +1,4475 @@
+{
+  "utc": "20261202T210841.415022Z",
+  "head": "652fe94",
+  "geometry": {
+    "requested": "NEARFIELD_few_cm",
+    "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+    "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "ieee": "00:12:4b:00:2f:8e:55:d1",
+    "nominal_center_mhz": 2405,
+    "model": "CC2652"
+  },
+  "tx_ok_final": 8609,
+  "flood_start": "20261202T210610.143169Z",
+  "flood_stop": "20261202T210832.090717Z",
+  "sentinels": {
+    "2403": {
+      "raw": "SENTINEL triggered=0 dumps=100 ok=0 rail=100 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=3053 energy_base=0 energy_last=0 mult_x100=400 err=incomplete",
+      "triggered": "0",
+      "dumps": "100",
+      "ok": "0",
+      "rail": "100",
+      "incomplete": "0",
+      "timeout": "0",
+      "trigger_dump": "-1",
+      "elapsed_ms": "3053",
+      "energy_base": "0",
+      "energy_last": "0",
+      "mult_x100": "400",
+      "err": "incomplete"
+    },
+    "2405": {
+      "raw": "SENTINEL triggered=0 dumps=100 ok=26 rail=74 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=2530 energy_base=7982 energy_last=9873 mult_x100=400 err=crc",
+      "triggered": "0",
+      "dumps": "100",
+      "ok": "26",
+      "rail": "74",
+      "incomplete": "0",
+      "timeout": "0",
+      "trigger_dump": "-1",
+      "elapsed_ms": "2530",
+      "energy_base": "7982",
+      "energy_last": "9873",
+      "mult_x100": "400",
+      "err": "crc"
+    },
+    "2407": {
+      "raw": "SENTINEL triggered=0 dumps=100 ok=100 rail=0 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=1069 energy_base=8485 energy_last=9785 mult_x100=400 err=ok",
+      "triggered": "0",
+      "dumps": "100",
+      "ok": "100",
+      "rail": "0",
+      "incomplete": "0",
+      "timeout": "0",
+      "trigger_dump": "-1",
+      "elapsed_ms": "1069",
+      "energy_base": "8485",
+      "energy_last": "9785",
+      "mult_x100": "400",
+      "err": "ok"
+    }
+  },
+  "idle_caps": [
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210413.999145Z_8becfb727589",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210413.999145Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "8becfb7275895bc71119a9f41e7afea78abe11afc04de897f9f535566ba5c458",
+      "crc32": "3428ae19",
+      "header": "DATA 4096 3428ae19 261",
+      "stamps": {
+        "t_cmd": 1796245453.117443,
+        "t_dump_start": 1796245453.1293705,
+        "t_header": 1796245453.2451065,
+        "t_done": 1796245453.9991324
+      },
+      "rms": 99.95313232765332,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0007770710840005444,
+          "peak_hz": 1945312.5,
+          "peak_db": -35.354671275840715,
+          "frac": 0.0004434091857278619
+        },
+        "pm_250k": {
+          "energy": 0.007460446782388521,
+          "peak_hz": 2164062.5,
+          "peak_db": -25.142487319920367,
+          "frac": 0.0042570502249477905
+        },
+        "pm_500k": {
+          "energy": 0.018372356322361283,
+          "peak_hz": 1621093.75,
+          "peak_db": -22.553375938433604,
+          "frac": 0.010483560287509868
+        },
+        "pm_1000k": {
+          "energy": 0.16191045054414838,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.979407524303696,
+          "frac": 0.09238869199328202
+        },
+        "pm_2000k": {
+          "energy": 0.6431660534291848,
+          "peak_hz": 539062.5,
+          "peak_db": -5.871329123471629,
+          "frac": 0.3670008341716104
+        }
+      },
+      "m540": {
+        "energy": 0.6278590280616207,
+        "peak_hz": -539062.5,
+        "peak_db": -4.608887710535506,
+        "frac": 0.35826640074088123
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210413.999145Z_8becfb727589.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210414.911167Z_07969d28e124",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210414.911167Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "07969d28e124e839e9a08b168b897d898d10493840e5d0814f83199e099869ce",
+      "crc32": "913a696a",
+      "header": "DATA 4096 913a696a 258",
+      "stamps": {
+        "t_cmd": 1796245454.0852504,
+        "t_dump_start": 1796245454.091704,
+        "t_header": 1796245454.2072115,
+        "t_done": 1796245454.9111545
+      },
+      "rms": 99.53868938053057,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.000990663152899531,
+          "peak_hz": 1945312.5,
+          "peak_db": -36.500432572270135,
+          "frac": 0.0005670702149233531
+        },
+        "pm_250k": {
+          "energy": 0.00835784829708668,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.10674381553512,
+          "frac": 0.004784155760970735
+        },
+        "pm_500k": {
+          "energy": 0.01914029998163652,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.10674381553512,
+          "frac": 0.0109561902978992
+        },
+        "pm_1000k": {
+          "energy": 0.16604343474421857,
+          "peak_hz": 1082031.25,
+          "peak_db": -16.139999674445697,
+          "frac": 0.09504571352172309
+        },
+        "pm_2000k": {
+          "energy": 0.6559127381646298,
+          "peak_hz": 539062.5,
+          "peak_db": -6.701058864261016,
+          "frac": 0.3754541352561067
+        }
+      },
+      "m540": {
+        "energy": 0.6197528026824646,
+        "peak_hz": -539062.5,
+        "peak_db": -5.542168226213824,
+        "frac": 0.354755654318898
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210414.911167Z_07969d28e124.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210419.554170Z_dd85340ed571",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210419.554170Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "dd85340ed571a37f73932762c917b5c042017d54006e5e3981fe7ae7b792b0f9",
+      "crc32": "c7a50ed0",
+      "header": "DATA 4096 c7a50ed0 261",
+      "stamps": {
+        "t_cmd": 1796245454.995247,
+        "t_dump_start": 1796245458.7907207,
+        "t_header": 1796245458.8476357,
+        "t_done": 1796245459.554163
+      },
+      "rms": 99.5751595647416,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0010126119717569426,
+          "peak_hz": 1941406.25,
+          "peak_db": -37.03529597248775,
+          "frac": 0.0005840396073313886
+        },
+        "pm_250k": {
+          "energy": 0.00840582603159724,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.966210285712783,
+          "frac": 0.004848190098199239
+        },
+        "pm_500k": {
+          "energy": 0.01905309847859879,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.966210285712783,
+          "frac": 0.010989169064019434
+        },
+        "pm_1000k": {
+          "energy": 0.1677507346932791,
+          "peak_hz": 1078125.0,
+          "peak_db": -13.45675751079767,
+          "frac": 0.09675282926966142
+        },
+        "pm_2000k": {
+          "energy": 0.6580513432221197,
+          "peak_hz": 539062.5,
+          "peak_db": -5.693297989033073,
+          "frac": 0.37954128414313265
+        }
+      },
+      "m540": {
+        "energy": 0.6179613053737997,
+        "peak_hz": -539062.5,
+        "peak_db": -4.563903365764833,
+        "frac": 0.3564187351155833
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210419.554170Z_dd85340ed571.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210423.536345Z_85ae9537adba",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210423.536345Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "85ae9537adbac94d7f1f0dec197505b7ca0d62488b042daa04a00f6e503d1542",
+      "crc32": "6de51b8d",
+      "header": "DATA 4096 6de51b8d 261",
+      "stamps": {
+        "t_cmd": 1796245462.7726715,
+        "t_dump_start": 1796245462.7876742,
+        "t_header": 1796245462.8303905,
+        "t_done": 1796245463.5363348
+      },
+      "rms": 98.9689165119376,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0005682197924162474,
+          "peak_hz": 1949218.75,
+          "peak_db": -40.85548425460348,
+          "frac": 0.00032892621393997387
+        },
+        "pm_250k": {
+          "energy": 0.008676494318291848,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.48747044516555,
+          "frac": 0.00502257482839809
+        },
+        "pm_500k": {
+          "energy": 0.01898152018934452,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.48747044516555,
+          "frac": 0.010987860074632178
+        },
+        "pm_1000k": {
+          "energy": 0.16528646358704394,
+          "peak_hz": 1082031.25,
+          "peak_db": -14.189868773539168,
+          "frac": 0.09567961448866132
+        },
+        "pm_2000k": {
+          "energy": 0.6585729292443981,
+          "peak_hz": 535156.25,
+          "peak_db": -6.694585464036592,
+          "frac": 0.38122906507458043
+        }
+      },
+      "m540": {
+        "energy": 0.6126197093716526,
+        "peak_hz": -535156.25,
+        "peak_db": -5.616155227693882,
+        "frac": 0.3546280581529124
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210423.536345Z_85ae9537adba.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210427.585419Z_a08a683baf11",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210427.585419Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "a08a683baf114b38a997db4df5cd28cdceebca78908fb229dc17c9fa9d84debf",
+      "crc32": "a009dc30",
+      "header": "DATA 4096 a009dc30 259",
+      "stamps": {
+        "t_cmd": 1796245466.7531166,
+        "t_dump_start": 1796245466.7657897,
+        "t_header": 1796245466.8816154,
+        "t_done": 1796245467.5854082
+      },
+      "rms": 99.29988070785257,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008997122879944206,
+          "peak_hz": 1945312.5,
+          "peak_db": -35.08482857628906,
+          "frac": 0.0005171552806548928
+        },
+        "pm_250k": {
+          "energy": 0.008185861604334987,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.84949254282981,
+          "frac": 0.004705239232453635
+        },
+        "pm_500k": {
+          "energy": 0.01934822706397967,
+          "peak_hz": 1621093.75,
+          "peak_db": -22.58038217291924,
+          "frac": 0.011121375056188019
+        },
+        "pm_1000k": {
+          "energy": 0.16797043298910624,
+          "peak_hz": 1082031.25,
+          "peak_db": -11.026112775535793,
+          "frac": 0.09654952763604335
+        },
+        "pm_2000k": {
+          "energy": 0.6554205712747957,
+          "peak_hz": 539062.5,
+          "peak_db": -5.776160452763515,
+          "frac": 0.3767362233544476
+        }
+      },
+      "m540": {
+        "energy": 0.6196293506255934,
+        "peak_hz": -539062.5,
+        "peak_db": -4.6309559604817085,
+        "frac": 0.35616340356882503
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210427.585419Z_a08a683baf11.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210432.228420Z_df118d480407",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210432.228420Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "df118d480407fe780a5b9651b3dc29c7ba4acd27c1ba772b945d5f673e125614",
+      "crc32": "50a48a1e",
+      "header": "DATA 4096 50a48a1e 261",
+      "stamps": {
+        "t_cmd": 1796245467.669124,
+        "t_dump_start": 1796245471.464542,
+        "t_header": 1796245471.5215552,
+        "t_done": 1796245472.2284105
+      },
+      "rms": 29.88707996489662,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 3.948518223169018e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -52.06986679604452,
+          "frac": 0.005548331905514918
+        },
+        "pm_250k": {
+          "energy": 7.429657692439677e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -52.06986679604452,
+          "frac": 0.010439918088799682
+        },
+        "pm_500k": {
+          "energy": 0.00016609169193806245,
+          "peak_hz": 1746093.75,
+          "peak_db": -51.18681185367854,
+          "frac": 0.023338674954406065
+        },
+        "pm_1000k": {
+          "energy": 0.0003347209780662147,
+          "peak_hz": 1746093.75,
+          "peak_db": -51.18681185367854,
+          "frac": 0.04703392455308019
+        },
+        "pm_2000k": {
+          "energy": 0.003912420250665533,
+          "peak_hz": 0.0,
+          "peak_db": -26.17136812300908,
+          "frac": 0.5497608185565935
+        }
+      },
+      "m540": {
+        "energy": 0.00019207557583639844,
+        "peak_hz": -507812.5,
+        "peak_db": -50.16912566891689,
+        "frac": 0.02698984746809467
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210432.228420Z_df118d480407.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210436.210293Z_56db8ba53b91",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210436.210293Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "56db8ba53b914680e48b2998c0d7d70956a9070174b28138663ed2ac9c4ddc75",
+      "crc32": "c900c455",
+      "header": "DATA 4096 c900c455 261",
+      "stamps": {
+        "t_cmd": 1796245475.4467552,
+        "t_dump_start": 1796245475.4616292,
+        "t_header": 1796245475.50403,
+        "t_done": 1796245476.2102835
+      },
+      "rms": 28.444624794282312,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 2.8200114249563634e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.03868266042436,
+          "frac": 0.0036808917560360375
+        },
+        "pm_250k": {
+          "energy": 5.579477670969587e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.03868266042436,
+          "frac": 0.007282755374786078
+        },
+        "pm_500k": {
+          "energy": 0.00011745498804934253,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.03868266042436,
+          "frac": 0.015331111547635883
+        },
+        "pm_1000k": {
+          "energy": 0.00023541765715991936,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.03868266042436,
+          "frac": 0.030728489459175657
+        },
+        "pm_2000k": {
+          "energy": 0.004643935802410976,
+          "peak_hz": 0.0,
+          "peak_db": -25.131832437095156,
+          "frac": 0.6061615516653331
+        }
+      },
+      "m540": {
+        "energy": 0.00015791225203389225,
+        "peak_hz": -546875.0,
+        "peak_db": -51.03699405784529,
+        "frac": 0.02061189899958059
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210436.210293Z_56db8ba53b91.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210437.058134Z_4e3c8b6cf556",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210437.058134Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "4e3c8b6cf556c257090e494d9844cafd075933ebd679f92932b2b7cc9bf9ad7e",
+      "crc32": "6bbf8f78",
+      "header": "DATA 4096 6bbf8f78 261",
+      "stamps": {
+        "t_cmd": 1796245476.2942543,
+        "t_dump_start": 1796245476.3096545,
+        "t_header": 1796245476.3521183,
+        "t_done": 1796245477.0581267
+      },
+      "rms": 5.792008570543556,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.000104148559861619,
+          "peak_hz": 2039062.5,
+          "peak_db": -45.6344592082299,
+          "frac": 0.014699803434703795
+        },
+        "pm_250k": {
+          "energy": 0.00019301364453552057,
+          "peak_hz": 2039062.5,
+          "peak_db": -45.6344592082299,
+          "frac": 0.027242456723912272
+        },
+        "pm_500k": {
+          "energy": 0.0003432373226358394,
+          "peak_hz": 2039062.5,
+          "peak_db": -45.6344592082299,
+          "frac": 0.0484454243141218
+        },
+        "pm_1000k": {
+          "energy": 0.0006684376084980427,
+          "peak_hz": 2039062.5,
+          "peak_db": -45.6344592082299,
+          "frac": 0.09434505351144827
+        },
+        "pm_2000k": {
+          "energy": 0.0014765184704443686,
+          "peak_hz": 2039062.5,
+          "peak_db": -45.6344592082299,
+          "frac": 0.2083997254698508
+        }
+      },
+      "m540": {
+        "energy": 0.00020803145866062965,
+        "peak_hz": -601562.5,
+        "peak_db": -51.629296078729936,
+        "frac": 0.02936211076378898
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210437.058134Z_4e3c8b6cf556.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210438.031745Z_46ec58d51a54",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210438.031745Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "46ec58d51a542f40ff9be574adf651bba704de9a7b2fe9e2afa068696900d54f",
+      "crc32": "320c5044",
+      "header": "DATA 4096 320c5044 257",
+      "stamps": {
+        "t_cmd": 1796245477.141373,
+        "t_dump_start": 1796245477.1566901,
+        "t_header": 1796245477.3276696,
+        "t_done": 1796245478.0317366
+      },
+      "rms": 99.17903117398039,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006329132148314234,
+          "peak_hz": 1945312.5,
+          "peak_db": -39.12804896288753,
+          "frac": 0.00036189924429601544
+        },
+        "pm_250k": {
+          "energy": 0.008163935502752266,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.306369640521787,
+          "frac": 0.004668131458930579
+        },
+        "pm_500k": {
+          "energy": 0.019425146701360106,
+          "peak_hz": 1621093.75,
+          "peak_db": -23.185898915007016,
+          "frac": 0.01110728255758396
+        },
+        "pm_1000k": {
+          "energy": 0.1657045652351592,
+          "peak_hz": 1082031.25,
+          "peak_db": -11.542248308426966,
+          "frac": 0.09474973113174211
+        },
+        "pm_2000k": {
+          "energy": 0.6547153165492293,
+          "peak_hz": 539062.5,
+          "peak_db": -6.873252502909196,
+          "frac": 0.3743656677342436
+        }
+      },
+      "m540": {
+        "energy": 0.6215647490002285,
+        "peak_hz": -539062.5,
+        "peak_db": -5.696373428677931,
+        "frac": 0.35541020107178367
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210438.031745Z_46ec58d51a54.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210442.005402Z_13bc9eed09ba",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210442.005402Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "13bc9eed09ba6743b0240e0d054cc40d7bcaaeb1d86d23ef366cfb7e15dca8ce",
+      "crc32": "21063a27",
+      "header": "DATA 4096 21063a27 261",
+      "stamps": {
+        "t_cmd": 1796245481.2415545,
+        "t_dump_start": 1796245481.2567894,
+        "t_header": 1796245481.2995398,
+        "t_done": 1796245482.005391
+      },
+      "rms": 98.82962449455313,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.000833297828926128,
+          "peak_hz": 1949218.75,
+          "peak_db": -38.3734744919539,
+          "frac": 0.00047884585324955926
+        },
+        "pm_250k": {
+          "energy": 0.007948802461834586,
+          "peak_hz": 2164062.5,
+          "peak_db": -26.00424309713304,
+          "frac": 0.004567695924582571
+        },
+        "pm_500k": {
+          "energy": 0.0186475384407674,
+          "peak_hz": 2164062.5,
+          "peak_db": -26.00424309713304,
+          "frac": 0.010715612288562442
+        },
+        "pm_1000k": {
+          "energy": 0.16270276706352135,
+          "peak_hz": 1082031.25,
+          "peak_db": -13.065163368318057,
+          "frac": 0.09349543778482934
+        },
+        "pm_2000k": {
+          "energy": 0.6506503473570237,
+          "peak_hz": 535156.25,
+          "peak_db": -9.259413749610873,
+          "frac": 0.3738893945623325
+        }
+      },
+      "m540": {
+        "energy": 0.6168516988763642,
+        "peak_hz": -535156.25,
+        "peak_db": -8.124663708445137,
+        "frac": 0.3544673558762842
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210442.005402Z_13bc9eed09ba.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210446.051290Z_6080681d194f",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210446.051290Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "6080681d194f4543e52d2b5ce34ecc4936aa61e903a4be5a6cef58d4c1409880",
+      "crc32": "2e19e4c5",
+      "header": "DATA 4096 2e19e4c5 261",
+      "stamps": {
+        "t_cmd": 1796245485.2200418,
+        "t_dump_start": 1796245485.231763,
+        "t_header": 1796245485.3472989,
+        "t_done": 1796245486.0512805
+      },
+      "rms": 169.4111786776112,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.2677486042402149,
+          "peak_hz": 0.0,
+          "peak_db": -9.599021043486092,
+          "frac": 0.9629899080771885
+        },
+        "pm_250k": {
+          "energy": 0.26955490173781455,
+          "peak_hz": 0.0,
+          "peak_db": -9.599021043486092,
+          "frac": 0.9694864732641838
+        },
+        "pm_500k": {
+          "energy": 0.27049176423239574,
+          "peak_hz": 0.0,
+          "peak_db": -9.599021043486092,
+          "frac": 0.9728560113803499
+        },
+        "pm_1000k": {
+          "energy": 0.27503761342501964,
+          "peak_hz": 0.0,
+          "peak_db": -9.599021043486092,
+          "frac": 0.9892057021978238
+        },
+        "pm_2000k": {
+          "energy": 0.27663133327663725,
+          "peak_hz": 0.0,
+          "peak_db": -9.599021043486092,
+          "frac": 0.9949377064327856
+        }
+      },
+      "m540": {
+        "energy": 0.0028805684082625605,
+        "peak_hz": -539062.5,
+        "peak_db": -36.55593540576422,
+        "frac": 0.010360309121141546
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210446.051290Z_6080681d194f.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210450.694529Z_4b166c61dc2c",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210450.694529Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "4b166c61dc2c7980fbf3d13e9fffdc9d19979dc7625f223f0f7ea0a068f4de0e",
+      "crc32": "d5ab1176",
+      "header": "DATA 4096 d5ab1176 261",
+      "stamps": {
+        "t_cmd": 1796245486.1350014,
+        "t_dump_start": 1796245489.930535,
+        "t_header": 1796245489.9873607,
+        "t_done": 1796245490.6945186
+      },
+      "rms": 99.23284471737735,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.002722304500050716,
+          "peak_hz": 11718.75,
+          "peak_db": -36.700378116679616,
+          "frac": 0.0015444188128828338
+        },
+        "pm_250k": {
+          "energy": 0.005560238291067152,
+          "peak_hz": 11718.75,
+          "peak_db": -36.700378116679616,
+          "frac": 0.0031544364786068664
+        },
+        "pm_500k": {
+          "energy": 0.051878094909193706,
+          "peak_hz": -492187.5,
+          "peak_db": -24.79890110936551,
+          "frac": 0.029431500316289848
+        },
+        "pm_1000k": {
+          "energy": 1.107903803525668,
+          "peak_hz": -531250.0,
+          "peak_db": -6.530313343937017,
+          "frac": 0.628536402521324
+        },
+        "pm_2000k": {
+          "energy": 1.4485482215573866,
+          "peak_hz": -531250.0,
+          "peak_db": -6.530313343937017,
+          "frac": 0.8217909218823689
+        }
+      },
+      "m540": {
+        "energy": 0.6070156650303272,
+        "peak_hz": -531250.0,
+        "peak_db": -6.530313343937017,
+        "frac": 0.3443723553959363
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210450.694529Z_4b166c61dc2c.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210454.748753Z_67bd2f4905de",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210454.748753Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "67bd2f4905de8c3b060da4684c35b229bef8971e45f3400f0241379b64ea0916",
+      "crc32": "01e1d0e3",
+      "header": "DATA 4096 01e1d0e3 258",
+      "stamps": {
+        "t_cmd": 1796245493.9130964,
+        "t_dump_start": 1796245493.928878,
+        "t_header": 1796245494.044677,
+        "t_done": 1796245494.7487416
+      },
+      "rms": 99.44278594137057,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0005699243558034228,
+          "peak_hz": 70312.5,
+          "peak_db": -43.75505955716457,
+          "frac": 0.00032606804978847255
+        },
+        "pm_250k": {
+          "energy": 0.0017005842302975202,
+          "peak_hz": 210937.5,
+          "peak_db": -39.607643505972604,
+          "frac": 0.0009729469846791426
+        },
+        "pm_500k": {
+          "energy": 0.012429169704044882,
+          "peak_hz": -500000.0,
+          "peak_db": -31.703832382734234,
+          "frac": 0.0071110404119766185
+        },
+        "pm_1000k": {
+          "energy": 1.1065046453646175,
+          "peak_hz": -539062.5,
+          "peak_db": -4.58513234171213,
+          "frac": 0.6330591211307544
+        },
+        "pm_2000k": {
+          "energy": 1.4545415772412742,
+          "peak_hz": -539062.5,
+          "peak_db": -4.58513234171213,
+          "frac": 0.8321797982448371
+        }
+      },
+      "m540": {
+        "energy": 0.6191242846627583,
+        "peak_hz": -539062.5,
+        "peak_db": -4.58513234171213,
+        "frac": 0.3542165657968469
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210454.748753Z_67bd2f4905de.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210458.844756Z_51e9f507158e",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210458.844756Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "51e9f507158ecd22d93f261d75255b206e883595de5978cab5f946f4fa2667ae",
+      "crc32": "cb808153",
+      "header": "DATA 4096 cb808153 257",
+      "stamps": {
+        "t_cmd": 1796245497.9591236,
+        "t_dump_start": 1796245497.9708624,
+        "t_header": 1796245498.1406584,
+        "t_done": 1796245498.844744
+      },
+      "rms": 99.3419449250133,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006071000863401586,
+          "peak_hz": -97656.25,
+          "peak_db": -43.831443146846745,
+          "frac": 0.0003501165552661569
+        },
+        "pm_250k": {
+          "energy": 0.002132564455315656,
+          "peak_hz": 207031.25,
+          "peak_db": -37.4722980253755,
+          "frac": 0.0012298567201320069
+        },
+        "pm_500k": {
+          "energy": 0.019934908600780538,
+          "peak_hz": -496093.75,
+          "peak_db": -29.268585218885864,
+          "frac": 0.01149652534382992
+        },
+        "pm_1000k": {
+          "energy": 1.1033775118960976,
+          "peak_hz": -535156.25,
+          "peak_db": -5.680078430295303,
+          "frac": 0.636321328748345
+        },
+        "pm_2000k": {
+          "energy": 1.4438471676177513,
+          "peak_hz": -535156.25,
+          "peak_db": -5.680078430295303,
+          "frac": 0.8326712646419955
+        }
+      },
+      "m540": {
+        "energy": 0.6110352600837301,
+        "peak_hz": -535156.25,
+        "peak_db": -5.680078430295303,
+        "frac": 0.3523859825096594
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210458.844756Z_51e9f507158e.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210503.487853Z_1fc7341d1685",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210503.487853Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "1fc7341d1685517417567325edfecb8c300445883110b86e5d759291584ab647",
+      "crc32": "61094a7d",
+      "header": "DATA 4096 61094a7d 262",
+      "stamps": {
+        "t_cmd": 1796245498.9291623,
+        "t_dump_start": 1796245502.7239637,
+        "t_header": 1796245502.7806485,
+        "t_done": 1796245503.4878378
+      },
+      "rms": 98.51539081058604,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.001447286243495614,
+          "peak_hz": 50781.25,
+          "peak_db": -39.25418727449275,
+          "frac": 0.0008370140237038854
+        },
+        "pm_250k": {
+          "energy": 0.005274579069889726,
+          "peak_hz": 222656.25,
+          "peak_db": -36.72661388420294,
+          "frac": 0.003050465428296649
+        },
+        "pm_500k": {
+          "energy": 0.06211556939926921,
+          "peak_hz": -496093.75,
+          "peak_db": -23.252552973563123,
+          "frac": 0.035923510577952796
+        },
+        "pm_1000k": {
+          "energy": 1.1148362251443964,
+          "peak_hz": -531250.0,
+          "peak_db": -7.461162334150453,
+          "frac": 0.6447470628375317
+        },
+        "pm_2000k": {
+          "energy": 1.4437506119759174,
+          "peak_hz": -531250.0,
+          "peak_db": -7.461162334150453,
+          "frac": 0.8349692497844651
+        }
+      },
+      "m540": {
+        "energy": 0.6120153100017738,
+        "peak_hz": -531250.0,
+        "peak_db": -7.461162334150453,
+        "frac": 0.35394891611468415
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210503.487853Z_1fc7341d1685.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210507.469383Z_0303da1b5563",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210507.469383Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "0303da1b5563a2280a5516d6db0db1eebb1f9e817d90845b88fc39add7b02019",
+      "crc32": "4634ec5b",
+      "header": "DATA 4096 4634ec5b 261",
+      "stamps": {
+        "t_cmd": 1796245506.7057207,
+        "t_dump_start": 1796245506.7209432,
+        "t_header": 1796245506.7632983,
+        "t_done": 1796245507.4693718
+      },
+      "rms": 98.16459566359389,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0022373613593229123,
+          "peak_hz": 46875.0,
+          "peak_db": -38.75879492748198,
+          "frac": 0.0012910189306166416
+        },
+        "pm_250k": {
+          "energy": 0.004951582315965824,
+          "peak_hz": -101562.5,
+          "peak_db": -36.2335039397046,
+          "frac": 0.00285719894096725
+        },
+        "pm_500k": {
+          "energy": 0.10248534041013242,
+          "peak_hz": -480468.75,
+          "peak_db": -20.90215062881109,
+          "frac": 0.0591368551301934
+        },
+        "pm_1000k": {
+          "energy": 1.1316306386408104,
+          "peak_hz": -523437.5,
+          "peak_db": -9.906136338640476,
+          "frac": 0.6529819471778185
+        },
+        "pm_2000k": {
+          "energy": 1.4405559073315706,
+          "peak_hz": -523437.5,
+          "peak_db": -9.906136338640476,
+          "frac": 0.8312403086909094
+        }
+      },
+      "m540": {
+        "energy": 0.6032116635427427,
+        "peak_hz": -523437.5,
+        "peak_db": -9.906136338640476,
+        "frac": 0.3480696909139929
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210507.469383Z_0303da1b5563.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210511.516912Z_b287791f3b78",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210511.516912Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "b287791f3b7830c538af0e268eaa2ee5a2b6d07545c8146e90a55d4d243e5be3",
+      "crc32": "8c507af3",
+      "header": "DATA 4096 8c507af3 257",
+      "stamps": {
+        "t_cmd": 1796245510.6866174,
+        "t_dump_start": 1796245510.6970181,
+        "t_header": 1796245510.8125453,
+        "t_done": 1796245511.5169024
+      },
+      "rms": 49.09776549061958,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.21355593590558153,
+          "peak_hz": 7812.5,
+          "peak_db": -13.881341574872428,
+          "frac": 0.16487243358212628
+        },
+        "pm_250k": {
+          "energy": 0.22826914615495061,
+          "peak_hz": 7812.5,
+          "peak_db": -13.881341574872428,
+          "frac": 0.17623153146593068
+        },
+        "pm_500k": {
+          "energy": 0.2896812967793707,
+          "peak_hz": 7812.5,
+          "peak_db": -13.881341574872428,
+          "frac": 0.2236437969317655
+        },
+        "pm_1000k": {
+          "energy": 0.8101050052555107,
+          "peak_hz": -523437.5,
+          "peak_db": -12.489817102674603,
+          "frac": 0.6254285703048275
+        },
+        "pm_2000k": {
+          "energy": 1.0314406353832255,
+          "peak_hz": -523437.5,
+          "peak_db": -12.489817102674603,
+          "frac": 0.7963071919776235
+        }
+      },
+      "m540": {
+        "energy": 0.33472051972327455,
+        "peak_hz": -523437.5,
+        "peak_db": -12.489817102674603,
+        "frac": 0.258415606303023
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210511.516912Z_b287791f3b78.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210516.228950Z_cde2d7fc4945",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210516.228950Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "cde2d7fc494501c5a1ca5f763e45ff6c3a6bb4b33e34016501ed98c47da9575b",
+      "crc32": "e98125fd",
+      "header": "DATA 4096 e98125fd 261",
+      "stamps": {
+        "t_cmd": 1796245511.6009295,
+        "t_dump_start": 1796245515.4224808,
+        "t_header": 1796245515.5195334,
+        "t_done": 1796245516.2289402
+      },
+      "rms": 98.99472617542247,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0009297926077714774,
+          "peak_hz": 27343.75,
+          "peak_db": -40.419726399038616,
+          "frac": 0.0005307729003189445
+        },
+        "pm_250k": {
+          "energy": 0.0026507560236714253,
+          "peak_hz": 218750.0,
+          "peak_db": -38.2134549886253,
+          "frac": 0.0015131863288246235
+        },
+        "pm_500k": {
+          "energy": 0.029436050779343352,
+          "peak_hz": -488281.25,
+          "peak_db": -26.82381088692987,
+          "frac": 0.016803594603247048
+        },
+        "pm_1000k": {
+          "energy": 1.1018795260842007,
+          "peak_hz": -539062.5,
+          "peak_db": -7.609989327443705,
+          "frac": 0.6290088638836737
+        },
+        "pm_2000k": {
+          "energy": 1.444727613493553,
+          "peak_hz": -539062.5,
+          "peak_db": -7.609989327443705,
+          "frac": 0.8247239859464534
+        }
+      },
+      "m540": {
+        "energy": 0.6173699351162301,
+        "peak_hz": -539062.5,
+        "peak_db": -7.609989327443705,
+        "frac": 0.3524261521252031
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210516.228950Z_cde2d7fc4945.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210520.325029Z_5474a3d97048",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210520.325029Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "5474a3d970486df7bfcc38e6fd62538b5047caf27a902817c2896dadf0aade38",
+      "crc32": "79dcf25d",
+      "header": "DATA 4096 79dcf25d 257",
+      "stamps": {
+        "t_cmd": 1796245519.4446151,
+        "t_dump_start": 1796245519.450926,
+        "t_header": 1796245519.6209016,
+        "t_done": 1796245520.3250184
+      },
+      "rms": 98.56698700748834,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.001995816556555794,
+          "peak_hz": 62500.0,
+          "peak_db": -38.49824652571239,
+          "frac": 0.001158330975056874
+        },
+        "pm_250k": {
+          "energy": 0.004826409734638289,
+          "peak_hz": 62500.0,
+          "peak_db": -38.49824652571239,
+          "frac": 0.0028011491715427455
+        },
+        "pm_500k": {
+          "energy": 0.05850577383373964,
+          "peak_hz": -492187.5,
+          "peak_db": -24.234772673248198,
+          "frac": 0.033955550588398005
+        },
+        "pm_1000k": {
+          "energy": 1.121410285503627,
+          "peak_hz": -527343.75,
+          "peak_db": -7.673558207993507,
+          "frac": 0.6508435182479209
+        },
+        "pm_2000k": {
+          "energy": 1.4459218225743418,
+          "peak_hz": -527343.75,
+          "peak_db": -7.673558207993507,
+          "frac": 0.8391833553524928
+        }
+      },
+      "m540": {
+        "energy": 0.6082371087566858,
+        "peak_hz": -527343.75,
+        "peak_db": -7.673558207993507,
+        "frac": 0.3530083368321882
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210520.325029Z_5474a3d97048.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210524.421902Z_1b677e39236e",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210524.421902Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "1b677e39236e0c16432196666817d02b416d89353e232d33f13ece6508032922",
+      "crc32": "0b430b22",
+      "header": "DATA 4096 0b430b22 258",
+      "stamps": {
+        "t_cmd": 1796245523.5354004,
+        "t_dump_start": 1796245523.5474315,
+        "t_header": 1796245523.7178342,
+        "t_done": 1796245524.4218943
+      },
+      "rms": 99.33591998869291,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0004288225138212548,
+          "peak_hz": -27343.75,
+          "peak_db": -44.41843783149259,
+          "frac": 0.00024583850618699414
+        },
+        "pm_250k": {
+          "energy": 0.0014741835566580526,
+          "peak_hz": 210937.5,
+          "peak_db": -41.84128334760605,
+          "frac": 0.000845130728293125
+        },
+        "pm_500k": {
+          "energy": 0.010970313786013586,
+          "peak_hz": -500000.0,
+          "peak_db": -32.50094744373606,
+          "frac": 0.006289141699962895
+        },
+        "pm_1000k": {
+          "energy": 1.0988191325134027,
+          "peak_hz": -539062.5,
+          "peak_db": -4.5403083873066565,
+          "frac": 0.6299390666306813
+        },
+        "pm_2000k": {
+          "energy": 1.4493358166604715,
+          "peak_hz": -539062.5,
+          "peak_db": -4.5403083873066565,
+          "frac": 0.8308858342256591
+        }
+      },
+      "m540": {
+        "energy": 0.6205595572237788,
+        "peak_hz": -539062.5,
+        "peak_db": -4.5403083873066565,
+        "frac": 0.3557589203712995
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T210524.421902Z_1b677e39236e.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210529.065130Z_9840a33202c9",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210529.065130Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "9840a33202c9dbc76561f03034a346acd33958f4a20405cd2728d6a609a1a85f",
+      "crc32": "36b55b3f",
+      "header": "DATA 4096 36b55b3f 261",
+      "stamps": {
+        "t_cmd": 1796245524.50603,
+        "t_dump_start": 1796245528.3010964,
+        "t_header": 1796245528.3580244,
+        "t_done": 1796245529.06512
+      },
+      "rms": 99.44237839620365,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006582667418924844,
+          "peak_hz": -1945312.5,
+          "peak_db": -35.85675982112021,
+          "frac": 0.0003766195830510161
+        },
+        "pm_250k": {
+          "energy": 0.019161775520992765,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.4326256728899,
+          "frac": 0.010963184751649167
+        },
+        "pm_500k": {
+          "energy": 0.02718092933960036,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.4326256728899,
+          "frac": 0.015551249399884495
+        },
+        "pm_1000k": {
+          "energy": 0.2569713497751404,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.178901175489054,
+          "frac": 0.14702313887244434
+        },
+        "pm_2000k": {
+          "energy": 0.8939658455711711,
+          "peak_hz": -539062.5,
+          "peak_db": -4.647152392289296,
+          "frac": 0.511472056225886
+        }
+      },
+      "m540": {
+        "energy": 0.6216770564576386,
+        "peak_hz": -539062.5,
+        "peak_db": -4.647152392289296,
+        "frac": 0.35568522438537625
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210529.065130Z_9840a33202c9.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210533.046606Z_7714dd7930a2",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210533.046606Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "7714dd7930a2a9deb5b3e5f8f08c5ddb7779d6ae2a784ff36e00dce8dee27a3f",
+      "crc32": "01b11e91",
+      "header": "DATA 4096 01b11e91 262",
+      "stamps": {
+        "t_cmd": 1796245532.2833006,
+        "t_dump_start": 1796245532.2981575,
+        "t_header": 1796245532.3409092,
+        "t_done": 1796245533.0465963
+      },
+      "rms": 99.58199623731879,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0007227926105098861,
+          "peak_hz": -1945312.5,
+          "peak_db": -37.51244333298041,
+          "frac": 0.00041481590406745525
+        },
+        "pm_250k": {
+          "energy": 0.018393684437688258,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.199776702241103,
+          "frac": 0.0105562684623583
+        },
+        "pm_500k": {
+          "energy": 0.027025295137620912,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.199776702241103,
+          "frac": 0.015510012238909972
+        },
+        "pm_1000k": {
+          "energy": 0.25694760981120973,
+          "peak_hz": -1078125.0,
+          "peak_db": -11.58232333183857,
+          "frac": 0.14746409068379768
+        },
+        "pm_2000k": {
+          "energy": 0.8923078474843666,
+          "peak_hz": -539062.5,
+          "peak_db": -4.520031462161352,
+          "frac": 0.5121019239524307
+        }
+      },
+      "m540": {
+        "energy": 0.6173937385361544,
+        "peak_hz": -539062.5,
+        "peak_db": -4.520031462161352,
+        "frac": 0.35432672953835914
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210533.046606Z_7714dd7930a2.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210537.095952Z_67d5ad455904",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210537.095952Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "67d5ad4559049dd1f3eae960242192499fa720782a533a92ad02a08cc61f5570",
+      "crc32": "c197731e",
+      "header": "DATA 4096 c197731e 261",
+      "stamps": {
+        "t_cmd": 1796245536.2638443,
+        "t_dump_start": 1796245536.2761667,
+        "t_header": 1796245536.3918097,
+        "t_done": 1796245537.0959442
+      },
+      "rms": 94.82328084307012,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.001301129918221177,
+          "peak_hz": -1949218.75,
+          "peak_db": -36.91864438917889,
+          "frac": 0.0007335301203392596
+        },
+        "pm_250k": {
+          "energy": 0.01870839325131451,
+          "peak_hz": -2164062.5,
+          "peak_db": -21.444858074668094,
+          "frac": 0.010547117363769776
+        },
+        "pm_500k": {
+          "energy": 0.03034589503551976,
+          "peak_hz": -2164062.5,
+          "peak_db": -21.444858074668094,
+          "frac": 0.017107921142601432
+        },
+        "pm_1000k": {
+          "energy": 0.26238140526336395,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.899196425241175,
+          "frac": 0.14792117303762026
+        },
+        "pm_2000k": {
+          "energy": 0.9013138418796508,
+          "peak_hz": -539062.5,
+          "peak_db": -4.914791234321658,
+          "frac": 0.5081282365724791
+        }
+      },
+      "m540": {
+        "energy": 0.6080435182984788,
+        "peak_hz": -539062.5,
+        "peak_db": -4.914791234321658,
+        "frac": 0.34279300545079927
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210537.095952Z_67d5ad455904.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210541.538886Z_67e451a02838",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210541.538886Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "67e451a02838e37ccebc94c88093aeeec243cdbcb804b828603b8bcbe08613af",
+      "crc32": "b9fc7dde",
+      "header": "DATA 4096 b9fc7dde 261",
+      "stamps": {
+        "t_cmd": 1796245537.179292,
+        "t_dump_start": 1796245540.774984,
+        "t_header": 1796245540.8320186,
+        "t_done": 1796245541.5388784
+      },
+      "rms": 98.91717825684715,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0007838108512399273,
+          "peak_hz": -1949218.75,
+          "peak_db": -40.859633091966074,
+          "frac": 0.0004536824231472464
+        },
+        "pm_250k": {
+          "energy": 0.01848238157114855,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.30958980256188,
+          "frac": 0.01069790197911405
+        },
+        "pm_500k": {
+          "energy": 0.026635260572636044,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.30958980256188,
+          "frac": 0.015416920470845707
+        },
+        "pm_1000k": {
+          "energy": 0.25047155031412277,
+          "peak_hz": -1082031.25,
+          "peak_db": -10.307869633094015,
+          "frac": 0.14497699246724863
+        },
+        "pm_2000k": {
+          "energy": 0.8900842135907676,
+          "peak_hz": -535156.25,
+          "peak_db": -7.137694156123948,
+          "frac": 0.5151951675435038
+        }
+      },
+      "m540": {
+        "energy": 0.6151345705073497,
+        "peak_hz": -535156.25,
+        "peak_db": -7.137694156123948,
+        "frac": 0.35604985828907465
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210541.538886Z_67e451a02838.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210545.521636Z_4f29838a52be",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210545.521636Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "4f29838a52be2825e444014d795258d68ccbafa37b22dd297aa9bbbdd63d2da0",
+      "crc32": "4e8d1ec2",
+      "header": "DATA 4096 4e8d1ec2 262",
+      "stamps": {
+        "t_cmd": 1796245544.7573664,
+        "t_dump_start": 1796245544.7733963,
+        "t_header": 1796245544.816174,
+        "t_done": 1796245545.5216274
+      },
+      "rms": 99.43437323218829,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.000623936965424297,
+          "peak_hz": -1945312.5,
+          "peak_db": -36.24109023926308,
+          "frac": 0.0003582929602950931
+        },
+        "pm_250k": {
+          "energy": 0.019207632663721674,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.441606906647362,
+          "frac": 0.011029895564314916
+        },
+        "pm_500k": {
+          "energy": 0.027316574265376436,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.441606906647362,
+          "frac": 0.015686418341966293
+        },
+        "pm_1000k": {
+          "energy": 0.2590814164627698,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.133527304834496,
+          "frac": 0.14877632326010096
+        },
+        "pm_2000k": {
+          "energy": 0.8946185317991779,
+          "peak_hz": -539062.5,
+          "peak_db": -4.6600204611635565,
+          "frac": 0.5137306168022966
+        }
+      },
+      "m540": {
+        "energy": 0.6203828371317226,
+        "peak_hz": -539062.5,
+        "peak_db": -4.6600204611635565,
+        "frac": 0.35625201831251785
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210545.521636Z_4f29838a52be.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210549.622366Z_834a0be450fe",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210549.622366Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "834a0be450febaba5b262ecef77bf7a37360782d491ca69e50e53b96d3305192",
+      "crc32": "4fdb31ea",
+      "header": "DATA 4096 4fdb31ea 259",
+      "stamps": {
+        "t_cmd": 1796245548.7365863,
+        "t_dump_start": 1796245548.748519,
+        "t_header": 1796245548.91797,
+        "t_done": 1796245549.622357
+      },
+      "rms": 96.45376159072283,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.001370264648881873,
+          "peak_hz": -1917968.75,
+          "peak_db": -39.59272618619986,
+          "frac": 0.0008214346050185537
+        },
+        "pm_250k": {
+          "energy": 0.01921457636376302,
+          "peak_hz": -2175781.25,
+          "peak_db": -21.408683180474803,
+          "frac": 0.011518590922451192
+        },
+        "pm_500k": {
+          "energy": 0.02876926245552208,
+          "peak_hz": -2175781.25,
+          "peak_db": -21.408683180474803,
+          "frac": 0.01724635292978659
+        },
+        "pm_1000k": {
+          "energy": 0.22388342938870004,
+          "peak_hz": -2695312.5,
+          "peak_db": -18.843021708355355,
+          "frac": 0.13421173533169073
+        },
+        "pm_2000k": {
+          "energy": 0.8564058427079927,
+          "peak_hz": -515625.0,
+          "peak_db": -10.63294434528695,
+          "frac": 0.513390895484648
+        }
+      },
+      "m540": {
+        "energy": 0.5663065062845833,
+        "peak_hz": -515625.0,
+        "peak_db": -10.63294434528695,
+        "frac": 0.33948461101211413
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210549.622366Z_834a0be450fe.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210554.265032Z_81eb163dce5b",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210554.265032Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "81eb163dce5b715f7dd52e46c8cf5c030841cfadd50ed6f4cae86d5b4d01cb75",
+      "crc32": "9000f103",
+      "header": "DATA 4096 9000f103 261",
+      "stamps": {
+        "t_cmd": 1796245549.7066102,
+        "t_dump_start": 1796245553.5011773,
+        "t_header": 1796245553.5579,
+        "t_done": 1796245554.265024
+      },
+      "rms": 99.61133944141349,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008103957543340552,
+          "peak_hz": -1949218.75,
+          "peak_db": -42.831231320808534,
+          "frac": 0.00046592052282833725
+        },
+        "pm_250k": {
+          "energy": 0.01907475988821642,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.031966902681763,
+          "frac": 0.010966644447990687
+        },
+        "pm_500k": {
+          "energy": 0.026998013252618573,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.031966902681763,
+          "frac": 0.015521957491402692
+        },
+        "pm_1000k": {
+          "energy": 0.25398310426719967,
+          "peak_hz": -1082031.25,
+          "peak_db": -10.731876472948404,
+          "frac": 0.1460224095411021
+        },
+        "pm_2000k": {
+          "energy": 0.8914090452791267,
+          "peak_hz": -539062.5,
+          "peak_db": -6.65512585950819,
+          "frac": 0.5124974633802897
+        }
+      },
+      "m540": {
+        "energy": 0.6162477081963778,
+        "peak_hz": -539062.5,
+        "peak_db": -6.65512585950819,
+        "frac": 0.35429906050108145
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210554.265032Z_81eb163dce5b.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210558.246795Z_12c0c17c0604",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210558.246795Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "12c0c17c06043e1c6c07f7063710b8c1a28232a1da417eeb67d2f30bc4e438fc",
+      "crc32": "1d50562f",
+      "header": "DATA 4096 1d50562f 261",
+      "stamps": {
+        "t_cmd": 1796245557.4834745,
+        "t_dump_start": 1796245557.4983506,
+        "t_header": 1796245557.5411024,
+        "t_done": 1796245558.246786
+      },
+      "rms": 29.29637499573326,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 2.8169633833903875e-05,
+          "peak_hz": -1902343.75,
+          "peak_db": -57.3182159216685,
+          "frac": 0.0038225655174397347
+        },
+        "pm_250k": {
+          "energy": 6.775767519616137e-05,
+          "peak_hz": -1769531.25,
+          "peak_db": -55.74184067756748,
+          "frac": 0.009194587131444923
+        },
+        "pm_500k": {
+          "energy": 0.00013104400114544453,
+          "peak_hz": -1769531.25,
+          "peak_db": -55.74184067756748,
+          "frac": 0.017782420708749733
+        },
+        "pm_1000k": {
+          "energy": 0.00029955477331697675,
+          "peak_hz": -1074218.75,
+          "peak_db": -53.276177220064405,
+          "frac": 0.04064901069774619
+        },
+        "pm_2000k": {
+          "energy": 0.004074425477435588,
+          "peak_hz": 0.0,
+          "peak_db": -25.996650134719076,
+          "frac": 0.5528917566077141
+        }
+      },
+      "m540": {
+        "energy": 0.00017776044217454484,
+        "peak_hz": -539062.5,
+        "peak_db": -50.411113677659316,
+        "frac": 0.0241217525448781
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210558.246795Z_12c0c17c0604.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210602.297253Z_d5327269fa2b",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210602.297253Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "d5327269fa2bf01a45b8b53bf429a26e8606fd918f6c0f67088e486fbce54263",
+      "crc32": "185f65ee",
+      "header": "DATA 4096 185f65ee 258",
+      "stamps": {
+        "t_cmd": 1796245561.4656003,
+        "t_dump_start": 1796245561.4774506,
+        "t_header": 1796245561.5935063,
+        "t_done": 1796245562.2972453
+      },
+      "rms": 99.62768826752556,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008395493159559002,
+          "peak_hz": -1941406.25,
+          "peak_db": -38.43248300622023,
+          "frac": 0.00048016702336962924
+        },
+        "pm_250k": {
+          "energy": 0.01878742276905892,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.759098151551044,
+          "frac": 0.010745170886756673
+        },
+        "pm_500k": {
+          "energy": 0.0274756691049287,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.759098151551044,
+          "frac": 0.01571427669401555
+        },
+        "pm_1000k": {
+          "energy": 0.26032343278508097,
+          "peak_hz": -1078125.0,
+          "peak_db": -11.830828234091662,
+          "frac": 0.14888789194170698
+        },
+        "pm_2000k": {
+          "energy": 0.8998558400966539,
+          "peak_hz": -539062.5,
+          "peak_db": -4.5574300488953,
+          "frac": 0.514658391102404
+        }
+      },
+      "m540": {
+        "energy": 0.6194092466159216,
+        "peak_hz": -539062.5,
+        "peak_db": -4.5574300488953,
+        "frac": 0.3542613739808163
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210602.297253Z_d5327269fa2b.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210607.046086Z_fd9db92dfc62",
+      "capture_type": "IDLE",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210607.046086Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "fd9db92dfc625c4a096d55c8f1e5ecf45017869d5f09fb75b0218949cc7a7ecb",
+      "crc32": "7ab82648",
+      "header": "DATA 4096 7ab82648 262",
+      "stamps": {
+        "t_cmd": 1796245562.3807318,
+        "t_dump_start": 1796245566.196313,
+        "t_header": 1796245566.339582,
+        "t_done": 1796245567.046078
+      },
+      "rms": 72.65707324802418,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.004144480801457914,
+          "peak_hz": -2039062.5,
+          "peak_db": -36.243012843662214,
+          "frac": 0.002118554554080742
+        },
+        "pm_250k": {
+          "energy": 0.018876935526496642,
+          "peak_hz": -2164062.5,
+          "peak_db": -29.110872162454164,
+          "frac": 0.009649415606577305
+        },
+        "pm_500k": {
+          "energy": 0.05343587645145894,
+          "peak_hz": -1628906.25,
+          "peak_db": -23.147329999447393,
+          "frac": 0.027315078735003717
+        },
+        "pm_1000k": {
+          "energy": 0.27576679230753987,
+          "peak_hz": -1070312.5,
+          "peak_db": -14.334795532060136,
+          "frac": 0.14096506213802748
+        },
+        "pm_2000k": {
+          "energy": 0.9168573472802151,
+          "peak_hz": -535156.25,
+          "peak_db": -7.421577753475126,
+          "frac": 0.46867446166950544
+        }
+      },
+      "m540": {
+        "energy": 0.4820766988304712,
+        "peak_hz": -535156.25,
+        "peak_db": -7.421577753475126,
+        "frac": 0.24642550771721225
+      },
+      "tx_ok_at_capture": null,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T210607.046086Z_fd9db92dfc62.bin"
+    }
+  ],
+  "tx_caps": [
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210615.000923Z_133c3f39ad09",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210615.000923Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "133c3f39ad09c19734364ed9c9431b07c52b74761eb139976d477c433ebe4042",
+      "crc32": "a235bb5b",
+      "header": "DATA 4096 a235bb5b 262",
+      "stamps": {
+        "t_cmd": 1796245574.1644402,
+        "t_dump_start": 1796245574.176225,
+        "t_header": 1796245574.291959,
+        "t_done": 1796245575.0009122
+      },
+      "rms": 3.6365656016356973,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_100k": {
+          "energy": 3.093272288539365e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.425213080469675,
+          "frac": 0.011946130787277343
+        },
+        "pm_250k": {
+          "energy": 7.058658179263192e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.425213080469675,
+          "frac": 0.02726033983641979
+        },
+        "pm_500k": {
+          "energy": 0.0001393637095802438,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.425213080469675,
+          "frac": 0.05382187361306851
+        },
+        "pm_1000k": {
+          "energy": 0.00025244322507503715,
+          "peak_hz": 2039062.5,
+          "peak_db": -51.425213080469675,
+          "frac": 0.09749286521855145
+        },
+        "pm_2000k": {
+          "energy": 0.0005534858604045528,
+          "peak_hz": 3503906.25,
+          "peak_db": -49.08505612101203,
+          "frac": 0.2137546863171135
+        }
+      },
+      "m540": {
+        "energy": 7.226996724169458e-05,
+        "peak_hz": -457031.25,
+        "peak_db": -56.65175405181499,
+        "frac": 0.027910458573603383
+      },
+      "tx_ok_at_capture": 368,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210615.000923Z_133c3f39ad09.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210615.939033Z_b0766dbd388e",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210615.939033Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "b0766dbd388e75ed638afe3f3e10f2d78096060ef6aea63ca03536a8d4e68389",
+      "crc32": "5a38ae9e",
+      "header": "DATA 4096 5a38ae9e 257",
+      "stamps": {
+        "t_cmd": 1796245575.0548017,
+        "t_dump_start": 1796245575.065484,
+        "t_header": 1796245575.2353146,
+        "t_done": 1796245575.9390254
+      },
+      "rms": 40.83969710190075,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.11806951496842294,
+          "peak_hz": 7812.5,
+          "peak_db": -17.636499611862085,
+          "frac": 0.17170866626693718
+        },
+        "pm_250k": {
+          "energy": 0.12717793700525312,
+          "peak_hz": 7812.5,
+          "peak_db": -17.636499611862085,
+          "frac": 0.18495505759969375
+        },
+        "pm_500k": {
+          "energy": 0.1503441840109115,
+          "peak_hz": 7812.5,
+          "peak_db": -17.636499611862085,
+          "frac": 0.21864576410268802
+        },
+        "pm_1000k": {
+          "energy": 0.3965930342836447,
+          "peak_hz": 7812.5,
+          "peak_db": -17.636499611862085,
+          "frac": 0.5767658229629797
+        },
+        "pm_2000k": {
+          "energy": 0.5306771290842962,
+          "peak_hz": 7812.5,
+          "peak_db": -17.636499611862085,
+          "frac": 0.7717645158261369
+        }
+      },
+      "m540": {
+        "energy": 0.12679418289003885,
+        "peak_hz": -531250.0,
+        "peak_db": -17.774521272477294,
+        "frac": 0.18439696343528972
+      },
+      "tx_ok_at_capture": 417,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210615.939033Z_b0766dbd388e.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210620.592352Z_65e705ea8b57",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210620.592352Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "65e705ea8b5764c1a19ccdcc01b5b670759f3b624d9daa123eda26e148e21568",
+      "crc32": "3733abfc",
+      "header": "DATA 4096 3733abfc 261",
+      "stamps": {
+        "t_cmd": 1796245575.9922106,
+        "t_dump_start": 1796245579.8286397,
+        "t_header": 1796245579.8852139,
+        "t_done": 1796245580.5923371
+      },
+      "rms": 98.80278825416252,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0004872994375649668,
+          "peak_hz": -1941406.25,
+          "peak_db": -43.64238876692766,
+          "frac": 0.0002826048540372669
+        },
+        "pm_250k": {
+          "energy": 0.018497247449464134,
+          "peak_hz": -2164062.5,
+          "peak_db": -21.037328658436504,
+          "frac": 0.010727309560766935
+        },
+        "pm_500k": {
+          "energy": 0.026913204141898767,
+          "peak_hz": -2164062.5,
+          "peak_db": -21.037328658436504,
+          "frac": 0.015608066707818561
+        },
+        "pm_1000k": {
+          "energy": 0.25084345564020427,
+          "peak_hz": -1074218.75,
+          "peak_db": -14.703413877617217,
+          "frac": 0.14547436894579333
+        },
+        "pm_2000k": {
+          "energy": 0.8835893609890115,
+          "peak_hz": -535156.25,
+          "peak_db": -6.520741011198465,
+          "frac": 0.5124295723363945
+        }
+      },
+      "m540": {
+        "energy": 0.6061759208065263,
+        "peak_hz": -535156.25,
+        "peak_db": -6.520741011198465,
+        "frac": 0.3515461837519469
+      },
+      "tx_ok_at_capture": 685,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210620.592352Z_65e705ea8b57.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210624.613334Z_fffd93dff62c",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210624.613334Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "fffd93dff62c5cdc9d2c1cd89225505c44417dfc00fec09ac620217a83d4964e",
+      "crc32": "28f169ef",
+      "header": "DATA 4096 28f169ef 259",
+      "stamps": {
+        "t_cmd": 1796245583.7769065,
+        "t_dump_start": 1796245583.7934108,
+        "t_header": 1796245583.9091408,
+        "t_done": 1796245584.6133258
+      },
+      "rms": 98.69425716060877,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0004355675068645867,
+          "peak_hz": 1941406.25,
+          "peak_db": -41.8103131045007,
+          "frac": 0.0002517122454969162
+        },
+        "pm_250k": {
+          "energy": 0.00753384445897977,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.235361505233666,
+          "frac": 0.004353770371084766
+        },
+        "pm_500k": {
+          "energy": 0.01787552025964472,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.235361505233666,
+          "frac": 0.01033017218472092
+        },
+        "pm_1000k": {
+          "energy": 0.1591248315749587,
+          "peak_hz": 1082031.25,
+          "peak_db": -16.34853400525244,
+          "frac": 0.091957430338126
+        },
+        "pm_2000k": {
+          "energy": 0.6438290786229249,
+          "peak_hz": 539062.5,
+          "peak_db": -7.120606796787654,
+          "frac": 0.3720655479169379
+        }
+      },
+      "m540": {
+        "energy": 0.6099971700468143,
+        "peak_hz": -539062.5,
+        "peak_db": -5.99167885526281,
+        "frac": 0.35251426013048076
+      },
+      "tx_ok_at_capture": 931,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210624.613334Z_fffd93dff62c.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210628.633144Z_bbeef3c48a6d",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210628.633144Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "bbeef3c48a6df02784c3f9097a89122014c04d1eccada5e1124cd1fcae26bf97",
+      "crc32": "23da4b63",
+      "header": "DATA 4096 23da4b63 258",
+      "stamps": {
+        "t_cmd": 1796245587.8010058,
+        "t_dump_start": 1796245587.8134131,
+        "t_header": 1796245587.9289565,
+        "t_done": 1796245588.6331334
+      },
+      "rms": 83.97980946892831,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.07455902389261475,
+          "peak_hz": -3906.25,
+          "peak_db": -16.761039679585615,
+          "frac": 0.04326243275352898
+        },
+        "pm_250k": {
+          "energy": 0.07908785150716618,
+          "peak_hz": -3906.25,
+          "peak_db": -16.761039679585615,
+          "frac": 0.04589025819836107
+        },
+        "pm_500k": {
+          "energy": 0.10915236042790086,
+          "peak_hz": -3906.25,
+          "peak_db": -16.761039679585615,
+          "frac": 0.06333501173113888
+        },
+        "pm_1000k": {
+          "energy": 1.0972606436663934,
+          "peak_hz": -535156.25,
+          "peak_db": -6.853667564670384,
+          "frac": 0.6366790004933702
+        },
+        "pm_2000k": {
+          "energy": 1.4273321528697298,
+          "peak_hz": -535156.25,
+          "peak_db": -6.853667564670384,
+          "frac": 0.8282010420282998
+        }
+      },
+      "m540": {
+        "energy": 0.5719327938767745,
+        "peak_hz": -535156.25,
+        "peak_db": -6.853667564670384,
+        "frac": 0.33186062186475035
+      },
+      "tx_ok_at_capture": 1155,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210628.633144Z_bbeef3c48a6d.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210633.076399Z_40599d7a8b98",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210633.076399Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "40599d7a8b987b889e8f3aa7d6275d4a555137a9797957c340d086faa6cc09bf",
+      "crc32": "b2cfb848",
+      "header": "DATA 4096 b2cfb848 261",
+      "stamps": {
+        "t_cmd": 1796245588.6868916,
+        "t_dump_start": 1796245592.3123367,
+        "t_header": 1796245592.3690987,
+        "t_done": 1796245593.0763905
+      },
+      "rms": 99.2981412193067,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006501090536606995,
+          "peak_hz": -1941406.25,
+          "peak_db": -40.23229187530119,
+          "frac": 0.0003750697850289658
+        },
+        "pm_250k": {
+          "energy": 0.0183945632054522,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.93368756951496,
+          "frac": 0.01061244237150939
+        },
+        "pm_500k": {
+          "energy": 0.027505609666496858,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.93368756951496,
+          "frac": 0.01586891160277234
+        },
+        "pm_1000k": {
+          "energy": 0.26032251630697223,
+          "peak_hz": -1078125.0,
+          "peak_db": -11.63646148885219,
+          "frac": 0.1501888178293463
+        },
+        "pm_2000k": {
+          "energy": 0.8930315024098479,
+          "peak_hz": -539062.5,
+          "peak_db": -4.5966523360416875,
+          "frac": 0.5152199184842768
+        }
+      },
+      "m540": {
+        "energy": 0.612455792552964,
+        "peak_hz": -539062.5,
+        "peak_db": -4.5966523360416875,
+        "frac": 0.35334635190679203
+      },
+      "tx_ok_at_capture": 1426,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210633.076399Z_40599d7a8b98.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210637.150443Z_517757c8febb",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210637.150443Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "517757c8febb27d7536d2baa7164eac6da4dbca5e87f3a77fc93605e4a91829b",
+      "crc32": "3f9184c8",
+      "header": "DATA 4096 3f9184c8 261",
+      "stamps": {
+        "t_cmd": 1796245596.2619824,
+        "t_dump_start": 1796245596.2765875,
+        "t_header": 1796245596.4462633,
+        "t_done": 1796245597.1504204
+      },
+      "rms": 41.056378562936175,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0003355629701013525,
+          "peak_hz": 1988281.25,
+          "peak_db": -47.25311968215141,
+          "frac": 0.0032555719369280517
+        },
+        "pm_250k": {
+          "energy": 0.0008840971576880397,
+          "peak_hz": 1988281.25,
+          "peak_db": -47.25311968215141,
+          "frac": 0.008577352546431749
+        },
+        "pm_500k": {
+          "energy": 0.0024774946538722287,
+          "peak_hz": 1625000.0,
+          "peak_db": -39.61642353749191,
+          "frac": 0.02403621015334193
+        },
+        "pm_1000k": {
+          "energy": 0.009292783353697251,
+          "peak_hz": 1082031.25,
+          "peak_db": -34.62872063006947,
+          "frac": 0.09015692253859621
+        },
+        "pm_2000k": {
+          "energy": 0.04238522187982533,
+          "peak_hz": 3906.25,
+          "peak_db": -21.940477965932196,
+          "frac": 0.4112138441579255
+        }
+      },
+      "m540": {
+        "energy": 0.017187405446384054,
+        "peak_hz": -539062.5,
+        "peak_db": -27.190098401201904,
+        "frac": 0.1667491345155034
+      },
+      "tx_ok_at_capture": 1653,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210637.150443Z_517757c8febb.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210641.115488Z_ecbe5377ca33",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210641.115488Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "ecbe5377ca33de3760f189b769251780700c6b7a2487760f6daec89ebb33e02c",
+      "crc32": "b0dadd82",
+      "header": "DATA 4096 b0dadd82 261",
+      "stamps": {
+        "t_cmd": 1796245600.3381898,
+        "t_dump_start": 1796245600.3506367,
+        "t_header": 1796245600.4119053,
+        "t_done": 1796245601.1154776
+      },
+      "rms": 98.67600322916029,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008943469849758645,
+          "peak_hz": -85937.5,
+          "peak_db": -43.25689846398991,
+          "frac": 0.0005191804195731235
+        },
+        "pm_250k": {
+          "energy": 0.0034989893585432724,
+          "peak_hz": 132812.5,
+          "peak_db": -38.17804113707076,
+          "frac": 0.0020312102503475364
+        },
+        "pm_500k": {
+          "energy": 0.03334142622526296,
+          "peak_hz": -484375.0,
+          "peak_db": -24.961800442961014,
+          "frac": 0.0193551450919975
+        },
+        "pm_1000k": {
+          "energy": 1.098461014826767,
+          "peak_hz": -535156.25,
+          "peak_db": -7.077459535942774,
+          "frac": 0.637671351436233
+        },
+        "pm_2000k": {
+          "energy": 1.433593134102863,
+          "peak_hz": -535156.25,
+          "peak_db": -7.077459535942774,
+          "frac": 0.8322200413978692
+        }
+      },
+      "m540": {
+        "energy": 0.6027350726427589,
+        "peak_hz": -535156.25,
+        "peak_db": -7.077459535942774,
+        "frac": 0.3498957934258028
+      },
+      "tx_ok_at_capture": 1915,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210641.115488Z_ecbe5377ca33.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210645.897194Z_db0dc8fc8012",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210645.897194Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "db0dc8fc80126164d9d0fbbb3cd7eaf7a51e3f4801320dd8563d265d9ac25d6d",
+      "crc32": "8a2c7225",
+      "header": "DATA 4096 8a2c7225 261",
+      "stamps": {
+        "t_cmd": 1796245601.170583,
+        "t_dump_start": 1796245605.011216,
+        "t_header": 1796245605.139175,
+        "t_done": 1796245605.8971853
+      },
+      "rms": 145.27898891147552,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006599307541151118,
+          "peak_hz": -1929687.5,
+          "peak_db": -42.24442369744655,
+          "frac": 0.0001955737012098414
+        },
+        "pm_250k": {
+          "energy": 0.011577066864483981,
+          "peak_hz": -2167968.75,
+          "peak_db": -25.41033080636321,
+          "frac": 0.0034309202923523798
+        },
+        "pm_500k": {
+          "energy": 0.017217940350648712,
+          "peak_hz": -2167968.75,
+          "peak_db": -25.41033080636321,
+          "frac": 0.00510262069253295
+        },
+        "pm_1000k": {
+          "energy": 0.1405712624474274,
+          "peak_hz": -1078125.0,
+          "peak_db": -19.991749406178467,
+          "frac": 0.04165897999017625
+        },
+        "pm_2000k": {
+          "energy": 1.5010086148149806,
+          "peak_hz": -3906.25,
+          "peak_db": -2.5419434070045837,
+          "frac": 0.4448312319386431
+        }
+      },
+      "m540": {
+        "energy": 0.3444722013966113,
+        "peak_hz": -531250.0,
+        "peak_db": -11.560127518614019,
+        "frac": 0.10208601882991782
+      },
+      "tx_ok_at_capture": 2186,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210645.897194Z_db0dc8fc8012.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210649.848973Z_f1aaad08dec5",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210649.848973Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "f1aaad08dec50067f0ac40d77448b0d7f689423e5dfd69f75fada77fa3579e99",
+      "crc32": "d416441a",
+      "header": "DATA 4096 d416441a 261",
+      "stamps": {
+        "t_cmd": 1796245609.0850065,
+        "t_dump_start": 1796245609.1008248,
+        "t_header": 1796245609.1436718,
+        "t_done": 1796245609.8489637
+      },
+      "rms": 98.84397970649881,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0007072882663176092,
+          "peak_hz": 1941406.25,
+          "peak_db": -38.464102548555154,
+          "frac": 0.00041056278579315397
+        },
+        "pm_250k": {
+          "energy": 0.008200590781868465,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.96478602887924,
+          "frac": 0.004760233637244707
+        },
+        "pm_500k": {
+          "energy": 0.01888456115384695,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.96478602887924,
+          "frac": 0.010962005740843082
+        },
+        "pm_1000k": {
+          "energy": 0.16117076697190025,
+          "peak_hz": 1078125.0,
+          "peak_db": -13.638710223297048,
+          "frac": 0.09355551650942916
+        },
+        "pm_2000k": {
+          "energy": 0.645837033792283,
+          "peak_hz": 539062.5,
+          "peak_db": -5.744643739858246,
+          "frac": 0.37489191379159387
+        }
+      },
+      "m540": {
+        "energy": 0.6097201257066371,
+        "peak_hz": -539062.5,
+        "peak_db": -4.642312606559009,
+        "frac": 0.353926970494741
+      },
+      "tx_ok_at_capture": 2439,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210649.848973Z_f1aaad08dec5.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210653.919491Z_266e040548c6",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210653.919491Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "266e040548c65eb0024478fd166e1b795f8fd1f6884fd6019618738b9e1fd536",
+      "crc32": "8117f759",
+      "header": "DATA 4096 8117f759 258",
+      "stamps": {
+        "t_cmd": 1796245613.0326169,
+        "t_dump_start": 1796245613.0458074,
+        "t_header": 1796245613.2154558,
+        "t_done": 1796245613.9194825
+      },
+      "rms": 99.19307984856479,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.000737772574938716,
+          "peak_hz": -31250.0,
+          "peak_db": -42.76583471673091,
+          "frac": 0.0004271380893650534
+        },
+        "pm_250k": {
+          "energy": 0.002379160819426553,
+          "peak_hz": 210937.5,
+          "peak_db": -40.9119738596639,
+          "frac": 0.0013774301745852603
+        },
+        "pm_500k": {
+          "energy": 0.014499988395159355,
+          "peak_hz": -492187.5,
+          "peak_db": -30.07119718539026,
+          "frac": 0.008394859810881807
+        },
+        "pm_1000k": {
+          "energy": 1.096885961111541,
+          "peak_hz": -539062.5,
+          "peak_db": -5.497012975766183,
+          "frac": 0.63504905115164
+        },
+        "pm_2000k": {
+          "energy": 1.4328885715449982,
+          "peak_hz": -539062.5,
+          "peak_db": -5.497012975766183,
+          "frac": 0.8295798834398136
+        }
+      },
+      "m540": {
+        "energy": 0.6114564780262974,
+        "peak_hz": -539062.5,
+        "peak_db": -5.497012975766183,
+        "frac": 0.35400658770181637
+      },
+      "tx_ok_at_capture": 2696,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210653.919491Z_266e040548c6.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210658.562461Z_975f4428d574",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210658.562461Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "975f4428d574de65c05a882f759d7519abad2c4c461a28854357f4c3d0ff8713",
+      "crc32": "47b2c08e",
+      "header": "DATA 4096 47b2c08e 261",
+      "stamps": {
+        "t_cmd": 1796245613.9732075,
+        "t_dump_start": 1796245617.799042,
+        "t_header": 1796245617.8555074,
+        "t_done": 1796245618.5624528
+      },
+      "rms": 98.64769473120622,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008620555029430005,
+          "peak_hz": -1949218.75,
+          "peak_db": -38.81881428755599,
+          "frac": 0.0005058223850223717
+        },
+        "pm_250k": {
+          "energy": 0.01869897182974395,
+          "peak_hz": -2167968.75,
+          "peak_db": -21.01504095504042,
+          "frac": 0.010971867236038763
+        },
+        "pm_500k": {
+          "energy": 0.02728278521370453,
+          "peak_hz": -2167968.75,
+          "peak_db": -21.01504095504042,
+          "frac": 0.016008532443370527
+        },
+        "pm_1000k": {
+          "energy": 0.25031207136081096,
+          "peak_hz": -1082031.25,
+          "peak_db": -12.027852478122526,
+          "frac": 0.1468738944341351
+        },
+        "pm_2000k": {
+          "energy": 0.8877283375044239,
+          "peak_hz": -535156.25,
+          "peak_db": -7.7200006498991485,
+          "frac": 0.5208862577820849
+        }
+      },
+      "m540": {
+        "energy": 0.6066578235723435,
+        "peak_hz": -535156.25,
+        "peak_db": -7.7200006498991485,
+        "frac": 0.3559644433151235
+      },
+      "tx_ok_at_capture": 2967,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210658.562461Z_975f4428d574.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210705.720578Z_77fb52873020",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210705.720578Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "77fb528730209cbad2df98cd622b6931c3810784eee1b21886cf84230ad49619",
+      "crc32": "a19f0694",
+      "header": "DATA 4096 a19f0694 258",
+      "stamps": {
+        "t_cmd": 1796245624.889259,
+        "t_dump_start": 1796245624.9008942,
+        "t_header": 1796245625.0175369,
+        "t_done": 1796245625.7205694
+      },
+      "rms": 99.14811215818105,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0005317989375596199,
+          "peak_hz": 1945312.5,
+          "peak_db": -37.063713287171,
+          "frac": 0.00030811874637850107
+        },
+        "pm_250k": {
+          "energy": 0.008349832513290991,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.561958326382346,
+          "frac": 0.004837805690759282
+        },
+        "pm_500k": {
+          "energy": 0.018762006575630708,
+          "peak_hz": 1621093.75,
+          "peak_db": -22.8506630934125,
+          "frac": 0.010870510520680438
+        },
+        "pm_1000k": {
+          "energy": 0.1630754175144954,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.992902704216053,
+          "frac": 0.09448419254144118
+        },
+        "pm_2000k": {
+          "energy": 0.6503766328587405,
+          "peak_hz": 539062.5,
+          "peak_db": -5.8160579293775765,
+          "frac": 0.3768214237318587
+        }
+      },
+      "m540": {
+        "energy": 0.6119006683855759,
+        "peak_hz": -539062.5,
+        "peak_db": -4.707262101564656,
+        "frac": 0.35452885204381135
+      },
+      "tx_ok_at_capture": 3398,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210705.720578Z_77fb52873020.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210709.672505Z_e9bf02158221",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210709.672505Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "e9bf02158221b0d51ef0e55c7184ed0d0ab56c3c3a163360cb814efdab25e5fc",
+      "crc32": "5e3292f2",
+      "header": "DATA 4096 5e3292f2 261",
+      "stamps": {
+        "t_cmd": 1796245628.9079902,
+        "t_dump_start": 1796245628.9242506,
+        "t_header": 1796245628.9662924,
+        "t_done": 1796245629.6724963
+      },
+      "rms": 30.236381554862845,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.02740678551887018,
+          "peak_hz": 3906.25,
+          "peak_db": -24.362814471013966,
+          "frac": 0.24457921605385347
+        },
+        "pm_250k": {
+          "energy": 0.02858175922868847,
+          "peak_hz": 3906.25,
+          "peak_db": -24.362814471013966,
+          "frac": 0.25506472697352633
+        },
+        "pm_500k": {
+          "energy": 0.03184840992212646,
+          "peak_hz": 3906.25,
+          "peak_db": -24.362814471013966,
+          "frac": 0.28421644435288634
+        },
+        "pm_1000k": {
+          "energy": 0.07140302842912256,
+          "peak_hz": 3906.25,
+          "peak_db": -24.362814471013966,
+          "frac": 0.63720339275256
+        },
+        "pm_2000k": {
+          "energy": 0.08913576593722539,
+          "peak_hz": 3906.25,
+          "peak_db": -24.362814471013966,
+          "frac": 0.795451029464074
+        }
+      },
+      "m540": {
+        "energy": 0.02332403319898983,
+        "peak_hz": -542968.75,
+        "peak_db": -27.366367232450667,
+        "frac": 0.208144576134084
+      },
+      "tx_ok_at_capture": 3623,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210709.672505Z_e9bf02158221.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210713.688555Z_802fc1b9f5be",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210713.688555Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "802fc1b9f5be861e2f1e058d6369a204f0c05e620bd569565b30ae4f805989e9",
+      "crc32": "9ea6a596",
+      "header": "DATA 4096 9ea6a596 258",
+      "stamps": {
+        "t_cmd": 1796245632.8568823,
+        "t_dump_start": 1796245632.8689158,
+        "t_header": 1796245632.984457,
+        "t_done": 1796245633.688543
+      },
+      "rms": 98.64250602119061,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008922784754441509,
+          "peak_hz": -1925781.25,
+          "peak_db": -41.41418554609735,
+          "frac": 0.000515990584204622
+        },
+        "pm_250k": {
+          "energy": 0.019161640637107354,
+          "peak_hz": -2167968.75,
+          "peak_db": -21.18722671102258,
+          "frac": 0.011080874882405372
+        },
+        "pm_500k": {
+          "energy": 0.026627713760615405,
+          "peak_hz": -2167968.75,
+          "peak_db": -21.18722671102258,
+          "frac": 0.015398387339259963
+        },
+        "pm_1000k": {
+          "energy": 0.24211909563348866,
+          "peak_hz": -1078125.0,
+          "peak_db": -16.32374613039031,
+          "frac": 0.14001365833780913
+        },
+        "pm_2000k": {
+          "energy": 0.878093235894482,
+          "peak_hz": -527343.75,
+          "peak_db": -6.814003385350075,
+          "frac": 0.5077874836662248
+        }
+      },
+      "m540": {
+        "energy": 0.5993285254101431,
+        "peak_hz": -527343.75,
+        "peak_db": -6.814003385350075,
+        "frac": 0.34658224362404305
+      },
+      "tx_ok_at_capture": 3886,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210713.688555Z_802fc1b9f5be.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210721.219379Z_616dbd2562a2",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210721.219379Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "616dbd2562a24509214d4193c81a05fffdb197f915b0d8a648b78828f8b041c3",
+      "crc32": "3b48121a",
+      "header": "DATA 4096 3b48121a 261",
+      "stamps": {
+        "t_cmd": 1796245633.7431986,
+        "t_dump_start": 1796245637.5746148,
+        "t_header": 1796245640.5104985,
+        "t_done": 1796245641.2193727
+      },
+      "rms": 99.1109170422367,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0005280031480281524,
+          "peak_hz": 1937500.0,
+          "peak_db": -39.837316940404925,
+          "frac": 0.00030545245640025017
+        },
+        "pm_250k": {
+          "energy": 0.008676911634442881,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.485573005383973,
+          "frac": 0.005019636687028184
+        },
+        "pm_500k": {
+          "energy": 0.01868629789486466,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.485573005383973,
+          "frac": 0.010810116595571703
+        },
+        "pm_1000k": {
+          "energy": 0.16527256208648292,
+          "peak_hz": 1074218.75,
+          "peak_db": -15.04401063028279,
+          "frac": 0.0956110020430927
+        },
+        "pm_2000k": {
+          "energy": 0.6611084857446288,
+          "peak_hz": 535156.25,
+          "peak_db": -6.639717540255906,
+          "frac": 0.38245455859854
+        }
+      },
+      "m540": {
+        "energy": 0.6058052459861182,
+        "peak_hz": -535156.25,
+        "peak_db": -5.562236126453415,
+        "frac": 0.3504613583795361
+      },
+      "tx_ok_at_capture": 4336,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210721.219379Z_616dbd2562a2.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210725.668690Z_ea0b36afa753",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210725.668690Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "ea0b36afa753bdf1467ddd1407a0c6dc64fcb549f150d1c07e2247ce360cf560",
+      "crc32": "3c9815b4",
+      "header": "DATA 4096 3c9815b4 261",
+      "stamps": {
+        "t_cmd": 1796245641.2729352,
+        "t_dump_start": 1796245644.904823,
+        "t_header": 1796245644.9615104,
+        "t_done": 1796245645.6686847
+      },
+      "rms": 99.57846456673627,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0016620121324318461,
+          "peak_hz": -3906.25,
+          "peak_db": -34.14034332453844,
+          "frac": 0.0009499984310762938
+        },
+        "pm_250k": {
+          "energy": 0.0028125805945484477,
+          "peak_hz": -3906.25,
+          "peak_db": -34.14034332453844,
+          "frac": 0.001607658030863516
+        },
+        "pm_500k": {
+          "energy": 0.004767515352366341,
+          "peak_hz": -3906.25,
+          "peak_db": -34.14034332453844,
+          "frac": 0.002725089676844398
+        },
+        "pm_1000k": {
+          "energy": 1.0760166323519207,
+          "peak_hz": -539062.5,
+          "peak_db": -4.781239818027353,
+          "frac": 0.615046119459203
+        },
+        "pm_2000k": {
+          "energy": 1.4285998876363453,
+          "peak_hz": -539062.5,
+          "peak_db": -4.781239818027353,
+          "frac": 0.8165810738724862
+        }
+      },
+      "m540": {
+        "energy": 0.6038368870797284,
+        "peak_hz": -539062.5,
+        "peak_db": -4.781239818027353,
+        "frac": 0.34515036572710367
+      },
+      "tx_ok_at_capture": 4596,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210725.668690Z_ea0b36afa753.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210729.617593Z_70936db212fe",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210729.617593Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "70936db212fe53c26cb5b813c90a7ac038f91e1594ccde15c9fb75123f08e1a6",
+      "crc32": "dc1fea49",
+      "header": "DATA 4096 dc1fea49 261",
+      "stamps": {
+        "t_cmd": 1796245648.8536878,
+        "t_dump_start": 1796245648.8691192,
+        "t_header": 1796245648.9119897,
+        "t_done": 1796245649.617584
+      },
+      "rms": 98.92417516280146,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0007284466824095754,
+          "peak_hz": -1945312.5,
+          "peak_db": -35.3856069313428,
+          "frac": 0.00041945059182140685
+        },
+        "pm_250k": {
+          "energy": 0.018610914788518642,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.559044457715405,
+          "frac": 0.010716445569578043
+        },
+        "pm_500k": {
+          "energy": 0.027753780267291743,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.559044457715405,
+          "frac": 0.015981045475956142
+        },
+        "pm_1000k": {
+          "energy": 0.26143068098748157,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.67734225146679,
+          "frac": 0.15053573104039047
+        },
+        "pm_2000k": {
+          "energy": 0.893929866219368,
+          "peak_hz": -539062.5,
+          "peak_db": -4.567843256123666,
+          "frac": 0.5147383061616043
+        }
+      },
+      "m540": {
+        "energy": 0.6162685654867595,
+        "peak_hz": -539062.5,
+        "peak_db": -4.567843256123666,
+        "frac": 0.354856739355716
+      },
+      "tx_ok_at_capture": 4846,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210729.617593Z_70936db212fe.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210733.633603Z_529d4aa3ee01",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210733.633603Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "529d4aa3ee019d62d30860564becb4da3ac1b45d9ee20e661a3b80ae2fba55e5",
+      "crc32": "7d451428",
+      "header": "DATA 4096 7d451428 259",
+      "stamps": {
+        "t_cmd": 1796245652.801717,
+        "t_dump_start": 1796245652.8141482,
+        "t_header": 1796245652.9296165,
+        "t_done": 1796245653.6335943
+      },
+      "rms": 54.40807183911225,
+      "mode": "OTHER",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0021994273187881616,
+          "peak_hz": 2062500.0,
+          "peak_db": -37.92509060042684,
+          "frac": 0.005103029664328819
+        },
+        "pm_250k": {
+          "energy": 0.004740422540043314,
+          "peak_hz": 2062500.0,
+          "peak_db": -37.92509060042684,
+          "frac": 0.01099855250348644
+        },
+        "pm_500k": {
+          "energy": 0.016206464689860887,
+          "peak_hz": 1621093.75,
+          "peak_db": -29.306701748761643,
+          "frac": 0.037601638099059705
+        },
+        "pm_1000k": {
+          "energy": 0.05528677873149174,
+          "peak_hz": 1082031.25,
+          "peak_db": -22.403806799480556,
+          "frac": 0.12827433282379785
+        },
+        "pm_2000k": {
+          "energy": 0.1856350697213234,
+          "peak_hz": 3906.25,
+          "peak_db": -16.617832344485777,
+          "frac": 0.4307036015400614
+        }
+      },
+      "m540": {
+        "energy": 0.0799928987052221,
+        "peak_hz": -539062.5,
+        "peak_db": -17.811278885795616,
+        "frac": 0.18559655576766765
+      },
+      "tx_ok_at_capture": 5071,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210733.633603Z_529d4aa3ee01.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210738.086744Z_e2369d29c162",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210738.086744Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "e2369d29c16204c26eab19fc356633b2e631b328e0dd5817bcdc360c62e08b00",
+      "crc32": "8adabdb0",
+      "header": "DATA 4096 8adabdb0 261",
+      "stamps": {
+        "t_cmd": 1796245653.6878383,
+        "t_dump_start": 1796245657.3228576,
+        "t_header": 1796245657.3796508,
+        "t_done": 1796245658.0867386
+      },
+      "rms": 1.5581188577897387,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_100k": {
+          "energy": 2.2777265369554733e-05,
+          "peak_hz": 3906.25,
+          "peak_db": -55.19411746040821,
+          "frac": 0.04316027089640178
+        },
+        "pm_250k": {
+          "energy": 3.8164495147238e-05,
+          "peak_hz": 3906.25,
+          "peak_db": -55.19411746040821,
+          "frac": 0.07231728315291625
+        },
+        "pm_500k": {
+          "energy": 5.286588834346838e-05,
+          "peak_hz": 3906.25,
+          "peak_db": -55.19411746040821,
+          "frac": 0.10017471478963716
+        },
+        "pm_1000k": {
+          "energy": 8.433938559745239e-05,
+          "peak_hz": 3906.25,
+          "peak_db": -55.19411746040821,
+          "frac": 0.15981333450536567
+        },
+        "pm_2000k": {
+          "energy": 0.00013862370164964677,
+          "peak_hz": 3906.25,
+          "peak_db": -55.19411746040821,
+          "frac": 0.262675804965506
+        }
+      },
+      "m540": {
+        "energy": 1.4297990453241244e-05,
+        "peak_hz": -667968.75,
+        "peak_db": -61.58445516700251,
+        "frac": 0.027093030318771853
+      },
+      "tx_ok_at_capture": 5359,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210738.086744Z_e2369d29c162.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210742.035584Z_8bd93b2a9d13",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210742.035584Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "8bd93b2a9d1362769b1423e5edaf463a34fa450627651d9ff8ab2557e9567eba",
+      "crc32": "28afec89",
+      "header": "DATA 4096 28afec89 261",
+      "stamps": {
+        "t_cmd": 1796245661.2724373,
+        "t_dump_start": 1796245661.2872138,
+        "t_header": 1796245661.3295462,
+        "t_done": 1796245662.0355756
+      },
+      "rms": 1.5242986348235703,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_100k": {
+          "energy": 4.140411736936054e-06,
+          "peak_hz": -2011718.75,
+          "peak_db": -62.724806568358815,
+          "frac": 0.007709294890144025
+        },
+        "pm_250k": {
+          "energy": 1.0986725557002974e-05,
+          "peak_hz": -2011718.75,
+          "peak_db": -62.724806568358815,
+          "frac": 0.020456880276041475
+        },
+        "pm_500k": {
+          "energy": 2.3431161280342186e-05,
+          "peak_hz": -2011718.75,
+          "peak_db": -62.724806568358815,
+          "frac": 0.04362796345040705
+        },
+        "pm_1000k": {
+          "energy": 4.897519990119556e-05,
+          "peak_hz": -2851562.5,
+          "peak_db": -62.363613964302345,
+          "frac": 0.09119002706273613
+        },
+        "pm_2000k": {
+          "energy": 0.00011607240143576456,
+          "peak_hz": -3906.25,
+          "peak_db": -53.7082043711048,
+          "frac": 0.2161225569169296
+        }
+      },
+      "m540": {
+        "energy": 1.67794839502116e-05,
+        "peak_hz": -296875.0,
+        "peak_db": -59.89608536272299,
+        "frac": 0.03124278407450032
+      },
+      "tx_ok_at_capture": 5576,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210742.035584Z_8bd93b2a9d13.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210746.051817Z_1fdc05272826",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210746.051817Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "1fdc052728264584c92766f8466e90cc920a5313b412e02a1e4a00bd65d632df",
+      "crc32": "c2266354",
+      "header": "DATA 4096 c2266354 258",
+      "stamps": {
+        "t_cmd": 1796245665.2202446,
+        "t_dump_start": 1796245665.232448,
+        "t_header": 1796245665.3478587,
+        "t_done": 1796245666.0518062
+      },
+      "rms": 98.80883952146247,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0005749994768967133,
+          "peak_hz": 1941406.25,
+          "peak_db": -38.12215121294915,
+          "frac": 0.0003291157638872934
+        },
+        "pm_250k": {
+          "energy": 0.008606013326456894,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.408266907338195,
+          "frac": 0.0049258734377420395
+        },
+        "pm_500k": {
+          "energy": 0.018398720882912604,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.408266907338195,
+          "frac": 0.010530981889948032
+        },
+        "pm_1000k": {
+          "energy": 0.16469099965023337,
+          "peak_hz": 1078125.0,
+          "peak_db": -14.153744542417279,
+          "frac": 0.09426513646200214
+        },
+        "pm_2000k": {
+          "energy": 0.6616825561171799,
+          "peak_hz": 539062.5,
+          "peak_db": -5.833765369931961,
+          "frac": 0.3787310574310669
+        }
+      },
+      "m540": {
+        "energy": 0.617438078253481,
+        "peak_hz": -539062.5,
+        "peak_db": -4.764314921433831,
+        "frac": 0.35340659068807995
+      },
+      "tx_ok_at_capture": 5830,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210746.051817Z_1fdc05272826.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210750.898764Z_8ec9f2c959e9",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210750.898764Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "8ec9f2c959e984da0a7d792b2de33ff3f38d4454ccc72f0d405beb4e671788f6",
+      "crc32": "608405b9",
+      "header": "DATA 4096 608405b9 261",
+      "stamps": {
+        "t_cmd": 1796245666.106199,
+        "t_dump_start": 1796245669.9382632,
+        "t_header": 1796245670.1902108,
+        "t_done": 1796245670.898755
+      },
+      "rms": 98.82976036196347,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0004886985667060764,
+          "peak_hz": -62500.0,
+          "peak_db": -45.166291995018,
+          "frac": 0.00028430017738459255
+        },
+        "pm_250k": {
+          "energy": 0.0016523351613309204,
+          "peak_hz": 222656.25,
+          "peak_db": -39.36722783441347,
+          "frac": 0.0009612452572379094
+        },
+        "pm_500k": {
+          "energy": 0.014270088990733024,
+          "peak_hz": -488281.25,
+          "peak_db": -30.318143726079867,
+          "frac": 0.008301618027456506
+        },
+        "pm_1000k": {
+          "energy": 1.085057526681456,
+          "peak_hz": -539062.5,
+          "peak_db": -5.373035647822604,
+          "frac": 0.6312317414541531
+        },
+        "pm_2000k": {
+          "energy": 1.4295525379315013,
+          "peak_hz": -539062.5,
+          "peak_db": -5.373035647822604,
+          "frac": 0.8316415635386125
+        }
+      },
+      "m540": {
+        "energy": 0.6100882500329138,
+        "peak_hz": -539062.5,
+        "peak_db": -5.373035647822604,
+        "frac": 0.35491857255421827
+      },
+      "tx_ok_at_capture": 6117,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210750.898764Z_8ec9f2c959e9.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210754.971213Z_073129de91f8",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210754.971213Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "073129de91f8d2b533a4ed11e4eaac563b8a5d7c4b42c753cc803564a9fddd79",
+      "crc32": "bb980e39",
+      "header": "DATA 4096 bb980e39 257",
+      "stamps": {
+        "t_cmd": 1796245674.0819468,
+        "t_dump_start": 1796245674.0972035,
+        "t_header": 1796245674.2669985,
+        "t_done": 1796245674.971204
+      },
+      "rms": 99.53249606755324,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006620930390594259,
+          "peak_hz": -1945312.5,
+          "peak_db": -36.17985830910512,
+          "frac": 0.00038369485885432844
+        },
+        "pm_250k": {
+          "energy": 0.019551008885297406,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.35690482279582,
+          "frac": 0.011330162306736778
+        },
+        "pm_500k": {
+          "energy": 0.027858140565516457,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.35690482279582,
+          "frac": 0.016144294958024
+        },
+        "pm_1000k": {
+          "energy": 0.2576708613689452,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.181321844920122,
+          "frac": 0.1493249119856052
+        },
+        "pm_2000k": {
+          "energy": 0.8877382333064634,
+          "peak_hz": -539062.5,
+          "peak_db": -4.706652970485464,
+          "frac": 0.5144603190693597
+        }
+      },
+      "m540": {
+        "energy": 0.6140474061526355,
+        "peak_hz": -539062.5,
+        "peak_db": -4.706652970485464,
+        "frac": 0.35585154794605106
+      },
+      "tx_ok_at_capture": 6370,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210754.971213Z_073129de91f8.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210759.045352Z_638cb0a0cf4d",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210759.045352Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "638cb0a0cf4d9cbaf996bd1916286f23d25b0363bad2b55ac5e620114a5ea641",
+      "crc32": "f524929d",
+      "header": "DATA 4096 f524929d 257",
+      "stamps": {
+        "t_cmd": 1796245678.1589334,
+        "t_dump_start": 1796245678.1712987,
+        "t_header": 1796245678.340798,
+        "t_done": 1796245679.045339
+      },
+      "rms": 99.06133920849874,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0007654965832885466,
+          "peak_hz": 1937500.0,
+          "peak_db": -38.770774705585694,
+          "frac": 0.00044457873748428284
+        },
+        "pm_250k": {
+          "energy": 0.00839471984676486,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.677384315050748,
+          "frac": 0.004875415557017828
+        },
+        "pm_500k": {
+          "energy": 0.017857036191938902,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.677384315050748,
+          "frac": 0.01037086092705768
+        },
+        "pm_1000k": {
+          "energy": 0.1591694878910338,
+          "peak_hz": 1074218.75,
+          "peak_db": -13.842856285301721,
+          "frac": 0.092441131048056
+        },
+        "pm_2000k": {
+          "energy": 0.648776040721939,
+          "peak_hz": 535156.25,
+          "peak_db": -6.9141622625819235,
+          "frac": 0.37679075176941657
+        }
+      },
+      "m540": {
+        "energy": 0.6107600898840229,
+        "peak_hz": -535156.25,
+        "peak_db": -5.782499836579093,
+        "frac": 0.35471216409606754
+      },
+      "tx_ok_at_capture": 6624,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210759.045352Z_638cb0a0cf4d.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210803.487987Z_8d9283aa1755",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210803.487987Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "8d9283aa17556d91176151dcd2b615da8a68101ec7d7c4e78e9b67fccca5dee2",
+      "crc32": "b25ab129",
+      "header": "DATA 4096 b25ab129 261",
+      "stamps": {
+        "t_cmd": 1796245679.0989864,
+        "t_dump_start": 1796245682.724298,
+        "t_header": 1796245682.7812085,
+        "t_done": 1796245683.4879801
+      },
+      "rms": 99.03373128202645,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0004393028226230143,
+          "peak_hz": 62500.0,
+          "peak_db": -45.225415540562636,
+          "frac": 0.0002558918253995058
+        },
+        "pm_250k": {
+          "energy": 0.0014681256862282398,
+          "peak_hz": 210937.5,
+          "peak_db": -38.80926906713249,
+          "frac": 0.0008551762984851924
+        },
+        "pm_500k": {
+          "energy": 0.010027951369905443,
+          "peak_hz": -500000.0,
+          "peak_db": -32.37836600463336,
+          "frac": 0.005841234449032077
+        },
+        "pm_1000k": {
+          "energy": 1.094281932808765,
+          "peak_hz": -539062.5,
+          "peak_db": -4.585624236225609,
+          "frac": 0.6374140726348809
+        },
+        "pm_2000k": {
+          "energy": 1.434401561597253,
+          "peak_hz": -539062.5,
+          "peak_db": -4.585624236225609,
+          "frac": 0.8355321547023303
+        }
+      },
+      "m540": {
+        "energy": 0.612389241594464,
+        "peak_hz": -539062.5,
+        "peak_db": -4.585624236225609,
+        "frac": 0.3567138493464732
+      },
+      "tx_ok_at_capture": 6891,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210803.487987Z_8d9283aa1755.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210807.562374Z_fb177c32aaad",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210807.562374Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "fb177c32aaad74454144c45619ce73ff7b576a7e626b7de6757d750050c129f4",
+      "crc32": "3792cc50",
+      "header": "DATA 4096 3792cc50 257",
+      "stamps": {
+        "t_cmd": 1796245686.672951,
+        "t_dump_start": 1796245686.6885748,
+        "t_header": 1796245686.8585112,
+        "t_done": 1796245687.5623631
+      },
+      "rms": 99.15893004769225,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008285474123856139,
+          "peak_hz": -1941406.25,
+          "peak_db": -36.66008964111573,
+          "frac": 0.00048032287074791083
+        },
+        "pm_250k": {
+          "energy": 0.01835859520490894,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.25824651046017,
+          "frac": 0.010642786423448132
+        },
+        "pm_500k": {
+          "energy": 0.027765191812465582,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.25824651046017,
+          "frac": 0.016095948691495082
+        },
+        "pm_1000k": {
+          "energy": 0.25846043536094104,
+          "peak_hz": -1078125.0,
+          "peak_db": -11.47958405564587,
+          "frac": 0.1498338615648757
+        },
+        "pm_2000k": {
+          "energy": 0.8828180753044736,
+          "peak_hz": -539062.5,
+          "peak_db": -4.583400256262888,
+          "frac": 0.5117844868496662
+        }
+      },
+      "m540": {
+        "energy": 0.6054340807136727,
+        "peak_hz": -539062.5,
+        "peak_db": -4.583400256262888,
+        "frac": 0.3509803197136421
+      },
+      "tx_ok_at_capture": 7121,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210807.562374Z_fb177c32aaad.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210811.637360Z_8acd7f13318e",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210811.637360Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "8acd7f13318e30fe17213b7d7fe148ed89f39a53c71c16c3990e2ffbf1dd4b86",
+      "crc32": "6f0d36b0",
+      "header": "DATA 4096 6f0d36b0 257",
+      "stamps": {
+        "t_cmd": 1796245690.7507608,
+        "t_dump_start": 1796245690.7623174,
+        "t_header": 1796245690.9332078,
+        "t_done": 1796245691.6373484
+      },
+      "rms": 99.17802313737404,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0006679610169243521,
+          "peak_hz": 1945312.5,
+          "peak_db": -36.01042097142376,
+          "frac": 0.0003860946582564894
+        },
+        "pm_250k": {
+          "energy": 0.008250419717693157,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.7362596417622,
+          "frac": 0.004768905520928175
+        },
+        "pm_500k": {
+          "energy": 0.017934707009225438,
+          "peak_hz": 1621093.75,
+          "peak_db": -23.14968024441402,
+          "frac": 0.010366614814650735
+        },
+        "pm_1000k": {
+          "energy": 0.16206817046143404,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.980820602439216,
+          "frac": 0.09367860294704658
+        },
+        "pm_2000k": {
+          "energy": 0.6491261069567718,
+          "peak_hz": 539062.5,
+          "peak_db": -5.810180648758772,
+          "frac": 0.3752077083552674
+        }
+      },
+      "m540": {
+        "energy": 0.6170778012140494,
+        "peak_hz": -539062.5,
+        "peak_db": -4.6878656166054515,
+        "frac": 0.35668315476618095
+      },
+      "tx_ok_at_capture": 7391,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T210811.637360Z_8acd7f13318e.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210816.280174Z_f387fe7536fc",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210816.280174Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "f387fe7536fc674abb6ed8fc72ae45f6357ef6aa0e735c71e0f97f940a589b14",
+      "crc32": "8bb22c16",
+      "header": "DATA 4096 8bb22c16 261",
+      "stamps": {
+        "t_cmd": 1796245691.6913207,
+        "t_dump_start": 1796245695.516356,
+        "t_header": 1796245695.572997,
+        "t_done": 1796245696.280164
+      },
+      "rms": 99.09092652079705,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.00017356813188416822,
+          "peak_hz": 39062.5,
+          "peak_db": -48.70946034547701,
+          "frac": 0.00010026549645283158
+        },
+        "pm_250k": {
+          "energy": 0.0008866601254985868,
+          "peak_hz": 214843.75,
+          "peak_db": -41.20753652275542,
+          "frac": 0.0005121989659217781
+        },
+        "pm_500k": {
+          "energy": 0.002070915474332418,
+          "peak_hz": 324218.75,
+          "peak_db": -37.83795353823264,
+          "frac": 0.0011963104395475194
+        },
+        "pm_1000k": {
+          "energy": 1.0903069591634262,
+          "peak_hz": -539062.5,
+          "peak_db": -4.672673489987519,
+          "frac": 0.629840094260239
+        },
+        "pm_2000k": {
+          "energy": 1.434474680544585,
+          "peak_hz": -539062.5,
+          "peak_db": -4.672673489987519,
+          "frac": 0.8286562425515102
+        }
+      },
+      "m540": {
+        "energy": 0.6096606918781686,
+        "peak_hz": -539062.5,
+        "peak_db": -4.672673489987519,
+        "frac": 0.35218407478013
+      },
+      "tx_ok_at_capture": 7660,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T210816.280174Z_f387fe7536fc.bin"
+    },
+    {
+      "capture_id": "SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210820.229025Z_6172c0ed1910",
+      "capture_type": "TX",
+      "phase": "2k-E",
+      "device": "ESP.88",
+      "rx_port": "/dev/ttyACM0",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T210820.229025Z",
+      "firmware_commit": "652fe94",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "NEARFIELD_few_cm",
+        "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+        "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+      },
+      "raw_sha256": "6172c0ed191083a40bbeb8e8e4ffcbf0167785ac65955c6b7f3c8dbce28906e3",
+      "crc32": "15626abd",
+      "header": "DATA 4096 15626abd 262",
+      "stamps": {
+        "t_cmd": 1796245699.4657261,
+        "t_dump_start": 1796245699.4805906,
+        "t_header": 1796245699.5229144,
+        "t_done": 1796245700.2290113
+      },
+      "rms": 99.11631276954995,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_100k": {
+          "energy": 0.0008305346173585346,
+          "peak_hz": -1945312.5,
+          "peak_db": -35.775960541633026,
+          "frac": 0.0004815706605169602
+        },
+        "pm_250k": {
+          "energy": 0.020000896062429822,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.274882251975434,
+          "frac": 0.011597162269224732
+        },
+        "pm_500k": {
+          "energy": 0.027717868603444513,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.274882251975434,
+          "frac": 0.016071710934742196
+        },
+        "pm_1000k": {
+          "energy": 0.25502121750567186,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.58879696605168,
+          "frac": 0.14786949706038496
+        },
+        "pm_2000k": {
+          "energy": 0.8839429419255359,
+          "peak_hz": -539062.5,
+          "peak_db": -4.6487011126028035,
+          "frac": 0.5125385233865846
+        }
+      },
+      "m540": {
+        "energy": 0.6135172689281406,
+        "peak_hz": -539062.5,
+        "peak_db": -4.6487011126028035,
+        "frac": 0.3557370280072771
+      },
+      "tx_ok_at_capture": 7913,
+      "file": "raw/SLZB_NF_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T210820.229025Z_6172c0ed1910.bin"
+    }
+  ],
+  "errors": [],
+  "results": {
+    "2403": {
+      "expected_bb_mhz": 2.0,
+      "mode_stats": {
+        "HIGH_M540": {
+          "n_idle": 7,
+          "n_tx": 7,
+          "pm_500k": {
+            "idle_med_E": 0.01905309847859879,
+            "tx_med_E": 0.018398720882912604,
+            "tx_over_idle": 0.965655056240789
+          },
+          "pm_1000k": {
+            "idle_med_E": 0.1657045652351592,
+            "tx_med_E": 0.16206817046143404,
+            "tx_over_idle": 0.9780549511803457
+          },
+          "pm_2000k": {
+            "idle_med_E": 0.6554205712747957,
+            "tx_med_E": 0.6491261069567718,
+            "tx_over_idle": 0.9903962972877381
+          },
+          "dP_peak_hz": 539062.5,
+          "usable": true,
+          "lobe": false,
+          "weak": false
+        },
+        "LOW_GAIN": {
+          "n_idle": 1,
+          "n_tx": 1,
+          "usable": false
+        },
+        "OTHER": {
+          "n_idle": 2,
+          "n_tx": 2,
+          "pm_500k": {
+            "idle_med_E": 0.0001417733399937025,
+            "tx_med_E": 0.009341979671866557,
+            "tx_over_idle": 65.89376868938493
+          },
+          "pm_1000k": {
+            "idle_med_E": 0.000285069317613067,
+            "tx_med_E": 0.032289781042594494,
+            "tx_over_idle": 113.26992786513196
+          },
+          "pm_2000k": {
+            "idle_med_E": 0.004278178026538255,
+            "tx_med_E": 0.11401014580057436,
+            "tx_over_idle": 26.649228969283264
+          },
+          "dP_peak_hz": 539062.5,
+          "usable": true,
+          "lobe": false,
+          "weak": true
+        }
+      },
+      "any_lobe": false,
+      "any_weak": true
+    },
+    "2405": {
+      "expected_bb_mhz": 0.0,
+      "mode_stats": {
+        "HIGH_M540": {
+          "n_idle": 9,
+          "n_tx": 8,
+          "pm_500k": {
+            "idle_med_E": 0.051878094909193706,
+            "tx_med_E": 0.01438503869294619,
+            "tx_over_idle": 0.27728540761038833
+          },
+          "pm_1000k": {
+            "idle_med_E": 1.1065046453646175,
+            "tx_med_E": 1.0922944459860955,
+            "tx_over_idle": 0.9871575782008223
+          },
+          "pm_2000k": {
+            "idle_med_E": 1.444727613493553,
+            "tx_med_E": 1.4312205547382497,
+            "tx_over_idle": 0.9906507921429969
+          },
+          "dP_peak_hz": 539062.5,
+          "usable": true,
+          "lobe": false,
+          "weak": false
+        },
+        "LOW_GAIN": {
+          "n_idle": 0,
+          "n_tx": 1,
+          "usable": false
+        },
+        "OTHER": {
+          "n_idle": 1,
+          "n_tx": 1,
+          "usable": false
+        }
+      },
+      "any_lobe": false,
+      "any_weak": false
+    },
+    "2407": {
+      "expected_bb_mhz": -2.0,
+      "mode_stats": {
+        "HIGH_M540": {
+          "n_idle": 9,
+          "n_tx": 8,
+          "pm_500k": {
+            "idle_med_E": 0.027316574265376436,
+            "tx_med_E": 0.027611739134970684,
+            "tx_over_idle": 1.0108053398909675
+          },
+          "pm_1000k": {
+            "idle_med_E": 0.2569713497751404,
+            "tx_med_E": 0.2563460394373085,
+            "tx_over_idle": 0.9975666145724841
+          },
+          "pm_2000k": {
+            "idle_med_E": 0.8939658455711711,
+            "tx_med_E": 0.8858356397149799,
+            "tx_over_idle": 0.9909054625560145
+          },
+          "dP_peak_hz": -2703125.0,
+          "usable": true,
+          "lobe": false,
+          "weak": false
+        },
+        "LOW_GAIN": {
+          "n_idle": 0,
+          "n_tx": 1,
+          "usable": false
+        },
+        "OTHER": {
+          "n_idle": 1,
+          "n_tx": 1,
+          "usable": false
+        }
+      },
+      "any_lobe": false,
+      "any_weak": false
+    }
+  },
+  "lobe_los": [],
+  "case": "C",
+  "SLZB_CH11_RF": "NOT_PROVEN",
+  "note": "Primary: state-matched median PSD; lobe needs r500>=1.25, r1M>=1.20, dP near expected BB, excl -540kHz."
+}

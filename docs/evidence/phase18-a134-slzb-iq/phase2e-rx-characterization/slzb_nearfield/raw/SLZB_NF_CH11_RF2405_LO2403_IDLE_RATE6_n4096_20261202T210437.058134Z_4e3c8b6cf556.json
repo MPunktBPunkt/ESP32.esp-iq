@@ -1,0 +1,71 @@
+{
+  "capture_id": "SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210437.058134Z_4e3c8b6cf556",
+  "capture_type": "IDLE",
+  "phase": "2k-E",
+  "device": "ESP.88",
+  "rx_port": "/dev/ttyACM0",
+  "lo_mhz": 2403,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T210437.058134Z",
+  "firmware_commit": "652fe94",
+  "rf_reference_mhz": 2405.0,
+  "expected_bb_mhz": 2.0,
+  "geometry": {
+    "requested": "NEARFIELD_few_cm",
+    "actual": "SOFTWARE_UNCONTROLLED_current_lab_placement",
+    "note": "Agent cannot physically relocate antennas; test runs at current geometry. Operator nearfield not confirmed this session."
+  },
+  "raw_sha256": "4e3c8b6cf556c257090e494d9844cafd075933ebd679f92932b2b7cc9bf9ad7e",
+  "crc32": "6bbf8f78",
+  "header": "DATA 4096 6bbf8f78 261",
+  "stamps": {
+    "t_cmd": 1796245476.2942543,
+    "t_dump_start": 1796245476.3096545,
+    "t_header": 1796245476.3521183,
+    "t_done": 1796245477.0581267
+  },
+  "rms": 5.792008570543556,
+  "mode": "LOW_GAIN",
+  "windows": {
+    "pm_100k": {
+      "energy": 0.000104148559861619,
+      "peak_hz": 2039062.5,
+      "peak_db": -45.6344592082299,
+      "frac": 0.014699803434703795
+    },
+    "pm_250k": {
+      "energy": 0.00019301364453552057,
+      "peak_hz": 2039062.5,
+      "peak_db": -45.6344592082299,
+      "frac": 0.027242456723912272
+    },
+    "pm_500k": {
+      "energy": 0.0003432373226358394,
+      "peak_hz": 2039062.5,
+      "peak_db": -45.6344592082299,
+      "frac": 0.0484454243141218
+    },
+    "pm_1000k": {
+      "energy": 0.0006684376084980427,
+      "peak_hz": 2039062.5,
+      "peak_db": -45.6344592082299,
+      "frac": 0.09434505351144827
+    },
+    "pm_2000k": {
+      "energy": 0.0014765184704443686,
+      "peak_hz": 2039062.5,
+      "peak_db": -45.6344592082299,
+      "frac": 0.2083997254698508
+    }
+  },
+  "m540": {
+    "energy": 0.00020803145866062965,
+    "peak_hz": -601562.5,
+    "peak_db": -51.629296078729936,
+    "frac": 0.02936211076378898
+  },
+  "tx_ok_at_capture": null,
+  "file": "raw/SLZB_NF_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T210437.058134Z_4e3c8b6cf556.bin"
+}

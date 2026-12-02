@@ -1,0 +1,26 @@
+{
+  "capture_type": "IDLE",
+  "lo_mhz": 2437,
+  "tx_offset_hz": -6000000.0,
+  "tx_offset_mhz": -6,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T210929.630022Z",
+  "raw_sha256": "9c77dfceef52381cb96ff9de9de6f7210cf81d248c33c191ebc5a7ca4736af1a",
+  "header": "DATA 4096 1d057f9d 261",
+  "rms": 9.035371572499107,
+  "metrics": {
+    "energy": 0.0011068994395135208,
+    "peak_hz": -5968750.0,
+    "peak_db": -34.74294514402883,
+    "centroid_hz": -5994158.130707178,
+    "floor": 2.8267545115840818e-06,
+    "peak_to_floor_db": 20.74417391608379,
+    "obw90_hz": 5339843.75
+  },
+  "tx_state": "OFF",
+  "firmware_commit": "652fe94",
+  "tx_offset_note": "relative only",
+  "file": "raw/CW_LO2437_IDLE_df-6MHz_20261202T210929.630022Z_9c77dfceef52.bin"
+}

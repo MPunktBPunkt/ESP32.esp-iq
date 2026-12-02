@@ -1,0 +1,20 @@
+{
+  "capture_type": "TX",
+  "lo_mhz": 2437,
+  "tx_offset_hz": 3000000.0,
+  "tx_amp": 500,
+  "raw_sha256": "430d63e12ee476d647058e1bec0ccd1881ead7d9324ad7bd050a6ea1c6f74804",
+  "timestamp": "20261202T211415.461518Z",
+  "rms": 61.688443904252644,
+  "metrics": {
+    "energy": 0.4805343808118582,
+    "peak_hz": 3000000.0,
+    "peak_db": -11.023876621631253,
+    "frac": 0.3844454347217987,
+    "centroid_hz": 2972410.6488450128,
+    "floor": 3.1295285627936373e-05,
+    "peak_to_floor_db": 34.021334181811255
+  },
+  "firmware_commit": "652fe94",
+  "file": "raw/LEVEL_TX_amp500_20261202T211415.461518Z_430d63e12ee4.bin"
+}

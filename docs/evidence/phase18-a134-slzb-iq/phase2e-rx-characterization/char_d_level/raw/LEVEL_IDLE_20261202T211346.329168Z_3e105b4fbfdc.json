@@ -1,0 +1,10 @@
+{
+  "capture_type": "IDLE",
+  "lo_mhz": 2437,
+  "tx_offset_hz": 3000000.0,
+  "raw_sha256": "3e105b4fbfdcd1f57c8f715105c9007d03e54440a001a6552a968c18bb9577d8",
+  "timestamp": "20261202T211346.329168Z",
+  "rms": 5.529351722286258,
+  "firmware_commit": "652fe94",
+  "file": "raw/LEVEL_IDLE_20261202T211346.329168Z_3e105b4fbfdc.bin"
+}
