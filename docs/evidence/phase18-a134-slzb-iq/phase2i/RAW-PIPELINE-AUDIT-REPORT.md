@@ -151,4 +151,4 @@ Plots: `wlan_ch6_r{6,0}.png`, `bt_2402_r6.png`, `lo2405_r{6,0}.png`.
 
 ## Git
 
-COMMIT: (pending)
+COMMIT: da7284e
