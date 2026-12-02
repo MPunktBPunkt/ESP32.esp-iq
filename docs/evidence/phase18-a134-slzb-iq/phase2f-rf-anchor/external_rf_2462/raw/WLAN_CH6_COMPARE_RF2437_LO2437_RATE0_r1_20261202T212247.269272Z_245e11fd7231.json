@@ -1,0 +1,42 @@
+{
+  "capture_id": "WLAN_CH6_COMPARE_RF2437_LO2437_RATE0_r1_20261202T212247.269272Z_245e11fd7231",
+  "capture_type": "WLAN",
+  "anchor_class": "EXTERNAL_RF",
+  "rf_reference_mhz": 2437.0,
+  "lo_mhz": 2437,
+  "expected_bb_mhz": 0.0,
+  "rate": 0,
+  "sample_rate_hz": 80000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T212247.269272Z",
+  "raw_sha256": "245e11fd72316bd51fb255566efd6a349196a2f3566d96741df14e02e9a2d559",
+  "crc32": "a4d93068",
+  "header": "DATA 4096 a4d93068 56",
+  "stamps": {
+    "t_cmd": 1796246561.7578971,
+    "t_dump_start": 1796246566.4003937,
+    "t_header": 1796246566.5587883,
+    "t_done": 1796246567.269235
+  },
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "rms": 9.414772405805941,
+  "near0_pm2M": {
+    "energy": 0.0011800739583406109,
+    "peak_hz": 1054687.5,
+    "peak_db": -43.500304809277324,
+    "frac": 0.2623993719622705,
+    "centroid_hz": 77290.57706748182
+  },
+  "m540": {
+    "energy": 0.00022064702765227948,
+    "peak_hz": -683593.75,
+    "peak_db": -45.09297857262985,
+    "frac": 0.04906272278282796,
+    "centroid_hz": -571273.4070282794
+  },
+  "obw90_hz": 18378906.25,
+  "peak_to_floor_db": 41.58109103893629,
+  "lobe_YES": true,
+  "firmware_commit": "9a09888",
+  "file": "raw/WLAN_CH6_COMPARE_RF2437_LO2437_RATE0_r1_20261202T212247.269272Z_245e11fd7231.bin"
+}

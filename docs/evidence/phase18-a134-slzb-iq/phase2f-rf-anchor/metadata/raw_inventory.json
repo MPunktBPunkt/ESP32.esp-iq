@@ -1,0 +1,384 @@
+{
+  "count": 54,
+  "total_bytes": 442368,
+  "files": [
+    {
+      "file": "external_rf_2462/raw/WLAN_CH11_RF2462_LO2462_RATE0_r0_20261202T212229.339094Z_5bf3ca93033c.bin",
+      "sha256": "5bf3ca93033cf0817661c628df0996fb4570255a6e6ac2f0e10fcce015c3d136",
+      "lo": 2462,
+      "type": "WLAN",
+      "bytes": 8192
+    },
+    {
+      "file": "external_rf_2462/raw/WLAN_CH11_RF2462_LO2462_RATE0_r1_20261202T212230.447877Z_ec609ee9afb4.bin",
+      "sha256": "ec609ee9afb432b261e5c2f12c52f0ea5800e5388f942ff10016ad81cf34c5de",
+      "lo": 2462,
+      "type": "WLAN",
+      "bytes": 8192
+    },
+    {
+      "file": "external_rf_2462/raw/WLAN_CH11_RF2462_LO2462_RATE0_r2_20261202T212236.346950Z_9780f904e0e6.bin",
+      "sha256": "9780f904e0e6f3f72296418b8d590b256539f8fd32ed3f15e26b95328474c703",
+      "lo": 2462,
+      "type": "WLAN",
+      "bytes": 8192
+    },
+    {
+      "file": "external_rf_2462/raw/WLAN_CH6_COMPARE_RF2437_LO2437_RATE0_r0_20261202T212241.472404Z_9dd840c885e5.bin",
+      "sha256": "9dd840c885e54f0c227044585e992d9f2475184f3b01241b4292eaa2b62aa0cc",
+      "lo": 2437,
+      "type": "WLAN",
+      "bytes": 8192
+    },
+    {
+      "file": "external_rf_2462/raw/WLAN_CH6_COMPARE_RF2437_LO2437_RATE0_r1_20261202T212247.269272Z_245e11fd7231.bin",
+      "sha256": "245e11fd72316bd51fb255566efd6a349196a2f3566d96741df14e02e9a2d559",
+      "lo": 2437,
+      "type": "WLAN",
+      "bytes": 8192
+    },
+    {
+      "file": "external_rf_2462/raw/WLAN_CH6_COMPARE_RF2437_LO2437_RATE0_r2_20261202T212251.921025Z_e4d1e03ce55e.bin",
+      "sha256": "e4d1e03ce55e46cb5ebfb1eb3211ac34ad674ad7ed43085e69ae3fce4bd080e4",
+      "lo": 2437,
+      "type": "WLAN",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212332.257471Z_718c683484ac.bin",
+      "sha256": "718c683484ac827fc53cf8ae7d7bcd3c75de8db07fdf5a9540f3358d484558e5",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212333.174874Z_4d12462f1311.bin",
+      "sha256": "4d12462f1311bc321dd16113d6f7b53c3ee4239d36ed1b5b5e57c63c10a2d913",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212337.817579Z_09699bab8401.bin",
+      "sha256": "09699bab840193b2dceb7e974fe9f4183ed8c4ce23be46c70ff892a4c1f05b9e",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212341.747526Z_35331af307f0.bin",
+      "sha256": "35331af307f0e54589635dd1173b9883a3d243a22cd523856545b1c401caa02b",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212345.743037Z_b69725ed247c.bin",
+      "sha256": "b69725ed247c0a9db5cbbb00b4300cec661f60fd84cf75538f2de12af0d795dd",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212350.406029Z_dd6c36859559.bin",
+      "sha256": "dd6c36859559212f7dde8b5bcbb648a796e364f1bc7d03fbed5fe3733b045a2d",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212354.332874Z_27c29a54ae04.bin",
+      "sha256": "27c29a54ae042f081011a2c76ab65b25c4ea208bb14cf2df063b1deda3ca0bd0",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212358.327004Z_021a21691acb.bin",
+      "sha256": "021a21691acb2dbcff718a8ca3644cd55fa7a64cefb2c5903515dea6854377c5",
+      "lo": 2403,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212506.968948Z_76038386d44d.bin",
+      "sha256": "76038386d44d7889f6d20243bf7b29593b8d354ea2ee5cd791094bf34bc3a38e",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212516.390680Z_7c7b75cbb810.bin",
+      "sha256": "7c7b75cbb810867c6ae4ec8fecf541be5fa163ade87ebc5c0bce185898aefa10",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212536.970436Z_4993338a4375.bin",
+      "sha256": "4993338a437522b3f8b751ce93b1a5d0f97c5f74a336e7c77bd3f9c9c46fbf64",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212549.564547Z_19271eab0b89.bin",
+      "sha256": "19271eab0b89b8e8effed114b1a941e58b0ee3ce45a189e438112ad8f5a0111c",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212602.062744Z_e32d9ad5c98e.bin",
+      "sha256": "e32d9ad5c98ead799f65da46feef872b1de9d96fed6bb31bbe24df567199507b",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212614.577737Z_605d4b0de5ff.bin",
+      "sha256": "605d4b0de5ff8d209cd764feb8cf56a66f553b5c857b1352f777bb603a6ffb6f",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212627.085818Z_869746575727.bin",
+      "sha256": "869746575727c25e679a503fd3d6436afb7bad49e2c0a4c6210656e8b3bf62a8",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212639.369687Z_1731355284c7.bin",
+      "sha256": "1731355284c769b4939d8b4b757b864035ed937d36821142811d0664ea42ee3a",
+      "lo": 2403,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212429.391153Z_e33d7a58bbb0.bin",
+      "sha256": "e33d7a58bbb05c2c94345ca4bd5b66cd07e68bf6e40217bc3277175c1440ae6a",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212433.900913Z_7a9da886295e.bin",
+      "sha256": "7a9da886295edaf2b00b3186d830d9a3a5e7b5a68f32225bc199809a51c6d487",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212437.827249Z_90fb1860e449.bin",
+      "sha256": "90fb1860e4491a05972b2a39172a3b293300db78f76795e05629c0020b2dc269",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212441.875437Z_1752bffd5d15.bin",
+      "sha256": "1752bffd5d1547c4ad7fb69de187a99ea2b03d87885f2d79004b6dec84967c69",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212446.528213Z_f7084f147e65.bin",
+      "sha256": "f7084f147e6504ee73c64e511d084da3d1df9f931fe9807751080d12ce2618be",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212450.581448Z_4cf4455b1825.bin",
+      "sha256": "4cf4455b1825c6af1b1cb753d2ea57befaa7b217a35f23e23b6f6ddcf386a49f",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212454.568538Z_d8e28eed27bc.bin",
+      "sha256": "d8e28eed27bced30743ded967da5e96fa4e2362de321e4b3f087f8b888d1157a",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212459.251341Z_7070b888cb65.bin",
+      "sha256": "7070b888cb655a56872b81a3b8876fd7f653db95e8d5c25db24b74be0f4bafe1",
+      "lo": 2405,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212512.496070Z_2d342b5945c9.bin",
+      "sha256": "2d342b5945c9b29ba1503ed04c253a126eadcb62fb16eb07b3fd146182549fba",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212529.917484Z_77371f703f5d.bin",
+      "sha256": "77371f703f5d4c45b1c7429c4e2665eb074d9e2e72c05445aa73f5f6bed55aff",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212544.829672Z_498beeeab665.bin",
+      "sha256": "498beeeab6656077e0452cf2242e302219d593b57281038a8d2da7d3a04f81b0",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212557.419635Z_cc8442db89d1.bin",
+      "sha256": "cc8442db89d1764193c3cbcda2328b462df8cb87a97a9548fd640722dd27b2c7",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212609.914964Z_2770a1e2af36.bin",
+      "sha256": "2770a1e2af367e011edd67a8328c53859167b1441ec7c82ffe4d15c368b84b74",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212622.432721Z_c52e6c90ea25.bin",
+      "sha256": "c52e6c90ea25e1e07ba7d9bdd062fc76fb0d0d48ebfe5711c7e7bbf6a0eacccd",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212634.888955Z_725f4172d5f0.bin",
+      "sha256": "725f4172d5f0ebbe84ae6820c9b07bdf6c2158c0e7d88453fe43e28c72094f73",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212650.255727Z_4a3c6bde202a.bin",
+      "sha256": "4a3c6bde202a745ef011cd670fd14c6d8663d1e37970bcd9073a27b4f0e07c31",
+      "lo": 2405,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212403.103794Z_979cfc09c39e.bin",
+      "sha256": "979cfc09c39e5ce6a2898d3b15ed7b93a6f950f472f365123a94f31ab7c61436",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212407.028831Z_9f85b92f44b4.bin",
+      "sha256": "9f85b92f44b4bc54a59d5aed6ee3f33ecc5aef45266f650875d22b606beb5f5d",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212407.876608Z_df47384d2602.bin",
+      "sha256": "df47384d260296caa084ef3787b43dd39c3b88d3f4c6f30d39fce430da26ebe6",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212408.795985Z_492cb07cd955.bin",
+      "sha256": "492cb07cd955d34844bf68c5146816891d0441be893d5870086fb7cba7e82612",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212412.786279Z_cc72057eff57.bin",
+      "sha256": "cc72057eff5773761bb4f1a9a7213caf012d8700bb3d4a3f7aaaebdec3739a9e",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212416.773117Z_54241cc377de.bin",
+      "sha256": "54241cc377debb9a07e2328f80e00a7c4813b002ca4664675d798346500e8400",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212421.416146Z_348d4e5966c0.bin",
+      "sha256": "348d4e5966c082e73ba136e36b1e51ded994429e32cf0f3c2d42a5c0ef809e8a",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212425.342859Z_fc6bb203c1f3.bin",
+      "sha256": "fc6bb203c1f3e0e696bbad633c5599ea21ee955737b03ac1afd14b464a0986a6",
+      "lo": 2407,
+      "type": "IDLE",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212507.853263Z_a5de74dd0118.bin",
+      "sha256": "a5de74dd01184e2dfc6a5f60101bd31923a676a21390a756aa34aae05c445a14",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212520.308374Z_811e78fbafa6.bin",
+      "sha256": "811e78fbafa6a58ab7834cdff29c3cf18e601b8546ebec5e71b489ebb96fef82",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212540.867115Z_855e759eb6ff.bin",
+      "sha256": "855e759eb6ffa59059001542de73f78f803cfcde4eb9d439bdcafe14aad814b3",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212553.458212Z_88143171e7c5.bin",
+      "sha256": "88143171e7c50883de5310b14e004964e161013d41f870ad83f5259fb2268cb1",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212605.956174Z_3887671a624a.bin",
+      "sha256": "3887671a624a10d9f199e07204b04944579090c181695384662c7679719ff2ae",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212618.471672Z_e4991e154700.bin",
+      "sha256": "e4991e154700b37c84a481a9096886518c59fbe9288a80bfca6dc3b1e1cdb7f7",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212630.982582Z_6f5ce46a83c8.bin",
+      "sha256": "6f5ce46a83c808a453954f83022d2d8ee78f71dd360e40c4bd64843e39883f21",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    },
+    {
+      "file": "slzb_controlled_nearfield/raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212646.358019Z_9f80ae25e5da.bin",
+      "sha256": "9f80ae25e5da477b603c41a6eca9d7cde0c8f122186299e46236c7ee50df40dc",
+      "lo": 2407,
+      "type": "TX",
+      "bytes": 8192
+    }
+  ]
+}

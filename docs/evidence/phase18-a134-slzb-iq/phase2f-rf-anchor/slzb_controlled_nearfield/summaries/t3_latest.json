@@ -1,0 +1,3378 @@
+{
+  "utc": "20261202T212710.016491Z",
+  "head": "9a09888",
+  "geometry": {
+    "requested": "few_cm_or_antenna_to_antenna_fixed",
+    "operator_confirmed": false,
+    "agent_can_relocate_antennas": false,
+    "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+    "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+    "distance_cm": null,
+    "orientation": null,
+    "fixed": null
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "ieee": "00:12:4b:00:2f:8e:55:d1",
+    "nominal_center_mhz": 2405,
+    "model": "CC2652"
+  },
+  "tx_ok_final": 7217,
+  "sentinels": {
+    "2403": {
+      "raw": "SENTINEL triggered=0 dumps=80 ok=0 rail=80 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=2443 energy_base=0 energy_last=0 mult_x100=400 err=incomplete",
+      "triggered": "0",
+      "dumps": "80",
+      "ok": "0",
+      "rail": "80",
+      "incomplete": "0",
+      "timeout": "0",
+      "trigger_dump": "-1",
+      "elapsed_ms": "2443",
+      "energy_base": "0",
+      "energy_last": "0",
+      "mult_x100": "400",
+      "err": "incomplete"
+    },
+    "2407": {
+      "raw": "SENTINEL triggered=0 dumps=80 ok=7 rail=73 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=2297 energy_base=9797 energy_last=9894 mult_x100=400 err=crc",
+      "triggered": "0",
+      "dumps": "80",
+      "ok": "7",
+      "rail": "73",
+      "incomplete": "0",
+      "timeout": "0",
+      "trigger_dump": "-1",
+      "elapsed_ms": "2297",
+      "energy_base": "9797",
+      "energy_last": "9894",
+      "mult_x100": "400",
+      "err": "crc"
+    },
+    "2405": {
+      "raw": "SENTINEL triggered=0 dumps=80 ok=80 rail=0 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=818 energy_base=4701 energy_last=13 mult_x100=400 err=ok",
+      "triggered": "0",
+      "dumps": "80",
+      "ok": "80",
+      "rail": "0",
+      "incomplete": "0",
+      "timeout": "0",
+      "trigger_dump": "-1",
+      "elapsed_ms": "818",
+      "energy_base": "4701",
+      "energy_last": "13",
+      "mult_x100": "400",
+      "err": "ok"
+    }
+  },
+  "idle_caps": [
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212332.257471Z_718c683484ac",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212332.257471Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "718c683484ac827fc53cf8ae7d7bcd3c75de8db07fdf5a9540f3358d484558e5",
+      "header": "DATA 4096 fdfd1068 261",
+      "stamps": {
+        "t_cmd": 1796246611.421017,
+        "t_dump_start": 1796246611.4328108,
+        "t_header": 1796246611.5487125,
+        "t_done": 1796246612.2574618
+      },
+      "rms": 99.64503160829821,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.008150950964310955,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.539493381579337,
+          "frac": 0.004610789007910073
+        },
+        "pm_500k": {
+          "energy": 0.018255134950979128,
+          "peak_hz": 1621093.75,
+          "peak_db": -22.967417293822848,
+          "frac": 0.010326473062889412
+        },
+        "pm_1000k": {
+          "energy": 0.16489722116890032,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.898250690828085,
+          "frac": 0.09327823196698064
+        },
+        "pm_2000k": {
+          "energy": 0.6596696176742958,
+          "peak_hz": 539062.5,
+          "peak_db": -5.751413491403984,
+          "frac": 0.37315859650518785
+        }
+      },
+      "m540": {
+        "energy": 0.6191621095433022,
+        "peak_hz": -539062.5,
+        "peak_db": -4.645300287004536,
+        "frac": 0.3502445127318963
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212332.257471Z_718c683484ac.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212333.174874Z_4d12462f1311",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212333.174874Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "4d12462f1311bc321dd16113d6f7b53c3ee4239d36ed1b5b5e57c63c10a2d913",
+      "header": "DATA 4096 78bcfb6f 257",
+      "stamps": {
+        "t_cmd": 1796246612.3427598,
+        "t_dump_start": 1796246612.355096,
+        "t_header": 1796246612.471184,
+        "t_done": 1796246613.174864
+      },
+      "rms": 3.4025567707424074,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 6.917147364942683e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -50.889287065238015,
+          "frac": 0.024859446981401273
+        },
+        "pm_500k": {
+          "energy": 0.00013838501280979948,
+          "peak_hz": 1746093.75,
+          "peak_db": -50.73119209303063,
+          "frac": 0.04973401183269792
+        },
+        "pm_1000k": {
+          "energy": 0.0002602408572174726,
+          "peak_hz": 1746093.75,
+          "peak_db": -50.73119209303063,
+          "frac": 0.09352762708483638
+        },
+        "pm_2000k": {
+          "energy": 0.0005501007647947397,
+          "peak_hz": 3210937.5,
+          "peak_db": -50.51570120685213,
+          "frac": 0.19770000659739362
+        }
+      },
+      "m540": {
+        "energy": 6.250782605014986e-05,
+        "peak_hz": -597656.25,
+        "peak_db": -53.65722257085116,
+        "frac": 0.022464607238120188
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212333.174874Z_4d12462f1311.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212337.817579Z_09699bab8401",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212337.817579Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "09699bab840193b2dceb7e974fe9f4183ed8c4ce23be46c70ff892a4c1f05b9e",
+      "header": "DATA 4096 72b4e3af 262",
+      "stamps": {
+        "t_cmd": 1796246613.2581418,
+        "t_dump_start": 1796246617.0538602,
+        "t_header": 1796246617.1107335,
+        "t_done": 1796246617.8175714
+      },
+      "rms": 45.30824333454675,
+      "mode": "OTHER",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.00028507948457551116,
+          "peak_hz": 2039062.5,
+          "peak_db": -44.16937021388438,
+          "frac": 0.000543812547942038
+        },
+        "pm_500k": {
+          "energy": 0.0005511748312648944,
+          "peak_hz": 2039062.5,
+          "peak_db": -44.16937021388438,
+          "frac": 0.0010514112925312652
+        },
+        "pm_1000k": {
+          "energy": 0.0009483870057116764,
+          "peak_hz": 2039062.5,
+          "peak_db": -44.16937021388438,
+          "frac": 0.0018091261627582243
+        },
+        "pm_2000k": {
+          "energy": 0.0020934835178656967,
+          "peak_hz": 3503906.25,
+          "peak_db": -41.330399494287605,
+          "frac": 0.003993491876907236
+        }
+      },
+      "m540": {
+        "energy": 0.0002783126040676446,
+        "peak_hz": -597656.25,
+        "peak_db": -48.36525154959868,
+        "frac": 0.0005309041671931332
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212337.817579Z_09699bab8401.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212341.747526Z_35331af307f0",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212341.747526Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "35331af307f0e54589635dd1173b9883a3d243a22cd523856545b1c401caa02b",
+      "header": "DATA 4096 63498cf7 262",
+      "stamps": {
+        "t_cmd": 1796246620.9861915,
+        "t_dump_start": 1796246620.9991758,
+        "t_header": 1796246621.041878,
+        "t_done": 1796246621.7475176
+      },
+      "rms": 99.61943576643002,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.009053277296376637,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.17420777624414,
+          "frac": 0.005113430486063909
+        },
+        "pm_500k": {
+          "energy": 0.01890124941276923,
+          "peak_hz": 1621093.75,
+          "peak_db": -23.115395520500538,
+          "frac": 0.010675716849039158
+        },
+        "pm_1000k": {
+          "energy": 0.17064602099304027,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.77960388027808,
+          "frac": 0.09638350152165849
+        },
+        "pm_2000k": {
+          "energy": 0.6741469360560901,
+          "peak_hz": 539062.5,
+          "peak_db": -5.664331644667224,
+          "frac": 0.3807685749662667
+        }
+      },
+      "m540": {
+        "energy": 0.6214899519588551,
+        "peak_hz": -539062.5,
+        "peak_db": -4.641993984200798,
+        "frac": 0.3510270991479188
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212341.747526Z_35331af307f0.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212345.743037Z_b69725ed247c",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212345.743037Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "b69725ed247c0a9db5cbbb00b4300cec661f60fd84cf75538f2de12af0d795dd",
+      "header": "DATA 4096 8b28f77f 258",
+      "stamps": {
+        "t_cmd": 1796246624.9161646,
+        "t_dump_start": 1796246624.923218,
+        "t_header": 1796246625.0387545,
+        "t_done": 1796246625.7430227
+      },
+      "rms": 99.63449805727431,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.008337478082058933,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.572308090476955,
+          "frac": 0.004727079539115727
+        },
+        "pm_500k": {
+          "energy": 0.01866877862553848,
+          "peak_hz": 1621093.75,
+          "peak_db": -22.93115249149617,
+          "frac": 0.010584591718563295
+        },
+        "pm_1000k": {
+          "energy": 0.16585530056196646,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.886563812771108,
+          "frac": 0.09403457376726919
+        },
+        "pm_2000k": {
+          "energy": 0.6612872358109931,
+          "peak_hz": 539062.5,
+          "peak_db": -5.754973832005077,
+          "frac": 0.3749284053420372
+        }
+      },
+      "m540": {
+        "energy": 0.6159441295304595,
+        "peak_hz": -539062.5,
+        "peak_db": -4.680625581629379,
+        "frac": 0.34922033536822933
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212345.743037Z_b69725ed247c.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212350.406029Z_dd6c36859559",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212350.406029Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "dd6c36859559212f7dde8b5bcbb648a796e364f1bc7d03fbed5fe3733b045a2d",
+      "header": "DATA 4096 ae1a82cc 261",
+      "stamps": {
+        "t_cmd": 1796246625.827269,
+        "t_dump_start": 1796246629.6419911,
+        "t_header": 1796246629.698927,
+        "t_done": 1796246630.4060197
+      },
+      "rms": 99.45123107976718,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.009291270523256963,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.012673751363913,
+          "frac": 0.0052250695025612935
+        },
+        "pm_500k": {
+          "energy": 0.01937077930667725,
+          "peak_hz": 1621093.75,
+          "peak_db": -23.25812656214927,
+          "frac": 0.010893415270044816
+        },
+        "pm_1000k": {
+          "energy": 0.17369219163024646,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.851551179177832,
+          "frac": 0.09767811313302485
+        },
+        "pm_2000k": {
+          "energy": 0.6821670351239704,
+          "peak_hz": 539062.5,
+          "peak_db": -5.621861466130742,
+          "frac": 0.38362570134589746
+        }
+      },
+      "m540": {
+        "energy": 0.6214158456948935,
+        "peak_hz": -539062.5,
+        "peak_db": -4.6100527300732805,
+        "frac": 0.34946146230715275
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212350.406029Z_dd6c36859559.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212354.332874Z_27c29a54ae04",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212354.332874Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "27c29a54ae042f081011a2c76ab65b25c4ea208bb14cf2df063b1deda3ca0bd0",
+      "header": "DATA 4096 c30d0b8a 262",
+      "stamps": {
+        "t_cmd": 1796246633.574264,
+        "t_dump_start": 1796246633.584371,
+        "t_header": 1796246633.6268535,
+        "t_done": 1796246634.3328655
+      },
+      "rms": 96.27332179910681,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.008637775135685989,
+          "peak_hz": 2175781.25,
+          "peak_db": -26.08245390388887,
+          "frac": 0.005077618005213667
+        },
+        "pm_500k": {
+          "energy": 0.017402166335157274,
+          "peak_hz": 2175781.25,
+          "peak_db": -26.08245390388887,
+          "frac": 0.010229665825411682
+        },
+        "pm_1000k": {
+          "energy": 0.14473153799572336,
+          "peak_hz": 1070312.5,
+          "peak_db": -20.377040650058355,
+          "frac": 0.08507879074244827
+        },
+        "pm_2000k": {
+          "energy": 0.6298289188653162,
+          "peak_hz": 519531.25,
+          "peak_db": -10.258935610156033,
+          "frac": 0.37023777632535104
+        }
+      },
+      "m540": {
+        "energy": 0.5619793714753549,
+        "peak_hz": -519531.25,
+        "peak_db": -9.439170634698502,
+        "frac": 0.33035319053085116
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212354.332874Z_27c29a54ae04.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212358.327004Z_021a21691acb",
+      "capture_type": "IDLE",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212358.327004Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "021a21691acb2dbcff718a8ca3644cd55fa7a64cefb2c5903515dea6854377c5",
+      "header": "DATA 4096 ea88f5c5 258",
+      "stamps": {
+        "t_cmd": 1796246637.500048,
+        "t_dump_start": 1796246637.5071917,
+        "t_header": 1796246637.6228025,
+        "t_done": 1796246638.3269942
+      },
+      "rms": 99.70918406405075,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.00891889648225509,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.368040786907066,
+          "frac": 0.005047593186219021
+        },
+        "pm_500k": {
+          "energy": 0.018778727704825013,
+          "peak_hz": 1621093.75,
+          "peak_db": -23.22758172810901,
+          "frac": 0.010627702451455143
+        },
+        "pm_1000k": {
+          "energy": 0.16831836013196716,
+          "peak_hz": 1082031.25,
+          "peak_db": -10.825590346389632,
+          "frac": 0.09525871383394054
+        },
+        "pm_2000k": {
+          "energy": 0.6673859674937724,
+          "peak_hz": 539062.5,
+          "peak_db": -5.70986235728371,
+          "frac": 0.3777028771218567
+        }
+      },
+      "m540": {
+        "energy": 0.6185089280328899,
+        "peak_hz": -539062.5,
+        "peak_db": -4.659177130878161,
+        "frac": 0.3500412250513161
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_IDLE_RATE6_20261202T212358.327004Z_021a21691acb.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212403.103794Z_979cfc09c39e",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212403.103794Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "979cfc09c39e5ce6a2898d3b15ed7b93a6f950f472f365123a94f31ab7c61436",
+      "header": "DATA 4096 38f62a06 261",
+      "stamps": {
+        "t_cmd": 1796246638.4105694,
+        "t_dump_start": 1796246642.2130358,
+        "t_header": 1796246642.3950188,
+        "t_done": 1796246643.103786
+      },
+      "rms": 99.33686129387596,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.018982679411654706,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.40203105586988,
+          "frac": 0.010782422506773475
+        },
+        "pm_500k": {
+          "energy": 0.028974686410360873,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.40203105586988,
+          "frac": 0.016458019655853497
+        },
+        "pm_1000k": {
+          "energy": 0.27080451351470447,
+          "peak_hz": -1082031.25,
+          "peak_db": -8.975587633103299,
+          "frac": 0.15382068137673213
+        },
+        "pm_2000k": {
+          "energy": 0.9083807856766914,
+          "peak_hz": -539062.5,
+          "peak_db": -4.673381717588434,
+          "frac": 0.5159727568378687
+        }
+      },
+      "m540": {
+        "energy": 0.6203627351340031,
+        "peak_hz": -539062.5,
+        "peak_db": -4.673381717588434,
+        "frac": 0.35237455011570207
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212403.103794Z_979cfc09c39e.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212407.028831Z_9f85b92f44b4",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212407.028831Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "9f85b92f44b4bc54a59d5aed6ee3f33ecc5aef45266f650875d22b606beb5f5d",
+      "header": "DATA 4096 d340150d 261",
+      "stamps": {
+        "t_cmd": 1796246646.2699332,
+        "t_dump_start": 1796246646.2801986,
+        "t_header": 1796246646.3229475,
+        "t_done": 1796246647.0288246
+      },
+      "rms": 80.27141002609912,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.01523265736229264,
+          "peak_hz": -2160156.25,
+          "peak_db": -26.963812176795617,
+          "frac": 0.00892524385638019
+        },
+        "pm_500k": {
+          "energy": 0.04222829697630378,
+          "peak_hz": -1621093.75,
+          "peak_db": -24.327563772867116,
+          "frac": 0.02474275099800625
+        },
+        "pm_1000k": {
+          "energy": 0.24710320642683026,
+          "peak_hz": -1078125.0,
+          "peak_db": -14.058129545124462,
+          "frac": 0.14478474258289056
+        },
+        "pm_2000k": {
+          "energy": 0.8169327331568293,
+          "peak_hz": -539062.5,
+          "peak_db": -7.428033912880805,
+          "frac": 0.47866394446270566
+        }
+      },
+      "m540": {
+        "energy": 0.458597359618368,
+        "peak_hz": -539062.5,
+        "peak_db": -7.428033912880805,
+        "frac": 0.2687051358890391
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212407.028831Z_9f85b92f44b4.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212407.876608Z_df47384d2602",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212407.876608Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "df47384d260296caa084ef3787b43dd39c3b88d3f4c6f30d39fce430da26ebe6",
+      "header": "DATA 4096 3bbddfe0 261",
+      "stamps": {
+        "t_cmd": 1796246647.1120174,
+        "t_dump_start": 1796246647.128205,
+        "t_header": 1796246647.1706583,
+        "t_done": 1796246647.8766015
+      },
+      "rms": 3.3449180202958635,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 6.17692939532796e-05,
+          "peak_hz": -2136718.75,
+          "peak_db": -55.15299295557067,
+          "frac": 0.023115917311277285
+        },
+        "pm_500k": {
+          "energy": 0.00011285094766949063,
+          "peak_hz": -2136718.75,
+          "peak_db": -55.15299295557067,
+          "frac": 0.04223219997949678
+        },
+        "pm_1000k": {
+          "energy": 0.00023181257673933063,
+          "peak_hz": -1183593.75,
+          "peak_db": -54.87894122176711,
+          "frac": 0.0867511997089288
+        },
+        "pm_2000k": {
+          "energy": 0.0005212650552678804,
+          "peak_hz": -890625.0,
+          "peak_db": -47.93253023791473,
+          "frac": 0.19507297467159967
+        }
+      },
+      "m540": {
+        "energy": 6.141700193528713e-05,
+        "peak_hz": -597656.25,
+        "peak_db": -53.87460327142826,
+        "frac": 0.022984079101122313
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212407.876608Z_df47384d2602.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212408.795985Z_492cb07cd955",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212408.795985Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "492cb07cd955d34844bf68c5146816891d0441be893d5870086fb7cba7e82612",
+      "header": "DATA 4096 734f381b 258",
+      "stamps": {
+        "t_cmd": 1796246647.9605772,
+        "t_dump_start": 1796246647.9761913,
+        "t_header": 1796246648.0918264,
+        "t_done": 1796246648.7959764
+      },
+      "rms": 99.40268015635003,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.019308446368307104,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.52682041834696,
+          "frac": 0.01102534367664469
+        },
+        "pm_500k": {
+          "energy": 0.029578860731260634,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.52682041834696,
+          "frac": 0.01688986772447146
+        },
+        "pm_1000k": {
+          "energy": 0.2693903574028699,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.01555197634531,
+          "frac": 0.1538249746709784
+        },
+        "pm_2000k": {
+          "energy": 0.902159284445933,
+          "peak_hz": -539062.5,
+          "peak_db": -4.674330916080605,
+          "frac": 0.5151432679958471
+        }
+      },
+      "m540": {
+        "energy": 0.6154004488115807,
+        "peak_hz": -539062.5,
+        "peak_db": -4.674330916080605,
+        "frac": 0.3514006936387162
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212408.795985Z_492cb07cd955.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212412.786279Z_cc72057eff57",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212412.786279Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "cc72057eff5773761bb4f1a9a7213caf012d8700bb3d4a3f7aaaebdec3739a9e",
+      "header": "DATA 4096 64a835ad 258",
+      "stamps": {
+        "t_cmd": 1796246651.956294,
+        "t_dump_start": 1796246651.9664032,
+        "t_header": 1796246652.0819974,
+        "t_done": 1796246652.7862687
+      },
+      "rms": 99.88338293002933,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.019611407951092903,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.44036560203757,
+          "frac": 0.011089658974140727
+        },
+        "pm_500k": {
+          "energy": 0.029725880272092026,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.44036560203757,
+          "frac": 0.016809087636426807
+        },
+        "pm_1000k": {
+          "energy": 0.2734195244413005,
+          "peak_hz": -1082031.25,
+          "peak_db": -8.985993485342789,
+          "frac": 0.1546104843919064
+        },
+        "pm_2000k": {
+          "energy": 0.9094454887543394,
+          "peak_hz": -539062.5,
+          "peak_db": -4.662767179429253,
+          "frac": 0.5142639605992347
+        }
+      },
+      "m540": {
+        "energy": 0.6183946421416544,
+        "peak_hz": -539062.5,
+        "peak_db": -4.662767179429253,
+        "frac": 0.3496834959472948
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212412.786279Z_cc72057eff57.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212416.773117Z_54241cc377de",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212416.773117Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "54241cc377debb9a07e2328f80e00a7c4813b002ca4664675d798346500e8400",
+      "header": "DATA 4096 45f569e5 258",
+      "stamps": {
+        "t_cmd": 1796246655.946891,
+        "t_dump_start": 1796246655.953285,
+        "t_header": 1796246656.06891,
+        "t_done": 1796246656.7731073
+      },
+      "rms": 99.40426676935515,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.020473817845826598,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.238143006256944,
+          "frac": 0.011674276084750074
+        },
+        "pm_500k": {
+          "energy": 0.02888737555547187,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.238143006256944,
+          "frac": 0.01647172990098582
+        },
+        "pm_1000k": {
+          "energy": 0.26106881389168063,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.112223038568906,
+          "frac": 0.14886277847348237
+        },
+        "pm_2000k": {
+          "energy": 0.8956986191227362,
+          "peak_hz": -539062.5,
+          "peak_db": -4.663478847606561,
+          "frac": 0.5107319527363927
+        }
+      },
+      "m540": {
+        "energy": 0.6196448862863486,
+        "peak_hz": -539062.5,
+        "peak_db": -4.663478847606561,
+        "frac": 0.35332469652136544
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212416.773117Z_54241cc377de.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212421.416146Z_348d4e5966c0",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212421.416146Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "348d4e5966c082e73ba136e36b1e51ded994429e32cf0f3c2d42a5c0ef809e8a",
+      "header": "DATA 4096 49aedbdc 261",
+      "stamps": {
+        "t_cmd": 1796246656.8567383,
+        "t_dump_start": 1796246660.6522298,
+        "t_header": 1796246660.709249,
+        "t_done": 1796246661.4161377
+      },
+      "rms": 99.44462723907587,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.01858531119698288,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.72199671226692,
+          "frac": 0.01057765800777708
+        },
+        "pm_500k": {
+          "energy": 0.02852958569123203,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.72199671226692,
+          "frac": 0.016237349880609632
+        },
+        "pm_1000k": {
+          "energy": 0.2667357439800137,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.041260814537488,
+          "frac": 0.15181018215764921
+        },
+        "pm_2000k": {
+          "energy": 0.8987400790564443,
+          "peak_hz": -539062.5,
+          "peak_db": -4.681233244800856,
+          "frac": 0.5115096052674591
+        }
+      },
+      "m540": {
+        "energy": 0.615290103380623,
+        "peak_hz": -539062.5,
+        "peak_db": -4.681233244800856,
+        "frac": 0.3501866726980923
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212421.416146Z_348d4e5966c0.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212425.342859Z_fc6bb203c1f3",
+      "capture_type": "IDLE",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212425.342859Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "fc6bb203c1f3e0e696bbad633c5599ea21ee955737b03ac1afd14b464a0986a6",
+      "header": "DATA 4096 74e096eb 261",
+      "stamps": {
+        "t_cmd": 1796246664.5845516,
+        "t_dump_start": 1796246664.5946138,
+        "t_header": 1796246664.6370459,
+        "t_done": 1796246665.3428519
+      },
+      "rms": 99.73918747201687,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.020561632992534225,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.181812845785053,
+          "frac": 0.011709623998149558
+        },
+        "pm_500k": {
+          "energy": 0.029683923622413837,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.181812845785053,
+          "frac": 0.016904668249572496
+        },
+        "pm_1000k": {
+          "energy": 0.27141309237532496,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.022967168487998,
+          "frac": 0.15456677303033514
+        },
+        "pm_2000k": {
+          "energy": 0.9088940928232158,
+          "peak_hz": -539062.5,
+          "peak_db": -4.654383077263545,
+          "frac": 0.517605196287835
+        }
+      },
+      "m540": {
+        "energy": 0.6209762892812698,
+        "peak_hz": -539062.5,
+        "peak_db": -4.654383077263545,
+        "frac": 0.353639171649937
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212425.342859Z_fc6bb203c1f3.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212429.391153Z_e33d7a58bbb0",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212429.391153Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "e33d7a58bbb05c2c94345ca4bd5b66cd07e68bf6e40217bc3277175c1440ae6a",
+      "header": "DATA 4096 35cd9ec4 264",
+      "stamps": {
+        "t_cmd": 1796246668.5109231,
+        "t_dump_start": 1796246668.517379,
+        "t_header": 1796246668.6873047,
+        "t_done": 1796246669.391146
+      },
+      "rms": 99.45290283753663,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0008803385944041442,
+          "peak_hz": 214843.75,
+          "peak_db": -39.35818820541692,
+          "frac": 0.0005004224396422614
+        },
+        "pm_500k": {
+          "energy": 0.001865062556364053,
+          "peak_hz": 324218.75,
+          "peak_db": -38.12751378528323,
+          "frac": 0.0010601820259542837
+        },
+        "pm_1000k": {
+          "energy": 1.1086640587695065,
+          "peak_hz": -539062.5,
+          "peak_db": -4.6589618841507505,
+          "frac": 0.6302124847867697
+        },
+        "pm_2000k": {
+          "energy": 1.461575476156726,
+          "peak_hz": -539062.5,
+          "peak_db": -4.6589618841507505,
+          "frac": 0.8308225609428144
+        }
+      },
+      "m540": {
+        "energy": 0.6207543699662724,
+        "peak_hz": -539062.5,
+        "peak_db": -4.6589618841507505,
+        "frac": 0.35286356660004525
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212429.391153Z_e33d7a58bbb0.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212433.900913Z_7a9da886295e",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212433.900913Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "7a9da886295edaf2b00b3186d830d9a3a5e7b5a68f32225bc199809a51c6d487",
+      "header": "DATA 4096 3cb433e5 261",
+      "stamps": {
+        "t_cmd": 1796246669.4806352,
+        "t_dump_start": 1796246673.0770867,
+        "t_header": 1796246673.192366,
+        "t_done": 1796246673.9009056
+      },
+      "rms": 3.298540752173603,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 8.585107914310913e-05,
+          "peak_hz": -11718.75,
+          "peak_db": -52.901982248148485,
+          "frac": 0.031066841152535597
+        },
+        "pm_500k": {
+          "energy": 0.00016113018291160887,
+          "peak_hz": 281250.0,
+          "peak_db": -51.96289359843326,
+          "frac": 0.05830801251839304
+        },
+        "pm_1000k": {
+          "energy": 0.00032131882881108824,
+          "peak_hz": -890625.0,
+          "peak_db": -49.006381254936,
+          "frac": 0.11627531201270981
+        },
+        "pm_2000k": {
+          "energy": 0.0006191028429616125,
+          "peak_hz": 1160156.25,
+          "peak_db": -47.2047482596091,
+          "frac": 0.22403410500303997
+        }
+      },
+      "m540": {
+        "energy": 7.071716088901865e-05,
+        "peak_hz": -597656.25,
+        "peak_db": -51.05826716650004,
+        "frac": 0.025590345817729718
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212433.900913Z_7a9da886295e.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212437.827249Z_90fb1860e449",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212437.827249Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "90fb1860e4491a05972b2a39172a3b293300db78f76795e05629c0020b2dc269",
+      "header": "DATA 4096 7083def0 261",
+      "stamps": {
+        "t_cmd": 1796246677.0675178,
+        "t_dump_start": 1796246677.0785394,
+        "t_header": 1796246677.1209018,
+        "t_done": 1796246677.8272383
+      },
+      "rms": 99.39811174836585,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0015062636267033501,
+          "peak_hz": 218750.0,
+          "peak_db": -42.2936718766377,
+          "frac": 0.0008563089668434124
+        },
+        "pm_500k": {
+          "energy": 0.008431499570116397,
+          "peak_hz": -500000.0,
+          "peak_db": -33.457076506902126,
+          "frac": 0.004793296842484917
+        },
+        "pm_1000k": {
+          "energy": 1.1065327741605837,
+          "peak_hz": -539062.5,
+          "peak_db": -4.567867099963383,
+          "frac": 0.6290624827033917
+        },
+        "pm_2000k": {
+          "energy": 1.4593713819774736,
+          "peak_hz": -539062.5,
+          "peak_db": -4.567867099963383,
+          "frac": 0.8296507850203098
+        }
+      },
+      "m540": {
+        "energy": 0.6140453446278209,
+        "peak_hz": -539062.5,
+        "peak_db": -4.567867099963383,
+        "frac": 0.3490840018516972
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212437.827249Z_90fb1860e449.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212441.875437Z_1752bffd5d15",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212441.875437Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "1752bffd5d1547c4ad7fb69de187a99ea2b03d87885f2d79004b6dec84967c69",
+      "header": "DATA 4096 63076c2f 258",
+      "stamps": {
+        "t_cmd": 1796246680.994162,
+        "t_dump_start": 1796246681.001796,
+        "t_header": 1796246681.171526,
+        "t_done": 1796246681.8754206
+      },
+      "rms": 99.29725363814512,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0008083072732242658,
+          "peak_hz": 214843.75,
+          "peak_db": -41.39519600763901,
+          "frac": 0.0004572579134573514
+        },
+        "pm_500k": {
+          "energy": 0.001827812755238423,
+          "peak_hz": 324218.75,
+          "peak_db": -37.10549239978172,
+          "frac": 0.0010339902588247095
+        },
+        "pm_1000k": {
+          "energy": 1.1045179329940074,
+          "peak_hz": -539062.5,
+          "peak_db": -4.658682764907955,
+          "frac": 0.6248237299690113
+        },
+        "pm_2000k": {
+          "energy": 1.4636258867478613,
+          "peak_hz": -539062.5,
+          "peak_db": -4.658682764907955,
+          "frac": 0.827970428110706
+        }
+      },
+      "m540": {
+        "energy": 0.618455248390739,
+        "peak_hz": -539062.5,
+        "peak_db": -4.658682764907955,
+        "frac": 0.34985897790806575
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212441.875437Z_1752bffd5d15.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212446.528213Z_f7084f147e65",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212446.528213Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "f7084f147e6504ee73c64e511d084da3d1df9f931fe9807751080d12ce2618be",
+      "header": "DATA 4096 04325564 261",
+      "stamps": {
+        "t_cmd": 1796246681.958648,
+        "t_dump_start": 1796246685.7644627,
+        "t_header": 1796246685.8211298,
+        "t_done": 1796246686.5282068
+      },
+      "rms": 99.37192654445344,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.001259785144721584,
+          "peak_hz": 214843.75,
+          "peak_db": -39.222316252161505,
+          "frac": 0.0007132755741608926
+        },
+        "pm_500k": {
+          "energy": 0.003130757104688401,
+          "peak_hz": 324218.75,
+          "peak_db": -39.1106652998203,
+          "frac": 0.0017725979551048228
+        },
+        "pm_1000k": {
+          "energy": 1.1076236276277303,
+          "peak_hz": -539062.5,
+          "peak_db": -4.572713537386029,
+          "frac": 0.627123507735076
+        },
+        "pm_2000k": {
+          "energy": 1.4651400685885176,
+          "peak_hz": -539062.5,
+          "peak_db": -4.572713537386029,
+          "frac": 0.8295451236484959
+        }
+      },
+      "m540": {
+        "energy": 0.6182184270849287,
+        "peak_hz": -539062.5,
+        "peak_db": -4.572713537386029,
+        "frac": 0.3500280229398164
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212446.528213Z_f7084f147e65.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212450.581448Z_4cf4455b1825",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212450.581448Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "4cf4455b1825c6af1b1cb753d2ea57befaa7b217a35f23e23b6f6ddcf386a49f",
+      "header": "DATA 4096 b04fe35d 257",
+      "stamps": {
+        "t_cmd": 1796246689.6969783,
+        "t_dump_start": 1796246689.7076645,
+        "t_header": 1796246689.8772392,
+        "t_done": 1796246690.581441
+      },
+      "rms": 99.55847719234849,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.000967727519189255,
+          "peak_hz": 214843.75,
+          "peak_db": -39.95047609035573,
+          "frac": 0.0005469261452549516
+        },
+        "pm_500k": {
+          "energy": 0.0018820274389964187,
+          "peak_hz": 214843.75,
+          "peak_db": -39.95047609035573,
+          "frac": 0.0010636568580138285
+        },
+        "pm_1000k": {
+          "energy": 1.1086017154573822,
+          "peak_hz": -539062.5,
+          "peak_db": -4.665928332696128,
+          "frac": 0.6265433718017026
+        },
+        "pm_2000k": {
+          "energy": 1.4663678628971724,
+          "peak_hz": -539062.5,
+          "peak_db": -4.665928332696128,
+          "frac": 0.8287404324845375
+        }
+      },
+      "m540": {
+        "energy": 0.6205140318757764,
+        "peak_hz": -539062.5,
+        "peak_db": -4.665928332696128,
+        "frac": 0.35069308333274346
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212450.581448Z_4cf4455b1825.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212454.568538Z_d8e28eed27bc",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212454.568538Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "d8e28eed27bced30743ded967da5e96fa4e2362de321e4b3f087f8b888d1157a",
+      "header": "DATA 4096 6c2fe495 258",
+      "stamps": {
+        "t_cmd": 1796246693.7419002,
+        "t_dump_start": 1796246693.7489977,
+        "t_header": 1796246693.8646872,
+        "t_done": 1796246694.5685308
+      },
+      "rms": 99.64621622622269,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0008824270332135375,
+          "peak_hz": 214843.75,
+          "peak_db": -41.08291474397361,
+          "frac": 0.0004998627721469578
+        },
+        "pm_500k": {
+          "energy": 0.0017205184680271336,
+          "peak_hz": 324218.75,
+          "peak_db": -37.821971444951885,
+          "frac": 0.0009746110427126546
+        },
+        "pm_1000k": {
+          "energy": 1.1090257439663977,
+          "peak_hz": -539062.5,
+          "peak_db": -4.667419121702015,
+          "frac": 0.6282226879910611
+        },
+        "pm_2000k": {
+          "energy": 1.4628199780969064,
+          "peak_hz": -539062.5,
+          "peak_db": -4.667419121702015,
+          "frac": 0.828634234765706
+        }
+      },
+      "m540": {
+        "energy": 0.6181654887339237,
+        "peak_hz": -539062.5,
+        "peak_db": -4.667419121702015,
+        "frac": 0.3501682328552871
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212454.568538Z_d8e28eed27bc.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212459.251341Z_7070b888cb65",
+      "capture_type": "IDLE",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212459.251341Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "7070b888cb655a56872b81a3b8876fd7f653db95e8d5c25db24b74be0f4bafe1",
+      "header": "DATA 4096 80dcc51b 262",
+      "stamps": {
+        "t_cmd": 1796246694.6521494,
+        "t_dump_start": 1796246698.4475,
+        "t_header": 1796246698.504333,
+        "t_done": 1796246699.2513335
+      },
+      "rms": 99.25084126690061,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.001084976636143794,
+          "peak_hz": 214843.75,
+          "peak_db": -38.27351252610043,
+          "frac": 0.0006132242059672568
+        },
+        "pm_500k": {
+          "energy": 0.002413497279800729,
+          "peak_hz": 324218.75,
+          "peak_db": -37.132214973938034,
+          "frac": 0.0013640984549401739
+        },
+        "pm_1000k": {
+          "energy": 1.1061717191075147,
+          "peak_hz": -539062.5,
+          "peak_db": -4.652583188829506,
+          "frac": 0.6252035772162384
+        },
+        "pm_2000k": {
+          "energy": 1.4688196550061297,
+          "peak_hz": -539062.5,
+          "peak_db": -4.652583188829506,
+          "frac": 0.830170656809296
+        }
+      },
+      "m540": {
+        "energy": 0.6213293803114218,
+        "peak_hz": -539062.5,
+        "peak_db": -4.652583188829506,
+        "frac": 0.35117273791239767
+      },
+      "tx_ok_at_capture": null,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_IDLE_RATE6_20261202T212459.251341Z_7070b888cb65.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    }
+  ],
+  "tx_caps": [
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212506.968948Z_76038386d44d",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212506.968948Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "76038386d44d7889f6d20243bf7b29593b8d354ea2ee5cd791094bf34bc3a38e",
+      "header": "DATA 4096 436008d3 258",
+      "stamps": {
+        "t_cmd": 1796246706.0774746,
+        "t_dump_start": 1796246706.0866559,
+        "t_header": 1796246706.2599576,
+        "t_done": 1796246706.9689422
+      },
+      "rms": 99.48050119087408,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.007832974214033407,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.09991488133469,
+          "frac": 0.004481166702376937
+        },
+        "pm_500k": {
+          "energy": 0.018493447572898086,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.09991488133469,
+          "frac": 0.010579917565329425
+        },
+        "pm_1000k": {
+          "energy": 0.16242469320367675,
+          "peak_hz": 1078125.0,
+          "peak_db": -13.715711189513735,
+          "frac": 0.09292155277673453
+        },
+        "pm_2000k": {
+          "energy": 0.6510778879944027,
+          "peak_hz": 539062.5,
+          "peak_db": -5.738955193385334,
+          "frac": 0.3724751891953535
+        }
+      },
+      "m540": {
+        "energy": 0.6144396143156761,
+        "peak_hz": -539062.5,
+        "peak_db": -4.635505689326262,
+        "frac": 0.35151479694134385
+      },
+      "tx_ok_at_capture": 403,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212506.968948Z_76038386d44d.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212507.853263Z_a5de74dd0118",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212507.853263Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "a5de74dd01184e2dfc6a5f60101bd31923a676a21390a756aa34aae05c445a14",
+      "header": "DATA 4096 f377df6f 258",
+      "stamps": {
+        "t_cmd": 1796246707.0223742,
+        "t_dump_start": 1796246707.0336363,
+        "t_header": 1796246707.1489499,
+        "t_done": 1796246707.8532543
+      },
+      "rms": 100.76161145868004,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.019426482464275474,
+          "peak_hz": -2164062.5,
+          "peak_db": -22.711410354622807,
+          "frac": 0.010618690884653142
+        },
+        "pm_500k": {
+          "energy": 0.03982362406472891,
+          "peak_hz": -1621093.75,
+          "peak_db": -20.673192270811672,
+          "frac": 0.02176795282561525
+        },
+        "pm_1000k": {
+          "energy": 0.27576159330190353,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.548856140909539,
+          "frac": 0.15073377913460365
+        },
+        "pm_2000k": {
+          "energy": 0.8900419811971935,
+          "peak_hz": -539062.5,
+          "peak_db": -4.97045509023226,
+          "frac": 0.4865049908071326
+        }
+      },
+      "m540": {
+        "energy": 0.5756622113666665,
+        "peak_hz": -539062.5,
+        "peak_db": -4.97045509023226,
+        "frac": 0.3146621673645576
+      },
+      "tx_ok_at_capture": 435,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212507.853263Z_a5de74dd0118.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212512.496070Z_2d342b5945c9",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212512.496070Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "2d342b5945c9b29ba1503ed04c253a126eadcb62fb16eb07b3fd146182549fba",
+      "header": "DATA 4096 208fbbff 261",
+      "stamps": {
+        "t_cmd": 1796246707.9067771,
+        "t_dump_start": 1796246711.732307,
+        "t_header": 1796246711.7892766,
+        "t_done": 1796246712.4960642
+      },
+      "rms": 99.50075695574192,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0008649046117722173,
+          "peak_hz": 214843.75,
+          "peak_db": -39.087590965362985,
+          "frac": 0.0005005506039029898
+        },
+        "pm_500k": {
+          "energy": 0.0019181243969125,
+          "peak_hz": -324218.75,
+          "peak_db": -38.93829277079081,
+          "frac": 0.0011100857969392679
+        },
+        "pm_1000k": {
+          "energy": 1.0937954479395782,
+          "peak_hz": -539062.5,
+          "peak_db": -4.713535216099248,
+          "frac": 0.6330177508137597
+        },
+        "pm_2000k": {
+          "energy": 1.444234865802736,
+          "peak_hz": -539062.5,
+          "peak_db": -4.713535216099248,
+          "frac": 0.8358293208473494
+        }
+      },
+      "m540": {
+        "energy": 0.6118515730188303,
+        "peak_hz": -539062.5,
+        "peak_db": -4.713535216099248,
+        "frac": 0.3540999437452735
+      },
+      "tx_ok_at_capture": 728,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212512.496070Z_2d342b5945c9.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212516.390680Z_7c7b75cbb810",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212516.390680Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "7c7b75cbb810867c6ae4ec8fecf541be5fa163ade87ebc5c0bce185898aefa10",
+      "header": "DATA 4096 3d277955 262",
+      "stamps": {
+        "t_cmd": 1796246715.6310377,
+        "t_dump_start": 1796246715.6423733,
+        "t_header": 1796246715.6848388,
+        "t_done": 1796246716.3906732
+      },
+      "rms": 99.32189889248683,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0075757474046243625,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.877479733627066,
+          "frac": 0.004345109417403731
+        },
+        "pm_500k": {
+          "energy": 0.017775262671699623,
+          "peak_hz": 1621093.75,
+          "peak_db": -23.48566080340094,
+          "frac": 0.010195094570402548
+        },
+        "pm_1000k": {
+          "energy": 0.1597353474684374,
+          "peak_hz": 1082031.25,
+          "peak_db": -11.78556311193374,
+          "frac": 0.09161704126429746
+        },
+        "pm_2000k": {
+          "energy": 0.6420400904234645,
+          "peak_hz": 539062.5,
+          "peak_db": -5.740508192635987,
+          "frac": 0.3682454409114589
+        }
+      },
+      "m540": {
+        "energy": 0.6191500186930797,
+        "peak_hz": -539062.5,
+        "peak_db": -4.565350058927004,
+        "frac": 0.3551167209411983
+      },
+      "tx_ok_at_capture": 975,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212516.390680Z_7c7b75cbb810.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212520.308374Z_811e78fbafa6",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212520.308374Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "811e78fbafa6a58ab7834cdff29c3cf18e601b8546ebec5e71b489ebb96fef82",
+      "header": "DATA 4096 f8474ac3 261",
+      "stamps": {
+        "t_cmd": 1796246719.5250459,
+        "t_dump_start": 1796246719.533473,
+        "t_header": 1796246719.604127,
+        "t_done": 1796246720.3083649
+      },
+      "rms": 143.4435975351571,
+      "mode": "OTHER",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0008790623040872427,
+          "peak_hz": -1765625.0,
+          "peak_db": -45.47109948103366,
+          "frac": 0.0002979643635627404
+        },
+        "pm_500k": {
+          "energy": 0.003142738650747859,
+          "peak_hz": -2363281.25,
+          "peak_db": -44.14884867877993,
+          "frac": 0.0010652534155544632
+        },
+        "pm_1000k": {
+          "energy": 0.011326707078682361,
+          "peak_hz": -1085937.5,
+          "peak_db": -39.254086189972526,
+          "frac": 0.003839267194451587
+        },
+        "pm_2000k": {
+          "energy": 1.6261427077517159,
+          "peak_hz": -3906.25,
+          "peak_db": -1.827797261361384,
+          "frac": 0.5511925317745667
+        }
+      },
+      "m540": {
+        "energy": 0.00710095886868373,
+        "peak_hz": -296875.0,
+        "peak_db": -35.47135488007167,
+        "frac": 0.0024069200557854413
+      },
+      "tx_ok_at_capture": 1181,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212520.308374Z_811e78fbafa6.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212529.917484Z_77371f703f5d",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212529.917484Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "77371f703f5d4c45b1c7429c4e2665eb074d9e2e72c05445aa73f5f6bed55aff",
+      "header": "DATA 4096 e13b3216 261",
+      "stamps": {
+        "t_cmd": 1796246720.362168,
+        "t_dump_start": 1796246725.923622,
+        "t_header": 1796246729.2101545,
+        "t_done": 1796246729.9174767
+      },
+      "rms": 36.60569697166344,
+      "mode": "OTHER",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.00025844457437154786,
+          "peak_hz": 0.0,
+          "peak_db": -48.34689251995343,
+          "frac": 0.0007916759677222414
+        },
+        "pm_500k": {
+          "energy": 0.0004709871516123525,
+          "peak_hz": 281250.0,
+          "peak_db": -47.101093500017186,
+          "frac": 0.0014427434197221837
+        },
+        "pm_1000k": {
+          "energy": 0.0009184858430824663,
+          "peak_hz": -890625.0,
+          "peak_db": -42.98517010692048,
+          "frac": 0.002813536211505554
+        },
+        "pm_2000k": {
+          "energy": 0.001672974998370424,
+          "peak_hz": 1160156.25,
+          "peak_db": -41.68842245742048,
+          "frac": 0.005124712345115609
+        }
+      },
+      "m540": {
+        "energy": 0.00018838606496937626,
+        "peak_hz": -402343.75,
+        "peak_db": -51.168047274088906,
+        "frac": 0.0005770704246845852
+      },
+      "tx_ok_at_capture": 1757,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212529.917484Z_77371f703f5d.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212536.970436Z_4993338a4375",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212536.970436Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "4993338a437522b3f8b751ce93b1a5d0f97c5f74a336e7c77bd3f9c9c46fbf64",
+      "header": "DATA 4096 cfd2f68b 258",
+      "stamps": {
+        "t_cmd": 1796246736.138116,
+        "t_dump_start": 1796246736.150632,
+        "t_header": 1796246736.2660987,
+        "t_done": 1796246736.9704156
+      },
+      "rms": 1.606338154195747,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 1.056452145520128e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -61.89327820388803,
+          "frac": 0.020061173297622137
+        },
+        "pm_500k": {
+          "energy": 2.3762518741616977e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -61.89327820388803,
+          "frac": 0.04512310458027175
+        },
+        "pm_1000k": {
+          "energy": 4.768849830466018e-05,
+          "peak_hz": 1160156.25,
+          "peak_db": -58.63100124086166,
+          "frac": 0.09055660806312595
+        },
+        "pm_2000k": {
+          "energy": 0.00012878190430356626,
+          "peak_hz": 4000000.0,
+          "peak_db": -52.287635922690654,
+          "frac": 0.24454643883180133
+        }
+      },
+      "m540": {
+        "energy": 1.641559721786652e-05,
+        "peak_hz": -625000.0,
+        "peak_db": -61.67332888132671,
+        "frac": 0.031171893773707122
+      },
+      "tx_ok_at_capture": 2182,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212536.970436Z_4993338a4375.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212540.867115Z_855e759eb6ff",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212540.867115Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "855e759eb6ffa59059001542de73f78f803cfcde4eb9d439bdcafe14aad814b3",
+      "header": "DATA 4096 c5504405 261",
+      "stamps": {
+        "t_cmd": 1796246740.1089783,
+        "t_dump_start": 1796246740.1188478,
+        "t_header": 1796246740.1612828,
+        "t_done": 1796246740.8671067
+      },
+      "rms": 2.7892266233223144,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 4.974234238558077e-05,
+          "peak_hz": -1832031.25,
+          "peak_db": -58.30058025273981,
+          "frac": 0.023254715062243043
+        },
+        "pm_500k": {
+          "energy": 9.079419359310709e-05,
+          "peak_hz": -1832031.25,
+          "peak_db": -58.30058025273981,
+          "frac": 0.0424465957985502
+        },
+        "pm_1000k": {
+          "energy": 0.00018879857083108694,
+          "peak_hz": -1292968.75,
+          "peak_db": -57.58417251778233,
+          "frac": 0.08826397709224759
+        },
+        "pm_2000k": {
+          "energy": 0.0005512064671155465,
+          "peak_hz": -3906.25,
+          "peak_db": -41.994495408130994,
+          "frac": 0.257690907152643
+        }
+      },
+      "m540": {
+        "energy": 5.856225799007681e-05,
+        "peak_hz": -750000.0,
+        "peak_db": -58.071982424489725,
+        "frac": 0.02737805574985493
+      },
+      "tx_ok_at_capture": 2405,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212540.867115Z_855e759eb6ff.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212544.829672Z_498beeeab665",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212544.829672Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "498beeeab6656077e0452cf2242e302219d593b57281038a8d2da7d3a04f81b0",
+      "header": "DATA 4096 59b1732c 258",
+      "stamps": {
+        "t_cmd": 1796246744.0027866,
+        "t_dump_start": 1796246744.0097663,
+        "t_header": 1796246744.1256151,
+        "t_done": 1796246744.8296611
+      },
+      "rms": 96.62025224833171,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.006810477204799567,
+          "peak_hz": -242187.5,
+          "peak_db": -34.443060776151334,
+          "frac": 0.004090070225896578
+        },
+        "pm_500k": {
+          "energy": 0.07306658875432309,
+          "peak_hz": -464843.75,
+          "peak_db": -22.95518707993879,
+          "frac": 0.0438805490694953
+        },
+        "pm_1000k": {
+          "energy": 1.0646662569178817,
+          "peak_hz": -527343.75,
+          "peak_db": -8.478246585160985,
+          "frac": 0.639391283017258
+        },
+        "pm_2000k": {
+          "energy": 1.374845629640941,
+          "peak_hz": -527343.75,
+          "peak_db": -8.478246585160985,
+          "frac": 0.8256712423962864
+        }
+      },
+      "m540": {
+        "energy": 0.5643530063767366,
+        "peak_hz": -527343.75,
+        "peak_db": -8.478246585160985,
+        "frac": 0.3389253585123252
+      },
+      "tx_ok_at_capture": 2651,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212544.829672Z_498beeeab665.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212549.564547Z_19271eab0b89",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212549.564547Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "19271eab0b89b8e8effed114b1a941e58b0ee3ce45a189e438112ad8f5a0111c",
+      "header": "DATA 4096 bf5907d1 261",
+      "stamps": {
+        "t_cmd": 1796246744.8834414,
+        "t_dump_start": 1796246748.8009493,
+        "t_header": 1796246748.8576589,
+        "t_done": 1796246749.5645394
+      },
+      "rms": 3.9010903423754493,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 6.612671656763895e-05,
+          "peak_hz": 2039062.5,
+          "peak_db": -52.7093823880862,
+          "frac": 0.024513666492094063
+        },
+        "pm_500k": {
+          "energy": 0.0001224275156000369,
+          "peak_hz": 2039062.5,
+          "peak_db": -52.7093823880862,
+          "frac": 0.045384792148347
+        },
+        "pm_1000k": {
+          "energy": 0.0002781395092444918,
+          "peak_hz": 1160156.25,
+          "peak_db": -47.44136627403081,
+          "frac": 0.10310838828539207
+        },
+        "pm_2000k": {
+          "energy": 0.0005876369063468188,
+          "peak_hz": 1160156.25,
+          "peak_db": -47.44136627403081,
+          "frac": 0.21784137922374033
+        }
+      },
+      "m540": {
+        "energy": 8.540398120656525e-05,
+        "peak_hz": -597656.25,
+        "peak_db": -52.03429112004776,
+        "frac": 0.031659892114155826
+      },
+      "tx_ok_at_capture": 2922,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212549.564547Z_19271eab0b89.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212553.458212Z_88143171e7c5",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212553.458212Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "88143171e7c50883de5310b14e004964e161013d41f870ad83f5259fb2268cb1",
+      "header": "DATA 4096 315ff3e4 261",
+      "stamps": {
+        "t_cmd": 1796246752.6992676,
+        "t_dump_start": 1796246752.7096837,
+        "t_header": 1796246752.7524745,
+        "t_done": 1796246753.4582064
+      },
+      "rms": 99.71704352582486,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.019250884163302624,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.4167571130585,
+          "frac": 0.011098501319573977
+        },
+        "pm_500k": {
+          "energy": 0.02695541514734441,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.4167571130585,
+          "frac": 0.015540310151195804
+        },
+        "pm_1000k": {
+          "energy": 0.253844603393086,
+          "peak_hz": -1082031.25,
+          "peak_db": -9.245701804778289,
+          "frac": 0.1463462478827555
+        },
+        "pm_2000k": {
+          "energy": 0.8807312940935459,
+          "peak_hz": -539062.5,
+          "peak_db": -4.716799809113141,
+          "frac": 0.5077583630325258
+        }
+      },
+      "m540": {
+        "energy": 0.612504781872877,
+        "peak_hz": -539062.5,
+        "peak_db": -4.716799809113141,
+        "frac": 0.353120670832361
+      },
+      "tx_ok_at_capture": 3163,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212553.458212Z_88143171e7c5.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212557.419635Z_cc8442db89d1",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212557.419635Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "cc8442db89d1764193c3cbcda2328b462df8cb87a97a9548fd640722dd27b2c7",
+      "header": "DATA 4096 ffa7c2c9 258",
+      "stamps": {
+        "t_cmd": 1796246756.5931728,
+        "t_dump_start": 1796246756.5998347,
+        "t_header": 1796246756.7153795,
+        "t_done": 1796246757.4196262
+      },
+      "rms": 1.7174711151137303,
+      "mode": "LOW_GAIN",
+      "windows": {
+        "pm_250k": {
+          "energy": 5.685771406273452e-05,
+          "peak_hz": 3906.25,
+          "peak_db": -48.72933558076401,
+          "frac": 0.10218088079339052
+        },
+        "pm_500k": {
+          "energy": 7.534386433385698e-05,
+          "peak_hz": 3906.25,
+          "peak_db": -48.72933558076401,
+          "frac": 0.13540295361710794
+        },
+        "pm_1000k": {
+          "energy": 0.00010736262006286528,
+          "peak_hz": 3906.25,
+          "peak_db": -48.72933558076401,
+          "frac": 0.1929449198433375
+        },
+        "pm_2000k": {
+          "energy": 0.00016406197420962607,
+          "peak_hz": 3906.25,
+          "peak_db": -48.72933558076401,
+          "frac": 0.2948412067876206
+        }
+      },
+      "m540": {
+        "energy": 1.740763903170369e-05,
+        "peak_hz": -371093.75,
+        "peak_db": -62.86833256073958,
+        "frac": 0.03128384456030557
+      },
+      "tx_ok_at_capture": 3391,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212557.419635Z_cc8442db89d1.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212602.062744Z_e32d9ad5c98e",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212602.062744Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "e32d9ad5c98ead799f65da46feef872b1de9d96fed6bb31bbe24df567199507b",
+      "header": "DATA 4096 7e1a72ec 261",
+      "stamps": {
+        "t_cmd": 1796246757.4729533,
+        "t_dump_start": 1796246761.2987864,
+        "t_header": 1796246761.3556116,
+        "t_done": 1796246762.0627337
+      },
+      "rms": 74.65979807914532,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.014129081843160378,
+          "peak_hz": 2167968.75,
+          "peak_db": -33.182489215605116,
+          "frac": 0.010065184698588739
+        },
+        "pm_500k": {
+          "energy": 0.03327087103217444,
+          "peak_hz": 1621093.75,
+          "peak_db": -25.203567271115844,
+          "frac": 0.023701289704388635
+        },
+        "pm_1000k": {
+          "energy": 0.13941418044259452,
+          "peak_hz": 1078125.0,
+          "peak_db": -17.30411467785788,
+          "frac": 0.09931497965215402
+        },
+        "pm_2000k": {
+          "energy": 0.5503517636453615,
+          "peak_hz": 546875.0,
+          "peak_db": -12.966614330282336,
+          "frac": 0.3920560593939892
+        }
+      },
+      "m540": {
+        "energy": 0.35415577109495144,
+        "peak_hz": -546875.0,
+        "peak_db": -12.287618614639424,
+        "frac": 0.25229121663467313
+      },
+      "tx_ok_at_capture": 3679,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212602.062744Z_e32d9ad5c98e.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212605.956174Z_3887671a624a",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212605.956174Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "3887671a624a10d9f199e07204b04944579090c181695384662c7679719ff2ae",
+      "header": "DATA 4096 95721ac5 261",
+      "stamps": {
+        "t_cmd": 1796246765.198126,
+        "t_dump_start": 1796246765.2078257,
+        "t_header": 1796246765.2506373,
+        "t_done": 1796246765.9561684
+      },
+      "rms": 99.75442869828825,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.018997462040215195,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.579278877324846,
+          "frac": 0.010966720288897582
+        },
+        "pm_500k": {
+          "energy": 0.027374280344577284,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.579278877324846,
+          "frac": 0.01580243060959133
+        },
+        "pm_1000k": {
+          "energy": 0.2548174542123971,
+          "peak_hz": -1074218.75,
+          "peak_db": -13.658421649284062,
+          "frac": 0.14709921457722627
+        },
+        "pm_2000k": {
+          "energy": 0.8825986658178777,
+          "peak_hz": -539062.5,
+          "peak_db": -5.566495357168481,
+          "frac": 0.5095003045611672
+        }
+      },
+      "m540": {
+        "energy": 0.607866130440837,
+        "peak_hz": -539062.5,
+        "peak_db": -5.566495357168481,
+        "frac": 0.35090465302825674
+      },
+      "tx_ok_at_capture": 3891,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212605.956174Z_3887671a624a.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212609.914964Z_2770a1e2af36",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212609.914964Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "2770a1e2af367e011edd67a8328c53859167b1441ec7c82ffe4d15c368b84b74",
+      "header": "DATA 4096 4aaf22ef 258",
+      "stamps": {
+        "t_cmd": 1796246769.0875587,
+        "t_dump_start": 1796246769.094929,
+        "t_header": 1796246769.2105834,
+        "t_done": 1796246769.9149556
+      },
+      "rms": 99.44402575224164,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0009965852462562228,
+          "peak_hz": 214843.75,
+          "peak_db": -38.180180535869226,
+          "frac": 0.0005762956914195309
+        },
+        "pm_500k": {
+          "energy": 0.002143083636609531,
+          "peak_hz": -324218.75,
+          "peak_db": -37.677668280302555,
+          "frac": 0.0012392817079816976
+        },
+        "pm_1000k": {
+          "energy": 1.0896972182735993,
+          "peak_hz": -539062.5,
+          "peak_db": -4.706639418927658,
+          "frac": 0.6301395833442504
+        },
+        "pm_2000k": {
+          "energy": 1.4364415389107719,
+          "peak_hz": -539062.5,
+          "peak_db": -4.706639418927658,
+          "frac": 0.8306515403073571
+        }
+      },
+      "m540": {
+        "energy": 0.6116642622651783,
+        "peak_hz": -539062.5,
+        "peak_db": -4.706639418927658,
+        "frac": 0.35370730227336755
+      },
+      "tx_ok_at_capture": 4152,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212609.914964Z_2770a1e2af36.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212614.577737Z_605d4b0de5ff",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212614.577737Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "605d4b0de5ff8d209cd764feb8cf56a66f553b5c857b1352f777bb603a6ffb6f",
+      "header": "DATA 4096 e45280f2 262",
+      "stamps": {
+        "t_cmd": 1796246769.9685183,
+        "t_dump_start": 1796246773.8138876,
+        "t_header": 1796246773.8706179,
+        "t_done": 1796246774.5777316
+      },
+      "rms": 99.40165351091059,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.007687961287648913,
+          "peak_hz": 2164062.5,
+          "peak_db": -24.903513929966934,
+          "frac": 0.004479985443332158
+        },
+        "pm_500k": {
+          "energy": 0.01764786588742574,
+          "peak_hz": 1621093.75,
+          "peak_db": -22.92880411067205,
+          "frac": 0.010283894432268115
+        },
+        "pm_1000k": {
+          "energy": 0.15849562749630608,
+          "peak_hz": 1082031.25,
+          "peak_db": -11.064155699200988,
+          "frac": 0.09235973978641003
+        },
+        "pm_2000k": {
+          "energy": 0.6396577966935695,
+          "peak_hz": 539062.5,
+          "peak_db": -5.86030037616262,
+          "frac": 0.37274610402954705
+        }
+      },
+      "m540": {
+        "energy": 0.6125939735422828,
+        "peak_hz": -539062.5,
+        "peak_db": -4.700820755154692,
+        "frac": 0.3569752736075122
+      },
+      "tx_ok_at_capture": 4416,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212614.577737Z_605d4b0de5ff.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212618.471672Z_e4991e154700",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212618.471672Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "e4991e154700b37c84a481a9096886518c59fbe9288a80bfca6dc3b1e1cdb7f7",
+      "header": "DATA 4096 e62b856a 261",
+      "stamps": {
+        "t_cmd": 1796246777.7128167,
+        "t_dump_start": 1796246777.7233367,
+        "t_header": 1796246777.7654717,
+        "t_done": 1796246778.471666
+      },
+      "rms": 99.68059953585815,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0183832311107869,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.33496637675231,
+          "frac": 0.010611971882405395
+        },
+        "pm_500k": {
+          "energy": 0.026446123572945048,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.33496637675231,
+          "frac": 0.015266386962302526
+        },
+        "pm_1000k": {
+          "energy": 0.25124809942082593,
+          "peak_hz": -1082031.25,
+          "peak_db": -13.948119519176814,
+          "frac": 0.14503640575987245
+        },
+        "pm_2000k": {
+          "energy": 0.883873067988031,
+          "peak_hz": -535156.25,
+          "peak_db": -5.715460095045658,
+          "frac": 0.510227831471944
+        }
+      },
+      "m540": {
+        "energy": 0.6088978227787176,
+        "peak_hz": -535156.25,
+        "peak_db": -5.715460095045658,
+        "frac": 0.3514946059071235
+      },
+      "tx_ok_at_capture": 4669,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212618.471672Z_e4991e154700.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212622.432721Z_c52e6c90ea25",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212622.432721Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "c52e6c90ea25e1e07ba7d9bdd062fc76fb0d0d48ebfe5711c7e7bbf6a0eacccd",
+      "header": "DATA 4096 4a4e9f26 258",
+      "stamps": {
+        "t_cmd": 1796246781.605775,
+        "t_dump_start": 1796246781.6131103,
+        "t_header": 1796246781.7290256,
+        "t_done": 1796246782.432713
+      },
+      "rms": 99.63947216872688,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.0015954191470480441,
+          "peak_hz": 210937.5,
+          "peak_db": -40.739721501854774,
+          "frac": 0.000917056397685396
+        },
+        "pm_500k": {
+          "energy": 0.011483342418848796,
+          "peak_hz": -500000.0,
+          "peak_db": -32.32999921101754,
+          "frac": 0.006600693398660994
+        },
+        "pm_1000k": {
+          "energy": 1.0949546433415709,
+          "peak_hz": -539062.5,
+          "peak_db": -4.641316524814528,
+          "frac": 0.6293864297101106
+        },
+        "pm_2000k": {
+          "energy": 1.4390171331406627,
+          "peak_hz": -539062.5,
+          "peak_db": -4.641316524814528,
+          "frac": 0.8271555915367249
+        }
+      },
+      "m540": {
+        "energy": 0.6109488713577123,
+        "peak_hz": -539062.5,
+        "peak_db": -4.641316524814528,
+        "frac": 0.35117703844404846
+      },
+      "tx_ok_at_capture": 4902,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212622.432721Z_c52e6c90ea25.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212627.085818Z_869746575727",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212627.085818Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "869746575727c25e679a503fd3d6436afb7bad49e2c0a4c6210656e8b3bf62a8",
+      "header": "DATA 4096 9ab3a3d5 261",
+      "stamps": {
+        "t_cmd": 1796246782.4867387,
+        "t_dump_start": 1796246786.3221412,
+        "t_header": 1796246786.378676,
+        "t_done": 1796246787.085813
+      },
+      "rms": 99.36064410850128,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.008160921161823459,
+          "peak_hz": 2164062.5,
+          "peak_db": -25.168211206478666,
+          "frac": 0.004746686356752606
+        },
+        "pm_500k": {
+          "energy": 0.017637961501907246,
+          "peak_hz": 2164062.5,
+          "peak_db": -25.168211206478666,
+          "frac": 0.010258875139448618
+        },
+        "pm_1000k": {
+          "energy": 0.15916998964937745,
+          "peak_hz": 1078125.0,
+          "peak_db": -15.313989250430096,
+          "frac": 0.09257901201245515
+        },
+        "pm_2000k": {
+          "energy": 0.6494998262618875,
+          "peak_hz": 535156.25,
+          "peak_db": -7.7926124524477745,
+          "frac": 0.3777725458803031
+        }
+      },
+      "m540": {
+        "energy": 0.6098473719526991,
+        "peak_hz": -535156.25,
+        "peak_db": -6.701898650715439,
+        "frac": 0.3547092470015371
+      },
+      "tx_ok_at_capture": 5192,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212627.085818Z_869746575727.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212630.982582Z_6f5ce46a83c8",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212630.982582Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "6f5ce46a83c808a453954f83022d2d8ee78f71dd360e40c4bd64843e39883f21",
+      "header": "DATA 4096 c2836e73 261",
+      "stamps": {
+        "t_cmd": 1796246790.2213047,
+        "t_dump_start": 1796246790.234162,
+        "t_header": 1796246790.2768807,
+        "t_done": 1796246790.9825747
+      },
+      "rms": 99.15554212046408,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.01949393669891008,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.82590860708364,
+          "frac": 0.011297492242572125
+        },
+        "pm_500k": {
+          "energy": 0.028044743123380095,
+          "peak_hz": -2164062.5,
+          "peak_db": -19.82590860708364,
+          "frac": 0.016253016144195703
+        },
+        "pm_1000k": {
+          "energy": 0.25831937042663444,
+          "peak_hz": -1082031.25,
+          "peak_db": -10.77457408535291,
+          "frac": 0.1497060921339806
+        },
+        "pm_2000k": {
+          "energy": 0.8903782936457931,
+          "peak_hz": -539062.5,
+          "peak_db": -5.250592045620573,
+          "frac": 0.5160087477856826
+        }
+      },
+      "m540": {
+        "energy": 0.6143112396282043,
+        "peak_hz": -539062.5,
+        "peak_db": -5.250592045620573,
+        "frac": 0.3560171848004685
+      },
+      "tx_ok_at_capture": 5408,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212630.982582Z_6f5ce46a83c8.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212634.888955Z_725f4172d5f0",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212634.888955Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "725f4172d5f0ebbe84ae6820c9b07bdf6c2158c0e7d88453fe43e28c72094f73",
+      "header": "DATA 4096 60689d70 261",
+      "stamps": {
+        "t_cmd": 1796246794.1168613,
+        "t_dump_start": 1796246794.1242092,
+        "t_header": 1796246794.1851609,
+        "t_done": 1796246794.8889437
+      },
+      "rms": 98.45137303035698,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.001281713958923113,
+          "peak_hz": 214843.75,
+          "peak_db": -40.18629596197009,
+          "frac": 0.0007361368936923317
+        },
+        "pm_500k": {
+          "energy": 0.0045009520216490705,
+          "peak_hz": -468750.0,
+          "peak_db": -38.01197244050795,
+          "frac": 0.0025850672974325663
+        },
+        "pm_1000k": {
+          "energy": 1.105751274269641,
+          "peak_hz": -539062.5,
+          "peak_db": -4.64296770279233,
+          "frac": 0.6350748562659758
+        },
+        "pm_2000k": {
+          "energy": 1.458656895235522,
+          "peak_hz": -539062.5,
+          "peak_db": -4.64296770279233,
+          "frac": 0.8377619267903994
+        }
+      },
+      "m540": {
+        "energy": 0.6200234455445544,
+        "peak_hz": -539062.5,
+        "peak_db": -4.64296770279233,
+        "frac": 0.3561029588872289
+      },
+      "tx_ok_at_capture": 5643,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212634.888955Z_725f4172d5f0.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212639.369687Z_1731355284c7",
+      "capture_type": "TX",
+      "lo_mhz": 2403,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212639.369687Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "1731355284c769b4939d8b4b757b864035ed937d36821142811d0664ea42ee3a",
+      "header": "DATA 4096 091b3467 261",
+      "stamps": {
+        "t_cmd": 1796246794.943329,
+        "t_dump_start": 1796246798.5647433,
+        "t_header": 1796246798.6608312,
+        "t_done": 1796246799.3696802
+      },
+      "rms": 99.47209044422335,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.008293546487371972,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.5816999689359,
+          "frac": 0.004767418977052814
+        },
+        "pm_500k": {
+          "energy": 0.01849574742134686,
+          "peak_hz": 2164062.5,
+          "peak_db": -23.5816999689359,
+          "frac": 0.010631998914525391
+        },
+        "pm_1000k": {
+          "energy": 0.16080578657927372,
+          "peak_hz": 1078125.0,
+          "peak_db": -15.32137148725521,
+          "frac": 0.09243675907830604
+        },
+        "pm_2000k": {
+          "energy": 0.6502381783171101,
+          "peak_hz": 539062.5,
+          "peak_db": -6.19157484869811,
+          "frac": 0.37377952069519843
+        }
+      },
+      "m540": {
+        "energy": 0.6156190123989976,
+        "peak_hz": -539062.5,
+        "peak_db": -5.078937484882874,
+        "frac": 0.3538792200434747
+      },
+      "tx_ok_at_capture": 5895,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2403_TX_RATE6_20261202T212639.369687Z_1731355284c7.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212646.358019Z_9f80ae25e5da",
+      "capture_type": "TX",
+      "lo_mhz": 2407,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212646.358019Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": -2.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "9f80ae25e5da477b603c41a6eca9d7cde0c8f122186299e46236c7ee50df40dc",
+      "header": "DATA 4096 18a3d51b 261",
+      "stamps": {
+        "t_cmd": 1796246805.5857725,
+        "t_dump_start": 1796246805.5931377,
+        "t_header": 1796246805.6540363,
+        "t_done": 1796246806.3580105
+      },
+      "rms": 99.0266435008623,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.018018326266893724,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.271941855108526,
+          "frac": 0.010306548251864882
+        },
+        "pm_500k": {
+          "energy": 0.02828502214883156,
+          "peak_hz": -2164062.5,
+          "peak_db": -20.271941855108526,
+          "frac": 0.016179135690179522
+        },
+        "pm_1000k": {
+          "energy": 0.26664389941476097,
+          "peak_hz": -1082031.25,
+          "peak_db": -10.77156888938702,
+          "frac": 0.15252128164828782
+        },
+        "pm_2000k": {
+          "energy": 0.9047836343857877,
+          "peak_hz": -539062.5,
+          "peak_db": -4.7364985296486175,
+          "frac": 0.5175395343144942
+        }
+      },
+      "m540": {
+        "energy": 0.6183751516497276,
+        "peak_hz": -539062.5,
+        "peak_db": -4.7364985296486175,
+        "frac": 0.3537128390189213
+      },
+      "tx_ok_at_capture": 6330,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_TX_RATE6_20261202T212646.358019Z_9f80ae25e5da.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    },
+    {
+      "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212650.255727Z_4a3c6bde202a",
+      "capture_type": "TX",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "sample_rate_hz": 16000000.0,
+      "sample_count": 4096,
+      "timestamp": "20261202T212650.255727Z",
+      "rf_reference_mhz": 2405.0,
+      "expected_bb_mhz": 0.0,
+      "geometry": {
+        "requested": "few_cm_or_antenna_to_antenna_fixed",
+        "operator_confirmed": false,
+        "agent_can_relocate_antennas": false,
+        "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+        "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+        "distance_cm": null,
+        "orientation": null,
+        "fixed": null
+      },
+      "raw_sha256": "4a3c6bde202a745ef011cd670fd14c6d8663d1e37970bcd9073a27b4f0e07c31",
+      "header": "DATA 4096 5014c3d6 261",
+      "stamps": {
+        "t_cmd": 1796246809.49656,
+        "t_dump_start": 1796246809.5073724,
+        "t_header": 1796246809.5500174,
+        "t_done": 1796246810.2557197
+      },
+      "rms": 95.84524524021131,
+      "mode": "HIGH_M540",
+      "windows": {
+        "pm_250k": {
+          "energy": 0.009322399361119844,
+          "peak_hz": -195312.5,
+          "peak_db": -34.67287253073593,
+          "frac": 0.00567300568376233
+        },
+        "pm_500k": {
+          "energy": 0.3379071017984959,
+          "peak_hz": -500000.0,
+          "peak_db": -10.938529173713928,
+          "frac": 0.20562827602960057
+        },
+        "pm_1000k": {
+          "energy": 1.0886417551484995,
+          "peak_hz": -519531.25,
+          "peak_db": -10.719309457222739,
+          "frac": 0.6624765390652139
+        },
+        "pm_2000k": {
+          "energy": 1.3474539119966495,
+          "peak_hz": -519531.25,
+          "peak_db": -10.719309457222739,
+          "frac": 0.819972777957298
+        }
+      },
+      "m540": {
+        "energy": 0.5502165107467712,
+        "peak_hz": -519531.25,
+        "peak_db": -10.719309457222739,
+        "frac": 0.3348259682785524
+      },
+      "tx_ok_at_capture": 6579,
+      "firmware_commit": "9a09888",
+      "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2405_TX_RATE6_20261202T212650.255727Z_4a3c6bde202a.bin",
+      "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+    }
+  ],
+  "errors": [],
+  "results": {
+    "2403": {
+      "expected_bb_mhz": 2.0,
+      "best": {
+        "mode": "HIGH_M540",
+        "n_idle": 6,
+        "n_tx": 6,
+        "pm_500k": {
+          "idle_med": 0.018723753165181746,
+          "tx_med": 0.018134355122298856,
+          "tx_over_idle": 0.9685213729489385
+        },
+        "pm_1000k": {
+          "idle_med": 0.1670868303469668,
+          "tx_med": 0.15945266855890744,
+          "tx_over_idle": 0.9543102124074858
+        },
+        "pm_2000k": {
+          "idle_med": 0.6643366016523828,
+          "tx_med": 0.645769958342676,
+          "tx_over_idle": 0.9720523552916901
+        },
+        "dP_peak_hz": 535156.25,
+        "lobe": false,
+        "weak": false
+      },
+      "any_lobe": false
+    },
+    "2407": {
+      "expected_bb_mhz": -2.0,
+      "best": {
+        "mode": "HIGH_M540",
+        "n_idle": 7,
+        "n_tx": 6,
+        "pm_500k": {
+          "idle_med": 0.029578860731260634,
+          "tx_med": 0.02770951173397869,
+          "tx_over_idle": 0.9368011833090546
+        },
+        "pm_1000k": {
+          "idle_med": 0.2693903574028699,
+          "tx_med": 0.25656841231951577,
+          "tx_over_idle": 0.9524038454569513
+        },
+        "pm_2000k": {
+          "idle_med": 0.902159284445933,
+          "tx_med": 0.8869575245926122,
+          "tx_over_idle": 0.9831495833214675
+        },
+        "dP_peak_hz": -1074218.75,
+        "lobe": false,
+        "weak": false
+      },
+      "any_lobe": false
+    },
+    "2405": {
+      "expected_bb_mhz": 0.0,
+      "best": {
+        "mode": "HIGH_M540",
+        "n_idle": 7,
+        "n_tx": 6,
+        "pm_500k": {
+          "idle_med": 0.0018820274389964187,
+          "tx_med": 0.007992147220248933,
+          "tx_over_idle": 4.246562539232002
+        },
+        "pm_1000k": {
+          "idle_med": 1.1076236276277303,
+          "tx_med": 1.0917463331065886,
+          "tx_over_idle": 0.9856654425518648
+        },
+        "pm_2000k": {
+          "idle_med": 1.4636258867478613,
+          "tx_med": 1.4377293360257173,
+          "tx_over_idle": 0.982306577823869
+        },
+        "dP_peak_hz": 531250.0,
+        "lobe": false,
+        "weak": false
+      },
+      "any_lobe": false
+    }
+  },
+  "lobe_los": [],
+  "SLZB_CH11_RF": "NOT_PROVEN",
+  "RF_CLASS": "RF_NOT_OBSERVED",
+  "GATE": "B",
+  "note": "Without operator-confirmed nearfield geometry this run cannot claim controlled nearfield FAIL; it is RF_NOT_OBSERVED at current placement."
+}

@@ -1,0 +1,67 @@
+{
+  "capture_id": "SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212408.795985Z_492cb07cd955",
+  "capture_type": "IDLE",
+  "lo_mhz": 2407,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T212408.795985Z",
+  "rf_reference_mhz": 2405.0,
+  "expected_bb_mhz": -2.0,
+  "geometry": {
+    "requested": "few_cm_or_antenna_to_antenna_fixed",
+    "operator_confirmed": false,
+    "agent_can_relocate_antennas": false,
+    "actual": "CURRENT_LAB_PLACEMENT_UNCHANGED",
+    "blocker": "Physical antenna positioning requires human operator; not confirmed this session.",
+    "distance_cm": null,
+    "orientation": null,
+    "fixed": null
+  },
+  "raw_sha256": "492cb07cd955d34844bf68c5146816891d0441be893d5870086fb7cba7e82612",
+  "header": "DATA 4096 734f381b 258",
+  "stamps": {
+    "t_cmd": 1796246647.9605772,
+    "t_dump_start": 1796246647.9761913,
+    "t_header": 1796246648.0918264,
+    "t_done": 1796246648.7959764
+  },
+  "rms": 99.40268015635003,
+  "mode": "HIGH_M540",
+  "windows": {
+    "pm_250k": {
+      "energy": 0.019308446368307104,
+      "peak_hz": -2164062.5,
+      "peak_db": -20.52682041834696,
+      "frac": 0.01102534367664469
+    },
+    "pm_500k": {
+      "energy": 0.029578860731260634,
+      "peak_hz": -2164062.5,
+      "peak_db": -20.52682041834696,
+      "frac": 0.01688986772447146
+    },
+    "pm_1000k": {
+      "energy": 0.2693903574028699,
+      "peak_hz": -1082031.25,
+      "peak_db": -9.01555197634531,
+      "frac": 0.1538249746709784
+    },
+    "pm_2000k": {
+      "energy": 0.902159284445933,
+      "peak_hz": -539062.5,
+      "peak_db": -4.674330916080605,
+      "frac": 0.5151432679958471
+    }
+  },
+  "m540": {
+    "energy": 0.6154004488115807,
+    "peak_hz": -539062.5,
+    "peak_db": -4.674330916080605,
+    "frac": 0.3514006936387162
+  },
+  "tx_ok_at_capture": null,
+  "firmware_commit": "9a09888",
+  "file": "raw/SLZB_CTRL_NF_CH11_RF2405_LO2407_IDLE_RATE6_20261202T212408.795985Z_492cb07cd955.bin",
+  "note": "Zigbee CH11 RF nominal 2405 MHz (not WLAN CH11/2462)"
+}
