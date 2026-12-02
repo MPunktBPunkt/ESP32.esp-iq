@@ -1,0 +1,36 @@
+{
+  "tag": "BT_ADV_2426",
+  "lo_mhz": 2426,
+  "rate": 6,
+  "fs_hz": 16000000.0,
+  "n": 4096,
+  "rep": 1,
+  "header": "DATA 4096 1692a63d 261",
+  "stamps": {
+    "t_cmd": 1796232658.2846096,
+    "t_dump_start": 1796232662.1498618,
+    "t_header": 1796232662.199228,
+    "t_done": 1796232662.9098325
+  },
+  "utc": "20261202T173102.923527Z",
+  "bytes": 8192,
+  "sha256": "52a32de5f59e5c6cd458c47e6563e999a5e1f41441d9e99a91104444211cd484",
+  "crc32": "1692a63d",
+  "file": "raw/BT_ADV_2426_lo2426_r6_n4096_1_52a32de5f59e.bin",
+  "wifich_at_session": {
+    "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "rms": 13.445391941223766,
+  "uniq_iq": 1384,
+  "frac_I_m127": 0.0,
+  "constant_rail": false,
+  "peak_hz_incl_dc_method": 0.0,
+  "peak_hz_excl_dc": 535156.25,
+  "peak_excl_dbfs": -3.037974630497759,
+  "first8_hex": "fefafaffee12fe08"
+}

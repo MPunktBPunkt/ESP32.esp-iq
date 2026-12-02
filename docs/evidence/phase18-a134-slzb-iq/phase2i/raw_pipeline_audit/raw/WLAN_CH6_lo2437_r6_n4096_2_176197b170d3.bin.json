@@ -1,0 +1,36 @@
+{
+  "tag": "WLAN_CH6",
+  "lo_mhz": 2437,
+  "rate": 6,
+  "fs_hz": 16000000.0,
+  "n": 4096,
+  "rep": 2,
+  "header": "DATA 4096 5c0cb086 261",
+  "stamps": {
+    "t_cmd": 1796232614.7156816,
+    "t_dump_start": 1796232619.0227606,
+    "t_header": 1796232619.1916919,
+    "t_done": 1796232619.9014852
+  },
+  "utc": "20261202T173019.915401Z",
+  "bytes": 8192,
+  "sha256": "176197b170d38305e02eb877c226d1afd026b2a1390419e6976497338518e774",
+  "crc32": "5c0cb086",
+  "file": "raw/WLAN_CH6_lo2437_r6_n4096_2_176197b170d3.bin",
+  "wifich_at_session": {
+    "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "rms": 69.38112655943438,
+  "uniq_iq": 3643,
+  "frac_I_m127": 0.00048828125,
+  "constant_rail": false,
+  "peak_hz_incl_dc_method": -5500000.0,
+  "peak_hz_excl_dc": -5500000.0,
+  "peak_excl_dbfs": 0.0,
+  "first8_hex": "9dd41bdcdaeb40cf"
+}

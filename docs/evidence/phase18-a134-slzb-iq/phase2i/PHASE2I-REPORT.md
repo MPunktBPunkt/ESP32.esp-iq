@@ -165,6 +165,8 @@ Nearfield geometry + confirmed SLZB CH11 TX still yields **no** CAP16 contrast a
 | `summaries/nearfield_reposition_short.json` | nearfield TX/idle FAIL |
 | `PHASE2I-FLOOR-FORENSICS-REPORT.md` | floor/rail/TX−idle forensics |
 | `forensics/summaries/floor_forensics_latest.json` | machine summary |
+| `RAW-PIPELINE-AUDIT-REPORT.md` | CAP16 decode/FFT audit + WLAN/BT raw IQ |
+| `raw_pipeline_audit/` | synthetic + live raw bins/sidecars |
 | `logs/nearfield_reposition_short.log` | transcript |
 | `logs/slzb_run2.log` | transcript |
 | `host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py` | harness |

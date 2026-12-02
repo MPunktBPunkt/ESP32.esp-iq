@@ -1,0 +1,1197 @@
+{
+  "utc": "20261202T173128.093782Z",
+  "audit_id": "A-2026-134",
+  "title": "RAW IQ Decode/FFT Pipeline Audit + WLAN/BT raw capture",
+  "wire_format_doc": {
+    "firmware_pack": "out[2j]=I[9:2]; out[2j+1]=Q[19:12] as Q_wire (= \u2212Q convention)",
+    "host_decode": "I=int8(b0); Q=-int8(b1); z=I+jQ",
+    "refs": [
+      "esp-iq/src/iq/EspSdrCaptureAdapter.cpp pack_iq8_to",
+      "tools/iqviz.py decode_cap16",
+      "docs/PHASE4-IQ-QUALITY.md"
+    ]
+  },
+  "TEST_A_exact_vector": {
+    "user_vector_with_Qm128": [
+      {
+        "k": 0,
+        "want_I": 127,
+        "want_Q": -128,
+        "wire_hex": "7f80",
+        "got_I": 127,
+        "got_Q": 128,
+        "ok_I": true,
+        "ok_Q": false,
+        "note": "Q=-128 not representable after -Q wire roundtrip in int8"
+      },
+      {
+        "k": 1,
+        "want_I": 1,
+        "want_Q": -1,
+        "wire_hex": "0101",
+        "got_I": 1,
+        "got_Q": -1,
+        "ok_I": true,
+        "ok_Q": true,
+        "note": null
+      },
+      {
+        "k": 2,
+        "want_I": 0,
+        "want_Q": 0,
+        "wire_hex": "0000",
+        "got_I": 0,
+        "got_Q": 0,
+        "ok_I": true,
+        "ok_Q": true,
+        "note": null
+      },
+      {
+        "k": 3,
+        "want_I": -1,
+        "want_Q": 1,
+        "wire_hex": "ffff",
+        "got_I": -1,
+        "got_Q": 1,
+        "ok_I": true,
+        "ok_Q": true,
+        "note": null
+      },
+      {
+        "k": 4,
+        "want_I": -127,
+        "want_Q": 127,
+        "wire_hex": "8181",
+        "got_I": -127,
+        "got_Q": 127,
+        "ok_I": true,
+        "ok_Q": true,
+        "note": null
+      }
+    ],
+    "safe_vector": [
+      [
+        127,
+        -127
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -127,
+        127
+      ]
+    ],
+    "safe_vector_PASS": true,
+    "wrong_parsers_match_safe_vector": {
+      "no_q_negation": false,
+      "swapped_IQ": true,
+      "uint8_bias128": false
+    },
+    "NOTE_Qm128": "Mathematical Q=-128 cannot round-trip through int8 (\u2212Q) wire without overflow; use Q=-127 for edge test.",
+    "asymmetric_vector": [
+      [
+        127,
+        -50
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        -7,
+        20
+      ],
+      [
+        -100,
+        40
+      ],
+      [
+        10,
+        -3
+      ]
+    ],
+    "asymmetric_wire_hex": "7f3203fb0000f9ec9cd80a03",
+    "asymmetric_PASS": true,
+    "wrong_parsers_match_asymmetric": {
+      "no_q_negation": false,
+      "swapped_as_Qwire_I": false,
+      "QI_order_no_neg": false,
+      "uint8_bias128": false
+    },
+    "NOTE_antisymmetric_trap": "Vectors with Q=-I make I/\u2212Q wire byte-symmetric; IQ-swap appears to pass. Use asymmetric (I,Q) for order tests."
+  },
+  "TEST_B_synthetic_tones": [
+    {
+      "file": "synth_tone_+1000kHz_rate0.bin",
+      "fs": 80000000.0,
+      "rate": 0,
+      "n": 4096,
+      "tone_hz": 1000000.0,
+      "peak_hz": 996093.75,
+      "peak_dbfs": 0.0,
+      "fft_size": 4096,
+      "bin_hz": 19531.25,
+      "PASS": true,
+      "wrong_no_qneg_peak_hz": -996093.75,
+      "wrong_no_qneg_is_conjugate": true,
+      "sha256": "c12779c319f5d4bda4afb351a400b9b1aa27d12207b2175ebfb18fa995eca20e"
+    },
+    {
+      "file": "synth_tone_-1000kHz_rate0.bin",
+      "fs": 80000000.0,
+      "rate": 0,
+      "n": 4096,
+      "tone_hz": -1000000.0,
+      "peak_hz": -996093.75,
+      "peak_dbfs": 0.0,
+      "fft_size": 4096,
+      "bin_hz": 19531.25,
+      "PASS": true,
+      "wrong_no_qneg_peak_hz": 996093.75,
+      "wrong_no_qneg_is_conjugate": true,
+      "sha256": "5c525ebeeea4bb6bd6460e92adb29632be5e8f97a76f4771dc6b0420b2e82365"
+    },
+    {
+      "file": "synth_tone_+1000kHz_rate6.bin",
+      "fs": 16000000.0,
+      "rate": 6,
+      "n": 4096,
+      "tone_hz": 1000000.0,
+      "peak_hz": 1000000.0,
+      "peak_dbfs": 0.0,
+      "fft_size": 4096,
+      "bin_hz": 3906.25,
+      "PASS": true,
+      "wrong_no_qneg_peak_hz": -1000000.0,
+      "wrong_no_qneg_is_conjugate": true,
+      "sha256": "450699d928ec17bff42a55614546d184e7ea3a4a5f9feb72ee626cb777659ed1"
+    },
+    {
+      "file": "synth_tone_-1000kHz_rate6.bin",
+      "fs": 16000000.0,
+      "rate": 6,
+      "n": 4096,
+      "tone_hz": -1000000.0,
+      "peak_hz": -1000000.0,
+      "peak_dbfs": 0.0,
+      "fft_size": 4096,
+      "bin_hz": 3906.25,
+      "PASS": true,
+      "wrong_no_qneg_peak_hz": 1000000.0,
+      "wrong_no_qneg_is_conjugate": true,
+      "sha256": "30fd3485a0cf1f4c774498eefc1be1165e35535cd7e8e768d5b8fce6eadaa8b6"
+    },
+    {
+      "file": "synth_tone_+540kHz_rate0.bin",
+      "fs": 80000000.0,
+      "rate": 0,
+      "n": 4096,
+      "tone_hz": 540000.0,
+      "peak_hz": 546875.0,
+      "peak_dbfs": 0.0,
+      "fft_size": 4096,
+      "bin_hz": 19531.25,
+      "PASS": true,
+      "wrong_no_qneg_peak_hz": -546875.0,
+      "wrong_no_qneg_is_conjugate": true,
+      "sha256": "c18f3588cf37f7700ff581e1b23afe9bf991e3dc3308393a8609e3afbc170148"
+    },
+    {
+      "file": "synth_tone_-540kHz_rate0.bin",
+      "fs": 80000000.0,
+      "rate": 0,
+      "n": 4096,
+      "tone_hz": -540000.0,
+      "peak_hz": -546875.0,
+      "peak_dbfs": 0.0,
+      "fft_size": 4096,
+      "bin_hz": 19531.25,
+      "PASS": true,
+      "wrong_no_qneg_peak_hz": 546875.0,
+      "wrong_no_qneg_is_conjugate": true,
+      "sha256": "3254e56b6155c02a5f999557305fc91fadfa7e3fae647109ea44c56a86203191"
+    }
+  ],
+  "TEST_B_PASS": true,
+  "TEST_C_live_captures": [
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 bc9a5a7f 262",
+      "stamps": {
+        "t_cmd": 1796232612.7890568,
+        "t_dump_start": 1796232612.7977211,
+        "t_header": 1796232613.0248413,
+        "t_done": 1796232613.7352567
+      },
+      "utc": "20261202T173013.750406Z",
+      "bytes": 8192,
+      "sha256": "62f0a28db6dd4f08b599d5569b321a763d68452d254ec9f73ab1c2d7626279b4",
+      "crc32": "bc9a5a7f",
+      "file": "raw/WLAN_CH6_lo2437_r6_n4096_0_62f0a28db6dd.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 9.286483162707507,
+      "uniq_iq": 864,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -5972656.25,
+      "peak_hz_excl_dc": -5972656.25,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "fe05030403fdfffe"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 6dff8a13 261",
+      "stamps": {
+        "t_cmd": 1796232613.7522898,
+        "t_dump_start": 1796232613.7614896,
+        "t_header": 1796232613.9887533,
+        "t_done": 1796232614.7001386
+      },
+      "utc": "20261202T173014.714291Z",
+      "bytes": 8192,
+      "sha256": "7156a7808b9f1fe86daf696cd82b023952e3c9af3e8060d0de8b404eb1f56434",
+      "crc32": "6dff8a13",
+      "file": "raw/WLAN_CH6_lo2437_r6_n4096_1_7156a7808b9f.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 9.43596065674423,
+      "uniq_iq": 895,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -5000000.0,
+      "peak_hz_excl_dc": -5000000.0,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "fc0d080114fdff02"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 2,
+      "header": "DATA 4096 5c0cb086 261",
+      "stamps": {
+        "t_cmd": 1796232614.7156816,
+        "t_dump_start": 1796232619.0227606,
+        "t_header": 1796232619.1916919,
+        "t_done": 1796232619.9014852
+      },
+      "utc": "20261202T173019.915401Z",
+      "bytes": 8192,
+      "sha256": "176197b170d38305e02eb877c226d1afd026b2a1390419e6976497338518e774",
+      "crc32": "5c0cb086",
+      "file": "raw/WLAN_CH6_lo2437_r6_n4096_2_176197b170d3.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 69.38112655943438,
+      "uniq_iq": 3643,
+      "frac_I_m127": 0.00048828125,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -5500000.0,
+      "peak_hz_excl_dc": -5500000.0,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "9dd41bdcdaeb40cf"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 3,
+      "header": "DATA 4096 3b7d5c4a 261",
+      "stamps": {
+        "t_cmd": 1796232619.9169793,
+        "t_dump_start": 1796232625.023275,
+        "t_header": 1796232625.082833,
+        "t_done": 1796232625.7934453
+      },
+      "utc": "20261202T173025.808165Z",
+      "bytes": 8192,
+      "sha256": "d16eecd41b12ed0f0705c288963005eda98a56457a6fd9d15efee12c3ab91264",
+      "crc32": "3b7d5c4a",
+      "file": "raw/WLAN_CH6_lo2437_r6_n4096_3_d16eecd41b12.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 28.542200800963123,
+      "uniq_iq": 2810,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -5000000.0,
+      "peak_excl_dbfs": -0.5432521584976373,
+      "first8_hex": "fddd08150aef10ec"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 545c9473 56",
+      "stamps": {
+        "t_cmd": 1796232625.8095307,
+        "t_dump_start": 1796232630.1456258,
+        "t_header": 1796232630.3129556,
+        "t_done": 1796232631.0233805
+      },
+      "utc": "20261202T173031.038832Z",
+      "bytes": 8192,
+      "sha256": "f9b8faee85089ee2f387724040bb0cb9553453a1b13a0ba15514b399560396bc",
+      "crc32": "545c9473",
+      "file": "raw/WLAN_CH6_lo2437_r0_n4096_0_f9b8faee8508.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 13.096490614139729,
+      "uniq_iq": 1344,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": 10996093.75,
+      "peak_excl_dbfs": -1.5661581486742084,
+      "first8_hex": "0201010100fffafb"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 cd6c653d 56",
+      "stamps": {
+        "t_cmd": 1796232631.0409422,
+        "t_dump_start": 1796232635.8877594,
+        "t_header": 1796232636.0899951,
+        "t_done": 1796232636.799517
+      },
+      "utc": "20261202T173036.812758Z",
+      "bytes": 8192,
+      "sha256": "fbb8f6fa9e2eec17ea1216b99161aacc7a5dd320601fa6a03275b399e856452f",
+      "crc32": "cd6c653d",
+      "file": "raw/WLAN_CH6_lo2437_r0_n4096_1_fbb8f6fa9e2e.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 9.375820276614467,
+      "uniq_iq": 878,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -7148437.5,
+      "peak_hz_excl_dc": -7148437.5,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "fffcf9fbf7fbf8fd"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo_mhz": 2437,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rep": 2,
+      "header": "DATA 4096 c3c109cc 56",
+      "stamps": {
+        "t_cmd": 1796232636.8139832,
+        "t_dump_start": 1796232641.1336622,
+        "t_header": 1796232641.3571064,
+        "t_done": 1796232642.0674496
+      },
+      "utc": "20261202T173042.081145Z",
+      "bytes": 8192,
+      "sha256": "1d24c4bfc153394cd62e5751a60f17b35b9c12d5d817db868855e955f250c103",
+      "crc32": "c3c109cc",
+      "file": "raw/WLAN_CH6_lo2437_r0_n4096_2_1d24c4bfc153.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 15.423473827963498,
+      "uniq_iq": 1646,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -5976562.5,
+      "peak_excl_dbfs": -0.475506190196725,
+      "first8_hex": "0c0e0908050104fb"
+    },
+    {
+      "tag": "WLAN_CH6",
+      "lo": 2437,
+      "rate": 0,
+      "i": 3,
+      "error": "ERR incomplete",
+      "stamps": {
+        "t_cmd": 1796232642.0824041,
+        "t_dump_start": 1796232647.445161,
+        "t_header": 1796232647.6681871,
+        "t_done": 1796232647.6681893
+      }
+    },
+    {
+      "tag": "WLAN_CH1",
+      "lo_mhz": 2412,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 a36d425f 261",
+      "stamps": {
+        "t_cmd": 1796232647.6682532,
+        "t_dump_start": 1796232647.6852903,
+        "t_header": 1796232647.738234,
+        "t_done": 1796232648.4497004
+      },
+      "utc": "20261202T173048.463243Z",
+      "bytes": 8192,
+      "sha256": "46d9db182409ba52001958e2aaf41f9321c83868a381120b6da558a0d9ef14cb",
+      "crc32": "a36d425f",
+      "file": "raw/WLAN_CH1_lo2412_r6_n4096_0_46d9db182409.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 176.4081806249536,
+      "uniq_iq": 150,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -50781.25,
+      "peak_excl_dbfs": -71.2290516021962,
+      "first8_hex": "0d0df3060319fae7"
+    },
+    {
+      "tag": "WLAN_CH1",
+      "lo_mhz": 2412,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 872dd868 262",
+      "stamps": {
+        "t_cmd": 1796232648.4643664,
+        "t_dump_start": 1796232648.4747596,
+        "t_header": 1796232648.5084677,
+        "t_done": 1796232649.2199585
+      },
+      "utc": "20261202T173049.233958Z",
+      "bytes": 8192,
+      "sha256": "a6306dc398e0c33ee442087e7b2e6b6bbd6df7543fe4cddc52eaa89945314913",
+      "crc32": "872dd868",
+      "file": "raw/WLAN_CH1_lo2412_r6_n4096_1_a6306dc398e0.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 10.386418321388515,
+      "uniq_iq": 1020,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -7921875.0,
+      "peak_hz_excl_dc": -7921875.0,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "f00102000500f803"
+    },
+    {
+      "tag": "BT_ADV_2402",
+      "lo": 2402,
+      "rate": 6,
+      "i": 0,
+      "error": "ERR incomplete",
+      "stamps": {
+        "t_cmd": 1796232649.235319,
+        "t_dump_start": 1796232649.2447758,
+        "t_header": 1796232651.9543276,
+        "t_done": 1796232651.9543295
+      }
+    },
+    {
+      "tag": "BT_ADV_2402",
+      "lo_mhz": 2402,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 6204f69c 261",
+      "stamps": {
+        "t_cmd": 1796232651.954383,
+        "t_dump_start": 1796232651.967137,
+        "t_header": 1796232652.0201457,
+        "t_done": 1796232652.731485
+      },
+      "utc": "20261202T173052.745112Z",
+      "bytes": 8192,
+      "sha256": "3875bae28143d575ea0d758d6457e297c6f19e5c1e5e3a0cb938d7db96c83b3b",
+      "crc32": "6204f69c",
+      "file": "raw/BT_ADV_2402_lo2402_r6_n4096_1_3875bae28143.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 66.99874102420227,
+      "uniq_iq": 767,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -539062.5,
+      "peak_excl_dbfs": -2.984734621729301,
+      "first8_hex": "0402030203010201"
+    },
+    {
+      "tag": "BT_ADV_2402",
+      "lo_mhz": 2402,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 2,
+      "header": "DATA 4096 6dc6679b 261",
+      "stamps": {
+        "t_cmd": 1796232652.7462933,
+        "t_dump_start": 1796232656.6109183,
+        "t_header": 1796232656.6600938,
+        "t_done": 1796232657.3706148
+      },
+      "utc": "20261202T173057.385624Z",
+      "bytes": 8192,
+      "sha256": "d0f87bc98874ab15a910478a99bee199dd32a45345226d00da0880b55a6e57b8",
+      "crc32": "6dc6679b",
+      "file": "raw/BT_ADV_2402_lo2402_r6_n4096_2_d0f87bc98874.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 67.17158605136736,
+      "uniq_iq": 767,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -531250.0,
+      "peak_excl_dbfs": -3.8282493191577287,
+      "first8_hex": "010705fef1931881"
+    },
+    {
+      "tag": "BT_ADV_2426",
+      "lo_mhz": 2426,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 7fc07350 258",
+      "stamps": {
+        "t_cmd": 1796232657.3868325,
+        "t_dump_start": 1796232657.3969584,
+        "t_header": 1796232657.5590506,
+        "t_done": 1796232658.2706294
+      },
+      "utc": "20261202T173058.283370Z",
+      "bytes": 8192,
+      "sha256": "9740a4c9301bfbe88b92d4cc676c062f33dc30aa136af1d4795149533def6a90",
+      "crc32": "7fc07350",
+      "file": "raw/BT_ADV_2426_lo2426_r6_n4096_0_9740a4c9301b.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 9.46102459187825,
+      "uniq_iq": 902,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 535156.25,
+      "peak_hz_excl_dc": 535156.25,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "fdfb060207fd010c"
+    },
+    {
+      "tag": "BT_ADV_2426",
+      "lo_mhz": 2426,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 1692a63d 261",
+      "stamps": {
+        "t_cmd": 1796232658.2846096,
+        "t_dump_start": 1796232662.1498618,
+        "t_header": 1796232662.199228,
+        "t_done": 1796232662.9098325
+      },
+      "utc": "20261202T173102.923527Z",
+      "bytes": 8192,
+      "sha256": "52a32de5f59e5c6cd458c47e6563e999a5e1f41441d9e99a91104444211cd484",
+      "crc32": "1692a63d",
+      "file": "raw/BT_ADV_2426_lo2426_r6_n4096_1_52a32de5f59e.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 13.445391941223766,
+      "uniq_iq": 1384,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": 535156.25,
+      "peak_excl_dbfs": -3.037974630497759,
+      "first8_hex": "fefafaffee12fe08"
+    },
+    {
+      "tag": "BT_ADV_2426",
+      "lo_mhz": 2426,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 2,
+      "header": "DATA 4096 586bd7a9 261",
+      "stamps": {
+        "t_cmd": 1796232662.9248548,
+        "t_dump_start": 1796232662.9359145,
+        "t_header": 1796232662.9892397,
+        "t_done": 1796232663.7006538
+      },
+      "utc": "20261202T173103.714972Z",
+      "bytes": 8192,
+      "sha256": "81a9b07f06ab10255f2319bb01a59b8a6688e2274fba8bb9cc7ee6e73e4a0bc0",
+      "crc32": "586bd7a9",
+      "file": "raw/BT_ADV_2426_lo2426_r6_n4096_2_81a9b07f06ab.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 10.383656027623411,
+      "uniq_iq": 1016,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -6968750.0,
+      "peak_hz_excl_dc": -6968750.0,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "03e30a04ff0bf8fe"
+    },
+    {
+      "tag": "BT_ADV_2480",
+      "lo_mhz": 2480,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 fdf32056 261",
+      "stamps": {
+        "t_cmd": 1796232663.7164173,
+        "t_dump_start": 1796232668.6532402,
+        "t_header": 1796232668.812677,
+        "t_done": 1796232669.5229223
+      },
+      "utc": "20261202T173109.537516Z",
+      "bytes": 8192,
+      "sha256": "3d153ef972da837a6e89b7d86f3132e932c55aebea99d257c34c0ea108673420",
+      "crc32": "fdf32056",
+      "file": "raw/BT_ADV_2480_lo2480_r6_n4096_0_3d153ef972da.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 9.190156928747191,
+      "uniq_iq": 753,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -4000000.0,
+      "peak_excl_dbfs": -4.122992857212444,
+      "first8_hex": "fe04fe02fe06fb02"
+    },
+    {
+      "tag": "BT_ADV_2480",
+      "lo_mhz": 2480,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 5acad7e8 261",
+      "stamps": {
+        "t_cmd": 1796232669.5389473,
+        "t_dump_start": 1796232673.4206815,
+        "t_header": 1796232673.5101676,
+        "t_done": 1796232674.2196636
+      },
+      "utc": "20261202T173114.232716Z",
+      "bytes": 8192,
+      "sha256": "55cd0e4ff96425bfc140ea827c7b761bd9c485efa493301527b5cd18c3458aa3",
+      "crc32": "5acad7e8",
+      "file": "raw/BT_ADV_2480_lo2480_r6_n4096_1_55cd0e4ff964.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 13.21720772622285,
+      "uniq_iq": 1213,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -4000000.0,
+      "peak_excl_dbfs": -3.8550251997838334,
+      "first8_hex": "1305ff17070ef702"
+    },
+    {
+      "tag": "BT_ADV_2480",
+      "lo": 2480,
+      "rate": 6,
+      "i": 2,
+      "error": "ERR incomplete",
+      "stamps": {
+        "t_cmd": 1796232674.234024,
+        "t_dump_start": 1796232674.2459147,
+        "t_header": 1796232676.9547832,
+        "t_done": 1796232676.954784
+      }
+    },
+    {
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 4c8ccebd 262",
+      "stamps": {
+        "t_cmd": 1796232676.9548416,
+        "t_dump_start": 1796232676.970052,
+        "t_header": 1796232679.5104358,
+        "t_done": 1796232680.2209826
+      },
+      "utc": "20261202T173120.234856Z",
+      "bytes": 8192,
+      "sha256": "964621d555b4a15891aa6c28d1fd7262031dd8e1d33459d0a82d6c9732bfb831",
+      "crc32": "4c8ccebd",
+      "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_0_964621d555b4.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 100.22105693868056,
+      "uniq_iq": 999,
+      "frac_I_m127": 0.000244140625,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -539062.5,
+      "peak_excl_dbfs": -1.6515929588578457,
+      "first8_hex": "807c807f807f807f"
+    },
+    {
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 6,
+      "fs_hz": 16000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 e598d03b 258",
+      "stamps": {
+        "t_cmd": 1796232680.2362046,
+        "t_dump_start": 1796232680.2460744,
+        "t_header": 1796232680.4160454,
+        "t_done": 1796232681.119911
+      },
+      "utc": "20261202T173121.134355Z",
+      "bytes": 8192,
+      "sha256": "a7e010aa07a6cb0fbe939da9c8aa983e016bf21e5d75101efdbdd70cfc85e0b0",
+      "crc32": "e598d03b",
+      "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_1_a7e010aa07a6.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 99.92972750614867,
+      "uniq_iq": 973,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -539062.5,
+      "peak_excl_dbfs": -1.626579105463727,
+      "first8_hex": "eceffb1207f9fb02"
+    },
+    {
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rep": 0,
+      "header": "DATA 4096 c3735d6b 54",
+      "stamps": {
+        "t_cmd": 1796232681.135752,
+        "t_dump_start": 1796232681.1449802,
+        "t_header": 1796232681.3150346,
+        "t_done": 1796232682.0185325
+      },
+      "utc": "20261202T173122.033825Z",
+      "bytes": 8192,
+      "sha256": "5fa6c1e5ea7e84e839dbf5681e69d48775adeafc4b79c352e524f4e5f8059025",
+      "crc32": "c3735d6b",
+      "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r0_n4096_0_5fa6c1e5ea7e.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 100.12042675456205,
+      "uniq_iq": 977,
+      "frac_I_m127": 0.000244140625,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": 0.0,
+      "peak_hz_excl_dc": -546875.0,
+      "peak_excl_dbfs": -1.5293242466124726,
+      "first8_hex": "0404020300010000"
+    },
+    {
+      "tag": "ZIGBEE_CH11_LABEL",
+      "lo_mhz": 2405,
+      "rate": 0,
+      "fs_hz": 80000000.0,
+      "n": 4096,
+      "rep": 1,
+      "header": "DATA 4096 e5b0f9a0 53",
+      "stamps": {
+        "t_cmd": 1796232682.0352106,
+        "t_dump_start": 1796232686.3420968,
+        "t_header": 1796232686.4547045,
+        "t_done": 1796232687.1618245
+      },
+      "utc": "20261202T173127.176925Z",
+      "bytes": 8192,
+      "sha256": "517bd9553de31d3c2bec4326c340a466ed5be8131421bbe5c897d195bd6bf27a",
+      "crc32": "e5b0f9a0",
+      "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r0_n4096_1_517bd9553de3.bin",
+      "wifich_at_session": {
+        "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+        "ok": "1",
+        "chan": "6",
+        "mhz": "2437",
+        "sec": "0",
+        "mode": "1"
+      },
+      "rms": 28.323250925145405,
+      "uniq_iq": 505,
+      "frac_I_m127": 0.0,
+      "constant_rail": false,
+      "peak_hz_incl_dc_method": -6386718.75,
+      "peak_hz_excl_dc": -6386718.75,
+      "peak_excl_dbfs": 0.0,
+      "first8_hex": "041cf61aeb12e408"
+    }
+  ],
+  "wifich": {
+    "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "raw_total_bytes": 212992,
+  "raw_bin_count": 26,
+  "github_ok": true,
+  "TEST_A_asymmetric_PASS": true,
+  "decoder_audit_verdict": "PASS",
+  "live_summary": {
+    "WLAN_CH6": [
+      {
+        "lo_mhz": 2437,
+        "rate": 6,
+        "rep": 0,
+        "rms": 9.286483162707507,
+        "peak_hz_excl_dc": -5972656.25,
+        "sha256": "62f0a28db6dd4f08b599d5569b321a763d68452d254ec9f73ab1c2d7626279b4",
+        "file": "raw/WLAN_CH6_lo2437_r6_n4096_0_62f0a28db6dd.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2437,
+        "rate": 6,
+        "rep": 1,
+        "rms": 9.43596065674423,
+        "peak_hz_excl_dc": -5000000.0,
+        "sha256": "7156a7808b9f1fe86daf696cd82b023952e3c9af3e8060d0de8b404eb1f56434",
+        "file": "raw/WLAN_CH6_lo2437_r6_n4096_1_7156a7808b9f.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2437,
+        "rate": 6,
+        "rep": 2,
+        "rms": 69.38112655943438,
+        "peak_hz_excl_dc": -5500000.0,
+        "sha256": "176197b170d38305e02eb877c226d1afd026b2a1390419e6976497338518e774",
+        "file": "raw/WLAN_CH6_lo2437_r6_n4096_2_176197b170d3.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2437,
+        "rate": 6,
+        "rep": 3,
+        "rms": 28.542200800963123,
+        "peak_hz_excl_dc": -5000000.0,
+        "sha256": "d16eecd41b12ed0f0705c288963005eda98a56457a6fd9d15efee12c3ab91264",
+        "file": "raw/WLAN_CH6_lo2437_r6_n4096_3_d16eecd41b12.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2437,
+        "rate": 0,
+        "rep": 0,
+        "rms": 13.096490614139729,
+        "peak_hz_excl_dc": 10996093.75,
+        "sha256": "f9b8faee85089ee2f387724040bb0cb9553453a1b13a0ba15514b399560396bc",
+        "file": "raw/WLAN_CH6_lo2437_r0_n4096_0_f9b8faee8508.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2437,
+        "rate": 0,
+        "rep": 1,
+        "rms": 9.375820276614467,
+        "peak_hz_excl_dc": -7148437.5,
+        "sha256": "fbb8f6fa9e2eec17ea1216b99161aacc7a5dd320601fa6a03275b399e856452f",
+        "file": "raw/WLAN_CH6_lo2437_r0_n4096_1_fbb8f6fa9e2e.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2437,
+        "rate": 0,
+        "rep": 2,
+        "rms": 15.423473827963498,
+        "peak_hz_excl_dc": -5976562.5,
+        "sha256": "1d24c4bfc153394cd62e5751a60f17b35b9c12d5d817db868855e955f250c103",
+        "file": "raw/WLAN_CH6_lo2437_r0_n4096_2_1d24c4bfc153.bin",
+        "constant_rail": false
+      }
+    ],
+    "BT_ADV_2402": [
+      {
+        "lo_mhz": 2402,
+        "rate": 6,
+        "rep": 1,
+        "rms": 66.99874102420227,
+        "peak_hz_excl_dc": -539062.5,
+        "sha256": "3875bae28143d575ea0d758d6457e297c6f19e5c1e5e3a0cb938d7db96c83b3b",
+        "file": "raw/BT_ADV_2402_lo2402_r6_n4096_1_3875bae28143.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2402,
+        "rate": 6,
+        "rep": 2,
+        "rms": 67.17158605136736,
+        "peak_hz_excl_dc": -531250.0,
+        "sha256": "d0f87bc98874ab15a910478a99bee199dd32a45345226d00da0880b55a6e57b8",
+        "file": "raw/BT_ADV_2402_lo2402_r6_n4096_2_d0f87bc98874.bin",
+        "constant_rail": false
+      }
+    ],
+    "BT_ADV_2426": [
+      {
+        "lo_mhz": 2426,
+        "rate": 6,
+        "rep": 0,
+        "rms": 9.46102459187825,
+        "peak_hz_excl_dc": 535156.25,
+        "sha256": "9740a4c9301bfbe88b92d4cc676c062f33dc30aa136af1d4795149533def6a90",
+        "file": "raw/BT_ADV_2426_lo2426_r6_n4096_0_9740a4c9301b.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2426,
+        "rate": 6,
+        "rep": 1,
+        "rms": 13.445391941223766,
+        "peak_hz_excl_dc": 535156.25,
+        "sha256": "52a32de5f59e5c6cd458c47e6563e999a5e1f41441d9e99a91104444211cd484",
+        "file": "raw/BT_ADV_2426_lo2426_r6_n4096_1_52a32de5f59e.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2426,
+        "rate": 6,
+        "rep": 2,
+        "rms": 10.383656027623411,
+        "peak_hz_excl_dc": -6968750.0,
+        "sha256": "81a9b07f06ab10255f2319bb01a59b8a6688e2274fba8bb9cc7ee6e73e4a0bc0",
+        "file": "raw/BT_ADV_2426_lo2426_r6_n4096_2_81a9b07f06ab.bin",
+        "constant_rail": false
+      }
+    ],
+    "BT_ADV_2480": [
+      {
+        "lo_mhz": 2480,
+        "rate": 6,
+        "rep": 0,
+        "rms": 9.190156928747191,
+        "peak_hz_excl_dc": -4000000.0,
+        "sha256": "3d153ef972da837a6e89b7d86f3132e932c55aebea99d257c34c0ea108673420",
+        "file": "raw/BT_ADV_2480_lo2480_r6_n4096_0_3d153ef972da.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2480,
+        "rate": 6,
+        "rep": 1,
+        "rms": 13.21720772622285,
+        "peak_hz_excl_dc": -4000000.0,
+        "sha256": "55cd0e4ff96425bfc140ea827c7b761bd9c485efa493301527b5cd18c3458aa3",
+        "file": "raw/BT_ADV_2480_lo2480_r6_n4096_1_55cd0e4ff964.bin",
+        "constant_rail": false
+      }
+    ],
+    "ZIGBEE_CH11_LABEL": [
+      {
+        "lo_mhz": 2405,
+        "rate": 6,
+        "rep": 0,
+        "rms": 100.22105693868056,
+        "peak_hz_excl_dc": -539062.5,
+        "sha256": "964621d555b4a15891aa6c28d1fd7262031dd8e1d33459d0a82d6c9732bfb831",
+        "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_0_964621d555b4.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2405,
+        "rate": 6,
+        "rep": 1,
+        "rms": 99.92972750614867,
+        "peak_hz_excl_dc": -539062.5,
+        "sha256": "a7e010aa07a6cb0fbe939da9c8aa983e016bf21e5d75101efdbdd70cfc85e0b0",
+        "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_1_a7e010aa07a6.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2405,
+        "rate": 0,
+        "rep": 0,
+        "rms": 100.12042675456205,
+        "peak_hz_excl_dc": -546875.0,
+        "sha256": "5fa6c1e5ea7e84e839dbf5681e69d48775adeafc4b79c352e524f4e5f8059025",
+        "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r0_n4096_0_5fa6c1e5ea7e.bin",
+        "constant_rail": false
+      },
+      {
+        "lo_mhz": 2405,
+        "rate": 0,
+        "rep": 1,
+        "rms": 28.323250925145405,
+        "peak_hz_excl_dc": -6386718.75,
+        "sha256": "517bd9553de31d3c2bec4326c340a466ed5be8131421bbe5c897d195bd6bf27a",
+        "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r0_n4096_1_517bd9553de3.bin",
+        "constant_rail": false
+      }
+    ]
+  },
+  "utc_updated": "20261202T173144.768928Z"
+}

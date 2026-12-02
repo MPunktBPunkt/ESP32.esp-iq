@@ -1,0 +1,36 @@
+{
+  "tag": "ZIGBEE_CH11_LABEL",
+  "lo_mhz": 2405,
+  "rate": 6,
+  "fs_hz": 16000000.0,
+  "n": 4096,
+  "rep": 1,
+  "header": "DATA 4096 e598d03b 258",
+  "stamps": {
+    "t_cmd": 1796232680.2362046,
+    "t_dump_start": 1796232680.2460744,
+    "t_header": 1796232680.4160454,
+    "t_done": 1796232681.119911
+  },
+  "utc": "20261202T173121.134355Z",
+  "bytes": 8192,
+  "sha256": "a7e010aa07a6cb0fbe939da9c8aa983e016bf21e5d75101efdbdd70cfc85e0b0",
+  "crc32": "e598d03b",
+  "file": "raw/ZIGBEE_CH11_LABEL_lo2405_r6_n4096_1_a7e010aa07a6.bin",
+  "wifich_at_session": {
+    "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "rms": 99.92972750614867,
+  "uniq_iq": 973,
+  "frac_I_m127": 0.0,
+  "constant_rail": false,
+  "peak_hz_incl_dc_method": 0.0,
+  "peak_hz_excl_dc": -539062.5,
+  "peak_excl_dbfs": -1.626579105463727,
+  "first8_hex": "eceffb1207f9fb02"
+}
