@@ -1,0 +1,41 @@
+{
+  "capture_id": "R89_FAIR_CW_p3MHz_LO2437_RATE6_TX_run2_20261202T201544.670619Z_4399da531a5c",
+  "capture_type": "TX",
+  "lo_mhz": 2437,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T201544.670619Z",
+  "firmware_commit": "3120fbb",
+  "tx_state": "ON",
+  "tx_offset_hz": 3000000.0,
+  "tx_amp": 500,
+  "tx_mode": "START",
+  "tx_freq_cmd": 2437,
+  "freq_reply": "OK freq=2437 ch=6",
+  "start_reply": "STARTED nco=1 play=80082000",
+  "raw_sha256": "4399da531a5c40c256e96730385f929e29f4c04936ac3918af6523ac71a090f4",
+  "header": "DATA 4096 3fb2da18 261",
+  "rms": 40.07774731790854,
+  "attempts": 1,
+  "windows": {
+    "pm_250k": {
+      "energy": 0.40752112285451897,
+      "peak_hz": 2996093.75,
+      "peak_db": -8.493343127079603
+    },
+    "pm_500k": {
+      "energy": 0.4092063910012005,
+      "peak_hz": 2996093.75,
+      "peak_db": -8.493343127079603
+    }
+  },
+  "m540": {
+    "energy": 2.9127667067286778e-05,
+    "peak_hz": -753906.25,
+    "peak_db": -62.74685913084845
+  },
+  "file": "lo2437/fair_r6_p3/raw/R89_FAIR_CW_p3MHz_LO2437_RATE6_TX_run2_20261202T201544.670619Z_4399da531a5c.bin",
+  "run": 2,
+  "tx_offset_note": "relative only; NOT abs RF"
+}

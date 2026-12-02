@@ -1,0 +1,29 @@
+{
+  "case": "B",
+  "relative_sensitivity": "COMPARABLE",
+  "desense": "NOT_SUPPORTED",
+  "LO2437_STIMULUS": "VISIBLE",
+  "LO2405_STIMULUS": "VISIBLE",
+  "metrics": {
+    "snr_rel_med_2437_db": 22.635373668168825,
+    "snr_rel_med_2405_db": 16.58627282691517,
+    "snr_rel_delta_db": 6.049100841253654,
+    "tx_E_med_2437": 0.1843851606204986,
+    "tx_E_med_2405": 0.3453609632305032,
+    "tx_E_ratio_2405_over_2437": 1.8730409869660005,
+    "p2f_med_2437": 64.19439105620305,
+    "p2f_med_2405": 68.26029697582226
+  },
+  "rationale": [
+    "FACT: +3 MHz .89 CW visible 5/5 at LO2437 and LO2405 (VALID protocol, CH1\u2192FREQ2405).",
+    "FACT: Median TX bandpower at +3 MHz is comparable (2405/2437 \u2248 1.87).",
+    "FACT: Median TX peak-to-floor similar/better at LO2405 (68.3 vs 64.2 dB).",
+    "FACT: SNR_rel (TX\u2212IDLE window) is ~6 dB lower at LO2405, driven by elevated IDLE floor near +3 MHz, not missing TX tone.",
+    "INFERENCE: No massive LO2405 off-DC blindness for this controlled relative stimulus.",
+    "REJECTED: \u201eLO2405 ist grunds\u00e4tzlich blind f\u00fcr schwache Off-DC-Signale.\u201c",
+    "DESENSE NOT_SUPPORTED: reproducible off-DC tone observed at LO2405 with high peak-to-floor.",
+    "SLZB_INTERPRETATION: Phase2k-C fail more consistent with stable \u2212540 kHz floor masking TX\u2212Idle contrast / Zigbee bandwidth-timing than LO2405 being deaf to off-DC RF."
+  ],
+  "d0_stable": true,
+  "invalid_tests_note": "Earlier fair_r6/r0 without CH1 prelude made FREQ2405 non-productive (rms collapse); excluded from primary decision."
+}

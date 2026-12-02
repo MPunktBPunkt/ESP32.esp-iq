@@ -1,0 +1,134 @@
+{
+  "utc": "20261202T201343.832086Z",
+  "head": "3120fbb",
+  "method": "START_continuous",
+  "amp": 500,
+  "offset_hz": 3000000.0,
+  "sanity_lo2412_snr_db": -28.046991082056373,
+  "results": {
+    "2437": {
+      "runs": [
+        {
+          "run": 1,
+          "snr_rel_db": 21.543870555428484,
+          "visible": true,
+          "idle_E": 0.0015288215710648376,
+          "tx_E": 0.2181442938615453,
+          "tx_peak_hz": 3003906.25,
+          "idle_rms": 13.086382921523809,
+          "tx_rms": 29.274391372569557
+        },
+        {
+          "run": 2,
+          "snr_rel_db": 28.209580200592107,
+          "visible": true,
+          "idle_E": 0.0007364752284209673,
+          "tx_E": 0.48765891027581065,
+          "tx_peak_hz": 2996093.75,
+          "idle_rms": 9.1757737667594,
+          "tx_rms": 43.85130291767994
+        },
+        {
+          "run": 3,
+          "snr_rel_db": 21.853751482487755,
+          "visible": true,
+          "idle_E": 0.0013496040722097576,
+          "tx_E": 0.20681475899760804,
+          "tx_peak_hz": 3000000.0,
+          "idle_rms": 12.781526968270457,
+          "tx_rms": 28.48301645827738
+        },
+        {
+          "run": 4,
+          "snr_rel_db": 25.643250981473642,
+          "visible": true,
+          "idle_E": 0.0012770218188669358,
+          "tx_E": 0.46829919983274465,
+          "tx_peak_hz": 3000000.0,
+          "idle_rms": 13.185463409091847,
+          "tx_rms": 42.89011270185851
+        },
+        {
+          "run": 5,
+          "snr_rel_db": 30.64043045953087,
+          "visible": true,
+          "idle_E": 0.0001687106213360736,
+          "tx_E": 0.19551742588155144,
+          "tx_peak_hz": 3000000.0,
+          "idle_rms": 5.745093864822837,
+          "tx_rms": 27.70160475947197
+        }
+      ],
+      "n_runs": 5,
+      "n_visible": 5,
+      "median_snr_rel_db": 25.643250981473642,
+      "stimulus_visible": true
+    },
+    "2405": {
+      "runs": [
+        {
+          "run": 1,
+          "snr_rel_db": -14.56248873690982,
+          "visible": false,
+          "idle_E": 0.00028251504542279595,
+          "tx_E": 9.880813624745597e-06,
+          "tx_peak_hz": 2839843.75,
+          "idle_rms": 6.824101360252499,
+          "tx_rms": 2.693579605979745
+        },
+        {
+          "run": 2,
+          "snr_rel_db": -29.75386000793397,
+          "visible": false,
+          "idle_E": 0.009085017580942913,
+          "tx_E": 9.614789295537207e-06,
+          "tx_peak_hz": 2953125.0,
+          "idle_rms": 99.82819714545836,
+          "tx_rms": 2.363252195069329
+        },
+        {
+          "run": 3,
+          "snr_rel_db": -28.55016069389141,
+          "visible": false,
+          "idle_E": 0.008874691712249893,
+          "tx_E": 1.2391880198985062e-05,
+          "tx_peak_hz": 3062500.0,
+          "idle_rms": 99.79476375565442,
+          "tx_rms": 1.8989357628024177
+        },
+        {
+          "run": 4,
+          "snr_rel_db": -29.27829064296246,
+          "visible": false,
+          "idle_E": 0.007880382912213664,
+          "tx_E": 9.305040255511965e-06,
+          "tx_peak_hz": 3109375.0,
+          "idle_rms": 99.44033327987442,
+          "tx_rms": 3.006422162429954
+        },
+        {
+          "run": 5,
+          "snr_rel_db": -28.046991082056373,
+          "visible": false,
+          "idle_E": 0.007995926229795627,
+          "tx_E": 1.2536308486518568e-05,
+          "tx_peak_hz": 3128906.25,
+          "idle_rms": 99.55953287323871,
+          "tx_rms": 2.6399777313218005
+        }
+      ],
+      "n_runs": 5,
+      "n_visible": 0,
+      "median_snr_rel_db": -28.55016069389141,
+      "stimulus_visible": false
+    }
+  },
+  "case": "A",
+  "relative_sensitivity": "REDUCED_AT_LO2405",
+  "desense": "SUPPORTED",
+  "delta_db": 54.193411675365056,
+  "LO2437_VISIBLE": true,
+  "LO2405_VISIBLE": false,
+  "n_caps": 20,
+  "note": "HOLD max 2000ms in firmware; START used for continuous TX during CAP16"
+}

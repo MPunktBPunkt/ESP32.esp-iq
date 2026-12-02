@@ -1,0 +1,53 @@
+{
+  "capture_id": "R89_CW_p8MHz_LO2405_IDLE_RATE6_n4096_run2_20261202T200947.103110Z_282863b276bf",
+  "capture_type": "IDLE",
+  "device": "ESP.88",
+  "tx_device": ".89",
+  "lo_mhz": 2405,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T200947.103110Z",
+  "firmware_commit": "3120fbb",
+  "tx_state": "OFF",
+  "tx_offset_hz": 8000000.0,
+  "tx_offset_role": "ADJUNCT_OUTSIDE_WLAN_OBW",
+  "tx_offset_note": "relative NCO BB only; NOT absolute RF anchor",
+  "tx_amp": 400,
+  "tx_hold_ms": null,
+  "tx_freq_cmd": 2405,
+  "freq_reply": "OK freq=2405 ch=6",
+  "hold_reply": null,
+  "hold_err": null,
+  "raw_sha256": "282863b276bf145800df1cb97bbb62270832312a03c18eec378037bac8b4ae63",
+  "crc32": "e89130b6",
+  "header": "DATA 4096 e89130b6 261",
+  "stamps": {
+    "t_cmd": 1796242182.605093,
+    "t_dump_start": 1796242186.3392053,
+    "t_header": 1796242186.3960586,
+    "t_done": 1796242187.1030967
+  },
+  "rms": 94.55665206223595,
+  "attempts": 0,
+  "windows": {
+    "pm_250k": {
+      "energy": 0.009887701143304922,
+      "peak_hz": 7925781.25,
+      "peak_db": -28.291534946760223
+    },
+    "pm_500k": {
+      "energy": 0.014948084715372754,
+      "peak_hz": 7925781.25,
+      "peak_db": -28.291534946760223
+    }
+  },
+  "m540": {
+    "energy": 0.5477054374253156,
+    "peak_hz": -511718.75,
+    "peak_db": -9.141495943107095
+  },
+  "file": "lo2405/adjunct_p8/raw/R89_CW_p8MHz_LO2405_IDLE_RATE6_n4096_run2_20261202T200947.103110Z_282863b276bf.bin",
+  "run": 2,
+  "offset_hz": 8000000.0
+}

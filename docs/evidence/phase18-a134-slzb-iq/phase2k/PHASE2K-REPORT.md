@@ -259,6 +259,10 @@ Protokoll-TX ist belegt; ein Zigbee-kompatibles TX−Idle-Lobe an der erwarteten
 
 ---
 
+## 11a. Phase 2k-D (Nachtrag)
+
+Siehe `PHASE2K-D-REPORT.md`: kontrollierter `.89` +3 MHz-CW — Stimulus bei LO2437 **und** LO2405 sichtbar; **DESENSE NOT_SUPPORTED**; Relative Empfindlichkeit **COMPARABLE**. −540 kHz IDLE↔TX stabil.
+
 ## 11. Nächster sinnvoller Schritt
 
 **Nicht** automatisch WSDCGQ.

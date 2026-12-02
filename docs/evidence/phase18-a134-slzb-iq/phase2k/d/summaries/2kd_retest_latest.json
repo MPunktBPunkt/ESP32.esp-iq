@@ -1,0 +1,285 @@
+{
+  "utc": "20261202T201022.191656Z",
+  "head": "3120fbb",
+  "rx_port": "/dev/ttyACM0",
+  "tx_port": "/dev/ttyACM1",
+  "stimulus": {
+    "type": "NCO_CW",
+    "amp": 400,
+    "hold_ms": 1500,
+    "offsets_hz": [
+      3000000.0,
+      8000000.0
+    ],
+    "note": "relative .89\u2194.88 only; NOT EXTERNAL_RF absolute anchor"
+  },
+  "series": {
+    "p3MHz": {
+      "2437": {
+        "runs": [
+          {
+            "run": 1,
+            "snr_rel_db": 11.03796270193422,
+            "visible": true,
+            "idle_E": 0.0007505346399291686,
+            "tx_E": 0.009531626400974633,
+            "tx_peak_hz": 2941406.25,
+            "idle_rms": 9.241801159507546,
+            "tx_rms": 27.85413842400712
+          },
+          {
+            "run": 2,
+            "snr_rel_db": 24.320898999603692,
+            "visible": true,
+            "idle_E": 0.0014257271823576259,
+            "tx_E": 0.3855905038310956,
+            "tx_peak_hz": 2996093.75,
+            "idle_rms": 15.524968863193413,
+            "tx_rms": 38.884447329756725
+          },
+          {
+            "run": 3,
+            "snr_rel_db": -3.588388520441395,
+            "visible": false,
+            "idle_E": 0.0008032234907463953,
+            "tx_E": 0.00035155845656942715,
+            "tx_peak_hz": 3000000.0,
+            "idle_rms": 9.127287277547202,
+            "tx_rms": 6.349193323515594
+          },
+          {
+            "run": 4,
+            "snr_rel_db": -13.460463886818204,
+            "visible": false,
+            "idle_E": 0.0006558720668403512,
+            "tx_E": 2.9564650293492927e-05,
+            "tx_peak_hz": 3000000.0,
+            "idle_rms": 9.141880255690019,
+            "tx_rms": 3.0417424719435076
+          },
+          {
+            "run": 5,
+            "snr_rel_db": -8.715627991916918,
+            "visible": false,
+            "idle_E": 0.01078010849817726,
+            "tx_E": 0.00144897313264575,
+            "tx_peak_hz": 3000000.0,
+            "idle_rms": 21.25267676155759,
+            "tx_rms": 13.356432424467808
+          }
+        ],
+        "n_runs": 5,
+        "n_visible": 2,
+        "median_snr_rel_db": -3.588388520441395,
+        "mean_snr_rel_db": 1.9188762604722789,
+        "stimulus_visible": false
+      },
+      "2405": {
+        "runs": [
+          {
+            "run": 1,
+            "snr_rel_db": 0.30898711639255794,
+            "visible": false,
+            "idle_E": 0.008072993394197363,
+            "tx_E": 0.008668287533536493,
+            "tx_peak_hz": 3234375.0,
+            "idle_rms": 99.23926953171058,
+            "tx_rms": 99.03557402204018
+          },
+          {
+            "run": 2,
+            "snr_rel_db": -0.3124590795851816,
+            "visible": false,
+            "idle_E": 0.008686932146596178,
+            "tx_E": 0.008083892345363355,
+            "tx_peak_hz": 3238281.25,
+            "idle_rms": 99.23723868092877,
+            "tx_rms": 99.43688619389437
+          },
+          {
+            "run": 3,
+            "snr_rel_db": -0.10159434793259692,
+            "visible": false,
+            "idle_E": 0.007123083938161239,
+            "tx_E": 0.006958387774517497,
+            "tx_peak_hz": 3234375.0,
+            "idle_rms": 99.12756636810217,
+            "tx_rms": 99.13680671331159
+          },
+          {
+            "run": 4,
+            "snr_rel_db": -7.126217971068865,
+            "visible": false,
+            "idle_E": 0.007006108019000616,
+            "tx_E": 0.0013578601150477266,
+            "tx_peak_hz": 2898437.5,
+            "idle_rms": 99.41759233664646,
+            "tx_rms": 9.891624653273597
+          },
+          {
+            "run": 5,
+            "snr_rel_db": -0.18683535124102235,
+            "visible": false,
+            "idle_E": 0.007449192495219352,
+            "tx_E": 0.007135520561643029,
+            "tx_peak_hz": 3238281.25,
+            "idle_rms": 99.0829434741419,
+            "tx_rms": 99.32743309299677
+          }
+        ],
+        "n_runs": 5,
+        "n_visible": 0,
+        "median_snr_rel_db": -0.18683535124102235,
+        "mean_snr_rel_db": -1.4836239266870215,
+        "stimulus_visible": false
+      }
+    },
+    "p8MHz": {
+      "2437": {
+        "runs": [
+          {
+            "run": 1,
+            "snr_rel_db": 2.041560688457224,
+            "visible": false,
+            "idle_E": 0.00028460346474554025,
+            "tx_E": 0.00045540338218127367,
+            "tx_peak_hz": 7800781.25,
+            "idle_rms": 9.069245872900623,
+            "tx_rms": 8.967960548878992
+          },
+          {
+            "run": 2,
+            "snr_rel_db": -0.3061665782273195,
+            "visible": false,
+            "idle_E": 0.00038324632909429333,
+            "tx_E": 0.0003571587923723302,
+            "tx_peak_hz": 7800781.25,
+            "idle_rms": 9.314439814744631,
+            "tx_rms": 9.152516303591051
+          },
+          {
+            "run": 3,
+            "snr_rel_db": -1.5575395874380895,
+            "visible": false,
+            "idle_E": 0.0007993418028899021,
+            "tx_E": 0.00055844263413418,
+            "tx_peak_hz": 7800781.25,
+            "idle_rms": 14.725971888024063,
+            "tx_rms": 9.146272293945769
+          },
+          {
+            "run": 4,
+            "snr_rel_db": 0.5442781581795941,
+            "visible": false,
+            "idle_E": 0.0003787070267908381,
+            "tx_E": 0.00042927063340041116,
+            "tx_peak_hz": 7871093.75,
+            "idle_rms": 9.075704281383622,
+            "tx_rms": 9.382497002397603
+          },
+          {
+            "run": 5,
+            "snr_rel_db": 0.3271561143246089,
+            "visible": false,
+            "idle_E": 0.0002961123150908626,
+            "tx_E": 0.0003192802693704062,
+            "tx_peak_hz": 7882812.5,
+            "idle_rms": 9.17124944629956,
+            "tx_rms": 9.219332608708724
+          }
+        ],
+        "n_runs": 5,
+        "n_visible": 0,
+        "median_snr_rel_db": 0.3271561143246089,
+        "mean_snr_rel_db": 0.20985775905920362,
+        "stimulus_visible": false
+      },
+      "2405": {
+        "runs": [
+          {
+            "run": 1,
+            "snr_rel_db": 1.076923355402922,
+            "visible": false,
+            "idle_E": 0.010327364207258277,
+            "tx_E": 0.01323371656253756,
+            "tx_peak_hz": 7894531.25,
+            "idle_rms": 99.06710606405261,
+            "tx_rms": 99.34940462437986
+          },
+          {
+            "run": 2,
+            "snr_rel_db": 0.6150098733922,
+            "visible": false,
+            "idle_E": 0.009887701143304922,
+            "tx_E": 0.011391904057667294,
+            "tx_peak_hz": 7890625.0,
+            "idle_rms": 94.55665206223595,
+            "tx_rms": 92.85089299558796
+          },
+          {
+            "run": 3,
+            "snr_rel_db": -0.22055342541190015,
+            "visible": false,
+            "idle_E": 0.011174455651467543,
+            "tx_E": 0.010621137561316094,
+            "tx_peak_hz": 7925781.25,
+            "idle_rms": 98.96551344565691,
+            "tx_rms": 97.2577017355181
+          },
+          {
+            "run": 4,
+            "snr_rel_db": 0.10643511257841354,
+            "visible": false,
+            "idle_E": 0.011880489428654207,
+            "tx_E": 0.012175248764269933,
+            "tx_peak_hz": 7894531.25,
+            "idle_rms": 98.95541826846825,
+            "tx_rms": 99.59820648171834
+          },
+          {
+            "run": 5,
+            "snr_rel_db": 0.15719422763168112,
+            "visible": false,
+            "idle_E": 0.012476668518191444,
+            "tx_E": 0.012936537733496227,
+            "tx_peak_hz": 7894531.25,
+            "idle_rms": 99.03063614120254,
+            "tx_rms": 99.28468650607391
+          }
+        ],
+        "n_runs": 5,
+        "n_visible": 0,
+        "median_snr_rel_db": 0.15719422763168112,
+        "mean_snr_rel_db": 0.3470018287186633,
+        "stimulus_visible": false
+      }
+    }
+  },
+  "errors": [],
+  "decision_primary_p3": {
+    "case": "C",
+    "relative_sensitivity": "INCONCLUSIVE",
+    "desense": "UNKNOWN",
+    "delta_db": -3.4015531692003727,
+    "LO2437_VISIBLE": false,
+    "LO2405_VISIBLE": false
+  },
+  "decision_adjunct_p8": {
+    "case": "C",
+    "relative_sensitivity": "INCONCLUSIVE",
+    "desense": "UNKNOWN",
+    "delta_db": 0.16996188669292778,
+    "LO2437_VISIBLE": false,
+    "LO2405_VISIBLE": false
+  },
+  "overall": {
+    "case": "C",
+    "relative_sensitivity": "INCONCLUSIVE",
+    "desense": "UNKNOWN",
+    "delta_db": -3.4015531692003727,
+    "LO2437_VISIBLE": false,
+    "LO2405_VISIBLE": false
+  },
+  "overall_basis": "primary +3 MHz",
+  "n_caps": 40
+}

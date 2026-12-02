@@ -1,0 +1,63 @@
+{
+  "capture_id": "R89_CW_p3MHz_LO2437_TX_RATE6_n4096_run4_20261202T200431.668797Z_0bafc0168d04",
+  "capture_type": "TX",
+  "device": "ESP.88",
+  "esp_mac": "68B6B329339C",
+  "tx_device": ".89",
+  "tx_port": "/dev/ttyACM1",
+  "rx_port": "/dev/ttyACM0",
+  "lo_mhz": 2437,
+  "rate": 6,
+  "sample_rate_hz": 16000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T200431.668797Z",
+  "firmware_commit": "3120fbb",
+  "tx_state": "ON",
+  "tx_offset_hz": 3000000.0,
+  "tx_offset_note": "relative NCO BB only; NOT absolute RF anchor",
+  "tx_amp": 200,
+  "tx_tone_n": 8192,
+  "tx_hold_ms": 1000,
+  "tx_freq_cmd": 2437,
+  "hold_reply": "HOLD 1000 nco=1 play=80082000",
+  "hold_err": null,
+  "raw_sha256": "0bafc0168d041ba91692948280936521f9ba36139a741abfa3f6c3963404530a",
+  "crc32": "af898b2b",
+  "header": "DATA 4096 af898b2b 262",
+  "stamps": {
+    "t_cmd": 1796241866.3567502,
+    "t_dump_start": 1796241870.5801609,
+    "t_header": 1796241870.8054123,
+    "t_done": 1796241871.5151422
+  },
+  "rms": 24.624147351989674,
+  "windows": {
+    "pm_250k": {
+      "energy": 0.003461491063158873,
+      "peak_hz": 3000000.0,
+      "peak_db": -37.92706096003922,
+      "frac": 0.034834838002030966
+    },
+    "pm_500k": {
+      "energy": 0.005764669434629054,
+      "peak_hz": 3000000.0,
+      "peak_db": -37.92706096003922,
+      "frac": 0.058012955176405104
+    },
+    "pm_1000k": {
+      "energy": 0.012420450737936416,
+      "peak_hz": 2230468.75,
+      "peak_db": -37.748212962344624,
+      "frac": 0.12499364622752543
+    }
+  },
+  "m540": {
+    "energy": 0.004064454862881742,
+    "peak_hz": -367187.5,
+    "peak_db": -39.15743486199954,
+    "frac": 0.040902785571789335
+  },
+  "peak_to_floor_db": 10.527782408106773,
+  "file": "lo2437/raw/R89_CW_p3MHz_LO2437_TX_RATE6_n4096_run4_20261202T200431.668797Z_0bafc0168d04.bin",
+  "run": 4
+}

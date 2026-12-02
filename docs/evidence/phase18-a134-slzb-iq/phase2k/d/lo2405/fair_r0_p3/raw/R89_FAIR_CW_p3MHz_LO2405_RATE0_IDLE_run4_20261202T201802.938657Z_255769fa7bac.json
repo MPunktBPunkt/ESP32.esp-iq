@@ -1,0 +1,41 @@
+{
+  "capture_id": "R89_FAIR_CW_p3MHz_LO2405_RATE0_IDLE_run4_20261202T201802.938657Z_255769fa7bac",
+  "capture_type": "IDLE",
+  "lo_mhz": 2405,
+  "rate": 0,
+  "sample_rate_hz": 80000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T201802.938657Z",
+  "firmware_commit": "3120fbb",
+  "tx_state": "OFF",
+  "tx_offset_hz": 3000000.0,
+  "tx_amp": 500,
+  "tx_mode": "START",
+  "tx_freq_cmd": 2405,
+  "freq_reply": "OK freq=2405 ch=6",
+  "start_reply": null,
+  "raw_sha256": "255769fa7bacd3cbeb4b72c628802745e3ea6469ecefcb1964fcd5625481e722",
+  "header": "DATA 4096 368f9c58 55",
+  "rms": 98.69935657480879,
+  "attempts": 1,
+  "windows": {
+    "pm_250k": {
+      "energy": 0.0008426942742335086,
+      "peak_hz": 3242187.5,
+      "peak_db": -31.716720503533594
+    },
+    "pm_500k": {
+      "energy": 0.0035429707778313075,
+      "peak_hz": 2695312.5,
+      "peak_db": -28.70647215075982
+    }
+  },
+  "m540": {
+    "energy": 0.12227227308062148,
+    "peak_hz": -546875.0,
+    "peak_db": -11.473859578074313
+  },
+  "file": "lo2405/fair_r0_p3/raw/R89_FAIR_CW_p3MHz_LO2405_RATE0_IDLE_run4_20261202T201802.938657Z_255769fa7bac.bin",
+  "run": 4,
+  "tx_offset_note": "relative only; NOT abs RF"
+}
