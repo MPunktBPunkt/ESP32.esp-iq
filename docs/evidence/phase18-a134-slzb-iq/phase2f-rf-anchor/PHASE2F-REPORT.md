@@ -8,6 +8,7 @@ date: 2026-12-02
 status: PARTIAL
 product_repo: ESP32.esp-iq
 head_before: 9a09888
+commit: 3c6d8bf
 note: Existing phase2f/ holds prior CAP16 forensics; this package lives in phase2f-rf-anchor/
 ```
 
