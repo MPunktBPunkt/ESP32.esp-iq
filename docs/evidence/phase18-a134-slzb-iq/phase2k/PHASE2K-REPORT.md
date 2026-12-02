@@ -8,6 +8,7 @@ date: 2026-12-02
 status: PARTIAL — 2k-A/B PASS; 2k-C completed as Case D (SLZB RF NOT_PROVEN)
 product_repo: ESP32.esp-iq
 head_before: e89ead7
+commit: 1dae181
 no_wsdcgq: true
 ```
 
@@ -302,6 +303,9 @@ RAW:
 COUNT: 89
 TOTAL_SIZE: 729088 bytes
 COMMITTED: YES
+
+COMMIT:
+HEAD: 1dae181
 
 NEXT_STEP:
 Further SLZB RF forensics (longer captures / nearfield / coupling) — not WSDCGQ yet
