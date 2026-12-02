@@ -8,6 +8,7 @@ date: 2026-12-02
 status: PARTIAL — characterization strong; SLZB_CH11_RF still NOT_PROVEN
 product_repo: ESP32.esp-iq
 head_before: 652fe94
+commit: 952c08e
 rx: /dev/ttyACM0 (.88)
 tx: /dev/ttyACM1 (.89)
 ```
@@ -286,6 +287,9 @@ COMMITTED: YES
 
 REPORT:
 docs/evidence/phase18-a134-slzb-iq/phase2e-rx-characterization/PHASE2E-RX-CHARACTERIZATION-REPORT.md
+
+COMMIT:
+HEAD: 952c08e
 
 KEY_FACTS:
 - Relative Off-DC CW response fully mapped ±8 MHz at LO2437
