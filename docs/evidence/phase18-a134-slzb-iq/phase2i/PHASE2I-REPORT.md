@@ -134,9 +134,25 @@ First aborted attempt (`slzb_ambient_without_znp_TX.json`) had **no ZNP TX** and
 | ESP RF detection of SLZB vs idle | **NOT PROVEN** / **FAIL** for attribution |
 | Overall Phase2i | **PARTIAL** |
 
+## Nearfield reposition short (2026-12-02)
+
+User moved SLZB+ESP farther from Fritz; WSDCGQ/WXKG nearby; parallel button presses during TX window.
+
+| Item | Result |
+|------|--------|
+| ESP WIFICH | Ch6 / 2437 MHz STA |
+| ESP RSSI | −37 dBm (was ≈−26 near router) |
+| ZNP | CH11, `tx_ok`≈4073 after waiting for `zigbee.0` socket release |
+| Idle E @LO2405 | ≈9872 (rate6) / ≈9849 (rate0) |
+| TX E @LO2405 | ≈8798 / ≈9721 → **TX/idle ≈0.89 / 0.99** |
+| SENTINEL @2405 | `triggered=0` |
+| Verdict | **FAIL** — no TX/idle energy contrast; peak stays ≈−540 kHz |
+
+Note: first attempt aborted (wrong ESP); ZNP connect needs ~12 s after disable until `smlight_socket_clients=0`.
+
 ## Remaining blocker
 
-Cannot yet separate **(masked by ambient / wrong LO)** vs **(frames not on air despite accepts)** vs **(duty/aperture miss)** vs **(threshold)**. Next: quieter band or A/B with TX completely gated per LO + denser on-air stimulus; optional Fritz channel move off 2.4 GHz overlap; then revisit WSDCGQ.
+Nearfield geometry + confirmed SLZB CH11 TX still yields **no** CAP16 contrast at LO2405. Stronger residual ambient / wrong absolute LO / aperture still open. Next: LO sweep under same nearfield TX, or move Fritz off overlapping 2.4 GHz channel; then revisit WSDCGQ.
 
 ## Evidence
 
@@ -146,9 +162,11 @@ Cannot yet separate **(masked by ambient / wrong LO)** vs **(frames not on air d
 | `summaries/short89_latest.json` | `.89` retry |
 | `summaries/slzb_latest.json` | confirmed-TX LO search |
 | `summaries/slzb_ambient_without_znp_TX.json` | aborted non-TX run (negative control) |
+| `summaries/nearfield_reposition_short.json` | nearfield TX/idle FAIL |
+| `logs/nearfield_reposition_short.log` | transcript |
 | `logs/slzb_run2.log` | transcript |
 | `host/analyzer/tests/live_a134_phase2i_slzb_stimulus.py` | harness |
 
 ## Git
 
-COMMIT: 2889df1
+COMMIT: (pending)

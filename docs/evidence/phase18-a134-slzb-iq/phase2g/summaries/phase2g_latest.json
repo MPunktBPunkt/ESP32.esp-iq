@@ -1,9 +1,9 @@
 {
   "phase": "2g-ondevice",
-  "utc": "20261202T090744.034174Z",
-  "link_primary": "WSDCGQ11LM",
+  "utc": "20261202T134516.889530Z",
+  "link_primary": null,
   "cadence_verdict": null,
-  "short89_verdict": null,
-  "sensor_verdict": "FAIL",
-  "measurement_chain_verdict": "FAIL"
+  "short89_verdict": "PASS",
+  "sensor_verdict": null,
+  "measurement_chain_verdict": "PARTIAL"
 }

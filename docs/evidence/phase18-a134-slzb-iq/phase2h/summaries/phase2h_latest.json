@@ -1,24 +1,35 @@
 {
   "phase": "2h",
-  "utc": "20261202T123519.834172Z",
-  "verdict": "PARTIAL",
-  "frequency_anchor": "PASS",
-  "wlan_points": 1,
-  "known_wifi_mhz": 2437,
-  "best_lo_ratio_mhz": 2462,
-  "delta_lo_minus_rf_mhz_ratio": 25,
-  "best_lo_energy_mhz": 2410,
-  "delta_lo_minus_rf_mhz_energy": -27,
-  "empirical_mapping": "INFERENCE RF\u2248label-25 (ratio); single point PARTIAL",
-  "zigbee_ch11_target_lo_mhz": 2430,
-  "wsdcgq_attribution": "NOT_PROVEN",
-  "test0": ".89 PASS pre+post",
-  "sensor_log_interim": {
-    "n_rf_lines": 74,
-    "n_coord": 0,
-    "note": "pipeline may still be in TEST3"
+  "utc": "20261202T124909.519037Z",
+  "test0_pre": "PASS",
+  "wlan_sweep": "PASS",
+  "wlan_map": "PARTIAL",
+  "zigbee_target": "PASS",
+  "sensor": "FAIL",
+  "test0_post": "PASS",
+  "target_lo": 2430,
+  "hyp30": {
+    "claim": "systematic ~30 MHz LO offset",
+    "classification": "HYPOTHESIS",
+    "median_RF_minus_bestLO_mhz": -25.0
   },
-  "c6_h2": "NOT_USED",
-  "rtl_sdr": "UNAVAILABLE",
-  "decoder": "NOT_STARTED"
+  "mapping": {
+    "n_points": 1,
+    "points": [
+      {
+        "known_rf_mhz": 2437.0,
+        "best_lo_mhz": 2462,
+        "delta_mhz": 25.0,
+        "source": "sweep"
+      }
+    ],
+    "model": {
+      "type": "constant_offset_hypothesis",
+      "RF_approx_label_plus_b": true,
+      "b_mhz": -25.0,
+      "a": 1.0,
+      "NOTE": "single point \u2014 cannot separate scale from offset; INFERENCE only"
+    }
+  },
+  "verdict": "PARTIAL"
 }

@@ -1,0 +1,52 @@
+=== link ===
+WSDCGQ lqi= 10 msg_age= 57.238120317459106 action_age= None
+WXKG lqi= 10 msg_age= 75297.41652584076 action_age= 75297.11963868141
+WIFICH {'raw': 'WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1', 'ok': '1', 'chan': '6', 'mhz': '2437', 'sec': '0', 'mode': '1'}
+ESP RSSI -37
+=== idle baseline LO2405 ===
+  idle rate=6 {'n_trust': 6, 'E': 9872.30859375, 'ratio_pm2': 4.756330205001202, 'bandE_pm2': 2.888793514890824, 'peak_bb_hz': -539062.5, 'centroid_bb_hz': -96183.01465003288, 'obw90_hz': 8943359.375, 'rms': 99.35949131738658}
+  idle rate=0 {'n_trust': 6, 'E': 9849.023803710938, 'ratio_pm2': 4.6305036983631656, 'bandE_pm2': 2.862150275837962, 'peak_bb_hz': -546875.0, 'centroid_bb_hz': -107226.53463162102, 'obw90_hz': 11083984.375, 'rms': 99.24186400429542}
+=== disable zigbee.0 + SLZB flood ===
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=true clients=1.0
+  release wait alive=false clients=0.0
+network {'channel': 11, 'pan_id': 5706, 'ieee': '00:12:4b:00:2f:8e:55:d1', 'nominal_center_mhz': 2405, 'model': 'CC2652'} tx_ok 37 err None
+=== TX ON LO2405 rate=6 ===
+  tx rate=6 {'n_trust': 6, 'E': 8797.609619140625, 'ratio_pm2': 4.546423448088195, 'bandE_pm2': 3.0241022547561123, 'peak_bb_hz': -539062.5, 'centroid_bb_hz': -101225.99989576034, 'obw90_hz': 9513671.875, 'rms': 93.62679637225901, 'tx_ok': 1826}
+=== TX ON LO2405 rate=0 ===
+  tx rate=0 {'n_trust': 6, 'E': 9721.498779296875, 'ratio_pm2': 4.618625083104995, 'bandE_pm2': 2.669581351822689, 'peak_bb_hz': -546875.0, 'centroid_bb_hz': -104285.36579666301, 'obw90_hz': 11279296.875, 'rms': 98.59746651021436, 'tx_ok': 4073}
+SENTINEL SENTINEL triggered=0 dumps=80 ok=78 rail=2 incomplete=0 timeout=0 trigger_dump=-1 elapsed_ms=1068 energy_base=11215 energy_last=3034 mult_x100=500 err=ok
+re-enable zigbee.0
+post WSDCGQ lqi 10 WXKG lqi 10
+VERDICT FAIL
+contrast {
+  "6": {
+    "E_tx_over_idle": 0.8911400545876625,
+    "bandE_tx_over_idle": 1.0468391870750935,
+    "peak_tx": -539062.5,
+    "peak_idle": -539062.5,
+    "cen_tx": -101225.99989576034,
+    "obw90_tx_mhz": 9.513671875,
+    "obw90_idle_mhz": 8.943359375
+  },
+  "0": {
+    "E_tx_over_idle": 0.9870520137878016,
+    "bandE_tx_over_idle": 0.9327187934047615,
+    "peak_tx": -546875.0,
+    "peak_idle": -546875.0,
+    "cen_tx": -104285.36579666301,
+    "obw90_tx_mhz": 11.279296875,
+    "obw90_idle_mhz": 11.083984375
+  }
+}
+wrote docs/evidence/phase18-a134-slzb-iq/phase2i/summaries/nearfield_reposition_short.json

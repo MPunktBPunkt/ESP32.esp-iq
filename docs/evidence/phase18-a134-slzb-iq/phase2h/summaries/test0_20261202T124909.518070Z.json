@@ -1,0 +1,148 @@
+{
+  "mode": "test0",
+  "utc": "20261202T124851.955860Z",
+  "inventory": {
+    "dump_start": "EspSdrCaptureAdapter::dump_once after prepare_rx",
+    "dump_end": "dump_once returns elapsedUs",
+    "processing": "pack_iq8_to + packed_iq_is_constant rail reject (\u22644 retries)",
+    "packing": "I=(w>>2)&0xFF Qwire=(w>>12)&0xFF",
+    "host_report": "DATA n crc duration_us + payload / SENTINEL kv line",
+    "trigger": "on-device mean(I\u00b2+Q\u00b2) \u2265 baseline\u00d7mult/100 after 8-dump baseline",
+    "latch": "SENTINEL triggered \u2192 last OK payload framed as DATA",
+    "rail_rejection": "constant packed IQ \u2192 retry/re-prepare; never energy event",
+    "retry_reject": "\u22643 re-prepare per dump in cadence; CAP16 \u22644 dump attempts"
+  },
+  "duty_rows": [
+    {
+      "count": 30,
+      "line": "CADENCE dumps=30 ok=29 rail=1 incomplete=0 timeout=0 first_rail=0 elapsed_ms=238 energy_base=3177 energy_last=2648 err=ok",
+      "dump_count": 30,
+      "valid_dump_count": 29,
+      "rail_rejected_count": 1,
+      "cycle_time_s": 0.31179237365722656,
+      "capture_window_s": 0.0001024,
+      "processing_approx_s": 0.2350304,
+      "inter_command_gap_s": 0.07379237365722657,
+      "effective_rf_observation_s": 0.0029695999999999998,
+      "total_elapsed_s": 0.31179237365722656,
+      "effective_observation_duty": 0.00952428683603619,
+      "stamps": {
+        "t_host_cmd": 1796215731.955918,
+        "t_host_report": 1796215732.2677104
+      }
+    },
+    {
+      "count": 60,
+      "line": "CADENCE dumps=60 ok=60 rail=0 incomplete=0 timeout=0 first_rail=-1 elapsed_ms=382 energy_base=310 energy_last=52 err=ok",
+      "dump_count": 60,
+      "valid_dump_count": 60,
+      "rail_rejected_count": 0,
+      "cycle_time_s": 0.4477865695953369,
+      "capture_window_s": 0.0001024,
+      "processing_approx_s": 0.375856,
+      "inter_command_gap_s": 0.06578656959533691,
+      "effective_rf_observation_s": 0.006144,
+      "total_elapsed_s": 0.4477865695953369,
+      "effective_observation_duty": 0.013720822412231591,
+      "stamps": {
+        "t_host_cmd": 1796215732.267777,
+        "t_host_report": 1796215732.7155635
+      }
+    }
+  ],
+  "short89_by_hold": {
+    "2": {
+      "detection_rate": 1.0,
+      "capture_success_rate": 1.0,
+      "n": 3
+    }
+  },
+  "trials": [
+    {
+      "hold_ms": 2,
+      "trial": 0,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=19 ok=17 rail=2 incomplete=0 timeout=0 trigger_dump=18 elapsed_ms=153 energy_base=3206 energy_last=10897 mult_x100=250 err=ok",
+        "triggered": "1",
+        "dumps": "19",
+        "ok": "17",
+        "rail": "2",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "18",
+        "elapsed_ms": "153",
+        "energy_base": "3206",
+        "energy_last": "10897",
+        "mult_x100": "250",
+        "err": "ok"
+      },
+      "triggered": true,
+      "trusted_latch": true,
+      "header": "DATA 4096 b942fcec 104",
+      "sha256": "1646118d9a0c5eba150ec400d3246478587bf57488cc32ddf7d1184041ff0ec9",
+      "hold_reply": "ERR command",
+      "t_tx0": 1796215733.6102476,
+      "t_tx1": 1796215733.6135976,
+      "t_arm": 1796215733.4101405,
+      "t_done": 1796215737.7459512
+    },
+    {
+      "hold_ms": 2,
+      "trial": 1,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=15 ok=10 rail=5 incomplete=0 timeout=0 trigger_dump=14 elapsed_ms=154 energy_base=289 energy_last=1103 mult_x100=250 err=ok",
+        "triggered": "1",
+        "dumps": "15",
+        "ok": "10",
+        "rail": "5",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "14",
+        "elapsed_ms": "154",
+        "energy_base": "289",
+        "energy_last": "1103",
+        "mult_x100": "250",
+        "err": "ok"
+      },
+      "triggered": true,
+      "trusted_latch": true,
+      "header": "DATA 4096 463434e4 105",
+      "sha256": "3a66eb3a53fac216ec74833f43c38b65cc6eab4d572a45f2c67f209b39c72f2d",
+      "hold_reply": "ERR command",
+      "t_tx0": 1796215738.6568642,
+      "t_tx1": 1796215738.6577318,
+      "t_arm": 1796215738.4568062,
+      "t_done": 1796215743.0237453
+    },
+    {
+      "hold_ms": 2,
+      "trial": 2,
+      "sentinel": {
+        "raw": "SENTINEL triggered=1 dumps=14 ok=11 rail=3 incomplete=0 timeout=0 trigger_dump=13 elapsed_ms=131 energy_base=351 energy_last=2392 mult_x100=250 err=ok",
+        "triggered": "1",
+        "dumps": "14",
+        "ok": "11",
+        "rail": "3",
+        "incomplete": "0",
+        "timeout": "0",
+        "trigger_dump": "13",
+        "elapsed_ms": "131",
+        "energy_base": "351",
+        "energy_last": "2392",
+        "mult_x100": "250",
+        "err": "ok"
+      },
+      "triggered": true,
+      "trusted_latch": true,
+      "header": "DATA 4096 194207c4 104",
+      "sha256": "b0166fb19641ce13ffe7cc3243bcd6edb4512f87a1fbaa8ceb115c70a473fd01",
+      "hold_reply": "ERR command",
+      "t_tx0": 1796215743.9348114,
+      "t_tx1": 1796215743.9354737,
+      "t_arm": 1796215743.7347543,
+      "t_done": 1796215748.0536525
+    }
+  ],
+  "verdict": "PASS",
+  "NOTE": ".89 loopback = relative/internal consistency only \u2014 not absolute RF calibration"
+}
