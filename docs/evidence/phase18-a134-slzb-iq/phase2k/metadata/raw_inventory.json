@@ -1,0 +1,718 @@
+{
+  "count": 89,
+  "total_bytes": 729088,
+  "files": [
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2423_RATE0_r0_20261202T193133.831452Z_f87c60c6cd04.bin",
+      "sha256": "f87c60c6cd04b689e8a7f3ed7f2efbcbf0dd023558ef1da0b49782ab48ce721a",
+      "lo": 2423,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2423_RATE0_r1_20261202T193134.841214Z_40ef043114e7.bin",
+      "sha256": "40ef043114e70e20cfaaa0f0d25138e19bce282af04b6becc8001e97703a8ac8",
+      "lo": 2423,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2425_RATE0_r0_20261202T193139.977529Z_cdaefedb34fd.bin",
+      "sha256": "cdaefedb34fdfee418e5b5ae91d3ea3f4a565b5a5593a80aa58a2f2bfcc1c77c",
+      "lo": 2425,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2425_RATE0_r1_20261202T193144.628711Z_ed5d3bd71e66.bin",
+      "sha256": "ed5d3bd71e667d3f137f55083ec935c0f9d8d149a676f31e02104ff597e03f32",
+      "lo": 2425,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2427_RATE0_r1_20261202T193148.747386Z_b7da20428b27.bin",
+      "sha256": "b7da20428b27c2b2c9682ec37b7631776f6bb5914ee1ab63c8b1c7f09b624f58",
+      "lo": 2427,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2429_RATE0_r1_20261202T193152.874597Z_266414277970.bin",
+      "sha256": "2664142779704268a7475847e3e810836d40bc341d5b391dab896f422a895041",
+      "lo": 2429,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2431_RATE0_r0_20261202T193157.523750Z_3f8c9ac5ef84.bin",
+      "sha256": "3f8c9ac5ef8471051a9583529875e5d2cb03193820ca6da72664f6a6ce2f8a72",
+      "lo": 2431,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2433_RATE0_r1_20261202T193204.732380Z_5bb8923d6f17.bin",
+      "sha256": "5bb8923d6f1706e9a9af76f056aa16e2622192fcd60f7ed2b14a3251fc48b703",
+      "lo": 2433,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2435_RATE0_r0_20261202T193205.642382Z_1b8630d1c8ad.bin",
+      "sha256": "1b8630d1c8ad7ef61634b1e0f5a5b90adda1a644b0a8e085f811dde5296ad70a",
+      "lo": 2435,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2435_RATE0_r1_20261202T193210.794557Z_7012b7eaffef.bin",
+      "sha256": "7012b7eaffef9e93aee807143c8b3b6d0df7bbd753007fb50a8135bdd789a351",
+      "lo": 2435,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2437_RATE0_r0_20261202T193216.008633Z_3c4a60b9498d.bin",
+      "sha256": "3c4a60b9498d1975ff0cc7e61e41f9690bb55fec826143b9ff254aac828a139e",
+      "lo": 2437,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2437_RATE0_r1_20261202T193221.224855Z_756540c2265e.bin",
+      "sha256": "756540c2265e951fbd915331bc356213abd3826854ba568c3079e1c8df8233d4",
+      "lo": 2437,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2439_RATE0_r0_20261202T193226.982817Z_cda705cf29a1.bin",
+      "sha256": "cda705cf29a19729ec3af41c0b31abbd064ef70faf4c52ecba62b28357380ceb",
+      "lo": 2439,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2439_RATE0_r1_20261202T193232.252890Z_d7046ef3a707.bin",
+      "sha256": "d7046ef3a7073f6eaa249c091c09c2265ef454abfc0219d753d98db70994c460",
+      "lo": 2439,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2441_RATE0_r0_20261202T193238.460905Z_fe69ce790761.bin",
+      "sha256": "fe69ce790761fd6067168184501b12a349b02e4cd7b51af2b6a35b41715a9dde",
+      "lo": 2441,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2441_RATE0_r1_20261202T193243.674965Z_cb6fa02d13b4.bin",
+      "sha256": "cb6fa02d13b43c44d57245ff96c3e0d83724a3442e7a150dcedf77d2c5903e8c",
+      "lo": 2441,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2443_RATE0_r0_20261202T193248.890086Z_b332d05642fe.bin",
+      "sha256": "b332d05642fe558e6ccba323c19abd31ec75cefff16926fff1388e3ae25df463",
+      "lo": 2443,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2443_RATE0_r1_20261202T193253.998086Z_6abd43b0d7ef.bin",
+      "sha256": "6abd43b0d7eff173aee78f055c894e62813e4bc302676271028ab9c3c942479b",
+      "lo": 2443,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2445_RATE0_r0_20261202T193259.941320Z_9580a740bebd.bin",
+      "sha256": "9580a740bebde2feed5fa85a0fa190c6775a7fb8ebe44fa1f033e068ef8b4936",
+      "lo": 2445,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2445_RATE0_r1_20261202T193305.048123Z_12d09c81d7fe.bin",
+      "sha256": "12d09c81d7feb50f9915bd0bf001969fdfe5ad78442ccc926ef6dd26a67e6c59",
+      "lo": 2445,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2447_RATE0_r0_20261202T193310.821216Z_32f2b47ed2aa.bin",
+      "sha256": "32f2b47ed2aab71028d4cb698732b9f48e36367a0977cea1b942765d0e855860",
+      "lo": 2447,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2447_RATE0_r1_20261202T193315.472205Z_b4b36503f2af.bin",
+      "sha256": "b4b36503f2afa4af64e6e6af4cd515b6bfb353949aabeb4d9326803f1bd5a415",
+      "lo": 2447,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/b_passband/raw/WLAN_CH6_RF2437_LO2451_RATE0_r0_20261202T193322.671417Z_e7e9ef9896b4.bin",
+      "sha256": "e7e9ef9896b4d95fcc3abcf2e4fe1f9c94fd2c2baadf6b3d69b5dcaebe29d182",
+      "lo": 2451,
+      "type": "WLAN",
+      "rate": 0,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193413.550338Z_2b00423b6005.bin",
+      "sha256": "2b00423b6005843d52158fd36cb0b7038ed1896dee46b7e673cc3c3215508014",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193414.478456Z_40f910b5b0d7.bin",
+      "sha256": "40f910b5b0d771a4dc6f747a3918a35e69395366cdf29e5bd1c68fdae7f2e87c",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193419.624540Z_6f4c53da4ac4.bin",
+      "sha256": "6f4c53da4ac46ceba72c6615c533261bf2d5b9738460d246ec598fd6c1873f06",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193459.852735Z_fa4e4dbf0cd5.bin",
+      "sha256": "fa4e4dbf0cd550d5b8be9db193a4ae180db33ce4225ce2eec76b4be98e558f44",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193500.891097Z_63fe6030ffb6.bin",
+      "sha256": "63fe6030ffb64830b708282c3c9eb4e3469a426b168044abfa41e0a000af7716",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193505.978037Z_7d20bb614fc4.bin",
+      "sha256": "7d20bb614fc480fcc81faf737f6da3cdd6d2c51c752fb0c1400453093fd68492",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193425.651055Z_96055298fd62.bin",
+      "sha256": "96055298fd626887c56caa578ab5558210f4523e841bfb2e5b774ae95a39f232",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193430.745691Z_5981504c354d.bin",
+      "sha256": "5981504c354d2d09c0c8defca4adb85774b61b7bd88bcd4187ab44f62d8c16c3",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193436.490974Z_74abc9655d53.bin",
+      "sha256": "74abc9655d53fe6f258222891bd0697cf675e6f6913efdaa9f58e32a603e838e",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T193511.128999Z_1a6791c8e828.bin",
+      "sha256": "1a6791c8e8283f336ab7818d9dcf20ed5d76eb5f4e2643f0a1c1b5b15a1820b0",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T193516.333194Z_d54f1b6b45da.bin",
+      "sha256": "d54f1b6b45da6f2a9b378a9fc55347a960cfd794c934fb4bd8e1f92da9d203a5",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T193521.536330Z_038d06e51998.bin",
+      "sha256": "038d06e519983d952393a5d95d1ce2fd78914135c95779647f7d1d769fd73fc6",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193441.649983Z_ebd40736e179.bin",
+      "sha256": "ebd40736e1790dd0e3a8bb18227273376123dc66194b2de97aa5f5b587d89198",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193447.420481Z_b5216dd74337.bin",
+      "sha256": "b5216dd74337816053150d6e935683ec92549e9542a400cbf76837cd63bf36f0",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193452.568716Z_812f39dc97b9.bin",
+      "sha256": "812f39dc97b9fe124bdb57c428574a441091af15facb044490406a1804ecfb86",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T193526.685332Z_cabfc7f4882d.bin",
+      "sha256": "cabfc7f4882d34bac8046dc96573c7af9792bc232abe51e6abdccc862333384d",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T193531.901068Z_8920fe88255b.bin",
+      "sha256": "8920fe88255b1dcfaca78ea550f49e00deace86f2fe144cb641cfbac03873174",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/raw/SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T193536.993473Z_09f547374cc8.bin",
+      "sha256": "09f547374cc814c2d811631ee5419fbda37d79d8e061c776d43382296155bd82",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193709.476944Z_1adf934e14ea.bin",
+      "sha256": "1adf934e14ea5d7719d902812b7daa1eb0ca57c12b4c482b2313cc2efae6be58",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193710.492135Z_bb3d9e1ae3f9.bin",
+      "sha256": "bb3d9e1ae3f909082a9b2730f9fc38dcf7772ece34b104d05aaa4e02ca5461e9",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193716.203869Z_8e9cdaeb29ca.bin",
+      "sha256": "8e9cdaeb29ca68788fffd4dc55f58b7a29faba7298a5f0f848ae142c5da404d5",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193721.354343Z_428f59bc4f03.bin",
+      "sha256": "428f59bc4f030ed18d60453cf9e106b4adcf75111b9f687852c5bf5ee00c2dd8",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193726.889371Z_1f79f7a55a11.bin",
+      "sha256": "1f79f7a55a11b4c78901e0385d1d8e19203a91943a23610931bbba7d0fdf3118",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193732.038248Z_0f3bcc5f3fa9.bin",
+      "sha256": "0f3bcc5f3fa9fd3c579a35c180676f1fbd6e2be6f4694821bac117c850f2cefa",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193737.208107Z_a210c9a8a903.bin",
+      "sha256": "a210c9a8a903f7a7cdd52417f0c97de70ea70b4d3e1d62b49f38466ab5b4644a",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_IDLE_RATE6_n4096_20261202T193742.353162Z_573ca7736f08.bin",
+      "sha256": "573ca7736f083564d40ad34018849a3925f32a60b07534098da7cf544c05f65a",
+      "lo": 2403,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193913.600572Z_d295720fdd5c.bin",
+      "sha256": "d295720fdd5c55092fd21a82df926143bb0039886a401aae891821c574691b4e",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193914.604761Z_46ad77ad3ea9.bin",
+      "sha256": "46ad77ad3ea9d8b31d56ec207c12d1388f85a427ae480b65b5f72872c297f994",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193919.690840Z_44f070eff5b5.bin",
+      "sha256": "44f070eff5b54ca7301fb4d9182619326b7524fa9b4e7afe9a42f5bd5660cfd4",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193924.872801Z_b0185e6b84bf.bin",
+      "sha256": "b0185e6b84bf4deda2e9dfb8f98196b15068ea187801c299c2aea30230388554",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193930.077987Z_bd540dbe67b3.bin",
+      "sha256": "bd540dbe67b3ce457a9e38af43d98449b9388b49fab9edd3ec76a690e2c3efb2",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193935.298884Z_e88974a4abbb.bin",
+      "sha256": "e88974a4abbbf14bb0831253273fd8dda114a2edf5ec6e6c4ee78eb21b80b128",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193940.933028Z_6b9e80ba78b6.bin",
+      "sha256": "6b9e80ba78b63e823e807da398a4c673d9d6eaaeeb39fe0cbe236de5cce19b3d",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2403_TX_RATE6_n4096_20261202T193946.077839Z_078e4bda4b71.bin",
+      "sha256": "078e4bda4b71e3b7166bca709560fc9abe3b00ea48ab01f5e0f6370085b198a9",
+      "lo": 2403,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193749.445569Z_d8e245c93d61.bin",
+      "sha256": "d8e245c93d61aa99bd67dd2c5f81751efa83bfb1b8f168ea7fb1d58db17617d5",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193754.594881Z_984a8ec8563d.bin",
+      "sha256": "984a8ec8563d5032a31156dfc9854fdf035a6baf1cdca80d404409f93ca0c890",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193800.298441Z_7da1ff491dad.bin",
+      "sha256": "7da1ff491dad8947d9031606415c78eb0e582c93798ca99cfe3d19117b34df8a",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193805.502445Z_3bd58b7e495f.bin",
+      "sha256": "3bd58b7e495fbb0401d235d40ad9d9cb3e716d431f095da6aa1ddc03a97ed5a4",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193810.153611Z_c1467a671cfe.bin",
+      "sha256": "c1467a671cfe4342f7c0186cf8f8efd81293a3b9643fafb0dfc4b0272d0e1696",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193811.105504Z_ddfcc431e1f4.bin",
+      "sha256": "ddfcc431e1f47be96a5978df67cd8762161ed298460fafecefd4593218697ad4",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193816.592263Z_cf4be4bd9de9.bin",
+      "sha256": "cf4be4bd9de9ce78faaf9fb1f409bf28bbcc6c6789bcb2b27b114bcd64daaae6",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_IDLE_RATE6_n4096_20261202T193823.031766Z_5686fd372e1a.bin",
+      "sha256": "5686fd372e1aef3400d6573bbe188e21544b54dd894fc7b5e7970417112b4eb0",
+      "lo": 2405,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T193951.079076Z_97feea5ff934.bin",
+      "sha256": "97feea5ff93499709e865eada92fab0830d26073ae253484dbb62d63bc519e0c",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T193956.283250Z_836485da027e.bin",
+      "sha256": "836485da027e5465e04d8ada8ce6dc39a09f3c0067a14f1d5bf604b543acb683",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T194001.727194Z_61470c8b9dca.bin",
+      "sha256": "61470c8b9dcac796f251698a7b676ccd1df6a4e632a24c23942c89f45dde564d",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T194006.933219Z_c28df20ce2cb.bin",
+      "sha256": "c28df20ce2cbf13c0ea854aa6d27e23c80eed0a67ba0d7b7a8dbbb12e8e6902b",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T194012.677488Z_1f2521d2fd2a.bin",
+      "sha256": "1f2521d2fd2ae1c68a2bf4d15576ac7443c5a54dad102c3bd7f0e3e97af21507",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T194017.823259Z_0fbaa5eaeb7d.bin",
+      "sha256": "0fbaa5eaeb7d9ca89ed3fae76f5b27f8393bb64e79f2e76ee123293e1fbe523d",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T194023.405757Z_c3acf274dbdf.bin",
+      "sha256": "c3acf274dbdffd530723ea2117b61395372d2f5526d42ad1b472605db32c68df",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2405_TX_RATE6_n4096_20261202T194028.554520Z_cfed959b7a59.bin",
+      "sha256": "cfed959b7a59de856a2f9b35365e2f0127d09a48217b77c89273e2ed1bb39de5",
+      "lo": 2405,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193828.243706Z_48d2c33def57.bin",
+      "sha256": "48d2c33def5762b917b733a3cb341df2abd6fb8fabc4efe7952b6c8814dd22d2",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193833.457706Z_34011cef5fe0.bin",
+      "sha256": "34011cef5fe04437fb2431e1d7ed1d6b7a425444505ad97087b6cf321de3b53f",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193838.608925Z_1d0d18d8e882.bin",
+      "sha256": "1d0d18d8e882ed6528bb729b4fb3f5e141d39da9fa91ba578b6c349b51370f2d",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193844.302835Z_2b56fbecbe4a.bin",
+      "sha256": "2b56fbecbe4a14641b8ad96f37bb931456833f10e56cb0ea62e706ff6a24d9d9",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193849.522055Z_3087560c92bc.bin",
+      "sha256": "3087560c92bca3f0c369ca02bda0d4a3e2f2f45d18a12aac3417151fb688f0c0",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193855.161038Z_ca028beec703.bin",
+      "sha256": "ca028beec703163f64845826928bef337f7ed9042615a7a1953e01af4028e032",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193900.368351Z_779cf741886e.bin",
+      "sha256": "779cf741886e1852c34e4d77881d942cc6570480865d7ccdebb3692651d20abd",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_IDLE_RATE6_n4096_20261202T193906.006951Z_ae26db2597b5.bin",
+      "sha256": "ae26db2597b5875b15dd78de9959ac36dc5843ed6119c20da9292ac265f785a7",
+      "lo": 2407,
+      "type": "IDLE",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194034.388781Z_7ed0c15a7e04.bin",
+      "sha256": "7ed0c15a7e04fd37ae368dd13e76e76de5d7a68f631cffa4530bca3f840e4103",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194039.482793Z_2c488660ae81.bin",
+      "sha256": "2c488660ae81752e30215aa43a4a0bf1ac9180706a4cf96238a85c446ca47db8",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194045.337579Z_08faedf5c8dc.bin",
+      "sha256": "08faedf5c8dc1237094738e6470ceb4de2e66632d235221be72e6a7380b159ee",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194050.480527Z_d613184c762f.bin",
+      "sha256": "d613184c762f0a2fabfecd96f444b9fcfa02de2853b0c4b95e1377c6db4d4a4a",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194056.117973Z_2e897570f564.bin",
+      "sha256": "2e897570f564c4fca9620d1b8f19c755ad3f8e7952aaedd8ee79e446d17521ce",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194101.344746Z_57ce947173ef.bin",
+      "sha256": "57ce947173efa41cba108b8432f78329469107e45da669b6f5031c80f7024687",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194107.028148Z_ba66711da8a5.bin",
+      "sha256": "ba66711da8a5e4a3437c55a4397d751086717f54d13a41477b81824cef35df75",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    },
+    {
+      "file": "docs/evidence/phase18-a134-slzb-iq/phase2k/c_slzb/run2/raw/R2_SLZB_CH11_RF2405_LO2407_TX_RATE6_n4096_20261202T194112.277819Z_0461039b5d9f.bin",
+      "sha256": "0461039b5d9f6be2a48048e84d29e4245f5d39b1f7be93df549cfc9bf1de0901",
+      "lo": 2407,
+      "type": "TX",
+      "rate": 6,
+      "n": 4096
+    }
+  ]
+}

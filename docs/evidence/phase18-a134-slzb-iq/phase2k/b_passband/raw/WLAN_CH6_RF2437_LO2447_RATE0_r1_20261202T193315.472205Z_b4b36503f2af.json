@@ -1,0 +1,61 @@
+{
+  "capture_id": "WLAN_CH6_RF2437_LO2447_RATE0_r1_20261202T193315.472205Z_b4b36503f2af",
+  "capture_type": "WLAN",
+  "rf_reference_mhz": 2437.0,
+  "expected_bb_mhz": -10.0,
+  "lo_mhz": 2447,
+  "rate": 0,
+  "sample_rate_hz": 80000000.0,
+  "sample_count": 4096,
+  "timestamp": "20261202T193315.472205Z",
+  "esp_mac": "68B6B329339C",
+  "firmware_commit": "e89ead7",
+  "raw_sha256": "b4b36503f2afa4af64e6e6af4cd515b6bfb353949aabeb4d9326803f1bd5a415",
+  "crc32": "eef9d681",
+  "header": "DATA 4096 eef9d681 56",
+  "stamps": {
+    "t_cmd": 1796239990.9439158,
+    "t_dump_start": 1796239994.7122989,
+    "t_header": 1796239994.7616978,
+    "t_done": 1796239995.4721963
+  },
+  "wifich": {
+    "raw": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+    "ok": "1",
+    "chan": "6",
+    "mhz": "2437",
+    "sec": "0",
+    "mode": "1"
+  },
+  "rms": 9.787874653589256,
+  "band_pm5": {
+    "energy": 0.0013253050569410878,
+    "frac": 0.2621834574339225,
+    "peak_hz": -6992187.5,
+    "peak_db": -44.88938510630408,
+    "centroid_hz": -7612196.3463161895
+  },
+  "band_pm2": {
+    "energy": 0.0004844855566784442,
+    "frac": 0.09584517742649765,
+    "peak_hz": -8945312.5,
+    "peak_db": -47.0476090180704,
+    "centroid_hz": -9347529.78213092
+  },
+  "floor_ref": {
+    "energy": 0.0009404931258675738,
+    "frac": 0.18605658987065854,
+    "peak_hz": 4609375.0,
+    "peak_db": -45.175566157465134,
+    "centroid_hz": 4964669.73077986
+  },
+  "snr_proxy": 0.515139923251988,
+  "m540": {
+    "energy": 0.0001311048399457739,
+    "frac": 0.02593630805472132,
+    "peak_hz": -332031.25,
+    "peak_db": -46.69936716091663,
+    "centroid_hz": -436680.7328516689
+  },
+  "file": "raw/WLAN_CH6_RF2437_LO2447_RATE0_r1_20261202T193315.472205Z_b4b36503f2af.bin"
+}
