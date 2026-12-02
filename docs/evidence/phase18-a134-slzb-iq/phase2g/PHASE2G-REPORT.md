@@ -148,4 +148,4 @@ In the morning: evaluate `/tmp/phase2g_sensor_overnight.log` + `phase2g/summarie
 
 ## Git
 
-COMMIT: _(filled after commit)_
+COMMIT: e4343e2
