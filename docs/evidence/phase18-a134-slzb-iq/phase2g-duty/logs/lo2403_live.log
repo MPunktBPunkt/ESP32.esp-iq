@@ -1,0 +1,329 @@
+=== IDLE LO2403 n=16380 ===
+IDLE 1/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114013.073
+IDLE 2/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114016.154
+IDLE 3/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114022.942
+IDLE 4/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114029.733
+IDLE 5/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114036.523
+IDLE 6/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114043.362
+IDLE 7/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114050.147
+IDLE 8/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114053.169
+IDLE 9/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114100.036
+IDLE 10/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114106.826
+IDLE 11/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114113.663
+IDLE 12/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114120.451
+IDLE 13/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114127.240
+IDLE 14/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114134.066
+IDLE 15/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114137.142
+IDLE 16/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114140.164
+IDLE 17/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114147.331
+IDLE 18/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114154.118
+IDLE 19/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114200.907
+IDLE 20/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114207.696
+IDLE 21/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114214.492
+IDLE 22/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114221.271
+IDLE 23/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114228.096
+IDLE 24/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114234.899
+IDLE 25/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114241.689
+IDLE 26/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114248.736
+IDLE 27/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114255.963
+IDLE 28/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114302.752
+IDLE 29/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114309.542
+IDLE 30/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114316.337
+IDLE 31/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114323.117
+IDLE 32/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114330.266
+IDLE 33/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114337.055
+IDLE 34/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114343.844
+IDLE 35/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114353.332
+IDLE 36/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114400.106
+IDLE 37/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114403.171
+IDLE 38/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114406.247
+IDLE 39/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114409.200
+IDLE 40/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114415.986
+IDLE 41/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114419.015
+IDLE 42/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114425.791
+IDLE 43/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114428.859
+IDLE 44/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114435.648
+IDLE 45/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114442.437
+IDLE 46/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114449.233
+IDLE 47/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114456.010
+IDLE 48/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114459.077
+IDLE 49/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114505.866
+IDLE 50/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114512.655
+IDLE 51/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114519.451
+IDLE 52/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114526.230
+IDLE 53/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114533.020
+IDLE 54/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114539.997
+IDLE 55/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114546.857
+IDLE 56/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114553.694
+IDLE 57/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114600.481
+IDLE 58/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114607.271
+IDLE 59/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114614.057
+IDLE 60/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114617.068
+IDLE 61/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114623.906
+IDLE 62/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114630.694
+IDLE 63/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114637.480
+IDLE 64/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114640.559
+IDLE 65/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114647.348
+IDLE 66/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114654.216
+IDLE 67/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114701.044
+IDLE 68/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114707.833
+IDLE 69/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114714.711
+IDLE 70/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114721.507
+IDLE 71/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114728.286
+IDLE 72/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114735.076
+IDLE 73/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114741.865
+IDLE 74/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114748.655
+IDLE 75/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114755.493
+IDLE 76/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114802.281
+IDLE 77/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114809.070
+IDLE 78/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114815.860
+IDLE 79/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114822.657
+IDLE 80/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114829.446
+IDLE 81/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114836.235
+IDLE 82/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114843.074
+IDLE 83/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114849.867
+IDLE 84/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114856.700
+IDLE 85/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114859.724
+IDLE 86/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114906.511
+IDLE 87/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114913.300
+IDLE 88/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114920.089
+IDLE 89/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114926.926
+IDLE 90/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114933.714
+IDLE 91/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114940.504
+IDLE 92/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114947.400
+IDLE 93/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114950.411
+IDLE 94/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T114957.457
+IDLE 95/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T115004.245
+IDLE 96/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T115011.034
+IDLE 97/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T115018.072
+IDLE 98/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T115021.094
+IDLE 99/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T115027.932
+IDLE 100/100 rail=False P2G_IDLE_LO2403_RATE6_n16380_20261203T115034.720
+flood network {'channel': 11, 'pan_id': 5706, 'nominal_center_mhz': 2405, 'ieee': '00:12:4b:00:2f:8e:55:d1'} tx_power None
+=== TX LO2403 concurrent flood ===
+TX 1/200 rail=False tx_ok=141 fail=0
+TX 2/200 rail=False tx_ok=327 fail=0
+TX 3/200 rail=False tx_ok=515 fail=0
+TX 4/200 rail=False tx_ok=698 fail=0
+TX 5/200 rail=False tx_ok=886 fail=0
+TX 6/200 rail=False tx_ok=1072 fail=0
+TX 7/200 rail=False tx_ok=1260 fail=0
+TX 8/200 rail=False tx_ok=1342 fail=0
+TX 9/200 rail=False tx_ok=1528 fail=0
+TX 10/200 rail=False tx_ok=1610 fail=0
+TX 11/200 rail=False tx_ok=1794 fail=0
+TX 12/200 rail=False tx_ok=1878 fail=0
+TX 13/200 rail=False tx_ok=2067 fail=0
+TX 14/200 rail=False tx_ok=2149 fail=0
+TX 15/200 rail=False tx_ok=2232 fail=0
+TX 16/200 rail=False tx_ok=2419 fail=0
+TX 17/200 rail=False tx_ok=2603 fail=0
+TX 18/200 rail=False tx_ok=2788 fail=0
+TX 19/200 rail=False tx_ok=2870 fail=0
+TX 20/200 rail=False tx_ok=3052 fail=0
+TX 21/200 rail=False tx_ok=3134 fail=0
+TX 22/200 rail=False tx_ok=3317 fail=0
+TX 23/200 rail=False tx_ok=3504 fail=0
+TX 24/200 rail=False tx_ok=3587 fail=0
+TX 25/200 rail=False tx_ok=3773 fail=0
+TX 26/200 rail=False tx_ok=3960 fail=0
+TX 27/200 rail=False tx_ok=4043 fail=0
+TX 28/200 rail=False tx_ok=4231 fail=0
+TX 29/200 rail=False tx_ok=4416 fail=0
+TX 30/200 rail=False tx_ok=4499 fail=0
+TX 31/200 rail=False tx_ok=4685 fail=0
+TX 32/200 rail=False tx_ok=4874 fail=0
+TX 33/200 rail=False tx_ok=4957 fail=0
+TX 34/200 rail=False tx_ok=5143 fail=0
+TX 35/200 rail=False tx_ok=5329 fail=0
+TX 36/200 rail=False tx_ok=5414 fail=0
+TX 37/200 rail=False tx_ok=5599 fail=0
+TX 38/200 rail=False tx_ok=5684 fail=0
+TX 39/200 rail=False tx_ok=5870 fail=0
+TX 40/200 rail=False tx_ok=6058 fail=0
+TX 41/200 rail=False tx_ok=6143 fail=0
+TX 42/200 rail=False tx_ok=6331 fail=0
+TX 43/200 rail=False tx_ok=6518 fail=0
+TX 44/200 rail=False tx_ok=6704 fail=0
+TX 45/200 rail=False tx_ok=6903 fail=0
+TX 46/200 rail=False tx_ok=6987 fail=0
+TX 47/200 rail=False tx_ok=7175 fail=0
+TX 48/200 rail=False tx_ok=7362 fail=0
+TX 49/200 rail=False tx_ok=7560 fail=0
+TX 50/200 rail=False tx_ok=7748 fail=0
+TX 51/200 rail=False tx_ok=7935 fail=0
+TX 52/200 rail=False tx_ok=8122 fail=0
+TX 53/200 rail=False tx_ok=8311 fail=0
+TX 54/200 rail=False tx_ok=8496 fail=0
+TX 55/200 rail=False tx_ok=8684 fail=0
+TX 56/200 rail=False tx_ok=8881 fail=0
+TX 57/200 rail=False tx_ok=8967 fail=0
+TX 58/200 rail=False tx_ok=9156 fail=0
+TX 59/200 rail=False tx_ok=9341 fail=0
+TX 60/200 rail=False tx_ok=9528 fail=0
+TX 61/200 rail=False tx_ok=9717 fail=0
+TX 62/200 rail=False tx_ok=9904 fail=0
+TX 63/200 rail=False tx_ok=10092 fail=0
+TX 64/200 rail=False tx_ok=10281 fail=0
+TX 65/200 rail=False tx_ok=10366 fail=0
+TX 66/200 rail=False tx_ok=10551 fail=0
+TX 67/200 rail=False tx_ok=10738 fail=0
+TX 68/200 rail=False tx_ok=10924 fail=0
+TX 69/200 rail=False tx_ok=11113 fail=0
+TX 70/200 rail=False tx_ok=11299 fail=0
+TX 71/200 rail=False tx_ok=11486 fail=0
+TX 72/200 rail=False tx_ok=11672 fail=0
+TX 73/200 rail=False tx_ok=11857 fail=0
+TX 74/200 rail=False tx_ok=12042 fail=0
+TX 75/200 rail=False tx_ok=12231 fail=0
+TX 76/200 rail=False tx_ok=12417 fail=0
+TX 77/200 rail=False tx_ok=12603 fail=0
+TX 78/200 rail=False tx_ok=12784 fail=0
+TX 79/200 rail=False tx_ok=12971 fail=0
+TX 80/200 rail=False tx_ok=13055 fail=0
+TX 81/200 rail=False tx_ok=13241 fail=0
+TX 82/200 rail=False tx_ok=13429 fail=0
+TX 83/200 rail=False tx_ok=13639 fail=0
+TX 84/200 rail=False tx_ok=13826 fail=0
+TX 85/200 rail=False tx_ok=14012 fail=0
+TX 86/200 rail=False tx_ok=14095 fail=0
+TX 87/200 rail=False tx_ok=14280 fail=0
+TX 88/200 rail=False tx_ok=14467 fail=0
+TX 89/200 rail=False tx_ok=14654 fail=0
+TX 90/200 rail=False tx_ok=14841 fail=0
+TX 91/200 rail=False tx_ok=15029 fail=0
+TX 92/200 rail=False tx_ok=15233 fail=0
+TX 93/200 rail=False tx_ok=15316 fail=0
+TX 94/200 rail=False tx_ok=15400 fail=0
+TX 95/200 rail=False tx_ok=15587 fail=0
+TX 96/200 rail=False tx_ok=15772 fail=0
+TX 97/200 rail=False tx_ok=15961 fail=0
+TX 98/200 rail=False tx_ok=16149 fail=0
+TX 99/200 rail=False tx_ok=16336 fail=0
+TX 100/200 rail=False tx_ok=16524 fail=0
+TX 101/200 rail=False tx_ok=16713 fail=0
+TX 102/200 rail=False tx_ok=16900 fail=0
+TX 103/200 rail=False tx_ok=17087 fail=0
+TX 104/200 rail=False tx_ok=17273 fail=0
+TX 105/200 rail=False tx_ok=17462 fail=0
+TX 106/200 rail=False tx_ok=17649 fail=0
+TX 107/200 rail=False tx_ok=17730 fail=0
+TX 108/200 rail=False tx_ok=17917 fail=0
+TX 109/200 rail=False tx_ok=18106 fail=0
+TX 110/200 rail=False tx_ok=18294 fail=0
+TX 111/200 rail=False tx_ok=18481 fail=0
+TX 112/200 rail=False tx_ok=18668 fail=0
+TX 113/200 rail=False tx_ok=18854 fail=0
+TX 114/200 rail=False tx_ok=18940 fail=0
+TX 115/200 rail=False tx_ok=19127 fail=0
+TX 116/200 rail=False tx_ok=19207 fail=0
+TX 117/200 rail=False tx_ok=19394 fail=0
+TX 118/200 rail=False tx_ok=19582 fail=0
+TX 119/200 rail=False tx_ok=19664 fail=0
+TX 120/200 rail=False tx_ok=19854 fail=0
+TX 121/200 rail=False tx_ok=20044 fail=0
+TX 122/200 rail=False tx_ok=20231 fail=0
+TX 123/200 rail=False tx_ok=20314 fail=0
+TX 124/200 rail=False tx_ok=20501 fail=0
+TX 125/200 rail=False tx_ok=20689 fail=0
+TX 126/200 rail=False tx_ok=20877 fail=0
+TX 127/200 rail=False tx_ok=21064 fail=0
+TX 128/200 rail=False tx_ok=21253 fail=0
+TX 129/200 rail=False tx_ok=21439 fail=0
+TX 130/200 rail=False tx_ok=21624 fail=0
+TX 131/200 rail=False tx_ok=21811 fail=0
+TX 132/200 rail=False tx_ok=22000 fail=0
+TX 133/200 rail=False tx_ok=22188 fail=0
+TX 134/200 rail=False tx_ok=22374 fail=0
+TX 135/200 rail=False tx_ok=22562 fail=0
+TX 136/200 rail=False tx_ok=22750 fail=0
+TX 137/200 rail=False tx_ok=22938 fail=0
+TX 138/200 rail=False tx_ok=23124 fail=0
+TX 139/200 rail=False tx_ok=23312 fail=0
+TX 140/200 rail=False tx_ok=23393 fail=0
+TX 141/200 rail=False tx_ok=23580 fail=0
+TX 142/200 rail=False tx_ok=23767 fail=0
+TX 143/200 rail=False tx_ok=23954 fail=0
+TX 144/200 rail=False tx_ok=24143 fail=0
+TX 145/200 rail=False tx_ok=24330 fail=0
+TX 146/200 rail=False tx_ok=24414 fail=0
+TX 147/200 rail=False tx_ok=24601 fail=0
+TX 148/200 rail=False tx_ok=24788 fail=0
+TX 149/200 rail=False tx_ok=24976 fail=0
+TX 150/200 rail=False tx_ok=25163 fail=0
+TX 151/200 rail=False tx_ok=25350 fail=0
+TX 152/200 rail=False tx_ok=25538 fail=0
+TX 153/200 rail=False tx_ok=25725 fail=0
+TX 154/200 rail=False tx_ok=25916 fail=0
+TX 155/200 rail=False tx_ok=26103 fail=0
+TX 156/200 rail=False tx_ok=26287 fail=0
+TX 157/200 rail=False tx_ok=26371 fail=0
+TX 158/200 rail=False tx_ok=26559 fail=0
+TX 159/200 rail=False tx_ok=26747 fail=0
+TX 160/200 rail=False tx_ok=26935 fail=0
+TX 161/200 rail=False tx_ok=27124 fail=0
+TX 162/200 rail=False tx_ok=27313 fail=0
+TX 163/200 rail=False tx_ok=27505 fail=0
+TX 164/200 rail=False tx_ok=27691 fail=0
+TX 165/200 rail=False tx_ok=27874 fail=0
+TX 166/200 rail=False tx_ok=28060 fail=0
+TX 167/200 rail=False tx_ok=28251 fail=0
+TX 168/200 rail=False tx_ok=28505 fail=0
+TX 169/200 rail=False tx_ok=28693 fail=0
+TX 170/200 rail=False tx_ok=28877 fail=0
+TX 171/200 rail=False tx_ok=29063 fail=0
+TX 172/200 rail=False tx_ok=29245 fail=0
+TX 173/200 rail=False tx_ok=29429 fail=0
+TX 174/200 rail=False tx_ok=29510 fail=0
+TX 175/200 rail=False tx_ok=29595 fail=0
+TX 176/200 rail=False tx_ok=29823 fail=0
+TX 177/200 rail=False tx_ok=30010 fail=0
+TX 178/200 rail=False tx_ok=30200 fail=0
+TX 179/200 rail=False tx_ok=30387 fail=0
+TX 180/200 rail=False tx_ok=30574 fail=0
+TX 181/200 rail=False tx_ok=30760 fail=0
+TX 182/200 rail=False tx_ok=30946 fail=0
+TX 183/200 rail=False tx_ok=31133 fail=0
+TX 184/200 rail=False tx_ok=31319 fail=0
+TX 185/200 rail=False tx_ok=31505 fail=0
+TX 186/200 rail=False tx_ok=31699 fail=0
+TX 187/200 rail=False tx_ok=31887 fail=0
+TX 188/200 rail=False tx_ok=32072 fail=0
+TX 189/200 rail=False tx_ok=32260 fail=0
+TX 190/200 rail=False tx_ok=32448 fail=0
+TX 191/200 rail=False tx_ok=32637 fail=0
+TX 192/200 rail=False tx_ok=32826 fail=0
+TX 193/200 rail=False tx_ok=33013 fail=0
+TX 194/200 rail=False tx_ok=33200 fail=0
+TX 195/200 rail=False tx_ok=33274 fail=0
+TX 196/200 rail=False tx_ok=33460 fail=0
+TX 197/200 rail=False tx_ok=33648 fail=0
+TX 198/200 rail=False tx_ok=33835 fail=0
+TX 199/200 rail=False tx_ok=33919 fail=0
+TX 200/200 rail=False tx_ok=34105 fail=0
+{
+  "wrote": "/home/martin/projects/esp-iq/docs/evidence/phase18-a134-slzb-iq/phase2g-duty/summaries/phase2g_latest_lo2403.json",
+  "flood": {
+    "network": {
+      "channel": 11,
+      "pan_id": 5706,
+      "nominal_center_mhz": 2405,
+      "ieee": "00:12:4b:00:2f:8e:55:d1"
+    },
+    "tx_power_req_dbm": 5,
+    "tx_power_rsp": 0,
+    "tx_ok": 34107,
+    "tx_fail": 0,
+    "request_sleep_s": 0.01,
+    "payload_bytes": 100,
+    "elapsed_s": 1241.098373413086,
+    "capture_window_s": 1240.6260409355164,
+    "accepts_per_s": 27.49176534637384,
+    "estimated_duty_fraction": {
+      "class": "INFERENCE",
+      "low": 0.032990118415648605,
+      "high": 0.08797364910839629,
+      "note": "tx_ok\u2260on-air frames; airtime 1.2\u20133.2 ms/frame from prior addendum hypothesis"
+    }
+  }
+}

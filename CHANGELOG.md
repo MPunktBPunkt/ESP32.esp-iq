@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.3 — 2026-12-03
+
+### Phase 2G live + format contract completion
+
+- CAP16 RAW format: full 10-bit→`>>2`→int8 reinterpret + Q_wire polarity documented (`docs/CAP16-RAW-FORMAT.md`)
+- Live Phase 2G: N=16380 @ LO2403/2407, 600 format-gated dumps; Off-DC TX NOT_OBSERVED vs IDLE → `SLZB_BURST_IN_APERTURE: NOT_OBSERVED`
+- Report: `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-REPORT.md`
+
 ## 0.9.2 — 2026-12-03
 
 ### Format contract + Phase 3A

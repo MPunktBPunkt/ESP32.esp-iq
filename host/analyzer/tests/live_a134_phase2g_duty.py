@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """A-2026-134 Phase 2G — dimensioned SLZB duty test (payload 100 B, ≥200 TX dumps).
 
-Runs SLZB flood concurrently with CAP16 captures on current FW aperture
-(N=4096 @ rate6 → 256 µs). All new dumps use CAP16 RAW format contract.
+Uses LabRx open pattern from phase2i (115200, no DTR reset). All dumps go through
+cap16_raw_format.write_raw_pair (format + format_check required).
 
-  python3 host/analyzer/tests/live_a134_phase2g_duty.py --dry-run
-  python3 host/analyzer/tests/live_a134_phase2g_duty.py --rx /dev/ttyACM0 --tx-dumps 200
+Example:
+  .venv-lab/bin/python host/analyzer/tests/live_a134_phase2g_duty.py \\
+      --rx /dev/ttyACM0 --lo 2403 --n 16380 --tx-dumps 200 --idle-dumps 100
 """
 from __future__ import annotations
 
@@ -20,58 +21,37 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "host/analyzer")]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "host/analyzer"), str(ROOT / "host/analyzer/tests")]
 
 from cap16_raw_format import write_raw_pair  # noqa: E402
+from live_a134_phase2i_slzb_stimulus import LabRx  # noqa: E402
 
 OUT = ROOT / "docs/evidence/phase18-a134-slzb-iq/phase2g-duty"
 SLZB_DEFAULT = "socket://192.168.178.133:6638"
 PAYLOAD = bytes([0xA1, 0x34]) + bytes([0x5A]) * 98  # 100 B
+GEOMETRY = {
+    "class": "PHYSICALLY_NEARFIELD",
+    "operator_confirmed": True,
+    "note": ".88/.89 directly adjacent to SLZB-06 (Phase 2F addendum geometry)",
+}
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
 
 
-def capture_cap16(ser, n: int, rate: int, lo: int, timeout: float = 8.0) -> tuple[bytes, str]:
-    ser.reset_input_buffer()
-    ser.write(f"IQ CFG {n} {rate} {lo}\n".encode())
-    time.sleep(0.05)
-    ser.reset_input_buffer()
-    ser.write(f"CAP16 {n} {rate}\n".encode())
-    ser.flush()
-    t0 = time.time()
-    buf = b""
-    header = None
-    while time.time() - t0 < timeout:
-        chunk = ser.read(4096)
-        if chunk:
-            buf += chunk
-            if header is None and b"\n" in buf:
-                line, rest = buf.split(b"\n", 1)
-                header = line.decode("utf-8", "replace").strip()
-                if header.startswith("ERR"):
-                    raise RuntimeError(header)
-                if not header.startswith("DATA "):
-                    buf = rest
-                    header = None
-                    continue
-                samples = int(header.split()[1])
-                need = samples * 2
-                payload = rest
-                while len(payload) < need and time.time() - t0 < timeout:
-                    payload += ser.read(need - len(payload))
-                if len(payload) < need:
-                    raise TimeoutError(f"short payload {len(payload)}/{need}")
-                return payload[:need], header
-        else:
-            time.sleep(0.01)
-    raise TimeoutError("CAP16 timeout")
-
-
-async def znp_flood(path: str, stop_evt: asyncio.Event, stats: dict, payload: bytes) -> None:
+async def znp_flood(
+    path: str,
+    stop_evt: asyncio.Event,
+    stats: dict,
+    payload: bytes,
+    *,
+    tx_power_dbm: int,
+    sleep_s: float,
+) -> None:
     from zigpy_znp.api import ZNP
     from zigpy_znp.commands.af import AF, LatencyReq, TransmitOptions
+    from zigpy_znp.commands.sys import SYS
     from zigpy_znp.config import CONFIG_SCHEMA
     import zigpy_znp.types as t
 
@@ -83,7 +63,14 @@ async def znp_flood(path: str, stop_evt: asyncio.Event, stats: dict, payload: by
         "channel": ch,
         "pan_id": int(znp.network_info.pan_id),
         "nominal_center_mhz": 2405 + 5 * (ch - 11),
+        "ieee": str(znp.node_info.ieee),
     }
+    try:
+        rsp = await znp.request(SYS.SetTxPower.Req(TXPower=tx_power_dbm))
+        stats["tx_power_req_dbm"] = tx_power_dbm
+        stats["tx_power_rsp"] = int(rsp.StatusOrPower)
+    except Exception as e:
+        stats["tx_power_error"] = f"{type(e).__name__}: {e}"
     try:
         await znp.request(
             AF.Register.Req(
@@ -98,9 +85,13 @@ async def znp_flood(path: str, stop_evt: asyncio.Event, stats: dict, payload: by
         )
     except Exception as e:
         stats["register_note"] = str(e)
+
     stats["tx_ok"] = 0
     stats["tx_fail"] = 0
+    stats["request_sleep_s"] = sleep_s
+    stats["payload_bytes"] = len(payload)
     i = 0
+    t0 = time.time()
     while not stop_evt.is_set():
         try:
             await znp.request(
@@ -119,11 +110,13 @@ async def znp_flood(path: str, stop_evt: asyncio.Event, stats: dict, payload: by
         except Exception:
             stats["tx_fail"] += 1
         i += 1
-        await asyncio.sleep(0.002)
+        stats["elapsed_s"] = time.time() - t0
+        await asyncio.sleep(sleep_s)
+    stats["elapsed_s"] = time.time() - t0
     await znp.disconnect()
 
 
-def start_flood(slzb: str) -> tuple[threading.Event, dict, threading.Thread]:
+def start_flood(slzb: str, tx_power_dbm: int, sleep_s: float) -> tuple[threading.Event, dict, threading.Thread]:
     stop = threading.Event()
     stats: dict = {}
 
@@ -133,7 +126,9 @@ def start_flood(slzb: str) -> tuple[threading.Event, dict, threading.Thread]:
 
         async def runner():
             try:
-                task = asyncio.create_task(znp_flood(slzb, stop_evt, stats, PAYLOAD))
+                task = asyncio.create_task(
+                    znp_flood(slzb, stop_evt, stats, PAYLOAD, tx_power_dbm=tx_power_dbm, sleep_s=sleep_s)
+                )
                 while not stop.is_set():
                     await asyncio.sleep(0.05)
                 stop_evt.set()
@@ -154,17 +149,65 @@ def start_flood(slzb: str) -> tuple[threading.Event, dict, threading.Thread]:
     return stop, stats, th
 
 
+def save_dump(rx: LabRx, *, kind: str, lo: int, n: int, rate: int, seq: int, extra: dict) -> dict:
+    header, payload, stamps = rx.cap16(n, rate, lo)
+    if not header.startswith("DATA ") or len(payload) != n * 2:
+        raise RuntimeError(f"bad capture {kind}#{seq}: {header!r} len={len(payload)}")
+    sha = hashlib.sha256(payload).hexdigest()
+    ts = utc_now()
+    name = f"P2G_{kind}_LO{lo}_RATE{rate}_n{n}_{ts}_{sha[:12]}.bin"
+    meta = write_raw_pair(
+        OUT / "raw" / name,
+        payload,
+        {
+            "capture_type": kind,
+            "phase": "2G",
+            "audit_id": "A-2026-134",
+            "lo_mhz": lo,
+            "header": header,
+            "seq": seq,
+            "timestamp": ts,
+            "source": "serial_cap16",
+            "device": "esp32s3-88",
+            "geometry": GEOMETRY,
+            "stamps": stamps,
+            **extra,
+        },
+        sample_count=n,
+        rate_code=rate,
+        device="esp32s3-88",
+        device_port=rx.ser.port,
+    )
+    if not meta["format_check"]["ok"]:
+        raise RuntimeError(f"format_check failed: {meta['format_check']}")
+    return {
+        "kind": kind,
+        "file": name,
+        "sha256": sha,
+        "format_ok": True,
+        "rail": meta["format_check"]["rail"],
+        "clip_frac": meta["format_check"].get("clip_frac"),
+        "header": header,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rx", default="/dev/ttyACM0")
     ap.add_argument("--slzb", default=SLZB_DEFAULT)
-    ap.add_argument("--lo", type=int, default=2405)
-    ap.add_argument("--n", type=int, default=4096)
+    ap.add_argument("--lo", type=int, required=False, default=2403)
+    ap.add_argument("--n", type=int, default=16380)
     ap.add_argument("--rate", type=int, default=6)
     ap.add_argument("--tx-dumps", type=int, default=200)
-    ap.add_argument("--idle-dumps", type=int, default=50)
+    ap.add_argument("--idle-dumps", type=int, default=100)
+    ap.add_argument("--tx-power-dbm", type=int, default=5, help="SYS.SetTxPower request (dBm)")
+    ap.add_argument("--flood-sleep", type=float, default=0.01, help="seconds between AF.DataRequest")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    if args.n > 16380:
+        print(json.dumps({"error": "N>16380 not supported on CAP16 DUMP_CTRL path"}))
+        return 2
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "raw").mkdir(exist_ok=True)
@@ -179,86 +222,96 @@ def main() -> int:
         "rate": args.rate,
         "aperture_s": args.n / fs,
         "lo": args.lo,
+        "tx_power_req_dbm": args.tx_power_dbm,
+        "flood_sleep_s": args.flood_sleep,
+        "geometry": GEOMETRY,
         "format_contract": "docs/CAP16-RAW-FORMAT.md",
+        "order": "IDLE first (no flood), then concurrent flood + TX dumps",
     }
-    (OUT / "summaries" / "phase2g_plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+    tag = f"lo{args.lo}"
+    (OUT / "summaries" / f"phase2g_plan_{tag}.json").write_text(json.dumps(plan, indent=2) + "\n")
     if args.dry_run:
         print(json.dumps({"dry_run": True, **plan}, indent=2))
         return 0
 
-    import serial
-
-    ser = serial.Serial(args.rx, 921600, timeout=0.2)
-    time.sleep(0.2)
-
+    rx = LabRx(args.rx, boot_timeout=90)
     rows = []
-    # IDLE baseline (no flood)
-    for i in range(args.idle_dumps):
-        payload, header = capture_cap16(ser, args.n, args.rate, args.lo)
-        sha = hashlib.sha256(payload).hexdigest()
-        ts = utc_now()
-        name = f"P2G_IDLE_LO{args.lo}_RATE{args.rate}_n{args.n}_{ts}_{sha[:12]}.bin"
-        meta = write_raw_pair(
-            OUT / "raw" / name,
-            payload,
-            {"capture_type": "IDLE", "phase": "2G", "lo_mhz": args.lo, "header": header, "seq": i},
-            sample_count=args.n,
-            rate_code=args.rate,
-            device="esp32s3-88",
-            device_port=args.rx,
-        )
-        rows.append({"kind": "IDLE", "file": name, "sha256": sha, "format_ok": meta["format_check"]["ok"], "rail": meta["format_check"]["rail"]})
-        print(f"IDLE {i+1}/{args.idle_dumps} ok={meta['format_check']['ok']}")
+    try:
+        print(f"=== IDLE LO{args.lo} n={args.n} ===")
+        for i in range(args.idle_dumps):
+            row = save_dump(rx, kind="IDLE", lo=args.lo, n=args.n, rate=args.rate, seq=i, extra={})
+            rows.append(row)
+            print(f"IDLE {i+1}/{args.idle_dumps} rail={row['rail']} {row['file'][:48]}")
 
-    stop, stats, th = start_flood(args.slzb)
-    if stats.get("connect_error") or not stats.get("network"):
-        print(json.dumps({"error": "slzb_flood_failed", "stats": stats}, indent=2))
+        stop, stats, th = start_flood(args.slzb, args.tx_power_dbm, args.flood_sleep)
+        if stats.get("connect_error") or not stats.get("network"):
+            print(json.dumps({"error": "slzb_flood_failed", "stats": stats}, indent=2))
+            stop.set()
+            th.join(timeout=5)
+            return 2
+
+        print("flood network", stats.get("network"), "tx_power", stats.get("tx_power_rsp"))
+        time.sleep(0.5)
+        t_flood0 = time.time()
+        print(f"=== TX LO{args.lo} concurrent flood ===")
+        for i in range(args.tx_dumps):
+            row = save_dump(
+                rx,
+                kind="TX",
+                lo=args.lo,
+                n=args.n,
+                rate=args.rate,
+                seq=i,
+                extra={
+                    "tx_ok_so_far": stats.get("tx_ok"),
+                    "tx_fail_so_far": stats.get("tx_fail"),
+                    "payload_len": len(PAYLOAD),
+                    "flood_sleep_s": args.flood_sleep,
+                },
+            )
+            rows.append(row)
+            print(
+                f"TX {i+1}/{args.tx_dumps} rail={row['rail']} "
+                f"tx_ok={stats.get('tx_ok')} fail={stats.get('tx_fail')}"
+            )
+
         stop.set()
-        th.join(timeout=5)
-        return 2
-
-    t_flood0 = time.time()
-    time.sleep(0.5)  # let accepts start
-    for i in range(args.tx_dumps):
-        payload, header = capture_cap16(ser, args.n, args.rate, args.lo)
-        sha = hashlib.sha256(payload).hexdigest()
-        ts = utc_now()
-        name = f"P2G_TX_LO{args.lo}_RATE{args.rate}_n{args.n}_{ts}_{sha[:12]}.bin"
-        meta = write_raw_pair(
-            OUT / "raw" / name,
-            payload,
-            {
-                "capture_type": "TX",
-                "phase": "2G",
-                "lo_mhz": args.lo,
-                "header": header,
-                "seq": i,
-                "tx_ok_so_far": stats.get("tx_ok"),
-                "payload_len": len(PAYLOAD),
+        th.join(timeout=60)
+        flood_s = time.time() - t_flood0
+        accepts = stats.get("tx_ok") or 0
+        accepts_per_s = accepts / max(flood_s, 1e-9)
+        # Zigbee O-QPSK airtime INFERENCE only (not measured on-air)
+        # rough: 100 B payload + headers ~120 B → ~3.8 ms @ 250 kb/s PHY; unknown CSMA
+        airtime_ms_hyp = 1.2  # lower bound prior addendum
+        airtime_ms_hyp2 = 3.2
+        est_duty_lo = (accepts_per_s * airtime_ms_hyp / 1000.0)
+        est_duty_hi = (accepts_per_s * airtime_ms_hyp2 / 1000.0)
+        summary = {
+            "utc": utc_now(),
+            "plan": plan,
+            "flood": {
+                **stats,
+                "capture_window_s": flood_s,
+                "accepts_per_s": accepts_per_s,
+                "estimated_duty_fraction": {
+                    "class": "INFERENCE",
+                    "low": est_duty_lo,
+                    "high": est_duty_hi,
+                    "note": "tx_ok≠on-air frames; airtime 1.2–3.2 ms/frame from prior addendum hypothesis",
+                },
             },
-            sample_count=args.n,
-            rate_code=args.rate,
-            device="esp32s3-88",
-            device_port=args.rx,
-        )
-        rows.append({"kind": "TX", "file": name, "sha256": sha, "format_ok": meta["format_check"]["ok"], "rail": meta["format_check"]["rail"]})
-        print(f"TX {i+1}/{args.tx_dumps} ok={meta['format_check']['ok']} tx_ok={stats.get('tx_ok')}")
-
-    stop.set()
-    th.join(timeout=30)
-    flood_s = time.time() - t_flood0
-    accepts_per_s = (stats.get("tx_ok") or 0) / max(flood_s, 1e-9)
-    summary = {
-        "utc": utc_now(),
-        "plan": plan,
-        "flood": {**stats, "elapsed_s": flood_s, "accepts_per_s": accepts_per_s, "payload_bytes": len(PAYLOAD)},
-        "captures": rows,
-        "rail_frac": sum(1 for r in rows if r["rail"]) / max(len(rows), 1),
-        "format_ok_frac": sum(1 for r in rows if r["format_ok"]) / max(len(rows), 1),
-    }
-    (OUT / "summaries" / "phase2g_latest.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps({"wrote": str(OUT / "summaries" / "phase2g_latest.json"), "flood": summary["flood"]}, indent=2))
-    return 0
+            "captures": rows,
+            "rail_frac": sum(1 for r in rows if r["rail"]) / max(len(rows), 1),
+            "format_ok_frac": sum(1 for r in rows if r["format_ok"]) / max(len(rows), 1),
+            "geometry": GEOMETRY,
+        }
+        outp = OUT / "summaries" / f"phase2g_latest_lo{args.lo}.json"
+        outp.write_text(json.dumps(summary, indent=2) + "\n")
+        (OUT / "summaries" / "phase2g_latest.json").write_text(json.dumps(summary, indent=2) + "\n")
+        print(json.dumps({"wrote": str(outp), "flood": summary["flood"]}, indent=2))
+        return 0
+    finally:
+        rx.close()
 
 
 if __name__ == "__main__":

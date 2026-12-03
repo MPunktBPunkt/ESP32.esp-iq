@@ -1,0 +1,94 @@
+{
+  "capture_type": "IDLE",
+  "phase": "2G",
+  "audit_id": "A-2026-134",
+  "lo_mhz": 2403,
+  "header": "DATA 16380 5e5703c6 1029",
+  "seq": 93,
+  "timestamp": "20261203T114957.457895Z",
+  "source": "serial_cap16",
+  "device": "esp32s3-88",
+  "geometry": {
+    "class": "PHYSICALLY_NEARFIELD",
+    "operator_confirmed": true,
+    "note": ".88/.89 directly adjacent to SLZB-06 (Phase 2F addendum geometry)"
+  },
+  "stamps": {
+    "t_cmd": 1796298590.4537764,
+    "t_dump_start": 1796298594.3052902,
+    "t_header": 1796298594.6162517,
+    "t_done": 1796298597.457834
+  },
+  "raw_sha256": "d437b3af7a01d982c1976a731651ba44f611abc414b751a7bd5a185f06c35ded",
+  "file": "P2G_IDLE_LO2403_RATE6_n16380_20261203T114957.457895Z_d437b3af7a01.bin",
+  "format": {
+    "schema": "esp-iq.cap16_raw_format.v1",
+    "layout": "iq_interleaved",
+    "dtype": "int8_signed",
+    "q_convention": "Q_wire = -Q",
+    "byte_order": "I then Q_wire",
+    "bytes_per_iq_pair": 2,
+    "scale": "adc_counts",
+    "sample_count": 16380,
+    "rate_code": 6,
+    "sample_rate_hz": 16000000,
+    "aperture_s": 0.00102375,
+    "device": "esp32s3-88",
+    "device_port": "/dev/ttyACM0",
+    "decode": {
+      "host": "tools/iqviz.py::decode_cap16",
+      "I": "int8(b0)",
+      "Q": "-int8(b1)",
+      "z": "I + jQ"
+    },
+    "fft": {
+      "nfft_default": 8192,
+      "window": "hann",
+      "peak_axis": "unshifted_bin_to_signed_hz",
+      "dbfs_mode_default": "peak_normalized (iqviz.spectrum)",
+      "energy_norm": "sum(|X[k]|^2) in band / sum(|X|^2) over all bins; Hann-windowed FFT; unit=fraction",
+      "peak_db_fs_norm": "20*log10(|X_peak| / (127 * sum(hann))); coherent full-scale ref; unit=dBFS_fs"
+    },
+    "metric_units": {
+      "E_total": "mean(|z|^2) over samples; z=I+jQ after decode; unit=adc_counts^2",
+      "E_band": "sum(|X[k]|^2) in band / sum(|X|^2) over all bins; Hann-windowed FFT; unit=fraction",
+      "peak_db_fs": "20*log10(|X_peak| / (127 * sum(hann))); coherent full-scale ref; unit=dBFS_fs",
+      "peak_dbfs_peaknorm": "iqviz.spectrum peak-normalized dBFS (max bin = 0 dB); relative only",
+      "rms": "sqrt(E_total); unit=adc_counts",
+      "clip_frac": "fraction of samples with |I|>=126 or |Q|>=126",
+      "legacy_windows_energy": "PRE-FORMAT sidecars: energy/peak_db UNSPECIFIED \u2014 do not use for slopes"
+    },
+    "contract_ref": "docs/CAP16-RAW-FORMAT.md",
+    "pipeline_audit_ref": "docs/evidence/phase18-a134-slzb-iq/phase2i/RAW-PIPELINE-AUDIT-REPORT.md"
+  },
+  "format_check": {
+    "schema": "esp-iq.cap16_raw_format.v1",
+    "ok": true,
+    "size_ok": true,
+    "nbytes": 32760,
+    "expected_bytes": 32760,
+    "sample_count": 16380,
+    "rail": false,
+    "asym_ok": true,
+    "unique_I": 124,
+    "unique_Q": 101,
+    "I_mean": -39.65879120879121,
+    "Q_mean": -35.03937728937729,
+    "I_std": 55.03465440829452,
+    "Q_std": 55.000384947952654,
+    "IQ_corr": 0.9805541278187916,
+    "clip_frac": 0.2548229548229548,
+    "vector_roundtrip_ok": true,
+    "conjugate_trap_ok": true,
+    "conjugate_trap": {
+      "peak_hz_correct_decode": 1000000.0,
+      "peak_hz_missing_q_negation": -1000000.0,
+      "note": "missing Q negation flips tone sign (RAW-PIPELINE-AUDIT conjugate trap)"
+    }
+  },
+  "sample_count": 16380,
+  "rate": 6,
+  "sample_rate_hz": 16000000,
+  "aperture_s": 0.00102375,
+  "device_port": "/dev/ttyACM0"
+}

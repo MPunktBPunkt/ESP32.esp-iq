@@ -1,0 +1,19 @@
+{
+  "phase": "2G",
+  "payload_bytes": 100,
+  "tx_dumps_target": 200,
+  "idle_dumps_target": 100,
+  "n": 16380,
+  "rate": 6,
+  "aperture_s": 0.00102375,
+  "lo": 2403,
+  "tx_power_req_dbm": 5,
+  "flood_sleep_s": 0.01,
+  "geometry": {
+    "class": "PHYSICALLY_NEARFIELD",
+    "operator_confirmed": true,
+    "note": ".88/.89 directly adjacent to SLZB-06 (Phase 2F addendum geometry)"
+  },
+  "format_contract": "docs/CAP16-RAW-FORMAT.md",
+  "order": "IDLE first (no flood), then concurrent flood + TX dumps"
+}

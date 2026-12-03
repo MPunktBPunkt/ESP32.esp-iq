@@ -1,0 +1,2754 @@
+{
+  "utc": "20261203T124248.457264Z",
+  "plan": {
+    "phase": "2G",
+    "payload_bytes": 100,
+    "tx_dumps_target": 200,
+    "idle_dumps_target": 100,
+    "n": 16380,
+    "rate": 6,
+    "aperture_s": 0.00102375,
+    "lo": 2407,
+    "tx_power_req_dbm": 5,
+    "flood_sleep_s": 0.01,
+    "geometry": {
+      "class": "PHYSICALLY_NEARFIELD",
+      "operator_confirmed": true,
+      "note": ".88/.89 directly adjacent to SLZB-06 (Phase 2F addendum geometry)"
+    },
+    "format_contract": "docs/CAP16-RAW-FORMAT.md",
+    "order": "IDLE first (no flood), then concurrent flood + TX dumps"
+  },
+  "flood": {
+    "network": {
+      "channel": 11,
+      "pan_id": 5706,
+      "nominal_center_mhz": 2405,
+      "ieee": "00:12:4b:00:2f:8e:55:d1"
+    },
+    "tx_power_req_dbm": 5,
+    "tx_power_rsp": 0,
+    "tx_ok": 34618,
+    "tx_fail": 0,
+    "request_sleep_s": 0.01,
+    "payload_bytes": 100,
+    "elapsed_s": 1262.4499354362488,
+    "capture_window_s": 1261.9266924858093,
+    "accepts_per_s": 27.432655324698498,
+    "estimated_duty_fraction": {
+      "class": "INFERENCE",
+      "low": 0.0329191863896382,
+      "high": 0.08778449703903521,
+      "note": "tx_ok\u2260on-air frames; airtime 1.2\u20133.2 ms/frame from prior addendum hypothesis"
+    }
+  },
+  "captures": [
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121132.696565Z_d38a90fa1808.bin",
+      "sha256": "d38a90fa18081875fc6307ea4cce96fd722b1481105736bab0b6a2d9a18c1a04",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.28223443223443223,
+      "header": "DATA 16380 031c062a 1030"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121135.709200Z_0c442563ada4.bin",
+      "sha256": "0c442563ada42e8b26143e9253a974bc83b6f8eebe42576f38c6be39945a4a41",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2669108669108669,
+      "header": "DATA 16380 471b7c39 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121142.526595Z_dd4396d9014f.bin",
+      "sha256": "dd4396d9014ffe119c5cf448dfc6ff0afdf3cbc2d14c1f349c07b810f8503f3e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22356532356532358,
+      "header": "DATA 16380 e56f4391 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121149.315558Z_6109781bcb41.bin",
+      "sha256": "6109781bcb4143db8b7feb10333e37965087b225f7402617671eac8ad693e801",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2716117216117216,
+      "header": "DATA 16380 c240bdca 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121156.104881Z_7af218da0e36.bin",
+      "sha256": "7af218da0e360c7a40f5c44659b5138dad384bea88db383a30131bd57defa4f5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2545177045177045,
+      "header": "DATA 16380 e8e1d2b6 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121202.942899Z_c350f3f057fb.bin",
+      "sha256": "c350f3f057fb21560d1b8b65ad488d11184797b34bb988601890dce6032cb6a4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3210622710622711,
+      "header": "DATA 16380 a8411c8d 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121209.739842Z_41d4222875e9.bin",
+      "sha256": "41d4222875e9ff3103cd473ba33656110d03ce9a657ce218dce17e9e0f5c6975",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24304029304029304,
+      "header": "DATA 16380 c035c9af 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121216.528998Z_66e96c0ac124.bin",
+      "sha256": "66e96c0ac124bab8106128b6ce6b24d5f31b7e5313b7c411d572eef82ba0d676",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2611111111111111,
+      "header": "DATA 16380 cccf47b3 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121223.317969Z_aeaacd01bbc4.bin",
+      "sha256": "aeaacd01bbc42da443e89d3e24439b6cb8726ba22c69ab48948a528ea2057a1a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2724053724053724,
+      "header": "DATA 16380 38b9a6e2 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121230.114226Z_df78cf486697.bin",
+      "sha256": "df78cf486697aba8cade9f3a08a1502d944f40586deabbfb5aa2b2534702155c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24957264957264957,
+      "header": "DATA 16380 49ae1567 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121236.894064Z_8e1bced6e7df.bin",
+      "sha256": "8e1bced6e7df3ea813b8abfc054a4d6e4f6d22cfb9380aedac816ddd9d67d46f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2788766788766789,
+      "header": "DATA 16380 d16283c0 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121243.683159Z_dbbace7c5b5e.bin",
+      "sha256": "dbbace7c5b5e4d55a916ef23718387dfc738a2ea7a51c2eb382fe8f130bf089d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21495726495726497,
+      "header": "DATA 16380 d968f2c2 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121250.642312Z_fbc862c3480f.bin",
+      "sha256": "fbc862c3480fd11b78bd656c3bab59deaf5c2bf5362d64cba6f692ec9f769c6c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25457875457875456,
+      "header": "DATA 16380 93b9eb58 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121257.431240Z_785538566411.bin",
+      "sha256": "78553856641156b2c80c7fe1dce0ea11729c768140f97155f02139929006b2d4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2625763125763126,
+      "header": "DATA 16380 26deb434 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121304.364085Z_6fc5cb14097f.bin",
+      "sha256": "6fc5cb14097f51f91b888049827350818761d3a34151547809990cd95ada6174",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2667887667887668,
+      "header": "DATA 16380 7ccd23ef 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121311.151400Z_e484a3f74f5f.bin",
+      "sha256": "e484a3f74f5feb541443d41fe619bf6131454bd037c71eb2b038037d4afd19b1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.13211233211233211,
+      "header": "DATA 16380 6ae807b4 1030"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121317.940501Z_4e677b8e921b.bin",
+      "sha256": "4e677b8e921bba222feb2ded6282e0a1a41422137aeb1edb29abb225eaf1d694",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.30885225885225887,
+      "header": "DATA 16380 5c80190c 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121324.729782Z_85729086f457.bin",
+      "sha256": "85729086f4572bcf4f91849f6f9f799f001a1aa32f9e70e59df6ee1f57466e8e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21843711843711844,
+      "header": "DATA 16380 5a95b8bc 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121331.522565Z_b276fb66b0e1.bin",
+      "sha256": "b276fb66b0e1f0edf734680646a94c04955843c1cdb4059e186264179434cb82",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "header": "DATA 16380 66a2b9d1 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121334.485364Z_10a2b8af2a0c.bin",
+      "sha256": "10a2b8af2a0c5ebaf16746528a13f894a806804074fd14ac374c5533c6c4f41f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27631257631257633,
+      "header": "DATA 16380 d41bb03f 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121341.732737Z_2f116593200b.bin",
+      "sha256": "2f116593200baccaa4dcedb5581ecfa675992793b7ac7aeb2ce963d63a677ee8",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26001221001221003,
+      "header": "DATA 16380 b24cba2d 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121348.521672Z_042efe36556c.bin",
+      "sha256": "042efe36556c48aba30995b11de8d79d76719e56936146fd359df94e699e8685",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21752136752136753,
+      "header": "DATA 16380 828c12ee 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121355.310537Z_eec5a7852dc8.bin",
+      "sha256": "eec5a7852dc84a3beca72b7301b137ece2990ba68761dd60e3401bc0d6ca5e0c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2409035409035409,
+      "header": "DATA 16380 1f1a1d85 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121402.106515Z_213e7e1193e6.bin",
+      "sha256": "213e7e1193e6ffde096fd18c62fc75f6cb1ef4b8103c3ebc7b7b54dcfec72a5c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26733821733821733,
+      "header": "DATA 16380 abf54c9f 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121408.886908Z_86c660662f3c.bin",
+      "sha256": "86c660662f3c5093e9c3f9b027738bf26d02eadd63be64b49f3897af6c08aec7",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2565323565323565,
+      "header": "DATA 16380 e03c1f3a 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121415.675819Z_decc742c44a3.bin",
+      "sha256": "decc742c44a350cd25cb5a798456da8c4f1e2c7ffec24344d7ac784abd3500c4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2478021978021978,
+      "header": "DATA 16380 01ed628f 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121422.465157Z_bb39440c389a.bin",
+      "sha256": "bb39440c389abe9c8dc3495c16ec8b90dd2af32df4b254e935151083a64cdead",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2493894993894994,
+      "header": "DATA 16380 f45994f8 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121429.254416Z_7bc75e1565e7.bin",
+      "sha256": "7bc75e1565e7736926ae83f5207e4c2840747b37b0ceaf6feadaf93663e94be9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2208180708180708,
+      "header": "DATA 16380 943e9496 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121436.179750Z_93409473df0b.bin",
+      "sha256": "93409473df0b037020a002b418196bc1896bc516286a4d07f22fc13117de2cd7",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26904761904761904,
+      "header": "DATA 16380 c79f4fd4 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121442.968397Z_32b90cf6c900.bin",
+      "sha256": "32b90cf6c900cb3de275a092186e3fd3e1d50a3697b924cd8afd32f313ac1c1d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22234432234432233,
+      "header": "DATA 16380 4f936b39 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121449.938219Z_54772b6b2b4d.bin",
+      "sha256": "54772b6b2b4d9dd09edd805115caed80d0dc3fc7a750d37da46c819b1ca78bb9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3055555555555556,
+      "header": "DATA 16380 fd94a2a1 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121456.724325Z_b0c1c6905ed2.bin",
+      "sha256": "b0c1c6905ed2dfca3c50da129af9d778245629dd542e467dcd76e1e77a3fe44a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.1714896214896215,
+      "header": "DATA 16380 5e2e3f7c 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121459.789291Z_7766867d197f.bin",
+      "sha256": "7766867d197fe9ade94d84ad25a30209f323ae047527b6b2cbe93440dbf1c18a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.7803418803418803,
+      "header": "DATA 16380 d2d8e1f0 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121502.800283Z_dc56d87f9f76.bin",
+      "sha256": "dc56d87f9f7627da7e8e617313c5a1eeba99ebb64c270bc1ab41310f45dd668d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.5921855921855922,
+      "header": "DATA 16380 dcdd8ea2 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121509.638262Z_c14b14d636fe.bin",
+      "sha256": "c14b14d636fef473e7b9b33b06c0181c16b83328425a4bc38a818b0fa52d60d6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22808302808302808,
+      "header": "DATA 16380 c3493745 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121516.425319Z_5ce734386191.bin",
+      "sha256": "5ce7343861911a841f7aa56d343c7c6bea9365907631d5d4392242428bbbaa13",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25256410256410255,
+      "header": "DATA 16380 02ff2f4f 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121523.214412Z_10cc10030dc7.bin",
+      "sha256": "10cc10030dc754300c0be8d01dad6152b3e57f8039ce252056cad246f6b091d1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2807081807081807,
+      "header": "DATA 16380 05fd9b57 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121530.000513Z_6a91d95bc124.bin",
+      "sha256": "6a91d95bc12474f7b07fbe113f9d39b614af3044a6bc86bf3af949610fd4b6e5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3032356532356532,
+      "header": "DATA 16380 e6b02372 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121533.065481Z_a0bfce32efb2.bin",
+      "sha256": "a0bfce32efb23f1fd58e2eb58fc9840463feda565058077b00a72f9aaac1d2f8",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26233211233211234,
+      "header": "DATA 16380 ea01d08c 1025"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121536.133502Z_f416d7eb70bd.bin",
+      "sha256": "f416d7eb70bddfdd416e1359abdd9f2efd0e9620dedafa743c8e77b870e6e9a6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2754578754578755,
+      "header": "DATA 16380 08323f1c 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121542.971683Z_f48d04352365.bin",
+      "sha256": "f48d0435236503729df120f33267408643e3195bb30701502f71f79956b10aaa",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23162393162393163,
+      "header": "DATA 16380 c9b738d1 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121549.755697Z_953c6b4db159.bin",
+      "sha256": "953c6b4db159881e348ec23448e1b619a85ea9c53b7d5fb735540619a2303d40",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2518925518925519,
+      "header": "DATA 16380 58574af4 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121552.834795Z_7e9db10e3be2.bin",
+      "sha256": "7e9db10e3be2381977e780c92785e41455e7e718d0ecdb90c1c74d1d4b8e8540",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.14511599511599513,
+      "header": "DATA 16380 3a7578d3 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121559.623798Z_808307459d7b.bin",
+      "sha256": "808307459d7b69fa79deaafaf9dcfb699c2fafe4906407b7f28cab890e116e7e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2501221001221001,
+      "header": "DATA 16380 d4935269 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121606.744030Z_3c557cd3b38a.bin",
+      "sha256": "3c557cd3b38aff86aeda1370e302ad021adbbcfc3142036ec1642a570f02440f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2517094017094017,
+      "header": "DATA 16380 15495678 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121613.669598Z_799747e8ed75.bin",
+      "sha256": "799747e8ed75239fc20dd746a6818dde4220496787b1feb93ed80d81532a875e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22246642246642245,
+      "header": "DATA 16380 1a12b65d 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121620.456992Z_9f70d3876076.bin",
+      "sha256": "9f70d387607609567de1b063cced8975b49573882326d435b6558d53b319f779",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2563492063492063,
+      "header": "DATA 16380 83fac508 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121627.245938Z_1e96149098e9.bin",
+      "sha256": "1e96149098e9e90d6242b14dc4d174584819338f4661ebc056c46ea8e8afe190",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2672161172161172,
+      "header": "DATA 16380 d1c6886d 1030"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121634.325286Z_aea4bd7a3e3b.bin",
+      "sha256": "aea4bd7a3e3bc6867fc1b125beea444c7845101a42b894684ce3d40ced8ba70f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21764346764346765,
+      "header": "DATA 16380 aa9da34b 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121641.120902Z_524063708779.bin",
+      "sha256": "524063708779d750a666bc806243eff6a54e759fae64a9e54f514bc80f97d3d5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.31227106227106227,
+      "header": "DATA 16380 1870c5d5 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121647.910181Z_2a626c239127.bin",
+      "sha256": "2a626c239127bdf905fc6d3e8f6a11eebfc0afab23bf8064c3e0674ffb86902f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24664224664224665,
+      "header": "DATA 16380 96e90bfc 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121654.696517Z_94bc3a6a4701.bin",
+      "sha256": "94bc3a6a4701b9e58df427c1de7a87f39a9900a79de3543ae6cc5b95406b5300",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21636141636141637,
+      "header": "DATA 16380 cae73f36 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121657.764304Z_e2909112222a.bin",
+      "sha256": "e2909112222ab390b5d3659a1d5bde26be87d422adb39f2a58ed11a059fdd967",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.16996336996336997,
+      "header": "DATA 16380 a2b7bcfb 1025"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121704.553348Z_d7de7649cb80.bin",
+      "sha256": "d7de7649cb80f52870d4878b7c15585b38c64d6e098dd940bbf4bbd1ed0e46f9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "header": "DATA 16380 41799d5f 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121711.349032Z_77000e834587.bin",
+      "sha256": "77000e834587d47da92cd58950902cc0420375d65cec00b78aa8554e51368c48",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2631868131868132,
+      "header": "DATA 16380 0ab535c2 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121718.128355Z_7d28cca4addf.bin",
+      "sha256": "7d28cca4addfb37c0c5f1b560bee60475dedb5a719f2af46b7ffaf0a95302820",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2573260073260073,
+      "header": "DATA 16380 d0715e1b 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121724.917589Z_6a8b4449bce7.bin",
+      "sha256": "6a8b4449bce781ee76313810dce91b58cdc27d88e10d07be4d33e9e5700fd073",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2588522588522589,
+      "header": "DATA 16380 9f1f85fc 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121731.703513Z_10c2b472b0ed.bin",
+      "sha256": "10c2b472b0edd4ee6bc55f97d2346c52045109a297b4a27a85bfdb6f15ebe869",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.257997557997558,
+      "header": "DATA 16380 16a1488c 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121734.725842Z_871a0991a59e.bin",
+      "sha256": "871a0991a59ea743614de5b0ac3ebbaf9ea6d977295f8debe1c3613e0834a2b1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2675824175824176,
+      "header": "DATA 16380 f426ba31 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121741.511638Z_1262dc67b52a.bin",
+      "sha256": "1262dc67b52ad9ccd1d5a7d4eb72cf3785891da37a94503e56c89a9fa43a46aa",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "header": "DATA 16380 3314f99d 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121748.381680Z_16facda2063c.bin",
+      "sha256": "16facda2063cc1486b3ebd9e58a14fcf7d1ef3a916335fd4a5c0d35990e2d1ca",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27521367521367524,
+      "header": "DATA 16380 a46ae02d 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121755.170791Z_c4a2c9acb4f9.bin",
+      "sha256": "c4a2c9acb4f9e5c8a177dc1c9adc02f4d3e442260313fd06ae36f3f8b640edd6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3035409035409035,
+      "header": "DATA 16380 e31180cc 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121801.959872Z_79d9405d8929.bin",
+      "sha256": "79d9405d8929251d910dda1b50b562104ee88e1064b9c8c35828fdbeb92a51d8",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24065934065934066,
+      "header": "DATA 16380 08b5bcf4 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121808.735757Z_95a4a8ed034c.bin",
+      "sha256": "95a4a8ed034cb75841b25625754898187903048d743db139a19ca6de00d003eb",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2222222222222222,
+      "header": "DATA 16380 df1f7865 1030"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121811.810624Z_e92cbbf5d30b.bin",
+      "sha256": "e92cbbf5d30be93ecc91351fb4fa2022a674f99f7f874641a03d4cfe9bb8c0f5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25518925518925517,
+      "header": "DATA 16380 67f944c6 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121818.589840Z_1b90440e7198.bin",
+      "sha256": "1b90440e719896810d8ac566efa851ed6f53cc970c4dc76287958cb03a213e86",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2263125763125763,
+      "header": "DATA 16380 ba68a3ca 1030"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121825.386009Z_82b4d0dd59b2.bin",
+      "sha256": "82b4d0dd59b27b8bd44e292d38b8cda8d67a035948db0e3e7a351d206882e262",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.29194139194139196,
+      "header": "DATA 16380 9c44ad69 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121828.338831Z_605cce097b93.bin",
+      "sha256": "605cce097b936351c2fe8a0cbc9bcb95f57e5c311e0c30af52efecb81db0ffc9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24713064713064714,
+      "header": "DATA 16380 eb80fab2 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121835.127962Z_b6b09c5bb292.bin",
+      "sha256": "b6b09c5bb292eb000fa0c71c372cbc6529925920d8bb9dc95adf9f8b21834fe6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24847374847374848,
+      "header": "DATA 16380 1b01b885 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121841.924189Z_2c4b8bc66b91.bin",
+      "sha256": "2c4b8bc66b911b2c90c85e3e7abdb50bf0b6b056d9a036fd98aee10edaf9c12f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21923076923076923,
+      "header": "DATA 16380 01e40b65 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121848.702928Z_0ee358de91ba.bin",
+      "sha256": "0ee358de91bae0aaa8343a007767f8d574b50eafcc1533252a609e622ce1c1fd",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.17393162393162392,
+      "header": "DATA 16380 5dda7421 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121855.492163Z_e209987d8c83.bin",
+      "sha256": "e209987d8c8392ffb0bf5d6a71b0e16a30950b54194ed3e38dc284ae225157d2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.008424908424908424,
+      "header": "DATA 16380 f051a637 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121902.282475Z_8afb259080bc.bin",
+      "sha256": "8afb259080bc782f332cff618485250b0302f7d4eb7499302950ae62cf3f5c6f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2758852258852259,
+      "header": "DATA 16380 5ab6eb4f 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121909.071267Z_50b8e76bc4e0.bin",
+      "sha256": "50b8e76bc4e0f227dcc53fc50f027db0d881443538f281e51084a87bcb73c84b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21642246642246643,
+      "header": "DATA 16380 d546dec0 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121915.997989Z_d6cba8f6da15.bin",
+      "sha256": "d6cba8f6da15d169d4521470e63b624d0d01e89adffb16e0a572937402a95fa1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.31202686202686203,
+      "header": "DATA 16380 a5535807 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121922.775542Z_d0c0ee212225.bin",
+      "sha256": "d0c0ee212225335f4812566d29001ea05e04469f8105d8f6331d62d7db6f447a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.20238095238095238,
+      "header": "DATA 16380 a6b691f1 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121929.561537Z_9cca0aca173c.bin",
+      "sha256": "9cca0aca173c061c3e45a53e91db32d416909384c64fa0d58c2411f25c0566c1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2973137973137973,
+      "header": "DATA 16380 865d3d6d 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121932.572404Z_3225f80bfe30.bin",
+      "sha256": "3225f80bfe30bf348cfb5326f1c1e40ec363b4959648d37d50290af279c521de",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25378510378510377,
+      "header": "DATA 16380 8f0d7d40 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121939.361462Z_b6d4ea5386c6.bin",
+      "sha256": "b6d4ea5386c6afecf220828558ea10a3dba1251963f2eab7107dceade26b5a89",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3009157509157509,
+      "header": "DATA 16380 69e3f448 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121946.198321Z_0c6d219a3e3b.bin",
+      "sha256": "0c6d219a3e3b47237284c46f504c92818676d20d545f6cd28b28800f3d474201",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24218559218559219,
+      "header": "DATA 16380 28ebe88a 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121952.985534Z_4805b41f5276.bin",
+      "sha256": "4805b41f52762006ec9d9ad7be63444fba5e37456a3fac2d2f6b35ff0189af72",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22271062271062272,
+      "header": "DATA 16380 54f57995 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T121959.771559Z_4843af2dbe68.bin",
+      "sha256": "4843af2dbe68073d367b4ed7866356787d403672aaec3219a32ba2b62de81377",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22118437118437118,
+      "header": "DATA 16380 b7137942 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122002.782870Z_26cad5971e2f.bin",
+      "sha256": "26cad5971e2fc9f616b581a0dc066ad0c7c5fd6ffd725f383d0bd2f1faff6214",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27551892551892554,
+      "header": "DATA 16380 7f0ad3a8 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122009.611747Z_e74837e0e7c1.bin",
+      "sha256": "e74837e0e7c1a29f1433b848808600662e98e02731fd641064a01858f831235b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2347985347985348,
+      "header": "DATA 16380 47471676 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122016.444778Z_3dd596179ca4.bin",
+      "sha256": "3dd596179ca46d535d91159e7bcf46f85a452a4664c64d2578faeb1b20263c3b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2139194139194139,
+      "header": "DATA 16380 64247776 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122019.452990Z_4ddd9c7fe4eb.bin",
+      "sha256": "4ddd9c7fe4eb80be10229a3888f97739cd78b8147e6eaa093face94c960c9e4c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2689255189255189,
+      "header": "DATA 16380 46f124ef 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122022.465651Z_9d197532a260.bin",
+      "sha256": "9d197532a2603a24f319eb513ae556f122c50ff75792ee6faff88c03ae961fa4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26105006105006107,
+      "header": "DATA 16380 f51bde77 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122029.253014Z_61c6e99e01d3.bin",
+      "sha256": "61c6e99e01d3572eea6dc9913c39a31d5a3b4f757c7e76a4d9347575d6ff48b3",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.002197802197802198,
+      "header": "DATA 16380 a13edfea 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122036.041886Z_e5aae64372c6.bin",
+      "sha256": "e5aae64372c6c9b0c4297537f5f0fe4fdf7fbbf10b89593037eea5bf1bee38d3",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2996336996336996,
+      "header": "DATA 16380 a43145b7 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122043.518050Z_2b18aeea28a4.bin",
+      "sha256": "2b18aeea28a48e8acd606fb762fedf54e33c320ab13b7f0843dc699d039c9948",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22179487179487178,
+      "header": "DATA 16380 a61b36ee 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122050.589001Z_5dbf7579b71b.bin",
+      "sha256": "5dbf7579b71b3ec2820537a042d14b891dcde3c4fac4ee55953ffb44e9f6b708",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "header": "DATA 16380 786eb4b0 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122057.377994Z_5cd1d7b8b127.bin",
+      "sha256": "5cd1d7b8b127c942ad38252d338314cf5cba8bb36bf1cb140ed311786a5ba0be",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26965811965811964,
+      "header": "DATA 16380 6d6af4e5 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122104.227342Z_5e28cdf50391.bin",
+      "sha256": "5e28cdf503917848ebef86b6f9b4ae517a72e5a7052c08f111ed09caa56bf40f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25384615384615383,
+      "header": "DATA 16380 1d20460c 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122111.016437Z_2afb33f38ab3.bin",
+      "sha256": "2afb33f38ab30ec3aae380a72aa6f478deb5f950ffcc7f1cb874d78c01ebe8d0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27393162393162396,
+      "header": "DATA 16380 65d59129 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122117.854161Z_a9f291a20df6.bin",
+      "sha256": "a9f291a20df6dc69bc281367c48c215e8abccbb5ec1ca9eaa475725cf7d15896",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22863247863247863,
+      "header": "DATA 16380 8be9402d 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122124.638646Z_c140e534af2a.bin",
+      "sha256": "c140e534af2ae599d78e706c510a372162f8337e67b505cd44b487bac55e4772",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25506715506715505,
+      "header": "DATA 16380 557c11b1 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122127.649619Z_cacdc2295eca.bin",
+      "sha256": "cacdc2295eca6fa628c745fc1db0ca32454b364e4c3f62677fb7666a4ebe2a45",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24853479853479854,
+      "header": "DATA 16380 7a970e34 1026"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122134.518687Z_92b7eb59a321.bin",
+      "sha256": "92b7eb59a321cff8ea1ab655ec7f42995dfa686f4a9163a21d64bd69404f627b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26135531135531137,
+      "header": "DATA 16380 faa4a31a 1029"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122141.304806Z_d16bea844a38.bin",
+      "sha256": "d16bea844a385eeb6c6e2d0e97695573c4f807f5661d8c136c885fee49833a0a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2735653235653236,
+      "header": "DATA 16380 18a2427d 1028"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2G_IDLE_LO2407_RATE6_n16380_20261203T122144.372683Z_4867ff8d7572.bin",
+      "sha256": "4867ff8d7572d3cd2711388b4dfbe4d972b943c0101fda7ee11ee47c795d037b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2678876678876679,
+      "header": "DATA 16380 4e216ef2 1027"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122151.240532Z_4adeda95dd4c.bin",
+      "sha256": "4adeda95dd4c25d96d479ee4d8888e8f57051cbd028034f782fe2ec480b317c7",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27319902319902317,
+      "header": "DATA 16380 2d3f50d2 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122158.038896Z_bbacbfebc22f.bin",
+      "sha256": "bbacbfebc22f49c01b61260f7fc18dd2698476d287f7b0c3a2d452f6408f6e6d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2637973137973138,
+      "header": "DATA 16380 923b71b8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122204.827752Z_18366f6596ed.bin",
+      "sha256": "18366f6596edf068abc437bbfaae14bc626541585db56e79673d0732899d71ad",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.11971916971916972,
+      "header": "DATA 16380 ea4d26e9 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122211.617360Z_bbb2221114e0.bin",
+      "sha256": "bbb2221114e0cffb247ce139efc05866b42e3d8b17d98da2da4b3e13a66dff53",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25006105006105006,
+      "header": "DATA 16380 c3873aab 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122218.402910Z_4fb6392e8d80.bin",
+      "sha256": "4fb6392e8d80438aec735db97dc2f6e1884aec557b6752fe84ffa48fa30bf782",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.20854700854700856,
+      "header": "DATA 16380 61c81ea8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122225.279936Z_57bb7dd87bcc.bin",
+      "sha256": "57bb7dd87bccec253343ed5c1354ba7d3c25b0eac5987695fca047961784d720",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27185592185592183,
+      "header": "DATA 16380 d813acfe 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122232.068936Z_8e35abbad43b.bin",
+      "sha256": "8e35abbad43b007359e10c458ba64e06fb4b1fb9070c5cf7b56bf3b18d254304",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2575091575091575,
+      "header": "DATA 16380 847f72b5 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122238.858039Z_d283ee7de76a.bin",
+      "sha256": "d283ee7de76afa2ecde69fbc3466ec316be922608dbcf0d7ce552e7e65c0cef2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23266178266178267,
+      "header": "DATA 16380 8cd122f8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122245.646983Z_40771c6788d6.bin",
+      "sha256": "40771c6788d62681f73b1842f6a2ba4423d096c9782cf9451d2c9e7e8ccc8e02",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.16825396825396827,
+      "header": "DATA 16380 f872d558 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122252.480130Z_a9835ddb56f8.bin",
+      "sha256": "a9835ddb56f811ec921250431521ff7c513a7eecb4efc11b15a87ae6537adaad",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.29224664224664226,
+      "header": "DATA 16380 f7f4c439 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122255.492935Z_d7d0048b7cd1.bin",
+      "sha256": "d7d0048b7cd11824cffdda11a19639c0f07f007b6f6b6fd82705c55d6d38e54d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.12826617826617825,
+      "header": "DATA 16380 a8908326 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122302.280232Z_92736d997859.bin",
+      "sha256": "92736d99785956c014d4d1d77c735c951dbe5cdaa848f463a5dde53e3d90b5bf",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21965811965811965,
+      "header": "DATA 16380 596c349d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122309.069316Z_d0e56b297f8b.bin",
+      "sha256": "d0e56b297f8b67f92d822b99814584d3f99981a865d281f09208a3d381b1c118",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26807081807081806,
+      "header": "DATA 16380 f260d54c 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122316.308294Z_a187b1d19faa.bin",
+      "sha256": "a187b1d19faa4208faaafd762e41a27a33bda42cde5a02a789f94a8bcacbcc52",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2258852258852259,
+      "header": "DATA 16380 7b2a4e26 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122323.146418Z_0684df1ac67a.bin",
+      "sha256": "0684df1ac67a5f2c1fd2a2a982149eb12d4009469a86990df700fa19e1bc17b9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2018925518925519,
+      "header": "DATA 16380 973529d3 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122326.159155Z_54a292efcf2f.bin",
+      "sha256": "54a292efcf2f9a5e480efd32a34d8258235c231cee9886ed0ea21ba5faf15fd4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2614774114774115,
+      "header": "DATA 16380 b74bdcf1 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122332.946694Z_8e43c065894a.bin",
+      "sha256": "8e43c065894a80a3c7413bd7e6d0559a95967a764a62ae0036e0163a92091f63",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24987789987789988,
+      "header": "DATA 16380 e58c9c7a 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122339.735450Z_f6d554a56b50.bin",
+      "sha256": "f6d554a56b50725aeb3107f0df2a7faa30d80f5f72e4baf91168c943d942c09e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.10976800976800977,
+      "header": "DATA 16380 dd816df3 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122346.524625Z_2b12761212d2.bin",
+      "sha256": "2b12761212d220b914c6d1c0c99e93bd320740280f3292c0f1f1aab0f3dd039c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24365079365079365,
+      "header": "DATA 16380 fa7bc660 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122353.506304Z_fcc021cce49e.bin",
+      "sha256": "fcc021cce49ea50e6c8ff8d10d72719e9234c67f4f78397271a66a3520989024",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26013431013431015,
+      "header": "DATA 16380 9ce45004 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122400.293705Z_cd5b03e0cf87.bin",
+      "sha256": "cd5b03e0cf877aae65b42a029416643c3c1aa319dc4432947dda448d8ca42812",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.29566544566544567,
+      "header": "DATA 16380 9d90f993 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122407.712665Z_4b70ca4e442e.bin",
+      "sha256": "4b70ca4e442e5ad4f79af9635ebe019efac4a9575ee373bbe13bde7e68380c82",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24468864468864468,
+      "header": "DATA 16380 6e343fe5 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122414.541711Z_3db39fb317b4.bin",
+      "sha256": "3db39fb317b46ecac7a6dac8e5547657d99e12f6e70f1f00e9b814e5cbb0ce81",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2139194139194139,
+      "header": "DATA 16380 430dc856 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122421.335325Z_71ff8ed5d674.bin",
+      "sha256": "71ff8ed5d674cc95ab93067af07ac916d3121ffbac454a135f814719104e0ad1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2591575091575092,
+      "header": "DATA 16380 91351c3d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122426.676683Z_cdcc99a6accb.bin",
+      "sha256": "cdcc99a6accb88e7cd6cc9d16732fc69edde6ecc58d6052b4b785c10c36ec2d5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2678876678876679,
+      "header": "DATA 16380 e2798892 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122433.463880Z_fcc6b883f570.bin",
+      "sha256": "fcc6b883f570bd84b961661c45a7cb173de83ff1b2280bb2714be01bde8dbe1d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25,
+      "header": "DATA 16380 17c4ef43 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122440.253000Z_d949a22dd890.bin",
+      "sha256": "d949a22dd890e2555040152fbd75d115bd50598a06bf5c52d3ee6b8d925c3d68",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25036630036630036,
+      "header": "DATA 16380 3b618d56 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122447.042117Z_db8bf66ae389.bin",
+      "sha256": "db8bf66ae389d1a66ccc7b2ad6e4e4443717c22f5b503300941c9b4dfd2bf7b2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.263980463980464,
+      "header": "DATA 16380 59237cd3 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122453.837786Z_3a31e0eb9b9d.bin",
+      "sha256": "3a31e0eb9b9d52aa6b22a28f5e8ea210772a1b0875bdac60038e832b6ecb2f39",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25891330891330894,
+      "header": "DATA 16380 22f0dbb5 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122500.867630Z_00942fdd9eb2.bin",
+      "sha256": "00942fdd9eb29872bd881ab0a841cb5f7de6dc52ff57be4906923bb1edf87542",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2650793650793651,
+      "header": "DATA 16380 d25e52c8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122507.656219Z_38a9b5bf5bee.bin",
+      "sha256": "38a9b5bf5beede3c339a3d3bbabdc05d46ec07c883bc04d67ceafb5d148bf895",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23547008547008547,
+      "header": "DATA 16380 8f488666 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122514.445214Z_a0b9c20f6a2b.bin",
+      "sha256": "a0b9c20f6a2b44175f214e3462415cb2b920e0343a074c32c864417b7cdfa419",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22643467643467644,
+      "header": "DATA 16380 f6577ad6 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122521.234267Z_3dd8c3fa0166.bin",
+      "sha256": "3dd8c3fa0166ad3e2fa576042c83c328343d9cc5cf8f553661fd0d7a3f626272",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2233821733821734,
+      "header": "DATA 16380 3414159b 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122528.160300Z_35f627f76b34.bin",
+      "sha256": "35f627f76b3407ddbfc131c698fe52ca7cf459d4ceeeff10f31be73378a26460",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22362637362637364,
+      "header": "DATA 16380 ab7f45f8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122534.948483Z_bb3aa44282a5.bin",
+      "sha256": "bb3aa44282a5d1b80ae140f8fd52630a32e92008ecbfc675edd33638e3d5fdef",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23956043956043957,
+      "header": "DATA 16380 7a5587f6 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122541.737668Z_3275c282e1b1.bin",
+      "sha256": "3275c282e1b139a3fabd61bc8fcdd703ee63e1d07707002e2403d12c780aa18a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.295970695970696,
+      "header": "DATA 16380 58068b58 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122548.526824Z_4f34d9fb614d.bin",
+      "sha256": "4f34d9fb614dbd99aac2bce30a59556b29826efc6d9e6175bdf20452385a0e98",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3061050061050061,
+      "header": "DATA 16380 4692ad7b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122555.323408Z_9ecae6e8a1b0.bin",
+      "sha256": "9ecae6e8a1b0aafc3b68cd5e720812d8a80b0d856833b2fb7ad2f7e4373cc861",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2648962148962149,
+      "header": "DATA 16380 103b4385 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122602.102684Z_30eeb2d3dbcd.bin",
+      "sha256": "30eeb2d3dbcdfe92f45f8daf9c5662549f37bf634ce7ce84ce496b1963630a81",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2222222222222222,
+      "header": "DATA 16380 c4b8a72d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122608.888668Z_08c7645a4575.bin",
+      "sha256": "08c7645a4575704e32ce57e4461aa541b1e9d395e439b914ad67eecef35deef9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22142857142857142,
+      "header": "DATA 16380 66ddaabc 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122611.862701Z_73670f774154.bin",
+      "sha256": "73670f77415450e9eb39a7abc2d0a6bfa99dc40e5ca8ac37149b32809789c879",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2633089133089133,
+      "header": "DATA 16380 008ac976 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122618.651856Z_3b76324c4729.bin",
+      "sha256": "3b76324c472995c2e4ce6231ccc7e488079b344e7c52b1d2a14dd6f435ca96c0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.11623931623931624,
+      "header": "DATA 16380 0af51ef3 1030"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122625.857806Z_964d28c563ba.bin",
+      "sha256": "964d28c563ba076436dd2f29483068399ad4ba0fd60b94c34f907cd8e078c4a7",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24652014652014653,
+      "header": "DATA 16380 be8965ac 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122632.636932Z_a84f74cac0dd.bin",
+      "sha256": "a84f74cac0dd6d11e391174c9ccd43926f45191e0971cf43f2bf4166da075281",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27582417582417584,
+      "header": "DATA 16380 8b4fd4fc 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122639.423039Z_c29ec4a46fc5.bin",
+      "sha256": "c29ec4a46fc51ff168a35924eda24de45240ed97b1a31da12174eb10e9afdc3a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.20695970695970695,
+      "header": "DATA 16380 e9ee0405 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122642.430993Z_5aaf23828d05.bin",
+      "sha256": "5aaf23828d0590ac296d2541cc656f00377b8389da31c13bd227a6e0ccd97986",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25830280830280833,
+      "header": "DATA 16380 8d19c471 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122645.438971Z_afafc5b1a11a.bin",
+      "sha256": "afafc5b1a11a7025d66a7764281ba1fe1e2534c5d9688ee091e1deabf10d050e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.14493284493284495,
+      "header": "DATA 16380 2e605a96 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122648.517970Z_f3db0442866a.bin",
+      "sha256": "f3db0442866a6c6b61fca914fb71e3b2e09906e062698c563bf223002906b9f0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2528083028083028,
+      "header": "DATA 16380 d8c58f76 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122655.347017Z_b899a2d5bfbd.bin",
+      "sha256": "b899a2d5bfbd8e0039b40bf1e20ff973106e90919bea56992ebb90f46cba7c89",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.1401098901098901,
+      "header": "DATA 16380 b607d55e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122703.345940Z_a64ca1605f08.bin",
+      "sha256": "a64ca1605f08f3cb3ee8eb9fb5117100f198730d4e7e611d5bb3ddd5095ba8e4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25244200244200243,
+      "header": "DATA 16380 1886784c 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122710.143238Z_7604811e8dad.bin",
+      "sha256": "7604811e8dad71c574aa85d73b3a583593bf613fe16a7d1303795d1b2c3d96cb",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22234432234432233,
+      "header": "DATA 16380 edb5f321 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122716.932126Z_fc6180f2d557.bin",
+      "sha256": "fc6180f2d55733fef387c7c67ba10c64c4f9ac0b9817de78ae28f80e3c9d0633",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "header": "DATA 16380 c0454356 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122723.721374Z_52fa4b237a2d.bin",
+      "sha256": "52fa4b237a2dc020c9ceb30aea44e4e7251b349f61cbc149026798972c999d1c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3136141636141636,
+      "header": "DATA 16380 1e62311b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122730.517254Z_0fed4c159b5f.bin",
+      "sha256": "0fed4c159b5f1a1ad953d464b4588c81e1bb015e2786af0e80397f4b19ec599f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.14426129426129425,
+      "header": "DATA 16380 b60e67a8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122737.296352Z_393c6e19f1a0.bin",
+      "sha256": "393c6e19f1a0543f5b2a9edf612030408419cf63b4ed5f5045da38db6c115708",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2410866910866911,
+      "header": "DATA 16380 43ab2c7d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122744.085526Z_9a9f91d5144b.bin",
+      "sha256": "9a9f91d5144b66b11c98c464edae8b8a6b392ba0a60c5881f55118bf9372f4a0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25054945054945055,
+      "header": "DATA 16380 98c72116 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122750.874662Z_c55e1ea9437d.bin",
+      "sha256": "c55e1ea9437dd238e415ce5bb627d32a944e1cf416c31d6df5d73e4055533c57",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22173382173382172,
+      "header": "DATA 16380 d016c6f1 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122757.663603Z_a0c4c9e4676d.bin",
+      "sha256": "a0c4c9e4676dda0d7a4c298ae5ef480b65aabfec78ee82cf57231ee221221a5d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2655067155067155,
+      "header": "DATA 16380 afb1bea0 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122804.501544Z_1672bb838f1f.bin",
+      "sha256": "1672bb838f1feef7c103cd16999f0a3819ad00a4985959f3562eaadce3b37213",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2794871794871795,
+      "header": "DATA 16380 b896273e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122812.138768Z_689eada8143e.bin",
+      "sha256": "689eada8143ef604acc6dba068acaedf7e971991608bb3e572867500538fd441",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.30097680097680096,
+      "header": "DATA 16380 ee514f11 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122818.927816Z_1330e0920812.bin",
+      "sha256": "1330e0920812ac9fd11a1a2ab838c997c242e9092f9b1692951aa9cc802ba151",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23986568986568987,
+      "header": "DATA 16380 f67415f0 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122825.716927Z_6b508da3e896.bin",
+      "sha256": "6b508da3e8969c3402b275e3f91c8bf4e10b7b0d3fe8fb48aef7aab81ba52a57",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2625152625152625,
+      "header": "DATA 16380 9d727d70 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122832.507063Z_0ab9cdda4784.bin",
+      "sha256": "0ab9cdda4784edf8c81e476c61cba4a36dbad63003e31acf0267717e01cd160f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2253968253968254,
+      "header": "DATA 16380 19464ed7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122839.382134Z_c40c60dee9a1.bin",
+      "sha256": "c40c60dee9a15fc80df02564376d9658ab395b2a22173cbcf930e090bcf7ddb2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.290964590964591,
+      "header": "DATA 16380 739741e8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122846.171056Z_6219659c5c8f.bin",
+      "sha256": "6219659c5c8f6e9a89d749a0114f82b348e4fe1e0e4f4d2a4b0d5bfeba77106b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.004517704517704518,
+      "header": "DATA 16380 26af23d9 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122852.960217Z_ef701e973e49.bin",
+      "sha256": "ef701e973e49546dd2c59c9edef54bf0ea3877d325d2b19f526b466bb373d809",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26062271062271064,
+      "header": "DATA 16380 1dcfe7ab 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122900.589508Z_642f2a6021c4.bin",
+      "sha256": "642f2a6021c4d01455a8354487bf2d0a231052dfa8244f570fd9cb27937187cb",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23809523809523808,
+      "header": "DATA 16380 f5715638 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122907.421335Z_214e9adebcff.bin",
+      "sha256": "214e9adebcff4c3e499d1f6853bbd8292369899cb510b73b9140b3e2b5726704",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21288156288156287,
+      "header": "DATA 16380 db572915 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122910.429301Z_bc82f9528f63.bin",
+      "sha256": "bc82f9528f63c55dbd076218e95735e1a1fec422e0f34f1fb633d69086a4c035",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24670329670329672,
+      "header": "DATA 16380 623e0242 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122913.499418Z_3a1ee415531a.bin",
+      "sha256": "3a1ee415531a3359c7ea286083f397b4382af67c781919e87bd50bd1632a4f96",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26654456654456654,
+      "header": "DATA 16380 622bbd67 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122920.286365Z_b87f71418f09.bin",
+      "sha256": "b87f71418f0908d7835ffe591ade474966d592e9275839bab6a7d27df6b52476",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.13192918192918193,
+      "header": "DATA 16380 155c1dd9 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122927.075399Z_fe5b4f412ff3.bin",
+      "sha256": "fe5b4f412ff36a3221a4a239f4dd01e411a1edb6c97b549b5c195257db676292",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.14822954822954823,
+      "header": "DATA 16380 24ed5b75 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122933.876604Z_a4dfbe6f7d75.bin",
+      "sha256": "a4dfbe6f7d75030cc9fefd57f83c072d6a99dc4de4b46bce0b69150bb6cb549c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.18327228327228326,
+      "header": "DATA 16380 bf00cd07 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122940.722757Z_c528f7162385.bin",
+      "sha256": "c528f71623858fc34ac6e2cf5765905bbb0ad93ff540fd45d7cff469ff0f4c5f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3181318681318681,
+      "header": "DATA 16380 9ac1c02d 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122947.507685Z_39752c03718f.bin",
+      "sha256": "39752c03718f35a4e20911d72455e5e19596e6d4b6c987e95f01f81f6d9865e8",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24963369963369964,
+      "header": "DATA 16380 072025d1 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122950.586957Z_d5ec6db52912.bin",
+      "sha256": "d5ec6db52912e38a8d0a829799fa42ce9180ebde31898559ba87774e7599934b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0960927960927961,
+      "header": "DATA 16380 c9bb7d74 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T122957.375961Z_24aef66169db.bin",
+      "sha256": "24aef66169dbddcc731770841dbc2e364101a8f07cd2973f02273416fcdab044",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22246642246642245,
+      "header": "DATA 16380 de0bb219 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123004.164841Z_e613189f665d.bin",
+      "sha256": "e613189f665d5720dd2d26c184623eb5c9a636a3daf8d86c9872384fb2fb1bbc",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2512210012210012,
+      "header": "DATA 16380 465e8f97 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123011.085742Z_2074dd63d6ab.bin",
+      "sha256": "2074dd63d6aba0d5ed90807aa95f2f6f54408282e78d6ae10eb04ce7ecea30c3",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.00018315018315018315,
+      "header": "DATA 16380 63fab928 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123017.872881Z_ba0e84b00abd.bin",
+      "sha256": "ba0e84b00abd746bc53448e7f33d27dab40e36026431d042b5eb2435b5ccc579",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.18485958485958487,
+      "header": "DATA 16380 7b65c7de 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123024.658971Z_46d2f660388e.bin",
+      "sha256": "46d2f660388eeb259e2d6780d1a6d7a4d7f92448e0235c2e0df8167f720f885a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3065934065934066,
+      "header": "DATA 16380 2f0a3c03 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123027.738220Z_17b1c4568d44.bin",
+      "sha256": "17b1c4568d444cd76e8a1a03a1420a98e07f4a3391a987f4cae0e6a54b456918",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2523809523809524,
+      "header": "DATA 16380 5c256386 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123034.527297Z_6051b0770452.bin",
+      "sha256": "6051b0770452a514bcc2d775d4107ed36cdc95309e62762532a93b8eba8cb4b2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2304029304029304,
+      "header": "DATA 16380 00ef8018 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123041.364009Z_09ef98403913.bin",
+      "sha256": "09ef9840391367c1bc05475a091ce9b11fa060cc2c96198865ad9da9c379d5ac",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.19682539682539682,
+      "header": "DATA 16380 ee9de8cc 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123048.151569Z_9a01d25a1f55.bin",
+      "sha256": "9a01d25a1f55c55b3a04137d5e6f03e1877da62ae53802275f0bfa0aad1d4ebd",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25616605616605614,
+      "header": "DATA 16380 6137727e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123054.941491Z_3189379e4621.bin",
+      "sha256": "3189379e4621f767262bf35ffb9e7ace6c7b69786088758a61ac3eb4d028144b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2619047619047619,
+      "header": "DATA 16380 fc47fc6e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123101.730441Z_0abb324f4339.bin",
+      "sha256": "0abb324f43398455a0e22362e817541202f8c8c19fd9cde988f84f5c2cfb355d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.13803418803418804,
+      "header": "DATA 16380 85bc4dbf 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123108.526293Z_7c3f68061455.bin",
+      "sha256": "7c3f680614552b37a6536de3b5cb44fd494652c12b2f94f5259bda82b38fa332",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2591575091575092,
+      "header": "DATA 16380 79128d81 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123115.305627Z_c5ba9dd309b7.bin",
+      "sha256": "c5ba9dd309b79bd3c087c739da65059bff97a138edadcc574210e4e3762a1031",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2285103785103785,
+      "header": "DATA 16380 dd6688ad 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123122.094623Z_f32471c623c7.bin",
+      "sha256": "f32471c623c7c01e560d434826c85d770136e61212117ab8af0a4b6ada7e65e6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2313797313797314,
+      "header": "DATA 16380 51f32791 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123128.883660Z_e205d3a5b707.bin",
+      "sha256": "e205d3a5b707e497bb1ce89280cfdc550916aa418c9781674844822fcaa7fd29",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.19542124542124542,
+      "header": "DATA 16380 6a0a71c7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123135.673017Z_7c839fa3e97e.bin",
+      "sha256": "7c839fa3e97e47877cceae01ac7ad5d740e3faff17273c4467d98aebeaac1513",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2614774114774115,
+      "header": "DATA 16380 b6d3598b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123142.638571Z_ad7d15abd42a.bin",
+      "sha256": "ad7d15abd42af635fc8315fc371c21176afed5d13d235533e4a7c14ed0ec7bbb",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2893772893772894,
+      "header": "DATA 16380 f398e05c 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123149.426833Z_7798ac0adc93.bin",
+      "sha256": "7798ac0adc937db82a539a022c0e967ad3801d9201eed0c6fa128ddf6765201b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3207570207570208,
+      "header": "DATA 16380 5411d302 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123156.216091Z_1776e23bdd0c.bin",
+      "sha256": "1776e23bdd0c82ed7dfab8cb6bc7cd84de0ded03af99df49ddc0b4b462a20e02",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21214896214896214,
+      "header": "DATA 16380 029c385c 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123203.005384Z_00a12bee8c22.bin",
+      "sha256": "00a12bee8c22725b184ac9cb18e20f1f2ae240b898884bea0b5e9e9c5be2591b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2634920634920635,
+      "header": "DATA 16380 6544f6fd 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123209.808132Z_ec5c8fc4d8e3.bin",
+      "sha256": "ec5c8fc4d8e379614d147ecdb312d8b6f062b00aa0176425fe34f8034e09ada5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2667887667887668,
+      "header": "DATA 16380 211f48e2 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123212.771129Z_c42c73923994.bin",
+      "sha256": "c42c73923994766bf2c2dd28b068ed5aa2eba19aaf94ceb55f4573e4a443983e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2219169719169719,
+      "header": "DATA 16380 4533e55a 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123219.558209Z_5a569e419988.bin",
+      "sha256": "5a569e4199884498741e0fcd48d8439285b0030cbb6d82453e7e769f2d051b2b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.263003663003663,
+      "header": "DATA 16380 8bd9fb0d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123226.347245Z_576091426a0c.bin",
+      "sha256": "576091426a0ce2cccc3ab21f808da9c03f4126a968fb49c868c003d56d3755d1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2592796092796093,
+      "header": "DATA 16380 855226de 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123233.136242Z_9a00ed1ea687.bin",
+      "sha256": "9a00ed1ea687f254949c5cd247c8e3f43ed4d694e4a0a1fdd624903f2dcdb60f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2205128205128205,
+      "header": "DATA 16380 6b35c44d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123239.932149Z_d80f91d7a742.bin",
+      "sha256": "d80f91d7a7423b320dc1aea19dfa1f0307fd5781b1a6e316e3f1e09ce355fd16",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26434676434676435,
+      "header": "DATA 16380 f8762f6b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123246.708499Z_e94d9f50adc2.bin",
+      "sha256": "e94d9f50adc2adb1894fbf96e3ffade8c116467a65477801f48ab71ca632d0e2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0001221001221001221,
+      "header": "DATA 16380 d2295991 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123249.784727Z_41ed3c4140e8.bin",
+      "sha256": "41ed3c4140e859be24e99e6f3fef44da3c5a482a8733e3e45d6a30f50e133935",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27863247863247864,
+      "header": "DATA 16380 eef93f08 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123252.852594Z_0a8143582a45.bin",
+      "sha256": "0a8143582a457201ee5bf37e2f61a79ac012f4190fbb313270648b4cce6e89d3",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.14065934065934066,
+      "header": "DATA 16380 48a644f2 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123259.641574Z_171f3870e024.bin",
+      "sha256": "171f3870e024d99aa7ca5d8a2a52f2c628c40a4175996ad9965727c6d77d7005",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.30097680097680096,
+      "header": "DATA 16380 e6c51ebf 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123306.430700Z_e67974bfa4d6.bin",
+      "sha256": "e67974bfa4d6462789d006e1ee61f67da69f39652c036d69ff5882bedde5accd",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.1796092796092796,
+      "header": "DATA 16380 a6c48d45 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123313.352506Z_a9782dbd413c.bin",
+      "sha256": "a9782dbd413cd29f6b6a499cb74e4fe1fb3774f20c679cdd9a67b42df53abb93",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2094017094017094,
+      "header": "DATA 16380 2b57f173 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123320.138081Z_04c873f3c01b.bin",
+      "sha256": "04c873f3c01bd7d7e5f9f89cec0b99e6329028ac89a545635760b542092e9d0e",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2614774114774115,
+      "header": "DATA 16380 04ca74c5 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123323.149052Z_c89023cf3b33.bin",
+      "sha256": "c89023cf3b33bc8bb305991f6e1dd718ed09e95f832586ec513965e38a844123",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.1932844932844933,
+      "header": "DATA 16380 8a9cf69a 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123329.937803Z_af44826603b8.bin",
+      "sha256": "af44826603b863b979663b7b5df74fec4ae08f54216b669a0f989ea3ad5fbcca",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25677655677655675,
+      "header": "DATA 16380 ecc2b5a4 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123336.726935Z_8f73790b204b.bin",
+      "sha256": "8f73790b204b1518c4d6c1364f1dbd92dd117b4412728ac65fb43453c9750647",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26123321123321125,
+      "header": "DATA 16380 20fdebf5 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123343.560038Z_9f550303d7ff.bin",
+      "sha256": "9f550303d7ff586d568e0aa71e161bf96966c0647254eb7af5ca003573ac5460",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2191086691086691,
+      "header": "DATA 16380 5bcf316a 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123346.573147Z_685d8ca4a419.bin",
+      "sha256": "685d8ca4a419a41c7e66a54ea7e405dc17213ae068cf0c5e4e8f309310fabf6c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.12832722832722832,
+      "header": "DATA 16380 c7b03ee3 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123353.360305Z_61bcfbc85f36.bin",
+      "sha256": "61bcfbc85f36edd1c56c0ac7f0187019ba00c2a685ba901ecec266e8677ce057",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24438339438339438,
+      "header": "DATA 16380 d4c7382e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123400.149578Z_1e1038af8a7f.bin",
+      "sha256": "1e1038af8a7fa7cffb19bc3fd661d8a7ec5bf1ef2e65f8337fe50c9ba7857018",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3141025641025641,
+      "header": "DATA 16380 1d427411 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123406.938243Z_cad466934b10.bin",
+      "sha256": "cad466934b10e3152810188efba6edc2e2338947de1dd25e42e2d169bd120851",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3198412698412698,
+      "header": "DATA 16380 9182aee7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123413.776186Z_4509859a4aa6.bin",
+      "sha256": "4509859a4aa6a6f814ebe2faf71e338d3490918ecdad912dc1174a12af3bf383",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2562271062271062,
+      "header": "DATA 16380 bfe77e7c 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123420.561405Z_32cda9ad65ea.bin",
+      "sha256": "32cda9ad65eaf44bffcfcac96b77d99d6b4429c2e5dbbec7174c8ebe2ff9acc8",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21324786324786324,
+      "header": "DATA 16380 a5db9f18 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123423.583539Z_728f4b90b84a.bin",
+      "sha256": "728f4b90b84a7bfdcd51183eb8e9dfb572e5d9ff6766819691bcac9eec2ff603",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22838827838827838,
+      "header": "DATA 16380 89a0a22c 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123430.369798Z_c56e6a89a866.bin",
+      "sha256": "c56e6a89a8666ec93b00f95fbd74f1d9311ba1a11fb75cdd797ddf82bf459503",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25,
+      "header": "DATA 16380 cd8e7165 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123433.380400Z_2af66aa911fc.bin",
+      "sha256": "2af66aa911fc298e3203dbbc6f51f165d64feee041f5728a194dfb969eb0b2fc",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.18015873015873016,
+      "header": "DATA 16380 be4bf1bc 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123440.169757Z_05a2e82bd337.bin",
+      "sha256": "05a2e82bd337ac9a1d03555b780e40fff75140b645461b0fcabf1e7545bb85e4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2653846153846154,
+      "header": "DATA 16380 54c5d891 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123447.218348Z_aca075378d92.bin",
+      "sha256": "aca075378d9245112d54958b75231615a9815e256c5bc89dcf79254b994c7a0d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.023076923076923078,
+      "header": "DATA 16380 1024d501 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123454.005596Z_fa7413e3979a.bin",
+      "sha256": "fa7413e3979aacde3a0d5509a2991718e4689e9b33cab13999470ee14e8a146b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2633699633699634,
+      "header": "DATA 16380 7c0b4487 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123501.354769Z_948fabad6699.bin",
+      "sha256": "948fabad6699016116af31c526a1f8fe0618ad1d5b45e486327e25b056022a21",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26886446886446885,
+      "header": "DATA 16380 77176363 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123508.703694Z_998685827b64.bin",
+      "sha256": "998685827b64a40f8074b8fdb9ddac2301afafad29de0299628ff6a82670eb54",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2592796092796093,
+      "header": "DATA 16380 6d60d8f2 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123515.499630Z_71dc8f63f84a.bin",
+      "sha256": "71dc8f63f84a09408b1e5a4e664ae82bd4cbd39d82a480ae173f7d544622020a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2683150183150183,
+      "header": "DATA 16380 d61888c0 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123522.279339Z_db38b63abc82.bin",
+      "sha256": "db38b63abc82861970fd19da62c9831a9199c1b1c93b94f088faba7692c4145c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21776556776556777,
+      "header": "DATA 16380 7dad1eee 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123529.069079Z_a1d3c01becd0.bin",
+      "sha256": "a1d3c01becd067183169d5d9ba9969fa9aecb84f87cc9ef6f1de5692b43289d5",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2982905982905983,
+      "header": "DATA 16380 aba070e6 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123535.868100Z_05a9d32d2537.bin",
+      "sha256": "05a9d32d2537d56990e6ca05ea4cb51b16479b3310991d3ef2bab144cd8b4b50",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.29120879120879123,
+      "header": "DATA 16380 8b469acb 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123542.657377Z_b38f699c810c.bin",
+      "sha256": "b38f699c810c36ac73dccb0f6f34dc3decf1f26f64f8ba63f01f76c2b1963322",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26343101343101344,
+      "header": "DATA 16380 81a289ed 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123549.491599Z_afcaf6402ba1.bin",
+      "sha256": "afcaf6402ba1db05547e8fc3a4fcebfecbf039ed0b5b6f8db7bddd981a0f60e2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.19755799755799755,
+      "header": "DATA 16380 f7896de7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123552.572287Z_ad0762ecc68e.bin",
+      "sha256": "ad0762ecc68e19dea16d6075c6e318202d99833b15fc696271a17b72f725e221",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.1282051282051282,
+      "header": "DATA 16380 7fdaa14c 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123559.359739Z_16fd5067b176.bin",
+      "sha256": "16fd5067b1763d2f5350f2aa598d446b0663f5235a8d6870284d26ad09d457bf",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3125763125763126,
+      "header": "DATA 16380 f4d7eee3 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123606.148394Z_690ff68fbe5c.bin",
+      "sha256": "690ff68fbe5c7a14ebb63fca8d4e5ec1424c463f0e09e76c4827bcd021d78291",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3125763125763126,
+      "header": "DATA 16380 a6692ef7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123612.937712Z_c360c1cfc9bc.bin",
+      "sha256": "c360c1cfc9bccfc3fd01089092d84a685a9c8999383684c5666aa84df7bec38a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2222222222222222,
+      "header": "DATA 16380 a5b290f4 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123619.862285Z_348d68dba3e1.bin",
+      "sha256": "348d68dba3e12ea1c21485d2361f96dc240d3e30cf253838c07578662b98c989",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.001221001221001221,
+      "header": "DATA 16380 04669647 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123626.649644Z_fd923e87f5c2.bin",
+      "sha256": "fd923e87f5c2291784d5603396e29f5e63a9695f1afd9c2bf9d43b279e293ddc",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2548229548229548,
+      "header": "DATA 16380 1f5376af 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123633.978943Z_3536eaa088d3.bin",
+      "sha256": "3536eaa088d3d13d66ad744076d6115c537599aed1275be43efc1deece768d7d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22350427350427352,
+      "header": "DATA 16380 50896ab8 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123640.768087Z_549a944647a6.bin",
+      "sha256": "549a944647a68ada00013c79fb48ea2f9a94d20d4690ea96262852ce4cf894bd",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.11245421245421246,
+      "header": "DATA 16380 e0aa26a3 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123647.560828Z_8c4c0f71cc42.bin",
+      "sha256": "8c4c0f71cc4237601fbd9ff4cf834c46bd8d71ab0225bd40907bd712de3c644b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2424908424908425,
+      "header": "DATA 16380 e69b19ec 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123650.532505Z_b1c878cc1425.bin",
+      "sha256": "b1c878cc1425bb2ca45855472858624fddba453e611cf804a1b082ef3bb98869",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.11514041514041513,
+      "header": "DATA 16380 3c0f714d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123657.319033Z_c9ab01670e91.bin",
+      "sha256": "c9ab01670e9173f5d7e9a955656b9949f7a3a3f3db0ac3bc4513f8a21201fbed",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.3070818070818071,
+      "header": "DATA 16380 151e73c4 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123704.127945Z_db2b38801769.bin",
+      "sha256": "db2b388017693bfa3f406a7eb103123007532f41bb8073800252a7b3892a77d4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23882783882783884,
+      "header": "DATA 16380 6c6f336c 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123710.914030Z_2fc5ac9e9927.bin",
+      "sha256": "2fc5ac9e9927018a57e353d662bf25c0969799b4a6c44a5933fd8e99adcfcab6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22637362637362637,
+      "header": "DATA 16380 4d035f3f 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123713.982031Z_962fbf1e330d.bin",
+      "sha256": "962fbf1e330dc0234a5c4fa2cbe357b457385ec1569e3ebe63f6123198514c41",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25970695970695973,
+      "header": "DATA 16380 14d14de2 1027"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123723.380086Z_1fad7f216186.bin",
+      "sha256": "1fad7f21618624391fd7a79c9d3876b132ad7e90767cd3cb400e4a2155cda42c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2723443223443223,
+      "header": "DATA 16380 94ee0e89 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123730.167226Z_3e7227f51a44.bin",
+      "sha256": "3e7227f51a4496527949da1e3886debb2a9e80cfbe9648b4856b16a3878dc425",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.13315018315018315,
+      "header": "DATA 16380 292faac5 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123736.956254Z_53dc7b7a4df1.bin",
+      "sha256": "53dc7b7a4df15a23e3ba1c41d18ff6fadb5777513816f4424c268d894dd96c74",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.31837606837606836,
+      "header": "DATA 16380 d3ad9b49 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123743.745291Z_067783652d88.bin",
+      "sha256": "067783652d880bccc032577b1ce7d21ca9bfecf4732dc8c86f982950abdb2c39",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2517094017094017,
+      "header": "DATA 16380 d2035100 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123750.535814Z_9b2ab2c47337.bin",
+      "sha256": "9b2ab2c473375cdea78ca0777220537026bdedb9fd6f996765ab109e3106be64",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22905982905982905,
+      "header": "DATA 16380 7349917d 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123757.406728Z_eef8d463a629.bin",
+      "sha256": "eef8d463a629ac0461ab40b1ddffef02c148c03bafbc5c88715c0a711d35183a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.1548840048840049,
+      "header": "DATA 16380 285c6d2e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123804.195760Z_65b86ea26230.bin",
+      "sha256": "65b86ea262308e2f8f30ef9290e37c3e9492af36e86462a19a3d6f8435cd7ea3",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.263980463980464,
+      "header": "DATA 16380 76a8f3a8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123811.184915Z_c1e6e416e2fc.bin",
+      "sha256": "c1e6e416e2fc2d97241d105b5a7487cd1a87418b04250b7bfc09e510a40ae324",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2655067155067155,
+      "header": "DATA 16380 f90647b3 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123817.973601Z_85921a77231c.bin",
+      "sha256": "85921a77231c9c5136810b84bee002f100dfb88208062faf7ce3b9ac365deea0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2382173382173382,
+      "header": "DATA 16380 8df57036 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123824.807048Z_7b13bbd2c826.bin",
+      "sha256": "7b13bbd2c826ccb7e8ebe19a198b9b97681774c394e56a1d7d60a438b529fa79",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26434676434676435,
+      "header": "DATA 16380 ac62632b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123827.756687Z_f4ff7624eb86.bin",
+      "sha256": "f4ff7624eb86043837e69587ffeb17e85c8a40ae6a6fa579520f5b469ebe17a7",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27014652014652013,
+      "header": "DATA 16380 d7f7121b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123830.769873Z_a2068a82a804.bin",
+      "sha256": "a2068a82a804f3aaa5029600df19d06736995f0caa2988443825cb7c2408483b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2605616605616606,
+      "header": "DATA 16380 17fdc4f1 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123837.556936Z_c7c7b328eff2.bin",
+      "sha256": "c7c7b328eff2e691478e125a43a6627371f0d23b7d2edcf7501b3a16e6e13ba4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2830891330891331,
+      "header": "DATA 16380 6a67cb90 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123844.346806Z_8bf7e1d680d7.bin",
+      "sha256": "8bf7e1d680d72cd157a6216610554b68f5aac24c78d59dcbef2ea7e254792162",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21923076923076923,
+      "header": "DATA 16380 cf5ebb91 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123851.940029Z_ba6dbca05579.bin",
+      "sha256": "ba6dbca05579afc1390c87eeb5cd33de5e3d28a4634832803deb6a576f5ab8e2",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2619047619047619,
+      "header": "DATA 16380 594f5e61 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123854.901836Z_1688f13d89dc.bin",
+      "sha256": "1688f13d89dc55d169c33c4cbaf2986e1d4b3a432ad1deefceaac14e5a33e2be",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26184371184371186,
+      "header": "DATA 16380 e47ebcb7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123901.780100Z_4329a87f2868.bin",
+      "sha256": "4329a87f28680771efe9bcacbffa71db6b455040a43d64b8cee9d921e539cf75",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2150793650793651,
+      "header": "DATA 16380 c5719de1 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123908.569221Z_d84ea8943620.bin",
+      "sha256": "d84ea8943620c665acaddcfc7b831b75c66119933c4f18925b072ee24d87ff27",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.24743589743589745,
+      "header": "DATA 16380 45601c67 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123915.358196Z_c98247ebdf7b.bin",
+      "sha256": "c98247ebdf7b05242dce5a68049e59fc690bec4e18986bf594c70c1b241f8659",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.30915750915750917,
+      "header": "DATA 16380 d525a8bc 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123922.148433Z_56cf86fe784e.bin",
+      "sha256": "56cf86fe784e991922a4d106a908281129775dd322c4f23f605e822fb638bb12",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.08754578754578754,
+      "header": "DATA 16380 5f897b7b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123929.021306Z_354081086f66.bin",
+      "sha256": "354081086f66706c9a1463e7e1d163407941b912348aed0b1603d362d863bf94",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22179487179487178,
+      "header": "DATA 16380 b45e5de8 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123935.810494Z_a914e383c26c.bin",
+      "sha256": "a914e383c26c0132d6b82166b59c26a68a1f24b51ff624f70079708fcd07bb60",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25506715506715505,
+      "header": "DATA 16380 ba187514 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123942.599351Z_e1302f5dd2e0.bin",
+      "sha256": "e1302f5dd2e0e73a7f05aaed04dbead2d0dd3fd236d2b66aeb43700050d9bc26",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22258852258852257,
+      "header": "DATA 16380 51633409 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123949.438479Z_e163e5752e33.bin",
+      "sha256": "e163e5752e33e0af5ba901b76c8217633b77dbb6589b50d161932e12e905c1da",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.15989010989010988,
+      "header": "DATA 16380 873ef76e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T123956.276775Z_1147d95862a9.bin",
+      "sha256": "1147d95862a994b429dae3f57a7063c0e27bc146168e8e8d2b8bb57833cf8c0a",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27167277167277165,
+      "header": "DATA 16380 3489981e 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124003.064610Z_00239a1d9139.bin",
+      "sha256": "00239a1d91390bca0947fe502fb72f4f20991517dc6879d198358d516bc2d4e0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.29365079365079366,
+      "header": "DATA 16380 fc786287 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124009.850996Z_4bdfe244062a.bin",
+      "sha256": "4bdfe244062aa4a089f97cbeb5455f6d452f86ce0be316388bf2fa599938334b",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0029304029304029304,
+      "header": "DATA 16380 940a37cd 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124012.861795Z_a415d7db6aad.bin",
+      "sha256": "a415d7db6aad8da023c3e8af7edeef98e925592860e375aaeb147c333bf7ac46",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2695970695970696,
+      "header": "DATA 16380 3467a74c 1027"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124019.651356Z_7b14aade893b.bin",
+      "sha256": "7b14aade893b47d1848fd6cfdd91aa3493d3829d7573f5ca6469a1198698e335",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2971916971916972,
+      "header": "DATA 16380 86e34d8c 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124026.490873Z_16ca645c65e1.bin",
+      "sha256": "16ca645c65e11221a1c78d9f488d653747170afaa6c1bd37c47c7621de63b4ef",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22252747252747251,
+      "header": "DATA 16380 18d88ff0 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124033.278986Z_87ab067aee35.bin",
+      "sha256": "87ab067aee353f13beddac5a7b13433e4bdc40c8f3ad95021f5f4a82432f5609",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.23577533577533577,
+      "header": "DATA 16380 27d668c3 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124040.067955Z_ec2ee7fb3386.bin",
+      "sha256": "ec2ee7fb3386282de4cbc8a91f497e181f1df89188ab21d3bfbf9f3895cdd3e1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2948107448107448,
+      "header": "DATA 16380 3931149f 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124046.857113Z_91a54541d6e1.bin",
+      "sha256": "91a54541d6e121ac0843681ad65a25a7c418d755699ef1a2bca60c71da4f1a74",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22551892551892552,
+      "header": "DATA 16380 cfa93df1 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124054.112887Z_ca6001621ac0.bin",
+      "sha256": "ca6001621ac0029bcb84d96365916e3baa8dd5c485517b94c542397669c3c5a7",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27362637362637365,
+      "header": "DATA 16380 22a9c293 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124100.973458Z_7e1a2d772148.bin",
+      "sha256": "7e1a2d7721483ce7916fb5eed07746f65ce3b149089e39ef220496ce34e564bc",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.025824175824175823,
+      "header": "DATA 16380 4d0acf3b 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124104.041500Z_9828839cecc8.bin",
+      "sha256": "9828839cecc8fd9512c0aad66994c4cc449c048b44d77886392c73cb0fadb427",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2551282051282051,
+      "header": "DATA 16380 f6bd9f3f 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124110.831576Z_e14f706d8471.bin",
+      "sha256": "e14f706d8471a1f3d30e375ea070cdcd2b269cc3eef8e49294e2656fb958b151",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.31184371184371185,
+      "header": "DATA 16380 eca9ec33 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124117.617460Z_efac2b33576f.bin",
+      "sha256": "efac2b33576f41010349a33dc73e2667e72070f561e2eb728cb7509d5eef669f",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.21996336996336996,
+      "header": "DATA 16380 5aa8426e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124120.639615Z_914633ddef24.bin",
+      "sha256": "914633ddef246b6a21be99f50ff62326f391be042f3504d7bc98ffb50122a4b0",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26153846153846155,
+      "header": "DATA 16380 c2920baf 1025"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124127.472620Z_d38d42a1f791.bin",
+      "sha256": "d38d42a1f791932c7527fa1610148d004a23f4a354b4f400c7d0a77c4a0173d1",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2315018315018315,
+      "header": "DATA 16380 f8b4ad92 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124130.496507Z_9faa4c449ede.bin",
+      "sha256": "9faa4c449ede03351fa0036443a113274d5f27921afbfe0c2d379c539a31eaa9",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25647130647130645,
+      "header": "DATA 16380 c87f2e40 1026"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124137.284527Z_a3c1a38e54fd.bin",
+      "sha256": "a3c1a38e54fd0af2faa63113896d1b362c27bea838f96de6afa255ec5b7fcf08",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2208180708180708,
+      "header": "DATA 16380 8c5ab1d2 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124144.070745Z_fff271170465.bin",
+      "sha256": "fff27117046592040b4d6b3825137a60870955c3b95cce8e19837ac40da2fbcf",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.10873015873015873,
+      "header": "DATA 16380 ca447b0d 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124147.034927Z_b01d4e328c45.bin",
+      "sha256": "b01d4e328c45a4911ef68017a0a3d4f79aac77cfcdeea4433001969ebd9e055c",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.25,
+      "header": "DATA 16380 87f63181 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124153.833983Z_59ab83349a34.bin",
+      "sha256": "59ab83349a3401cb4e11d23fc6b0f3f1209f61a2e88f6edff8555dd4ce799aaf",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2493894993894994,
+      "header": "DATA 16380 aadc75b9 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124200.691867Z_dcde86751c38.bin",
+      "sha256": "dcde86751c38985c2ac3bb24adbafddaa78bb0ac8540e358b1f3d0d20d66b96d",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2515873015873016,
+      "header": "DATA 16380 425c4bed 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124207.480095Z_6d49749f7fb0.bin",
+      "sha256": "6d49749f7fb05419abc17d2caa987c4f0243c6b8f23761587bf6dc8b76e17ff3",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2608058608058608,
+      "header": "DATA 16380 2a0eff83 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124214.269931Z_3634787bdaf1.bin",
+      "sha256": "3634787bdaf1422c598ce2357bff3b0d9f467dd5e5809a165678ba1f59499df8",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2771062271062271,
+      "header": "DATA 16380 7e769e9e 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124221.059079Z_b3324b3f087a.bin",
+      "sha256": "b3324b3f087ad7281ed57a10aa45254f9aa6df3e248e943fbd09e32c901bfc02",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.30634920634920637,
+      "header": "DATA 16380 527ab0c7 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124227.860270Z_e3f60030f7f2.bin",
+      "sha256": "e3f60030f7f2915f8ead68e1b98fb9a5ad81b485225cde8a5a86e67ecd7a24c4",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2985958485958486,
+      "header": "DATA 16380 c85ea242 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124234.751340Z_1e6e00d932ba.bin",
+      "sha256": "1e6e00d932ba5cdaee93dfb62be32e8cfd1864bf97d619ede846f7d91982d689",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.003540903540903541,
+      "header": "DATA 16380 04f93f78 1028"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124241.540177Z_d53b987a453b.bin",
+      "sha256": "d53b987a453b70e5444003dfa27fa22863577adf029cb19d28e3a07467ba0bb6",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.29945054945054944,
+      "header": "DATA 16380 6d612f65 1029"
+    },
+    {
+      "kind": "TX",
+      "file": "P2G_TX_LO2407_RATE6_n16380_20261203T124248.329154Z_e689b74f810b.bin",
+      "sha256": "e689b74f810b74bcbaf594b6fff2a48cd196b4a32614dd39fa97744ccd554a70",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0028693528693528696,
+      "header": "DATA 16380 7339fdeb 1029"
+    }
+  ],
+  "rail_frac": 0.0,
+  "format_ok_frac": 1.0,
+  "geometry": {
+    "class": "PHYSICALLY_NEARFIELD",
+    "operator_confirmed": true,
+    "note": ".88/.89 directly adjacent to SLZB-06 (Phase 2F addendum geometry)"
+  }
+}
