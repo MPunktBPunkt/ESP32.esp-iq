@@ -1,0 +1,211 @@
+{
+  "pre": {
+    "utc": "20261203T143704.550122Z",
+    "wsdcgq_ieee": "0x00158d0005447a81",
+    "dst_short": "0x6DE4",
+    "zigbee_connection": true,
+    "wsdcgq_available": true,
+    "wsdcgq_lqi": 255
+  },
+  "unicast": {
+    "dst_short": "0x6DE4",
+    "dst_endpoint": 1,
+    "requests": 40,
+    "tx_ok": 40,
+    "tx_fail": 0,
+    "data_confirm_ok": 0,
+    "data_confirm_fail": 0,
+    "data_confirm_timeout": 40,
+    "data_confirm_statuses": [],
+    "sreq_statuses": [
+      {
+        "tsn": 0,
+        "status": 0
+      },
+      {
+        "tsn": 1,
+        "status": 0
+      },
+      {
+        "tsn": 2,
+        "status": 0
+      },
+      {
+        "tsn": 3,
+        "status": 0
+      },
+      {
+        "tsn": 4,
+        "status": 0
+      },
+      {
+        "tsn": 5,
+        "status": 0
+      },
+      {
+        "tsn": 6,
+        "status": 0
+      },
+      {
+        "tsn": 7,
+        "status": 0
+      },
+      {
+        "tsn": 8,
+        "status": 0
+      },
+      {
+        "tsn": 9,
+        "status": 0
+      },
+      {
+        "tsn": 10,
+        "status": 0
+      },
+      {
+        "tsn": 11,
+        "status": 0
+      },
+      {
+        "tsn": 12,
+        "status": 0
+      },
+      {
+        "tsn": 13,
+        "status": 0
+      },
+      {
+        "tsn": 14,
+        "status": 0
+      },
+      {
+        "tsn": 15,
+        "status": 0
+      },
+      {
+        "tsn": 16,
+        "status": 0
+      },
+      {
+        "tsn": 17,
+        "status": 0
+      },
+      {
+        "tsn": 18,
+        "status": 0
+      },
+      {
+        "tsn": 19,
+        "status": 0
+      },
+      {
+        "tsn": 20,
+        "status": 0
+      },
+      {
+        "tsn": 21,
+        "status": 0
+      },
+      {
+        "tsn": 22,
+        "status": 0
+      },
+      {
+        "tsn": 23,
+        "status": 0
+      },
+      {
+        "tsn": 24,
+        "status": 0
+      },
+      {
+        "tsn": 25,
+        "status": 0
+      },
+      {
+        "tsn": 26,
+        "status": 0
+      },
+      {
+        "tsn": 27,
+        "status": 0
+      },
+      {
+        "tsn": 28,
+        "status": 0
+      },
+      {
+        "tsn": 29,
+        "status": 0
+      },
+      {
+        "tsn": 30,
+        "status": 0
+      },
+      {
+        "tsn": 31,
+        "status": 0
+      },
+      {
+        "tsn": 32,
+        "status": 0
+      },
+      {
+        "tsn": 33,
+        "status": 0
+      },
+      {
+        "tsn": 34,
+        "status": 0
+      },
+      {
+        "tsn": 35,
+        "status": 0
+      },
+      {
+        "tsn": 36,
+        "status": 0
+      },
+      {
+        "tsn": 37,
+        "status": 0
+      },
+      {
+        "tsn": 38,
+        "status": 0
+      },
+      {
+        "tsn": 39,
+        "status": 0
+      }
+    ],
+    "tx_power_req_value": 5,
+    "tx_power_absolute_dbm": "UNKNOWN",
+    "network": {
+      "channel": 11,
+      "pan_id": 5706,
+      "ieee": "00:12:4b:00:2f:8e:55:d1",
+      "nominal_center_mhz": 2405
+    },
+    "tx_power_rsp_StatusOrPower": 0,
+    "elapsed_s": 82.89180278778076
+  },
+  "cap16": [],
+  "verdict": {
+    "UNICAST_STIMULUS": "NOT_VERIFIED",
+    "UNICAST_ACK_EVIDENCE": "FAIL",
+    "note": "DataConfirm SUCCESS is stronger than SREQ tx_ok, but still not absolute RF spectrum proof. Broadcast Phase-2G tx_ok remains non-ACK."
+  },
+  "toggle": {
+    "disable": {
+      "before": true,
+      "requested": false,
+      "utc": "20261203T143708.845436Z"
+    },
+    "enable": {
+      "before": false,
+      "requested": true,
+      "utc": "20261203T143843.591307Z"
+    }
+  }
+}

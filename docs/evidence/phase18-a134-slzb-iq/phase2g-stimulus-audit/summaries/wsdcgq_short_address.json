@@ -1,0 +1,10 @@
+{
+  "ieee": "0x00158d0005447a81",
+  "nwk": 28132,
+  "nwk_hex": "0x6DE4",
+  "type": "EndDevice",
+  "modelZigbee": "lumi.weather",
+  "source": "zigbee.0 sendTo getDevices → info.device.nwk",
+  "queried_utc": "20261203T143600Z",
+  "class": "FACT"
+}

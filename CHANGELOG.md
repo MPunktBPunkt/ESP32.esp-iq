@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.4 — 2026-12-03
+
+### Phase 2G stimulus assurance audit
+
+- Qualify broadcast `tx_ok` (no MAC-ACK) and TXPower absolute dBm as UNKNOWN
+- WSDCGQ short `0x6DE4`; unicast verify NOT_VERIFIED (DataConfirm timeout)
+- Report: `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-STIMULUS-AUDIT-REPORT.md`
+
 ## 0.9.3 — 2026-12-03
 
 ### Phase 2G live + format contract completion

@@ -1,0 +1,122 @@
+{
+  "lo": 2403,
+  "idle_p99": 0.34122267401071604,
+  "idle_max": 0.4076677805849259,
+  "n_outliers_gt_idle_p99": 8,
+  "n_outliers_gt_idle_max": 0,
+  "outliers": [
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T120551.706974Z_5a016d580a0e.bin",
+      "E_offdc": 0.38509423289669314,
+      "E_artifact": 0.20556603952387106,
+      "E_total": 4936.46514041514,
+      "offdc_peak_hz": 535156.25,
+      "offdc_peak_frac": 0.16095900150354175,
+      "artifact_peak_hz": -535156.25,
+      "artifact_peak_frac": 0.1277377608796568,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.0438715588859771,
+      "margin_vs_idle_max": -0.022573547688232776
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115801.977196Z_9b54267832fc.bin",
+      "E_offdc": 0.381918026812812,
+      "E_artifact": 0.20307928677280218,
+      "E_total": 4888.378571428571,
+      "offdc_peak_hz": 529296.875,
+      "offdc_peak_frac": 0.14473050233253126,
+      "artifact_peak_hz": -529296.875,
+      "artifact_peak_frac": 0.11325693513785338,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.04069535280209596,
+      "margin_vs_idle_max": -0.025749753772113915
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115310.993822Z_7a92c30cbe95.bin",
+      "E_offdc": 0.372757012331446,
+      "E_artifact": 0.20363038503915093,
+      "E_total": 4968.96971916972,
+      "offdc_peak_hz": 533203.125,
+      "offdc_peak_frac": 0.02963372123082642,
+      "artifact_peak_hz": -533203.125,
+      "artifact_peak_frac": 0.023020241481251973,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.03153433832072994,
+      "margin_vs_idle_max": -0.03491076825347994
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T120915.636468Z_13ab35ccef05.bin",
+      "E_offdc": 0.3677399887473177,
+      "E_artifact": 0.24184773232190881,
+      "E_total": 10039.554395604395,
+      "offdc_peak_hz": 539062.5,
+      "offdc_peak_frac": 0.08439444181302512,
+      "artifact_peak_hz": -539062.5,
+      "artifact_peak_frac": 0.089692623307498,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.026517314736601683,
+      "margin_vs_idle_max": -0.039927791837608195
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115808.772779Z_5753b41b28eb.bin",
+      "E_offdc": 0.3677273787712918,
+      "E_artifact": 0.24590935539080103,
+      "E_total": 5033.063797313797,
+      "offdc_peak_hz": 527343.75,
+      "offdc_peak_frac": 0.08926018766259414,
+      "artifact_peak_hz": -527343.75,
+      "artifact_peak_frac": 0.10313984601844044,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.02650470476057576,
+      "margin_vs_idle_max": -0.03994040181363412
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T120501.059372Z_d3e2724ad857.bin",
+      "E_offdc": 0.3570160731130213,
+      "E_artifact": 0.09129159514512078,
+      "E_total": 25.88986568986569,
+      "offdc_peak_hz": 941406.25,
+      "offdc_peak_frac": 0.0007205595087218646,
+      "artifact_peak_hz": -296875.0,
+      "artifact_peak_frac": 0.0007546278433914928,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.01579339910230526,
+      "margin_vs_idle_max": -0.05065170747190462
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115048.328673Z_071a4f744f91.bin",
+      "E_offdc": 0.3467040220172716,
+      "E_artifact": 0.2585453387046179,
+      "E_total": 6591.579731379731,
+      "offdc_peak_hz": 537109.375,
+      "offdc_peak_frac": 0.10377946512536391,
+      "artifact_peak_hz": -537109.375,
+      "artifact_peak_frac": 0.1379683150783205,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.005481348006555531,
+      "margin_vs_idle_max": -0.06096375856765435
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115721.096856Z_47088e1d3f32.bin",
+      "E_offdc": 0.34209346964602505,
+      "E_artifact": 0.20838711138037694,
+      "E_total": 5384.964957264957,
+      "offdc_peak_hz": 537109.375,
+      "offdc_peak_frac": 0.03559256001064347,
+      "artifact_peak_hz": -537109.375,
+      "artifact_peak_frac": 0.029808081537197356,
+      "gt_idle_max": false,
+      "margin_vs_idle_p99": 0.0008707956353090074,
+      "margin_vs_idle_max": -0.06557431093890087
+    }
+  ],
+  "assessment": {
+    "reproducible_structure": "NO \u2014 peaks scattered; none exceed IDLE_max",
+    "near_artifact": "mixed; artifact energy comparable to typical TX",
+    "class": "INFERENCE: consistent with floor/ADC/artifact variance, not TX-only lobe"
+  },
+  "plots": [
+    "docs/evidence/phase18-a134-slzb-iq/phase2g-duty/plots/stimulus_audit/lo2403_outliers8_vs_idle_psd.png",
+    "docs/evidence/phase18-a134-slzb-iq/phase2g-duty/plots/stimulus_audit/lo2403_offdc_peak_hist.png"
+  ]
+}

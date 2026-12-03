@@ -48,7 +48,17 @@ async def znp_flood(
     *,
     tx_power_dbm: int,
     sleep_s: float,
+    dst_short: int | None = None,
+    dst_endpoint: int = 0xFF,
+    wait_data_confirm: bool = False,
+    data_confirm_timeout_s: float = 2.0,
 ) -> None:
+    """AF.DataRequest flood.
+
+    Default destination 0xFFFF is NWK broadcast (no MAC-ACK expected).
+    ``tx_ok`` counts SREQ Status=SUCCESS accepts only — NOT MAC-ACK / NOT RF proof.
+    Optional ``dst_short`` selects unicast; optional DataConfirm capture is separate.
+    """
     from zigpy_znp.api import ZNP
     from zigpy_znp.commands.af import AF, LatencyReq, TransmitOptions
     from zigpy_znp.commands.sys import SYS
@@ -59,16 +69,33 @@ async def znp_flood(
     await znp.connect()
     await znp.load_network_info()
     ch = int(znp.network_info.channel)
+    dst = 0xFFFF if dst_short is None else (int(dst_short) & 0xFFFF)
+    ep = 0xFF if dst_short is None else int(dst_endpoint)
+    mode = "broadcast" if dst_short is None else "unicast"
     stats["network"] = {
         "channel": ch,
         "pan_id": int(znp.network_info.pan_id),
         "nominal_center_mhz": 2405 + 5 * (ch - 11),
         "ieee": str(znp.node_info.ieee),
     }
+    stats["stimulus"] = {
+        "mode": mode,
+        "dst_short": f"0x{dst:04X}",
+        "dst_endpoint": ep,
+        "options": "TransmitOptions.NONE",
+        "tx_ok_meaning": "AF.DataRequest SREQ Status=SUCCESS (stack accepted)",
+        "tx_ok_proves_mac_ack": False,
+        "tx_ok_proves_rf": False,
+        "broadcast_mac_ack": "NOT_APPLICABLE" if mode == "broadcast" else "EXPECTED_IF_PEER_RX",
+    }
     try:
+        # zigpy_znp documents TXPower as requested dBm; StatusOrPower is ambiguous
+        # (Z-Stack 3.30+: status; older: applied power). Do not equate rsp with RF dBm.
         rsp = await znp.request(SYS.SetTxPower.Req(TXPower=tx_power_dbm))
-        stats["tx_power_req_dbm"] = tx_power_dbm
-        stats["tx_power_rsp"] = int(rsp.StatusOrPower)
+        stats["tx_power_req_value"] = tx_power_dbm
+        stats["tx_power_req_label"] = "SYS.SetTxPower.Req(TXPower=…) — API units documented as dBm"
+        stats["tx_power_rsp_StatusOrPower"] = int(rsp.StatusOrPower)
+        stats["tx_power_absolute_dbm"] = "UNKNOWN"
     except Exception as e:
         stats["tx_power_error"] = f"{type(e).__name__}: {e}"
     try:
@@ -88,25 +115,47 @@ async def znp_flood(
 
     stats["tx_ok"] = 0
     stats["tx_fail"] = 0
+    stats["data_confirm_ok"] = 0
+    stats["data_confirm_fail"] = 0
+    stats["data_confirm_timeout"] = 0
+    stats["data_confirm_statuses"] = []
     stats["request_sleep_s"] = sleep_s
     stats["payload_bytes"] = len(payload)
     i = 0
     t0 = time.time()
     while not stop_evt.is_set():
+        tsn = i & 0xFF
         try:
+            confirm_fut = None
+            if wait_data_confirm:
+                confirm_fut = znp.wait_for_response(
+                    AF.DataConfirm.Callback(partial=True, TSN=tsn)
+                )
             await znp.request(
                 AF.DataRequest.Req(
-                    DstAddr=t.NWK(0xFFFF),
-                    DstEndpoint=0xFF,
+                    DstAddr=t.NWK(dst),
+                    DstEndpoint=ep,
                     SrcEndpoint=1,
                     ClusterId=t.ClusterId(0x0006),
-                    TSN=i & 0xFF,
+                    TSN=tsn,
                     Options=TransmitOptions.NONE,
                     Radius=3,
                     Data=payload,
                 )
             )
             stats["tx_ok"] += 1
+            if confirm_fut is not None:
+                try:
+                    conf = await asyncio.wait_for(confirm_fut, timeout=data_confirm_timeout_s)
+                    st = int(conf.Status)
+                    stats["data_confirm_statuses"].append({"tsn": tsn, "status": st})
+                    if st == 0:
+                        stats["data_confirm_ok"] += 1
+                    else:
+                        stats["data_confirm_fail"] += 1
+                except Exception:
+                    stats["data_confirm_timeout"] += 1
+                    confirm_fut.cancel()
         except Exception:
             stats["tx_fail"] += 1
         i += 1
@@ -116,7 +165,15 @@ async def znp_flood(
     await znp.disconnect()
 
 
-def start_flood(slzb: str, tx_power_dbm: int, sleep_s: float) -> tuple[threading.Event, dict, threading.Thread]:
+def start_flood(
+    slzb: str,
+    tx_power_dbm: int,
+    sleep_s: float,
+    *,
+    dst_short: int | None = None,
+    dst_endpoint: int = 0xFF,
+    wait_data_confirm: bool = False,
+) -> tuple[threading.Event, dict, threading.Thread]:
     stop = threading.Event()
     stats: dict = {}
 
@@ -127,7 +184,17 @@ def start_flood(slzb: str, tx_power_dbm: int, sleep_s: float) -> tuple[threading
         async def runner():
             try:
                 task = asyncio.create_task(
-                    znp_flood(slzb, stop_evt, stats, PAYLOAD, tx_power_dbm=tx_power_dbm, sleep_s=sleep_s)
+                    znp_flood(
+                        slzb,
+                        stop_evt,
+                        stats,
+                        PAYLOAD,
+                        tx_power_dbm=tx_power_dbm,
+                        sleep_s=sleep_s,
+                        dst_short=dst_short,
+                        dst_endpoint=dst_endpoint,
+                        wait_data_confirm=wait_data_confirm,
+                    )
                 )
                 while not stop.is_set():
                     await asyncio.sleep(0.05)
@@ -200,10 +267,27 @@ def main() -> int:
     ap.add_argument("--rate", type=int, default=6)
     ap.add_argument("--tx-dumps", type=int, default=200)
     ap.add_argument("--idle-dumps", type=int, default=100)
-    ap.add_argument("--tx-power-dbm", type=int, default=5, help="SYS.SetTxPower request (dBm)")
+    ap.add_argument(
+        "--tx-power-dbm",
+        type=int,
+        default=5,
+        help="SYS.SetTxPower TXPower request value (API documents dBm; absolute RF dBm remains UNKNOWN until proven)",
+    )
     ap.add_argument("--flood-sleep", type=float, default=0.01, help="seconds between AF.DataRequest")
+    ap.add_argument(
+        "--dst-short",
+        default=None,
+        help="Unicast NWK short address (e.g. 0x6DE4). Default: broadcast 0xFFFF",
+    )
+    ap.add_argument("--dst-endpoint", type=lambda x: int(x, 0), default=1, help="Unicast DstEndpoint (ignored for broadcast)")
+    ap.add_argument(
+        "--wait-data-confirm",
+        action="store_true",
+        help="Also wait for AF.DataConfirm per request (useful for unicast verification)",
+    )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    dst_short = None if args.dst_short in (None, "", "broadcast", "0xFFFF", "0xffff") else int(args.dst_short, 0)
 
     if args.n > 16380:
         print(json.dumps({"error": "N>16380 not supported on CAP16 DUMP_CTRL path"}))
@@ -222,11 +306,16 @@ def main() -> int:
         "rate": args.rate,
         "aperture_s": args.n / fs,
         "lo": args.lo,
-        "tx_power_req_dbm": args.tx_power_dbm,
+        "tx_power_req_value": args.tx_power_dbm,
+        "tx_power_absolute_dbm": "UNKNOWN",
         "flood_sleep_s": args.flood_sleep,
+        "dst_short": None if dst_short is None else f"0x{dst_short:04X}",
+        "dst_mode": "broadcast" if dst_short is None else "unicast",
+        "wait_data_confirm": bool(args.wait_data_confirm),
         "geometry": GEOMETRY,
         "format_contract": "docs/CAP16-RAW-FORMAT.md",
         "order": "IDLE first (no flood), then concurrent flood + TX dumps",
+        "stimulus_note": "tx_ok = AF.DataRequest SREQ accept only; broadcast has no MAC-ACK",
     }
     tag = f"lo{args.lo}"
     (OUT / "summaries" / f"phase2g_plan_{tag}.json").write_text(json.dumps(plan, indent=2) + "\n")
@@ -243,14 +332,28 @@ def main() -> int:
             rows.append(row)
             print(f"IDLE {i+1}/{args.idle_dumps} rail={row['rail']} {row['file'][:48]}")
 
-        stop, stats, th = start_flood(args.slzb, args.tx_power_dbm, args.flood_sleep)
+        stop, stats, th = start_flood(
+            args.slzb,
+            args.tx_power_dbm,
+            args.flood_sleep,
+            dst_short=dst_short,
+            dst_endpoint=args.dst_endpoint,
+            wait_data_confirm=bool(args.wait_data_confirm),
+        )
         if stats.get("connect_error") or not stats.get("network"):
             print(json.dumps({"error": "slzb_flood_failed", "stats": stats}, indent=2))
             stop.set()
             th.join(timeout=5)
             return 2
 
-        print("flood network", stats.get("network"), "tx_power", stats.get("tx_power_rsp"))
+        print(
+            "flood network",
+            stats.get("network"),
+            "stimulus",
+            stats.get("stimulus"),
+            "tx_power_StatusOrPower",
+            stats.get("tx_power_rsp_StatusOrPower"),
+        )
         time.sleep(0.5)
         t_flood0 = time.time()
         print(f"=== TX LO{args.lo} concurrent flood ===")

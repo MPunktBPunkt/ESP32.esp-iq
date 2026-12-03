@@ -23,8 +23,10 @@ geometry: PHYSICALLY_NEARFIELD (.88/.89 adjacent to SLZB-06; operator-confirmed)
 | SLZB | CH11 / nominal RF 2405 MHz, pan 5706 | FACT |
 | Payload | 100 B | FACT |
 | Request spacing | 10 ms sleep between AF.DataRequest | FACT |
-| TX power request | `SYS.SetTxPower(TXPower=5)` dBm | FACT |
+| TX power request | `SYS.SetTxPower(TXPower=5)` (API documents dBm; absolute RF dBm **UNKNOWN**) | FACT request / UNKNOWN absolute |
 | TX power rsp | `StatusOrPower=0` (ZNP union: status SUCCESS **or** applied 0 dBm — ambiguous) | UNKNOWN which meaning |
+| Stimulus dest | `DstAddr=0xFFFF` NWK **broadcast** (no MAC-ACK expected) | FACT — see `PHASE2G-STIMULUS-AUDIT-REPORT.md` |
+| Stimulus assurance | **INCOMPLETE** (`tx_ok` = SREQ accept only; not MAC-ACK / not RF proof) | FACT after stimulus audit |
 | Geometry | nearfield, operator-confirmed | FACT |
 | Order | IDLE (no flood) then concurrent flood + TX dumps | FACT |
 
@@ -105,7 +107,16 @@ aperture remains the next RF lever — do not claim “SLZB emits no RF”.
 | INFERENCE | Estimated duty 3–9 %; aperture still short vs 1–4 ms Zigbee frames |
 | HYPOTHESIS | Longer composed aperture (3B Stage2) may still catch bursts; PHY blanking of non-WiFi remains open |
 | UNKNOWN | Applied TX power dBm (rsp=0 ambiguous); true on-air duty |
-| REJECTED | `tx_ok` ⇒ on-air frames; SLZB_CH11_RF PROVEN; −540 kHz as Zigbee; “SLZB emits no RF” |
+| REJECTED | `tx_ok` ⇒ on-air frames; `tx_ok` ⇒ MAC-ACK (broadcast); `tx_ok` ⇒ RF burst proven; SLZB_CH11_RF PROVEN; −540 kHz as Zigbee; “SLZB emits no RF”; absolute “5 dBm” from request alone |
+
+## Stimulus assurance addendum (2026-12-03)
+
+Measurement results above remain **COMPLETE**. Stimulus chain qualified in `PHASE2G-STIMULUS-AUDIT-REPORT.md`:
+
+- `STIMULUS_RF_ASSURANCE = INCOMPLETE`
+- `BROADCAST_ACK_EVIDENCE = NOT_APPLICABLE`
+- `TX_POWER_ABSOLUTE = UNKNOWN`
+- Unicast to WSDCGQ `0x6DE4`: SREQ ok, **no** DataConfirm → `UNICAST_STIMULUS = NOT_VERIFIED`
 
 ## 3B note
 
