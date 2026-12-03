@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.2 — 2026-12-03
+
+### Format contract + Phase 3A
+
+- `docs/CAP16-RAW-FORMAT.md` + `tools/cap16_raw_format.py` — self-describing RAW sidecar `format` / `format_check` (Q_wire=−Q, aperture, device, metric units)
+- Phase 3 plan + PHY aperture note (`IQ_CAP16_MAX_SAMPLES=16380` hard dump limit): `docs/evidence/phase18-a134-slzb-iq/PHASE3-PLAN.md`
+- Phase 3A offline AGC/Gain report: `phase3a-agc/PHASE3A-AGC-CHARACTERIZATION-REPORT.md` (no clean E∝amp²; clip @ amp500; high-floor ≠ amp @2437)
+
 ## 0.9.1 — 2026-11-30
 
 ### Documentation

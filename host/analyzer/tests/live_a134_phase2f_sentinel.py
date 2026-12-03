@@ -299,12 +299,24 @@ def analyze_frame(
 
 
 def save_raw(frame: dict, payload: bytes) -> None:
+    from cap16_raw_format import write_raw_pair  # noqa: WPS433
+
     sha = (frame.get("sha256") or "none")[:16]
     path = OUT / "raw" / f"{frame['tag']}_{frame['seq']:04d}_{sha}.bin"
-    path.write_bytes(payload)
-    meta = {**frame, "raw_path": str(path.relative_to(ROOT))}
-    path.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
-    frame["raw_path"] = meta["raw_path"]
+    rel = str(path.relative_to(ROOT))
+    meta = {**frame, "raw_path": rel}
+    n = int(frame.get("n") or frame.get("sample_count") or (len(payload) // 2))
+    rate = int(frame.get("rate") or frame.get("rate_code") or 6)
+    write_raw_pair(
+        path,
+        payload,
+        meta,
+        sample_count=n,
+        rate_code=rate,
+        device=str(frame.get("device") or "esp32s3-88"),
+        device_port=frame.get("device_port") or frame.get("port") or RX_PORT,
+    )
+    frame["raw_path"] = rel
 
 
 def run_sentinel_loop(

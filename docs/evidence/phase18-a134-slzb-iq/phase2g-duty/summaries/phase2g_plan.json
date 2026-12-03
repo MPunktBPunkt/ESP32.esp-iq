@@ -1,0 +1,11 @@
+{
+  "phase": "2G",
+  "payload_bytes": 100,
+  "tx_dumps_target": 200,
+  "idle_dumps_target": 50,
+  "n": 4096,
+  "rate": 6,
+  "aperture_s": 0.000256,
+  "lo": 2405,
+  "format_contract": "docs/CAP16-RAW-FORMAT.md"
+}
