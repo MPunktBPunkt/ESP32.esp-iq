@@ -252,18 +252,33 @@ static void handleLine(const String& raw) {
                              (unsigned)snap.r63_5_h1;
         const unsigned wH0 = ((unsigned)snap.r63_3_h0 << 16) | ((unsigned)snap.r63_4_h0 << 8) |
                              (unsigned)snap.r63_5_h0;
-        char buf[420];
+        const unsigned preW = ((unsigned)snap.pre_r63_3 << 16) | ((unsigned)snap.pre_r63_4 << 8) |
+                              (unsigned)snap.pre_r63_5;
+        const unsigned postW = ((unsigned)snap.post_r63_3 << 16) | ((unsigned)snap.post_r63_4 << 8) |
+                               (unsigned)snap.post_r63_5;
+        char buf[720];
         snprintf(buf, sizeof(buf),
                  "PLLPROBE path=%s req=%u chanfreq=%u offset=%u "
                  "w_h1=%06x w_h0=%06x "
                  "r63_0_h1=%02x r63_3_h1=%02x r63_4_h1=%02x r63_5_h1=%02x "
                  "r62_7_h1=%02x r62_12_h1=%02x r65_0_h1=%02x bit4=%u "
-                 "r67_4_h0=%02x r67_5_h0=%02x r67_4_h1=%02x r67_5_h1=%02x\n",
+                 "r67_4_h0=%02x r67_5_h0=%02x r67_4_h1=%02x r67_5_h1=%02x "
+                 "edge=%u pre_w=%06x post_w=%06x "
+                 "pre_r62=%02x,%02x post_r62=%02x,%02x "
+                 "pre_s63=%02x,%02x,%02x,%02x post_s63=%02x,%02x,%02x,%02x "
+                 "pre_ck=%02x post_ck=%02x pre_b4=%u post_b4=%u "
+                 "pre67=%02x,%02x,%02x,%02x post67=%02x,%02x,%02x,%02x\n",
                  pathName, (unsigned)snap.requestedMhz, (unsigned)snap.chanfreqMhz,
                  (unsigned)snap.offsetCalled, wH1, wH0, snap.r63_0_h1, snap.r63_3_h1,
                  snap.r63_4_h1, snap.r63_5_h1, snap.r62_7_h1, snap.r62_12_h1, snap.r65_0_h1,
                  (snap.r65_0_h1 & 0x10) ? 1u : 0u, snap.r67_4_h0, snap.r67_5_h0, snap.r67_4_h1,
-                 snap.r67_5_h1);
+                 snap.r67_5_h1, (unsigned)snap.edgeValid, preW, postW, snap.pre_r62_7,
+                 snap.pre_r62_12, snap.post_r62_7, snap.post_r62_12, snap.pre_r63_0, snap.pre_r63_3,
+                 snap.pre_r63_4, snap.pre_r63_5, snap.post_r63_0, snap.post_r63_3, snap.post_r63_4,
+                 snap.post_r63_5, snap.pre_r65_0, snap.post_r65_0,
+                 (snap.pre_r65_0 & 0x10) ? 1u : 0u, (snap.post_r65_0 & 0x10) ? 1u : 0u,
+                 snap.pre_r67_4_h0, snap.pre_r67_5_h0, snap.pre_r67_4_h1, snap.pre_r67_5_h1,
+                 snap.post_r67_4_h0, snap.post_r67_5_h0, snap.post_r67_4_h1, snap.post_r67_5_h1);
         reply(buf);
         return;
     }

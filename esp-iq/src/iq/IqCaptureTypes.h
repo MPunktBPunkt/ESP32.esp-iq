@@ -53,6 +53,30 @@ struct IqPllSnap {
     uint8_t r67_5_h0 = 0;
     uint8_t r67_4_h1 = 0;
     uint8_t r67_5_h1 = 0;
+    /* Immediate edges of the one set_rf_freq_offset call. 0 when that call is skipped. */
+    uint8_t edgeValid = 0;
+    uint8_t pre_r62_7 = 0;
+    uint8_t pre_r62_12 = 0;
+    uint8_t pre_r63_0 = 0;
+    uint8_t pre_r63_3 = 0;
+    uint8_t pre_r63_4 = 0;
+    uint8_t pre_r63_5 = 0;
+    uint8_t pre_r65_0 = 0;
+    uint8_t pre_r67_4_h0 = 0;
+    uint8_t pre_r67_5_h0 = 0;
+    uint8_t pre_r67_4_h1 = 0;
+    uint8_t pre_r67_5_h1 = 0;
+    uint8_t post_r62_7 = 0;
+    uint8_t post_r62_12 = 0;
+    uint8_t post_r63_0 = 0;
+    uint8_t post_r63_3 = 0;
+    uint8_t post_r63_4 = 0;
+    uint8_t post_r63_5 = 0;
+    uint8_t post_r65_0 = 0;
+    uint8_t post_r67_4_h0 = 0;
+    uint8_t post_r67_5_h0 = 0;
+    uint8_t post_r67_4_h1 = 0;
+    uint8_t post_r67_5_h1 = 0;
 };
 
 /**

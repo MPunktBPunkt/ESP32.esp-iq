@@ -92,12 +92,29 @@ static void ckgen_force_normal() {
     }
 }
 
+static void read_offset_edge(uint8_t* r62_7, uint8_t* r62_12, uint8_t* r63_0, uint8_t* r63_3,
+                            uint8_t* r63_4, uint8_t* r63_5, uint8_t* r65_0, uint8_t* r67_4_h0,
+                            uint8_t* r67_5_h0, uint8_t* r67_4_h1, uint8_t* r67_5_h1) {
+    *r62_7 = i2c_read(0x62, 1, 7);
+    *r62_12 = i2c_read(0x62, 1, 12);
+    *r63_0 = i2c_read(0x63, 1, 0);
+    *r63_3 = i2c_read(0x63, 1, 3);
+    *r63_4 = i2c_read(0x63, 1, 4);
+    *r63_5 = i2c_read(0x63, 1, 5);
+    *r65_0 = i2c_read(0x65, 1, 0);
+    *r67_4_h0 = i2c_read(0x67, 0, 4);
+    *r67_5_h0 = i2c_read(0x67, 0, 5);
+    *r67_4_h1 = i2c_read(0x67, 1, 4);
+    *r67_5_h1 = i2c_read(0x67, 1, 5);
+}
+
 /**
  * path 0: product set_chanfreq(requested) inside 2400..2484.
- * path 1: esp-sdr s3_tune — Wi-Fi grid stays set_chanfreq(mhz); otherwise
- * set_chanfreq(2412) then set_rf_freq_offset(0, mhz, 0). CKGEN 5/6 forced off first.
+ * path 1: Wi-Fi grid stays set_chanfreq(mhz). Otherwise set_chanfreq(2412)
+ * then set_rf_freq_offset(0, mhz, 0). CKGEN bit 4 is cleared first on path 1.
+ * edge, when set, is sampled immediately before and after that offset call.
  */
-static bool tune_rx(uint8_t path, uint16_t freqMhz, TuneInfo* info) {
+static bool tune_rx(uint8_t path, uint16_t freqMhz, TuneInfo* info, IqPllSnap* edge = nullptr) {
     uint16_t use = freqMhz;
     if (freqMhz < 2400 || freqMhz > 2484) {
         DiagLog::printf("[IQ] tune_rx: freq %u out of 2400..2484 — using 2412\n",
@@ -129,7 +146,20 @@ static bool tune_rx(uint8_t path, uint16_t freqMhz, TuneInfo* info) {
         }
         set_chanfreq(parked, 0);
         if (!grid) {
+            if (edge) {
+                read_offset_edge(&edge->pre_r62_7, &edge->pre_r62_12, &edge->pre_r63_0,
+                                 &edge->pre_r63_3, &edge->pre_r63_4, &edge->pre_r63_5,
+                                 &edge->pre_r65_0, &edge->pre_r67_4_h0, &edge->pre_r67_5_h0,
+                                 &edge->pre_r67_4_h1, &edge->pre_r67_5_h1);
+            }
             set_rf_freq_offset(0, use, 0);
+            if (edge) {
+                read_offset_edge(&edge->post_r62_7, &edge->post_r62_12, &edge->post_r63_0,
+                                 &edge->post_r63_3, &edge->post_r63_4, &edge->post_r63_5,
+                                 &edge->post_r65_0, &edge->post_r67_4_h0, &edge->post_r67_5_h0,
+                                 &edge->post_r67_4_h1, &edge->post_r67_5_h1);
+                edge->edgeValid = 1;
+            }
         }
     }
     stop_tx_tone(1);
@@ -204,7 +234,7 @@ bool EspSdrCaptureAdapter::probePll(uint8_t path, uint16_t freqMhz, IqPllSnap* o
     out->path = path;
     out->requestedMhz = freqMhz;
     TuneInfo info{};
-    bool ok = tune_rx(path, freqMhz, &info);
+    bool ok = tune_rx(path, freqMhz, &info, out);
     if (ok) {
         out->chanfreqMhz = info.chanfreq;
         out->offsetCalled = info.offsetCalled;
