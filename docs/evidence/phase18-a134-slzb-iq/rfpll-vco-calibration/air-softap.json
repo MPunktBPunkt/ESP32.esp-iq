@@ -1,0 +1,235 @@
+{
+  "started": "2026-12-03T22:37:07Z",
+  "rx": {
+    "port": "/dev/ttyACM1",
+    "serial": "54CE025095",
+    "fw": "0.3.5",
+    "n": 16380,
+    "rate": 6,
+    "fs": 16000000
+  },
+  "tx": {
+    "port": "/dev/ttyUSB0",
+    "serial": "0258691B",
+    "role": "classic ESP32 softap, nominal channel 1, not an S3 and not a calibrated tone",
+    "on": [
+      "ets Jun  8 2016 00:22:57",
+      "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)",
+      "configsip: 0, SPIWP:0xee",
+      "clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00",
+      "mode:DIO, clock div:1",
+      "load:0x3fff0030,len:4876",
+      "ho 0 tail 12 room 4",
+      "load:0x40078000,len:16532",
+      "load:0x40080400,len:3500",
+      "entry 0x400805b4",
+      "softap-rf-source ready",
+      "STATUS on=0 ch=6 freq_mhz=2437 ssid=espiq-lab-tx mac=00:00:00:00:00:00 flood=0",
+      "STATUS on=0 ch=1 freq_mhz=2412 ssid=espiq-lab-tx mac=00:00:00:00:00:00 flood=0",
+      "STATUS on=1 ch=1 freq_mhz=2412 ssid=espiq-lab-tx mac=C8:C9:A3:CB:7B:09 flood=0"
+    ],
+    "off": [
+      "ets Jun  8 2016 00:22:57",
+      "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)",
+      "configsip: 0, SPIWP:0xee",
+      "clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00",
+      "mode:DIO, clock div:1",
+      "load:0x3fff0030,len:4876",
+      "ho 0 tail 12 room 4",
+      "load:0x40078000,len:16532",
+      "load:0x40080400,len:3500",
+      "entry 0x400805b4",
+      "softap-rf-source ready",
+      "STATUS on=0 ch=6 freq_mhz=2437 ssid=espiq-lab-tx mac=00:00:00:00:00:00 flood=0"
+    ]
+  },
+  "untouched": ".88 /dev/ttyACM0 serial 54CE026242",
+  "on_product": [
+    {
+      "header": "DATA 16380 28774a05 1029",
+      "rms": 18.595301905861437,
+      "clip": 0.0,
+      "band_m2_p2": 0.22941195985726306,
+      "band_p5_p75": 0.18305837129496144,
+      "band_m75_m5": 0.16725392572001638
+    },
+    {
+      "header": "DATA 16380 9fd24fd3 1029",
+      "rms": 16.00706308092463,
+      "clip": 0.0,
+      "band_m2_p2": 0.3511236587456146,
+      "band_p5_p75": 0.07780984004632112,
+      "band_m75_m5": 0.14774527004084304
+    },
+    {
+      "header": "ERR incomplete",
+      "error": "ERR incomplete"
+    },
+    {
+      "header": "DATA 16380 a8dcc92d 1030",
+      "rms": 5.009814016201295,
+      "clip": 0.0,
+      "band_m2_p2": 0.25592471814321105,
+      "band_p5_p75": 0.18132361353627927,
+      "band_m75_m5": 0.1913033975561874
+    },
+    {
+      "header": "DATA 16380 e8f19f11 1029",
+      "rms": 86.93923224432967,
+      "clip": 0.0,
+      "band_m2_p2": 0.996990859300737,
+      "band_p5_p75": 0.0007284026110316493,
+      "band_m75_m5": 0.0005852823494821489
+    },
+    {
+      "header": "ERR incomplete",
+      "error": "ERR incomplete"
+    },
+    {
+      "header": "DATA 16380 d42301d2 1028",
+      "rms": 13.062803425731275,
+      "clip": 0.0,
+      "band_m2_p2": 0.2326541518473185,
+      "band_p5_p75": 0.1871296042545766,
+      "band_m75_m5": 0.1567214268876372
+    },
+    {
+      "header": "DATA 16380 63f045f2 1029",
+      "rms": 6.157018121053719,
+      "clip": 0.0,
+      "band_m2_p2": 0.2300855423910702,
+      "band_p5_p75": 0.20002336266283907,
+      "band_m75_m5": 0.16087985049467
+    }
+  ],
+  "on_offset": [
+    {
+      "header": "DATA 16380 ee2d2abe 1029",
+      "rms": 17.969473478379953,
+      "clip": 0.0,
+      "band_m2_p2": 0.24528867425425188,
+      "band_p5_p75": 0.16773338530359094,
+      "band_m75_m5": 0.2094106173894637
+    },
+    {
+      "header": "DATA 16380 518ecd9e 1029",
+      "rms": 13.179818899308845,
+      "clip": 0.0,
+      "band_m2_p2": 0.24532762207430173,
+      "band_p5_p75": 0.155157491475479,
+      "band_m75_m5": 0.2262949401390833
+    },
+    {
+      "header": "ERR incomplete",
+      "error": "ERR incomplete"
+    },
+    {
+      "header": "DATA 16380 3ef6332d 1029",
+      "rms": 10.816837464525129,
+      "clip": 0.0002442002442002442,
+      "band_m2_p2": 0.23922924412705443,
+      "band_p5_p75": 0.16355450833776794,
+      "band_m75_m5": 0.2255994423273216
+    },
+    {
+      "header": "DATA 16380 18f17602 1029",
+      "rms": 29.71833743308983,
+      "clip": 6.105006105006105e-05,
+      "band_m2_p2": 0.07074135068118798,
+      "band_p5_p75": 0.2862651189778278,
+      "band_m75_m5": 0.21255760733659174
+    },
+    {
+      "header": "ERR incomplete",
+      "error": "ERR incomplete"
+    },
+    {
+      "header": "DATA 16380 5f5c4ee8 1029",
+      "rms": 2.924293441767042,
+      "clip": 6.105006105006105e-05,
+      "band_m2_p2": 0.1765304342661096,
+      "band_p5_p75": 0.17467449676592217,
+      "band_m75_m5": 0.28884452352003737
+    },
+    {
+      "header": "DATA 16380 0ab7a7dc 1029",
+      "rms": 12.912189156650381,
+      "clip": 0.0,
+      "band_m2_p2": 0.2443028668567612,
+      "band_p5_p75": 0.17827688706560657,
+      "band_m75_m5": 0.21259748381243057
+    }
+  ],
+  "off_product": [
+    {
+      "header": "DATA 16380 1c0c66cb 1029",
+      "rms": 71.90086358295959,
+      "clip": 0.0,
+      "band_m2_p2": 0.8552519686007175,
+      "band_p5_p75": 0.035395924043867585,
+      "band_m75_m5": 0.03123973393635212
+    },
+    {
+      "header": "DATA 16380 c2b038e5 1029",
+      "rms": 44.986153883965,
+      "clip": 6.105006105006105e-05,
+      "band_m2_p2": 0.4748362393705705,
+      "band_p5_p75": 0.07144629111429761,
+      "band_m75_m5": 0.05745839707791464
+    },
+    {
+      "header": "ERR incomplete",
+      "error": "ERR incomplete"
+    },
+    {
+      "header": "DATA 16380 4ef1cb0d 1029",
+      "rms": 9.67060366848758,
+      "clip": 0.0,
+      "band_m2_p2": 0.24698069095757663,
+      "band_p5_p75": 0.17701641442421387,
+      "band_m75_m5": 0.17275593473889897
+    }
+  ],
+  "off_offset": [
+    {
+      "header": "DATA 16380 83a45cbf 1032",
+      "rms": 73.36917464358739,
+      "clip": 0.0,
+      "band_m2_p2": 0.9608306973419182,
+      "band_p5_p75": 0.008619462263631314,
+      "band_m75_m5": 0.01126591887236419
+    },
+    {
+      "header": "DATA 16380 50509aef 1029",
+      "rms": 12.847864355448605,
+      "clip": 0.0,
+      "band_m2_p2": 0.24613806424117587,
+      "band_p5_p75": 0.16546207822111006,
+      "band_m75_m5": 0.2009821426996571
+    },
+    {
+      "header": "ERR incomplete",
+      "error": "ERR incomplete"
+    },
+    {
+      "header": "DATA 16380 14dc141c 1029",
+      "rms": 18.056497644372964,
+      "clip": 0.0,
+      "band_m2_p2": 0.23902249877425982,
+      "band_p5_p75": 0.16731085388016112,
+      "band_m75_m5": 0.20882713986090695
+    }
+  ],
+  "median": {
+    "on_product_rms": 14.534933253327953,
+    "on_offset_rms": 13.046004027979613,
+    "off_product_rms": 44.986153883965,
+    "off_offset_rms": 18.056497644372964,
+    "on_product_m2": 0.2442894349952648,
+    "on_offset_m2": 0.24176605549190783,
+    "on_product_p5": 0.18219099241562037,
+    "on_offset_p5": 0.17120394103475656,
+    "on_product_m5": 0.1588006386911536,
+    "on_offset_m5": 0.21909846306987607
+  }
+}
