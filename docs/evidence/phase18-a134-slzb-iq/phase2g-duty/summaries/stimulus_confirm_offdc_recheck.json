@@ -1,0 +1,102 @@
+{
+  "offdc_bands_hz": [
+    [
+      700000.0,
+      3000000.0
+    ],
+    [
+      -3000000.0,
+      -900000.0
+    ]
+  ],
+  "artifact_band_hz": [
+    -790000.0,
+    -290000.0
+  ],
+  "mirror_band_hz": [
+    450000.0,
+    650000.0
+  ],
+  "idle_p99": 0.16623756509675994,
+  "idle_max": 0.17189458074351416,
+  "n_tx": 200,
+  "n_idle": 100,
+  "count_tx_gt_idle_p99": 6,
+  "count_tx_gt_idle_max": 4,
+  "old8_recheck": [
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T120551.706974Z_5a016d580a0e.bin",
+      "E_offdc_new": 0.12669173674375556,
+      "E_mirror": 0.25865398451659166,
+      "E_artifact": 0.20556603952387106,
+      "offdc_peak_hz": 1070312.5,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115801.977196Z_9b54267832fc.bin",
+      "E_offdc_new": 0.12363319038369383,
+      "E_mirror": 0.25872852560933496,
+      "E_artifact": 0.20307928677280218,
+      "offdc_peak_hz": 1058593.75,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115310.993822Z_7a92c30cbe95.bin",
+      "E_offdc_new": 0.12733519985991124,
+      "E_mirror": 0.25412259180148256,
+      "E_artifact": 0.20363038503915093,
+      "offdc_peak_hz": 1068359.375,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T120915.636468Z_13ab35ccef05.bin",
+      "E_offdc_new": 0.1413168103659168,
+      "E_mirror": 0.22651850532801607,
+      "E_artifact": 0.24184773232190881,
+      "offdc_peak_hz": 1082031.25,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115808.772779Z_5753b41b28eb.bin",
+      "E_offdc_new": 0.155435886776642,
+      "E_mirror": 0.21330058894762013,
+      "E_artifact": 0.24590935539080103,
+      "offdc_peak_hz": -1052734.375,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T120501.059372Z_d3e2724ad857.bin",
+      "E_offdc_new": 0.31149188671534667,
+      "E_mirror": 0.04388189559766205,
+      "E_artifact": 0.09129159514512078,
+      "offdc_peak_hz": 941406.25,
+      "gt_idle_p99": true,
+      "gt_idle_max": true
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115048.328673Z_071a4f744f91.bin",
+      "E_offdc_new": 0.15287534085576104,
+      "E_mirror": 0.19404539492455408,
+      "E_artifact": 0.2585453387046179,
+      "offdc_peak_hz": -1072265.625,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    },
+    {
+      "file": "P2G_TX_LO2403_RATE6_n16380_20261203T115721.096856Z_47088e1d3f32.bin",
+      "E_offdc_new": 0.10164447409770958,
+      "E_mirror": 0.2443552738618388,
+      "E_artifact": 0.20838711138037694,
+      "offdc_peak_hz": 1078125.0,
+      "gt_idle_p99": false,
+      "gt_idle_max": false
+    }
+  ],
+  "old8_still_gt_p99": 1,
+  "assessment": "OUTLIERS_REMAIN"
+}

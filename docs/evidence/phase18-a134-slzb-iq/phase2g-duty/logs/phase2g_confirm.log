@@ -1,0 +1,124 @@
+pre {"zigbee_connection": true, "wsdcgq_available": true, "wsdcgq_lqi": 255, "smlight_socket_clients": 1, "dst_short": "0x6DE4", "wsdcgq_ieee": "0x00158d0005447a81"}
+disabling zigbee.0 …
+socket_free {'clients': 0, 'wait_s': 23.932878494262695, 'settle_s': 12, 'ok': True}
+=== BROADCAST n=40 ===
+BCAST 1/40 sreq=False conf=TIMEOUT lat_ms=3004.3
+BCAST 2/40 sreq=False conf=TIMEOUT lat_ms=3003.51
+BCAST 3/40 sreq=False conf=TIMEOUT lat_ms=3003.73
+BCAST 4/40 sreq=False conf=TIMEOUT lat_ms=3004.41
+BCAST 5/40 sreq=False conf=TIMEOUT lat_ms=3004.18
+BCAST 6/40 sreq=False conf=TIMEOUT lat_ms=3003.58
+BCAST 7/40 sreq=False conf=TIMEOUT lat_ms=3003.64
+BCAST 8/40 sreq=False conf=TIMEOUT lat_ms=3003.9
+BCAST 9/40 sreq=False conf=TIMEOUT lat_ms=3003.69
+BCAST 10/40 sreq=False conf=TIMEOUT lat_ms=3001.6
+BCAST 11/40 sreq=False conf=TIMEOUT lat_ms=3003.97
+BCAST 12/40 sreq=False conf=TIMEOUT lat_ms=3004.15
+BCAST 13/40 sreq=False conf=TIMEOUT lat_ms=3003.22
+BCAST 14/40 sreq=False conf=TIMEOUT lat_ms=3004.28
+BCAST 15/40 sreq=False conf=TIMEOUT lat_ms=3001.46
+BCAST 16/40 sreq=False conf=TIMEOUT lat_ms=3003.03
+BCAST 17/40 sreq=False conf=TIMEOUT lat_ms=3004.35
+BCAST 18/40 sreq=False conf=TIMEOUT lat_ms=3003.86
+BCAST 19/40 sreq=False conf=TIMEOUT lat_ms=3003.55
+BCAST 20/40 sreq=False conf=TIMEOUT lat_ms=3003.16
+BCAST 21/40 sreq=False conf=TIMEOUT lat_ms=3003.52
+BCAST 22/40 sreq=False conf=TIMEOUT lat_ms=3004.17
+BCAST 23/40 sreq=False conf=TIMEOUT lat_ms=3002.9
+BCAST 24/40 sreq=False conf=TIMEOUT lat_ms=3003.47
+BCAST 25/40 sreq=False conf=TIMEOUT lat_ms=3002.47
+BCAST 26/40 sreq=False conf=TIMEOUT lat_ms=3001.52
+BCAST 27/40 sreq=False conf=TIMEOUT lat_ms=3003.14
+BCAST 28/40 sreq=False conf=TIMEOUT lat_ms=3004.3
+BCAST 29/40 sreq=False conf=TIMEOUT lat_ms=3003.58
+BCAST 30/40 sreq=False conf=TIMEOUT lat_ms=3003.57
+BCAST 31/40 sreq=False conf=TIMEOUT lat_ms=3004.3
+BCAST 32/40 sreq=False conf=TIMEOUT lat_ms=3003.86
+BCAST 33/40 sreq=False conf=TIMEOUT lat_ms=3001.72
+BCAST 34/40 sreq=False conf=TIMEOUT lat_ms=3001.61
+BCAST 35/40 sreq=False conf=TIMEOUT lat_ms=3003.5
+BCAST 36/40 sreq=False conf=TIMEOUT lat_ms=3003.61
+BCAST 37/40 sreq=False conf=TIMEOUT lat_ms=3003.87
+BCAST 38/40 sreq=False conf=TIMEOUT lat_ms=3004.37
+BCAST 39/40 sreq=False conf=TIMEOUT lat_ms=3004.13
+BCAST 40/40 sreq=False conf=TIMEOUT lat_ms=3003.68
+=== UNICAST n=40 dst=0x6DE4 timeout=90.0s ===
+*** Wake WSDCGQ physically now if possible ***
+UCAST 1/40 sreq=True conf=233 lat_ms=12021.07
+UCAST 2/40 sreq=True conf=233 lat_ms=12023.95
+UCAST 3/40 sreq=True conf=233 lat_ms=12022.93
+UCAST 4/40 sreq=True conf=233 lat_ms=12021.11
+UCAST 5/40 sreq=True conf=233 lat_ms=12020.8
+UCAST 6/40 sreq=True conf=233 lat_ms=12019.45
+UCAST 7/40 sreq=True conf=233 lat_ms=12020.86
+UCAST 8/40 sreq=True conf=233 lat_ms=12019.86
+UCAST 9/40 sreq=True conf=233 lat_ms=12022.08
+UCAST 10/40 sreq=True conf=233 lat_ms=12019.68
+UCAST 11/40 sreq=True conf=233 lat_ms=12020.7
+UCAST 12/40 sreq=True conf=233 lat_ms=12019.53
+UCAST 13/40 sreq=True conf=233 lat_ms=12020.55
+UCAST 14/40 sreq=True conf=233 lat_ms=12019.73
+UCAST 15/40 sreq=True conf=233 lat_ms=12019.63
+UCAST 16/40 sreq=True conf=233 lat_ms=12019.93
+UCAST 17/40 sreq=True conf=233 lat_ms=12020.33
+UCAST 18/40 sreq=True conf=233 lat_ms=12020.93
+UCAST 19/40 sreq=True conf=233 lat_ms=12019.62
+UCAST 20/40 sreq=True conf=233 lat_ms=12019.63
+UCAST 21/40 sreq=True conf=233 lat_ms=12019.84
+UCAST 22/40 sreq=True conf=233 lat_ms=12022.91
+UCAST 23/40 sreq=True conf=233 lat_ms=12018.69
+UCAST 24/40 sreq=True conf=233 lat_ms=12019.98
+UCAST 25/40 sreq=True conf=233 lat_ms=12020.92
+UCAST 26/40 sreq=True conf=233 lat_ms=12021.49
+UCAST 27/40 sreq=True conf=233 lat_ms=12019.31
+UCAST 28/40 sreq=True conf=233 lat_ms=12030.25
+UCAST 29/40 sreq=True conf=233 lat_ms=12020.01
+UCAST 30/40 sreq=True conf=233 lat_ms=12018.5
+UCAST 31/40 sreq=True conf=233 lat_ms=12021.85
+UCAST 32/40 sreq=True conf=233 lat_ms=12020.15
+UCAST 33/40 sreq=True conf=233 lat_ms=12019.72
+UCAST 34/40 sreq=True conf=233 lat_ms=12020.78
+UCAST 35/40 sreq=True conf=233 lat_ms=12024.59
+UCAST 36/40 sreq=True conf=233 lat_ms=12020.74
+UCAST 37/40 sreq=True conf=233 lat_ms=12020.64
+UCAST 38/40 sreq=True conf=233 lat_ms=12018.52
+UCAST 39/40 sreq=True conf=233 lat_ms=12020.66
+UCAST 40/40 sreq=True conf=233 lat_ms=12021.65
+=== idle RX listen 15s ===
+summary {
+  "broadcast_stats": {
+    "n": 40,
+    "sreq_ok": 0,
+    "confirm_ok": 0,
+    "confirm_timeout": 40,
+    "confirm_ok_frac": 0.0,
+    "latency_ms_ok": {
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mean": null
+    }
+  },
+  "unicast_stats": {
+    "n": 40,
+    "sreq_ok": 40,
+    "confirm_ok": 0,
+    "confirm_timeout": 0,
+    "confirm_ok_frac": 0.0,
+    "latency_ms_ok": {
+      "n": 0,
+      "min": null,
+      "max": null,
+      "mean": null
+    }
+  },
+  "BROADCAST_MAC_TX": "NOT_PROVEN",
+  "UNICAST_DELIVERY": "NOT_OBSERVED",
+  "SLZB_RX_ZNP": "NOT_OBSERVED",
+  "incoming_af_count": 0,
+  "tx_power_rsp_StatusOrPower": 0,
+  "tx_power_absolute_dbm": "UNKNOWN"
+}
+re-enabling zigbee.0 …
+post {"zigbee_connection": true, "wsdcgq_available": true, "wsdcgq_lqi": 10, "smlight_socket_clients": 1, "restore_ok": true}
+wrote /home/martin/projects/esp-iq/docs/evidence/phase18-a134-slzb-iq/phase2g-duty/summaries/phase2g_confirm_latest.json

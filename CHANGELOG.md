@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.5 — 2026-12-03
+
+### Phase 2G-STIMULUS-CONFIRM (MAC-level TX)
+
+- Unicast AF.DataConfirm `MAC_NO_ACK` ×40 ⇒ `MAC_TX_ATTEMPT: PROVEN`; broadcast SUCCESS gate NOT_PROVEN
+- Off-DC metric excludes +540 kHz mirror (`tools/cap16_offdc.py`); prior 8 outliers mostly resolved
+- Report: `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-CONFIRM-REPORT.md`
+
 ## 0.9.4 — 2026-12-03
 
 ### Phase 2G stimulus assurance audit

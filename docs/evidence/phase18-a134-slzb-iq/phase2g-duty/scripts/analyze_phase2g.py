@@ -10,19 +10,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from cap16_offdc import (  # noqa: E402
+    ARTIFACT_BAND_HZ,
+    ARTIFACT_CENTER_HZ,
+    OFFDC_BANDS_HZ,
+    MIRROR_BAND_HZ,
+)
 from cap16_raw_format import format_check, time_domain_metrics  # noqa: E402
 from iqviz import decode_cap16, hann, fft_radix2, next_pow2_le  # noqa: E402
 
 OUT = ROOT / "docs/evidence/phase18-a134-slzb-iq/phase2g-duty"
 RAW = OUT / "raw"
 FS = 16_000_000
-M540 = -540_000.0
-# Off-DC: avoid DC (±200 kHz) and artifact (±250 kHz around −540 kHz)
-# Zigbee ~2 MHz class: look at ±0.5–3.0 MHz excluding artifact window
-OFFDC_BANDS = [
-    (0.5e6, 3.0e6),
-    (-3.0e6, -0.9e6),  # negative side, stops before artifact−250k (−790k)
-]
+M540 = ARTIFACT_CENTER_HZ
+# Central Off-DC contract (tools/cap16_offdc.py): exclude −540 kHz artifact AND +540 kHz mirror
+OFFDC_BANDS = list(OFFDC_BANDS_HZ)
 
 
 def percentile(xs: list[float], p: float) -> float:
@@ -61,7 +63,8 @@ def analyze_file(path: Path) -> dict:
     td = time_domain_metrics(raw)
     fc = format_check(raw, sample_count=meta.get("sample_count") or meta.get("format", {}).get("sample_count"))
     freqs, power, tot, nfft = spectrum_power(raw)
-    e_art = band_frac(freqs, power, tot, M540 - 250e3, M540 + 250e3)
+    e_art = band_frac(freqs, power, tot, ARTIFACT_BAND_HZ[0], ARTIFACT_BAND_HZ[1])
+    e_mirror = band_frac(freqs, power, tot, MIRROR_BAND_HZ[0], MIRROR_BAND_HZ[1])
     e_off = sum(band_frac(freqs, power, tot, a, b) for a, b in OFFDC_BANDS)
     # peak in off-dc
     off_bins = [(f, p) for f, p in zip(freqs, power) if any(a <= f <= b for a, b in OFFDC_BANDS)]
@@ -81,6 +84,7 @@ def analyze_file(path: Path) -> dict:
         "rms": td["rms"],
         "clip_frac": td["clip_frac"],
         "E_artifact": e_art,
+        "E_mirror": e_mirror,
         "E_offdc": e_off,
         "offdc_peak_hz": fpk,
         "offdc_peak_frac": peak_off_frac,
