@@ -1,0 +1,6 @@
+{
+  "bt_classic_channel": 23,
+  "nominal_rf_mhz": 2425,
+  "lo_mhz": 2425,
+  "raw_rel": "by_lo/lo2425/LOSCAN_LO2425_RATE6_n16380_20261203T154713.309401Z.bin"
+}

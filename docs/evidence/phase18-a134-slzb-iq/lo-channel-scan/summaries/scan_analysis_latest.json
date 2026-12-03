@@ -1,0 +1,3062 @@
+{
+  "schema": "esp-iq.lo_channel_scan.v1",
+  "wifich": {
+    "raw": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+    "ok": true,
+    "chan": 11,
+    "mhz": 2462
+  },
+  "n_captures": 79,
+  "format_ok": 79,
+  "EXTERNAL_RF_YES": 8,
+  "EXTERNAL_RF_NO": 19,
+  "EXTERNAL_RF_UNKNOWN": 52,
+  "LO_MIN_TESTED": 2402,
+  "LO_MAX_TESTED": 2480,
+  "RF_MIN_VERIFIED": 2402.0,
+  "RF_MAX_VERIFIED": 2411.0,
+  "linear_fit_LO_to_RF": {
+    "a": 1.0,
+    "b": 0.0,
+    "n": 8,
+    "rmse_hz": 0.0,
+    "model": "RF_est = a*LO + b with RF_est=LO+BB"
+  },
+  "rows": [
+    {
+      "lo_mhz": 2402,
+      "nominal_rf_mhz": 2402,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2402/LOSCAN_LO2402_RATE6_n16380_20261203T154448.412729Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.2202075702075702,
+      "rms": 84.3310135197594,
+      "E_total": 7111.719841269842,
+      "E_artifact": 0.2430425896702539,
+      "E_mirror": 0.010146384092641948,
+      "E_near_dc": 0.3091731018140816,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.2062371156616683,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.2062371156616683,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1777343.75,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          0
+        ],
+        "ble_channels": [
+          37
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3092>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "30e75c3656f71c2194cb9e36621ce56ed36309f8b12b3919d21ebed66302c526"
+    },
+    {
+      "lo_mhz": 2403,
+      "nominal_rf_mhz": 2403,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2403/LOSCAN_LO2403_RATE6_n16380_20261203T154451.493541Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.17545787545787545,
+      "rms": 70.38134526054301,
+      "E_total": 4953.533760683761,
+      "E_artifact": 0.17225482645648293,
+      "E_mirror": 0.03493501737676597,
+      "E_near_dc": 0.21033076621133134,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.06628002743101,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.06628002743101,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 443359.375,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          1
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b3b4937ecfd0c7ac1b12ab3991c0677fdac0eb2b5275682e3a4476093a1bf7af"
+    },
+    {
+      "lo_mhz": 2404,
+      "nominal_rf_mhz": 2404,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2404/LOSCAN_LO2404_RATE6_n16380_20261203T154458.780741Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22484737484737485,
+      "rms": 64.57971761118135,
+      "E_total": 4170.539926739927,
+      "E_artifact": 0.24916854523229282,
+      "E_mirror": 0.025448378499963672,
+      "E_near_dc": 0.3066303837832188,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.20284918478979458,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.20284918478979458,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 441406.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          2
+        ],
+        "ble_channels": [
+          0
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3066>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "e9d9f8baa7d343b28038a9561993ce34f676464f1d18053857268b5a5b47e998"
+    },
+    {
+      "lo_mhz": 2405,
+      "nominal_rf_mhz": 2405,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2405/LOSCAN_LO2405_RATE6_n16380_20261203T154505.569805Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22405372405372406,
+      "rms": 64.72240290918933,
+      "E_total": 4188.9894383394385,
+      "E_artifact": 0.24920459862216685,
+      "E_mirror": 0.017604936193794288,
+      "E_near_dc": 0.3021666074068142,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.20026103936042997,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.20026103936042997,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 441406.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          3
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3022>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "e14be2fe39fca0426243e195b4db82c02290f89905466ad9b101448c9bac9bb6"
+    },
+    {
+      "lo_mhz": 2406,
+      "nominal_rf_mhz": 2406,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2406/LOSCAN_LO2406_RATE6_n16380_20261203T154512.249745Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27258852258852256,
+      "rms": 73.2399042703742,
+      "E_total": 5364.083577533577,
+      "E_artifact": 0.20148797911352284,
+      "E_mirror": 0.24558681969807547,
+      "E_near_dc": 0.36829421776896065,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.2448526240235471,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.2448526240235471,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          4
+        ],
+        "ble_channels": [
+          1
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3683>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "396cb3e633cce4905a5a3a63c16adeb4fee9bc4662f7147900340f3203255a5b"
+    },
+    {
+      "lo_mhz": 2407,
+      "nominal_rf_mhz": 2407,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2407/LOSCAN_LO2407_RATE6_n16380_20261203T154515.268065Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.26245421245421247,
+      "rms": 82.30292701278488,
+      "E_total": 6773.771794871795,
+      "E_artifact": 0.2374559625471279,
+      "E_mirror": 6.278695064094154e-05,
+      "E_near_dc": 0.30182614833966176,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.20112617391225768,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.20112617391225768,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1779296.875,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          5
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "549f241c6273ef5a0ccfef2a664fbf01e4aec1bfc93b00d9f23da271c2c7f137"
+    },
+    {
+      "lo_mhz": 2408,
+      "nominal_rf_mhz": 2408,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2408/LOSCAN_LO2408_RATE6_n16380_20261203T154522.077129Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.22979242979242978,
+      "rms": 65.88803819763932,
+      "E_total": 4341.233577533578,
+      "E_artifact": 0.2476452799035181,
+      "E_mirror": 0.00292763280121676,
+      "E_near_dc": 0.3228257398225722,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.21298224188060713,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.21298224188060713,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1781250.0,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          6
+        ],
+        "ble_channels": [
+          2
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3228>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b1b3118fe2b947c94070f39049b7f5298f48e3c2ab5f0311a07804e0f3057dd7"
+    },
+    {
+      "lo_mhz": 2409,
+      "nominal_rf_mhz": 2409,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2409/LOSCAN_LO2409_RATE6_n16380_20261203T154528.862774Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27185592185592183,
+      "rms": 70.81819704685394,
+      "E_total": 5015.2170329670325,
+      "E_artifact": 0.2481336542598912,
+      "E_mirror": 0.04159803490782464,
+      "E_near_dc": 0.32715139635350377,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.21784876264404973,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.21784876264404973,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 451171.875,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          7
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3272>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "f5ace88b6218350e999c7877dedad4f702cd17b14ee336ec0b0c67615d3ac7c8"
+    },
+    {
+      "lo_mhz": 2410,
+      "nominal_rf_mhz": 2410,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2410/LOSCAN_LO2410_RATE6_n16380_20261203T154531.874000Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.27362637362637365,
+      "rms": 83.19729005225514,
+      "E_total": 6921.789072039072,
+      "E_artifact": 0.23280475208575907,
+      "E_mirror": 0.00014686773942961675,
+      "E_near_dc": 0.3056449721022751,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.20359772996928419,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.20359772996928419,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1777343.75,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          8
+        ],
+        "ble_channels": [
+          3
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.3056>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "023c47454ed3928c4f8d4d81046c4675f9d32c4072b0b2fdfb59f540ec516650"
+    },
+    {
+      "lo_mhz": 2411,
+      "nominal_rf_mhz": 2411,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2411/LOSCAN_LO2411_RATE6_n16380_20261203T154538.462996Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.08315018315018315,
+      "rms": 58.963642281588335,
+      "E_total": 3476.711111111111,
+      "E_artifact": 0.16801780324841856,
+      "E_mirror": 0.062277003105446156,
+      "E_near_dc": 0.41343395134835115,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.0769420186935408,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0769420186935408,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 455078.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          9
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "YES",
+      "EXTERNAL_RF_reason": [
+        "E_near_dc=0.4134>3*median(0.0736) or >p90"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "c5c45aa94761fc3e6d84f0437e1fe34328bd1550e2a6e6463aaf911d9630a411"
+    },
+    {
+      "lo_mhz": 2412,
+      "nominal_rf_mhz": 2412,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2412/LOSCAN_LO2412_RATE6_n16380_20261203T154545.248379Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.385492443290586,
+      "E_total": 70.31648351648352,
+      "E_artifact": 0.027779781835463695,
+      "E_mirror": 0.006449117566514881,
+      "E_near_dc": 0.04296755323561801,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.012474166574501669,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.012474166574501669,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 9083984.375,
+      "channel_tags": {
+        "wlan_channels": [
+          1
+        ],
+        "bt_classic_channels": [
+          10
+        ],
+        "ble_channels": [
+          4
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "a31ff6a17b6eba4b9b99d2b516ca93926c03957629fbcdf9d6ab9d17461f082b"
+    },
+    {
+      "lo_mhz": 2413,
+      "nominal_rf_mhz": 2413,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2413/LOSCAN_LO2413_RATE6_n16380_20261203T154552.083675Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 13.246120449388453,
+      "E_total": 175.45970695970695,
+      "E_artifact": 0.02330658973178774,
+      "E_mirror": 0.010255346940532028,
+      "E_near_dc": 0.046348713126754044,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.01395707820877239,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.01395707820877239,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8789062.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          11
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "40edc81930e3169f67cd81adfb47f078686417c69ba18cf850c4c4517385c741"
+    },
+    {
+      "lo_mhz": 2414,
+      "nominal_rf_mhz": 2414,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2414/LOSCAN_LO2414_RATE6_n16380_20261203T154558.872749Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 11.908247108888412,
+      "E_total": 141.8063492063492,
+      "E_artifact": 0.022920987462080697,
+      "E_mirror": 0.011828731369225113,
+      "E_near_dc": 0.053342023355512115,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.017889127989700732,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.017889127989700732,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8789062.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          12
+        ],
+        "ble_channels": [
+          5
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "5214c0c51562f0e255f7ea90278d8cbdaa91a6882ec32e676326e599bab2eebc"
+    },
+    {
+      "lo_mhz": 2415,
+      "nominal_rf_mhz": 2415,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2415/LOSCAN_LO2415_RATE6_n16380_20261203T154605.661554Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 11.808809649917528,
+      "E_total": 139.44798534798534,
+      "E_artifact": 0.02357817449260423,
+      "E_mirror": 0.012094928202928243,
+      "E_near_dc": 0.05512999246910868,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.02116986185157782,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.02116986185157782,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7324218.75,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          13
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "cee4506acfc4003de76d083b5e8598883d7d21fe3a6cc61a777a6c5206f087f3"
+    },
+    {
+      "lo_mhz": 2416,
+      "nominal_rf_mhz": 2416,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2416/LOSCAN_LO2416_RATE6_n16380_20261203T154612.450731Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.949618173177303,
+      "E_total": 80.09566544566545,
+      "E_artifact": 0.023345774242177295,
+      "E_mirror": 0.011223310084266807,
+      "E_near_dc": 0.06337730913238446,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.024637842114021934,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.024637842114021934,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7324218.75,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          14
+        ],
+        "ble_channels": [
+          6
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "fdb648f9881f8e375685adf7b2c9e4db72596a6c9183e677f020305ad95857ca"
+    },
+    {
+      "lo_mhz": 2417,
+      "nominal_rf_mhz": 2417,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2417/LOSCAN_LO2417_RATE6_n16380_20261203T154619.239695Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0007936507936507937,
+      "rms": 35.91313713397117,
+      "E_total": 1289.7534188034188,
+      "E_artifact": 0.05065993618241907,
+      "E_mirror": 0.016304607331618152,
+      "E_near_dc": 0.04036754082397235,
+      "peak_frequency_hz": -1539062.5,
+      "peak_baseband_hz": -1539062.5,
+      "peak_frac": 0.0020985195599201264,
+      "near_dc_peak_hz": -1498046.875,
+      "near_dc_peak_frac": 0.0013065734842295533,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": -1498046.875,
+      "OBW90_hz": 9783203.125,
+      "channel_tags": {
+        "wlan_channels": [
+          2
+        ],
+        "bt_classic_channels": [
+          15
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "d6ebb465fb2fde545b8c71234abab65e16457a8d802875fd99ead4f4e5f43950"
+    },
+    {
+      "lo_mhz": 2418,
+      "nominal_rf_mhz": 2418,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2418/LOSCAN_LO2418_RATE6_n16380_20261203T154626.025952Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 11.928974279058002,
+      "E_total": 142.30042735042736,
+      "E_artifact": 0.02283340799978829,
+      "E_mirror": 0.008671985723542738,
+      "E_near_dc": 0.07099782004716172,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.028711748577521855,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.028711748577521855,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7033203.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          16
+        ],
+        "ble_channels": [
+          7
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "31c283a5c8c739774e0edf0bd61d1b25854c285a5abd0c0ef65c9119e07cea39"
+    },
+    {
+      "lo_mhz": 2419,
+      "nominal_rf_mhz": 2419,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2419/LOSCAN_LO2419_RATE6_n16380_20261203T154632.635134Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.398483994924758,
+      "E_total": 153.72240537240538,
+      "E_artifact": 0.026700634185104176,
+      "E_mirror": 0.011029808024072543,
+      "E_near_dc": 0.12433030089978214,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.06442243665613051,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.06442243665613051,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          17
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "c73e131d2996566348de3fabd4cf48c66bd36d602b600e92d05e83c0eb8c290d"
+    },
+    {
+      "lo_mhz": 2420,
+      "nominal_rf_mhz": 2420,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2420/LOSCAN_LO2420_RATE6_n16380_20261203T154639.423934Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.261990468778315,
+      "E_total": 150.35641025641024,
+      "E_artifact": 0.024821454421810368,
+      "E_mirror": 0.010628159226903787,
+      "E_near_dc": 0.12445296707416244,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.06534196432890983,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.06534196432890983,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          18
+        ],
+        "ble_channels": [
+          8
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "39042168c07fbea9e14ed74924f07774c9447af3c6a637505d48519da23bebf8"
+    },
+    {
+      "lo_mhz": 2421,
+      "nominal_rf_mhz": 2421,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2421/LOSCAN_LO2421_RATE6_n16380_20261203T154646.296927Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.438642293679935,
+      "E_total": 71.21068376068376,
+      "E_artifact": 0.029321016806044695,
+      "E_mirror": 0.012122808910520708,
+      "E_near_dc": 0.049791712701215185,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.014444564172188092,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.014444564172188092,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7033203.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          19
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "0abd75f7113dc9e31eb24b94da730c7558fa5c95cd662ce233ace9ce810a13cc"
+    },
+    {
+      "lo_mhz": 2422,
+      "nominal_rf_mhz": 2422,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2422/LOSCAN_LO2422_RATE6_n16380_20261203T154652.942061Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 21.660941762684235,
+      "E_total": 469.19639804639803,
+      "E_artifact": 0.026112760175923923,
+      "E_mirror": 0.009978380943375467,
+      "E_near_dc": 0.04638846418392111,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.01453770156306917,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.01453770156306917,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7617187.5,
+      "channel_tags": {
+        "wlan_channels": [
+          3
+        ],
+        "bt_classic_channels": [
+          20
+        ],
+        "ble_channels": [
+          9
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "d356896f99509aeb26ad1555e5a9ca7d881349f2a05117fed2edc961ce85d6d2"
+    },
+    {
+      "lo_mhz": 2423,
+      "nominal_rf_mhz": 2423,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2423/LOSCAN_LO2423_RATE6_n16380_20261203T154659.731276Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 22.281105899341714,
+      "E_total": 496.4476800976801,
+      "E_artifact": 0.010636675315056653,
+      "E_mirror": 0.0025046282285005393,
+      "E_near_dc": 0.012355423913508119,
+      "peak_frequency_hz": -5417968.75,
+      "peak_baseband_hz": -5417968.75,
+      "peak_frac": 0.0026639270117817357,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.000649615294505552,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 6501953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          21
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "a21d2af42e713e2b303e728f34c3e0a6840e853a2931bbb2d5ae4a0c1df7aff9"
+    },
+    {
+      "lo_mhz": 2424,
+      "nominal_rf_mhz": 2424,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2424/LOSCAN_LO2424_RATE6_n16380_20261203T154706.520121Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 31.02627387118328,
+      "E_total": 962.6296703296704,
+      "E_artifact": 0.015705610945843888,
+      "E_mirror": 0.006801881168838412,
+      "E_near_dc": 0.018605366490389148,
+      "peak_frequency_hz": 4048828.125,
+      "peak_baseband_hz": 4048828.125,
+      "peak_frac": 0.008473507849850716,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0018953976336163287,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8789062.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          22
+        ],
+        "ble_channels": [
+          10
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "2fcb773de3d436da763d462356448eef58aa23b53a26fc394128f7fe43180850"
+    },
+    {
+      "lo_mhz": 2425,
+      "nominal_rf_mhz": 2425,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2425/LOSCAN_LO2425_RATE6_n16380_20261203T154713.309401Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 11.947833803695655,
+      "E_total": 142.7507326007326,
+      "E_artifact": 0.026583472563787184,
+      "E_mirror": 0.00944420472941791,
+      "E_near_dc": 0.0406477702665628,
+      "peak_frequency_hz": -6968750.0,
+      "peak_baseband_hz": -6968750.0,
+      "peak_frac": 0.01332568821413661,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.009784081658520873,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 2929687.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          23
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "d0177e9f1a9ef5bb5a63cf55f107f6fe71813563d4592fcd55565b3b18d37b7a"
+    },
+    {
+      "lo_mhz": 2426,
+      "nominal_rf_mhz": 2426,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2426/LOSCAN_LO2426_RATE6_n16380_20261203T154720.098521Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.561848533187813,
+      "E_total": 73.30525030525031,
+      "E_artifact": 0.022899998275338042,
+      "E_mirror": 0.012465887117285062,
+      "E_near_dc": 0.0629962902669833,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.022615879741736955,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.022615879741736955,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4687500.0,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          24
+        ],
+        "ble_channels": [
+          11,
+          38
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "c454e6488f1c56cd5120dd57c7f355c40f2927bf783ce7f4ccb12850a375f9c7"
+    },
+    {
+      "lo_mhz": 2427,
+      "nominal_rf_mhz": 2427,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2427/LOSCAN_LO2427_RATE6_n16380_20261203T154726.884927Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 11.974135230984931,
+      "E_total": 143.37991452991454,
+      "E_artifact": 0.027651629227386128,
+      "E_mirror": 0.00972103817628265,
+      "E_near_dc": 0.05036010232600279,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.014837049175529362,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.014837049175529362,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 9082031.25,
+      "channel_tags": {
+        "wlan_channels": [
+          4
+        ],
+        "bt_classic_channels": [
+          25
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "a666bfe2a3285e0aa23f4f9a03ae523fce5f7f4381eeadda74103644c310ba44"
+    },
+    {
+      "lo_mhz": 2428,
+      "nominal_rf_mhz": 2428,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2428/LOSCAN_LO2428_RATE6_n16380_20261203T154729.893419Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.450862575384503,
+      "E_total": 89.31880341880341,
+      "E_artifact": 0.023180018591155847,
+      "E_mirror": 0.010577762082660487,
+      "E_near_dc": 0.08257535863989522,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.03909404698456864,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.03909404698456864,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          26
+        ],
+        "ble_channels": [
+          12
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "ea47aa114f5982bdeefec8643636754b293b9cb289f107b4953efc01ebcf9e8c"
+    },
+    {
+      "lo_mhz": 2429,
+      "nominal_rf_mhz": 2429,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2429/LOSCAN_LO2429_RATE6_n16380_20261203T154732.853954Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.152566578259618,
+      "E_total": 83.76947496947497,
+      "E_artifact": 0.02713422096783324,
+      "E_mirror": 0.009606716798144236,
+      "E_near_dc": 0.04307248536615793,
+      "peak_frequency_hz": 4031250.0,
+      "peak_baseband_hz": 4031250.0,
+      "peak_frac": 0.012537031827555107,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.011166887428974787,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7033203.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          27
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "8596933d7277410016a0acc56c0f0e3daba7c61a3e7729917ab9096e9aa3ee5c"
+    },
+    {
+      "lo_mhz": 2430,
+      "nominal_rf_mhz": 2430,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2430/LOSCAN_LO2430_RATE6_n16380_20261203T154735.861302Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 22.619724879006675,
+      "E_total": 511.6519536019536,
+      "E_artifact": 0.022261862945369446,
+      "E_mirror": 0.00951060183042716,
+      "E_near_dc": 0.04279976846406492,
+      "peak_frequency_hz": 4031250.0,
+      "peak_baseband_hz": 4031250.0,
+      "peak_frac": 0.011448353568248658,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.011417364025769627,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7585937.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          28
+        ],
+        "ble_channels": [
+          13
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "3bc334c231ea2aed29d057cb4dfd39e06b2880afeea801a968cf221dfea51600"
+    },
+    {
+      "lo_mhz": 2431,
+      "nominal_rf_mhz": 2431,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2431/LOSCAN_LO2431_RATE6_n16380_20261203T154742.660506Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.02988748568302,
+      "E_total": 144.71819291819293,
+      "E_artifact": 0.026193440856768203,
+      "E_mirror": 0.009984182119134391,
+      "E_near_dc": 0.05789076477414035,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.02142484696910925,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.02142484696910925,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8498046.875,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          29
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "6ae93bf3d35a5ff67e1b28c0c6adda890f76358f7ea6a181ddbe50e98164f840"
+    },
+    {
+      "lo_mhz": 2432,
+      "nominal_rf_mhz": 2432,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2432/LOSCAN_LO2432_RATE6_n16380_20261203T154749.449540Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.510648873890887,
+      "E_total": 90.452442002442,
+      "E_artifact": 0.023441078054149956,
+      "E_mirror": 0.007634108085312145,
+      "E_near_dc": 0.12429681810783381,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.05501163682967298,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.05501163682967298,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 972656.25,
+      "channel_tags": {
+        "wlan_channels": [
+          5
+        ],
+        "bt_classic_channels": [
+          30
+        ],
+        "ble_channels": [
+          14
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "1fb7a918f5b2041c4fff5cdb7e82949a09835dbdce2d739fe7aa1fcc407f79d2"
+    },
+    {
+      "lo_mhz": 2433,
+      "nominal_rf_mhz": 2433,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2433/LOSCAN_LO2433_RATE6_n16380_20261203T154756.286048Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.59443341438432,
+      "E_total": 73.86428571428571,
+      "E_artifact": 0.023001290001705376,
+      "E_mirror": 0.008028319107283074,
+      "E_near_dc": 0.06981116517302573,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.02013529172465214,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.02013529172465214,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7912109.375,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          31
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b910b018ef0eb18f4310bc85f979716a174547cf7bba6438c7ecadf044dedc66"
+    },
+    {
+      "lo_mhz": 2434,
+      "nominal_rf_mhz": 2434,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2434/LOSCAN_LO2434_RATE6_n16380_20261203T154803.084755Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.496361355789682,
+      "E_total": 72.18815628815629,
+      "E_artifact": 0.02512040720551592,
+      "E_mirror": 0.008571386655061995,
+      "E_near_dc": 0.05429608671791525,
+      "peak_frequency_hz": -968750.0,
+      "peak_baseband_hz": -968750.0,
+      "peak_frac": 0.0173262959390519,
+      "near_dc_peak_hz": -968750.0,
+      "near_dc_peak_frac": 0.0173262959390519,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": -968750.0,
+      "OBW90_hz": 7912109.375,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          32
+        ],
+        "ble_channels": [
+          15
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "525ebe5dbe8198eccdcb118293ff00efda67618ea643318c2ca5f35e758e87b4"
+    },
+    {
+      "lo_mhz": 2435,
+      "nominal_rf_mhz": 2435,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2435/LOSCAN_LO2435_RATE6_n16380_20261203T154809.873602Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.675499162254914,
+      "E_total": 75.26428571428572,
+      "E_artifact": 0.024615853992237195,
+      "E_mirror": 0.015192655151425084,
+      "E_near_dc": 0.07361297696567846,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.029685822642314716,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.029685822642314716,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8205078.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          33
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "3843472019a659556c25c381bf833549e067a2629bb43c89d6c69371d751ee9d"
+    },
+    {
+      "lo_mhz": 2436,
+      "nominal_rf_mhz": 2436,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2436/LOSCAN_LO2436_RATE6_n16380_20261203T154816.746747Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 23.211933007482035,
+      "E_total": 538.793833943834,
+      "E_artifact": 0.022205323508805705,
+      "E_mirror": 0.014104770552529528,
+      "E_near_dc": 0.05265886116965212,
+      "peak_frequency_hz": -8000000.0,
+      "peak_baseband_hz": -8000000.0,
+      "peak_frac": 0.019907194088565117,
+      "near_dc_peak_hz": -968750.0,
+      "near_dc_peak_frac": 0.01281009414228891,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": -968750.0,
+      "OBW90_hz": 4687500.0,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          34
+        ],
+        "ble_channels": [
+          16
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "6f8375407a98dba1b1e4dd85c282a6df9d7d4add30fc40af269862d742573966"
+    },
+    {
+      "lo_mhz": 2437,
+      "nominal_rf_mhz": 2437,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2437/LOSCAN_LO2437_RATE6_n16380_20261203T154823.535871Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.681021501536229,
+      "E_total": 75.36013431013431,
+      "E_artifact": 0.028104862995962987,
+      "E_mirror": 0.011093201607127824,
+      "E_near_dc": 0.08476413602778836,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.0356922782294829,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0356922782294829,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7798828.125,
+      "channel_tags": {
+        "wlan_channels": [
+          6
+        ],
+        "bt_classic_channels": [
+          35
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b9fb9566238459bf4a48bf793cdea4b1f643b2c5e0e8dd6f24b14bc24a9ed22b"
+    },
+    {
+      "lo_mhz": 2438,
+      "nominal_rf_mhz": 2438,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2438/LOSCAN_LO2438_RATE6_n16380_20261203T154826.490688Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.913814526181087,
+      "E_total": 166.76660561660563,
+      "E_artifact": 0.03730222357883412,
+      "E_mirror": 0.009181619682661742,
+      "E_near_dc": 0.05142453149035592,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.016139615614712614,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.016139615614712614,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8990234.375,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          36
+        ],
+        "ble_channels": [
+          17
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "3f17bbe19176ac443328e036cb9c68b42152d4fbb41c0df158ecfacf7b4a0af2"
+    },
+    {
+      "lo_mhz": 2439,
+      "nominal_rf_mhz": 2439,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2439/LOSCAN_LO2439_RATE6_n16380_20261203T154829.498822Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.107994046745723,
+      "E_total": 82.95555555555555,
+      "E_artifact": 0.02951813146038549,
+      "E_mirror": 0.013339607190921967,
+      "E_near_dc": 0.04423121561522434,
+      "peak_frequency_hz": -5968750.0,
+      "peak_baseband_hz": -5968750.0,
+      "peak_frac": 0.01057787878450506,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0070352339594083775,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 6154296.875,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          37
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "ea4686f11f4a9eae5e99203cf2efc9a266a18a7eaad4c21b27c08f98626611b6"
+    },
+    {
+      "lo_mhz": 2440,
+      "nominal_rf_mhz": 2440,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2440/LOSCAN_LO2440_RATE6_n16380_20261203T154832.506466Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 4.680558861677873,
+      "E_total": 21.90763125763126,
+      "E_artifact": 0.014090730650921679,
+      "E_mirror": 0.004622989023147305,
+      "E_near_dc": 0.22762241995011825,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.1424323802802946,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.1424323802802946,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          38
+        ],
+        "ble_channels": [
+          18
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "7cef524dc92d27cc4059b7708bb4705e3cd60bec9cb88a6828d7b7df3a1f4b42"
+    },
+    {
+      "lo_mhz": 2441,
+      "nominal_rf_mhz": 2441,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2441/LOSCAN_LO2441_RATE6_n16380_20261203T154835.514550Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.583501367536195,
+      "E_total": 73.67649572649573,
+      "E_artifact": 0.02501111198437426,
+      "E_mirror": 0.009471715266918894,
+      "E_near_dc": 0.04327888762600955,
+      "peak_frequency_hz": -5968750.0,
+      "peak_baseband_hz": -5968750.0,
+      "peak_frac": 0.01184844070539582,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0084642336407742,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 6152343.75,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          39
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b4d7e0c0fd2fe05c0e5ea3bbc8090eb923f9505f7c95e7f109217612f15ee3a3"
+    },
+    {
+      "lo_mhz": 2442,
+      "nominal_rf_mhz": 2442,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2442/LOSCAN_LO2442_RATE6_n16380_20261203T154838.522578Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.580086693494867,
+      "E_total": 73.61788766788767,
+      "E_artifact": 0.02534101690095734,
+      "E_mirror": 0.010633147513676654,
+      "E_near_dc": 0.03389956764097432,
+      "peak_frequency_hz": 6000000.0,
+      "peak_baseband_hz": 6000000.0,
+      "peak_frac": 0.036185538189541164,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.00550197460254851,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [
+          7
+        ],
+        "bt_classic_channels": [
+          40
+        ],
+        "ble_channels": [
+          19
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "40c25d13bae53dde9b2f30eacafa37085ea117f1e727b3a790744f986a42caf1"
+    },
+    {
+      "lo_mhz": 2443,
+      "nominal_rf_mhz": 2443,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2443/LOSCAN_LO2443_RATE6_n16380_20261203T154841.483843Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.174834855603377,
+      "E_total": 84.17759462759463,
+      "E_artifact": 0.026598695673477,
+      "E_mirror": 0.01203723469286499,
+      "E_near_dc": 0.03594989325988554,
+      "peak_frequency_hz": 6000000.0,
+      "peak_baseband_hz": 6000000.0,
+      "peak_frac": 0.029216713722042334,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.008462268959877624,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1962890.625,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          41
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "cc6a1ff4a18a278d37ce8e6a5e1c37d169afc44c62bbe107d6fd4ddd4c163c40"
+    },
+    {
+      "lo_mhz": 2444,
+      "nominal_rf_mhz": 2444,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2444/LOSCAN_LO2444_RATE6_n16380_20261203T154844.433575Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.178943452250786,
+      "E_total": 66.895115995116,
+      "E_artifact": 0.017705343865028186,
+      "E_mirror": 0.00782729631771668,
+      "E_near_dc": 0.23072383605716135,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.13048926483481166,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.13048926483481166,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          42
+        ],
+        "ble_channels": [
+          20
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "fec282450b7e626c9f4525473c530d9e4c3fbee435dc670257ac2b32cf81570d"
+    },
+    {
+      "lo_mhz": 2445,
+      "nominal_rf_mhz": 2445,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2445/LOSCAN_LO2445_RATE6_n16380_20261203T154847.452983Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 10.751173374926521,
+      "E_total": 115.58772893772894,
+      "E_artifact": 0.022977547516036808,
+      "E_mirror": 0.010120900080010597,
+      "E_near_dc": 0.0391926057421048,
+      "peak_frequency_hz": 6000000.0,
+      "peak_baseband_hz": 6000000.0,
+      "peak_frac": 0.018325901447565646,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.008745250132787324,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 6039062.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          43
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "8a26c641e250dee772f0eff7d49d55c50172723424e497e499fbc3061297020e"
+    },
+    {
+      "lo_mhz": 2446,
+      "nominal_rf_mhz": 2446,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2446/LOSCAN_LO2446_RATE6_n16380_20261203T154850.528943Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.244719312387756,
+      "E_total": 85.46483516483516,
+      "E_artifact": 0.023553438068541998,
+      "E_mirror": 0.011132645440645553,
+      "E_near_dc": 0.05224665625481113,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.015033881140722079,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.015033881140722079,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 5861328.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          44
+        ],
+        "ble_channels": [
+          21
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b230a10e9434c564f11683e90e9c5f0b170a366a6c8a983ff5c4c906f8be7680"
+    },
+    {
+      "lo_mhz": 2447,
+      "nominal_rf_mhz": 2447,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2447/LOSCAN_LO2447_RATE6_n16380_20261203T154853.535999Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.538160407850343,
+      "E_total": 72.90018315018315,
+      "E_artifact": 0.02488117829082828,
+      "E_mirror": 0.008584662201764237,
+      "E_near_dc": 0.04547989938726469,
+      "peak_frequency_hz": 1000000.0,
+      "peak_baseband_hz": 1000000.0,
+      "peak_frac": 0.029609934197953183,
+      "near_dc_peak_hz": 1000000.0,
+      "near_dc_peak_frac": 0.029609934197953183,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 1000000.0,
+      "OBW90_hz": 1001953.125,
+      "channel_tags": {
+        "wlan_channels": [
+          8
+        ],
+        "bt_classic_channels": [
+          45
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "21ede4e463b8dd3f1b88f9dffff5e2b123843bc0a2eaddda27d6ebedb630a57f"
+    },
+    {
+      "lo_mhz": 2448,
+      "nominal_rf_mhz": 2448,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2448/LOSCAN_LO2448_RATE6_n16380_20261203T154900.333357Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.001098901098901099,
+      "rms": 17.532021984694033,
+      "E_total": 307.37179487179486,
+      "E_artifact": 0.02428178916344818,
+      "E_mirror": 0.008887092573826283,
+      "E_near_dc": 0.0427056833765125,
+      "peak_frequency_hz": 1000000.0,
+      "peak_baseband_hz": 1000000.0,
+      "peak_frac": 0.0275389811673213,
+      "near_dc_peak_hz": 1000000.0,
+      "near_dc_peak_frac": 0.0275389811673213,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 1000000.0,
+      "OBW90_hz": 1003906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          46
+        ],
+        "ble_channels": [
+          22
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "fced5988ddfc1a519ae8d65311532ae3df4a24b87923cbc0a91b37e25a14a7df"
+    },
+    {
+      "lo_mhz": 2449,
+      "nominal_rf_mhz": 2449,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2449/LOSCAN_LO2449_RATE6_n16380_20261203T154907.122179Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.733330537146884,
+      "E_total": 76.27106227106228,
+      "E_artifact": 0.023482254944924955,
+      "E_mirror": 0.011981581066194598,
+      "E_near_dc": 0.08207484731370862,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.04009791150069041,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.04009791150069041,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1003906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          47
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "ed027b22294d8a38b4ea08a7caddbb90e80abc2a2b98585dd28c3aa23eecb676"
+    },
+    {
+      "lo_mhz": 2450,
+      "nominal_rf_mhz": 2450,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2450/LOSCAN_LO2450_RATE6_n16380_20261203T154914.041376Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.770688164326783,
+      "E_total": 163.09047619047618,
+      "E_artifact": 0.024206167733807602,
+      "E_mirror": 0.008570304812844284,
+      "E_near_dc": 0.0660361306711022,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.027563304786798762,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.027563304786798762,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 2617187.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          48
+        ],
+        "ble_channels": [
+          23
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "e2589290e966bdde97cc8cdb3184fa748eb0994e582e2b0469fb11977e9277b7"
+    },
+    {
+      "lo_mhz": 2451,
+      "nominal_rf_mhz": 2451,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2451/LOSCAN_LO2451_RATE6_n16380_20261203T154920.830539Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.713605630100727,
+      "E_total": 75.92692307692307,
+      "E_artifact": 0.022263440237541794,
+      "E_mirror": 0.008385391355818825,
+      "E_near_dc": 0.06065552208342896,
+      "peak_frequency_hz": 1000000.0,
+      "peak_baseband_hz": 1000000.0,
+      "peak_frac": 0.041607166420747584,
+      "near_dc_peak_hz": 1000000.0,
+      "near_dc_peak_frac": 0.041607166420747584,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 1000000.0,
+      "OBW90_hz": 1001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          49
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "5a39d821b3e2a3f49324eb2b23bf25a986d9bafc88b497ff972d0ce8bd4d547f"
+    },
+    {
+      "lo_mhz": 2452,
+      "nominal_rf_mhz": 2452,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2452/LOSCAN_LO2452_RATE6_n16380_20261203T154928.046958Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.655430868332523,
+      "E_total": 74.91648351648351,
+      "E_artifact": 0.026924841319300643,
+      "E_mirror": 0.011228791067109709,
+      "E_near_dc": 0.08792579956198253,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.04170057381644557,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.04170057381644557,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4003906.25,
+      "channel_tags": {
+        "wlan_channels": [
+          9
+        ],
+        "bt_classic_channels": [
+          50
+        ],
+        "ble_channels": [
+          24
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "c3cc2e93853bac06b0bc35bf8993d24e04cfaf869456ca5c7fca36a3ca7b9825"
+    },
+    {
+      "lo_mhz": 2453,
+      "nominal_rf_mhz": 2453,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2453/LOSCAN_LO2453_RATE6_n16380_20261203T154931.055111Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.949884208772053,
+      "E_total": 80.10042735042735,
+      "E_artifact": 0.02486482341616905,
+      "E_mirror": 0.010417054932673508,
+      "E_near_dc": 0.08690182575419864,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.04354919266040658,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.04354919266040658,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          51
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b264d68231b28533e80d4bcaea0269eafb9bee16693f18af303feef75fa3eb9a"
+    },
+    {
+      "lo_mhz": 2454,
+      "nominal_rf_mhz": 2454,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2454/LOSCAN_LO2454_RATE6_n16380_20261203T154934.131057Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.868696922535188,
+      "E_total": 78.6537851037851,
+      "E_artifact": 0.018411129114658736,
+      "E_mirror": 0.011901967517736985,
+      "E_near_dc": 0.14894754724260403,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.0829875246623878,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0829875246623878,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          52
+        ],
+        "ble_channels": [
+          25
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "bdc4197b4028e74367df647524694bbd4ecd8a135a3ae75cf542f020c6e7be4e"
+    },
+    {
+      "lo_mhz": 2455,
+      "nominal_rf_mhz": 2455,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2455/LOSCAN_LO2455_RATE6_n16380_20261203T154937.207317Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.094434020802513,
+      "E_total": 82.70873015873016,
+      "E_artifact": 0.024387008462922223,
+      "E_mirror": 0.008699202124507463,
+      "E_near_dc": 0.16212986382337427,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.09255082678752995,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.09255082678752995,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          53
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "60157b9c411c6fed363eead69038ff3f8af609f9efd7f4d5879d8d956062ee05"
+    },
+    {
+      "lo_mhz": 2456,
+      "nominal_rf_mhz": 2456,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2456/LOSCAN_LO2456_RATE6_n16380_20261203T154940.283188Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.049298571701822,
+      "E_total": 81.88980463980464,
+      "E_artifact": 0.022334039121800577,
+      "E_mirror": 0.011994341565083584,
+      "E_near_dc": 0.16262949811090155,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.0958157343203932,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0958157343203932,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          54
+        ],
+        "ble_channels": [
+          26
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "edeab0df32e1dd292e87cef900bb8d5f635f86138aa8ee20ef09487d8f5b6375"
+    },
+    {
+      "lo_mhz": 2457,
+      "nominal_rf_mhz": 2457,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2457/LOSCAN_LO2457_RATE6_n16380_20261203T154943.438740Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.85014986455894,
+      "E_total": 78.32515262515263,
+      "E_artifact": 0.02112371262384852,
+      "E_mirror": 0.007348992194603098,
+      "E_near_dc": 0.16430186634921437,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.09295712338732529,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.09295712338732529,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [
+          10
+        ],
+        "bt_classic_channels": [
+          55
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "9f3ae398ab4bd9895daa387dac0996fa40e9bf72eb92476fbe4900484abdc0be"
+    },
+    {
+      "lo_mhz": 2458,
+      "nominal_rf_mhz": 2458,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2458/LOSCAN_LO2458_RATE6_n16380_20261203T154946.514271Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.877142727458143,
+      "E_total": 78.803663003663,
+      "E_artifact": 0.021843056752160167,
+      "E_mirror": 0.008389925284306689,
+      "E_near_dc": 0.18148283015583336,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.10383704329310395,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.10383704329310395,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          56
+        ],
+        "ble_channels": [
+          27
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "ab6b50eef1a2cf3052797cdb4ad47d340a2fb7f013b69c6de6dd2c7e8596be01"
+    },
+    {
+      "lo_mhz": 2459,
+      "nominal_rf_mhz": 2459,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2459/LOSCAN_LO2459_RATE6_n16380_20261203T154949.532257Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.409413232877881,
+      "E_total": 88.53705738705739,
+      "E_artifact": 0.023975755977621773,
+      "E_mirror": 0.008116675125783162,
+      "E_near_dc": 0.1550289190097897,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.08728562277189816,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.08728562277189816,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          57
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "32c89deb82f4c8d8ea7b657cda4fd8b2ecb1c2f5af192012acdae858eb6d8fa5"
+    },
+    {
+      "lo_mhz": 2460,
+      "nominal_rf_mhz": 2460,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2460/LOSCAN_LO2460_RATE6_n16380_20261203T154952.503459Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.808108984497403,
+      "E_total": 77.58278388278389,
+      "E_artifact": 0.020430048433501366,
+      "E_mirror": 0.007492802425322609,
+      "E_near_dc": 0.12454337999200708,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.06714359066062323,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.06714359066062323,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          58
+        ],
+        "ble_channels": [
+          28
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "e331c92558def2df790d925a919df19f0615fda7bbc444a57da50a85f9778ebb"
+    },
+    {
+      "lo_mhz": 2461,
+      "nominal_rf_mhz": 2461,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2461/LOSCAN_LO2461_RATE6_n16380_20261203T154955.531721Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.878779354884479,
+      "E_total": 78.83272283272284,
+      "E_artifact": 0.0241478567645672,
+      "E_mirror": 0.007335104533117056,
+      "E_near_dc": 0.16193737383012435,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.09403520562299346,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.09403520562299346,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          59
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "f8558e059df0d2c0532b94288ca6195f74d60ec96505fa705053a7d1ec726873"
+    },
+    {
+      "lo_mhz": 2462,
+      "nominal_rf_mhz": 2462,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2462/LOSCAN_LO2462_RATE6_n16380_20261203T154958.495467Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.231342910182159,
+      "E_total": 67.7550061050061,
+      "E_artifact": 0.02982389083552596,
+      "E_mirror": 0.00973730703940227,
+      "E_near_dc": 0.04363894612245997,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.011237640870190746,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.011237640870190746,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4000000.0,
+      "channel_tags": {
+        "wlan_channels": [
+          11
+        ],
+        "bt_classic_channels": [
+          60
+        ],
+        "ble_channels": [
+          29
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "WIFICH_match_but_weak_near_DC"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "ec5ddb3e12db8ae2785c304dc76477182670004713f442514df27a277bebe5c9"
+    },
+    {
+      "lo_mhz": 2463,
+      "nominal_rf_mhz": 2463,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2463/LOSCAN_LO2463_RATE6_n16380_20261203T155001.513371Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.54149177878676,
+      "E_total": 72.9570818070818,
+      "E_artifact": 0.027470517872334434,
+      "E_mirror": 0.007545398181618286,
+      "E_near_dc": 0.08903915413440525,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.04241701151411155,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.04241701151411155,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          61
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "46e9f30b08829f373dc63975b820bfd5e17e8165733dd9799a9e39eb32e51f77"
+    },
+    {
+      "lo_mhz": 2464,
+      "nominal_rf_mhz": 2464,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2464/LOSCAN_LO2464_RATE6_n16380_20261203T155004.531560Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.189405437292834,
+      "E_total": 67.06636141636142,
+      "E_artifact": 0.024433816790963465,
+      "E_mirror": 0.010331947304533164,
+      "E_near_dc": 0.038768150624836684,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.007106215138052657,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.007106215138052657,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 7910156.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          62
+        ],
+        "ble_channels": [
+          30
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "6cc9843235d080f2ca297ef0ef031961dd3c70eb6c9695c9e1537f06798d9b2d"
+    },
+    {
+      "lo_mhz": 2465,
+      "nominal_rf_mhz": 2465,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2465/LOSCAN_LO2465_RATE6_n16380_20261203T155007.502273Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.748664646055024,
+      "E_total": 76.53913308913309,
+      "E_artifact": 0.02396475161017629,
+      "E_mirror": 0.011917964429766928,
+      "E_near_dc": 0.11026108664905893,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.05510578203835847,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.05510578203835847,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          63
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "a6cbe4e33f970f9a7360eca89ae2bc1340b6655018294fd6a69e4a0ae8983f26"
+    },
+    {
+      "lo_mhz": 2466,
+      "nominal_rf_mhz": 2466,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2466/LOSCAN_LO2466_RATE6_n16380_20261203T155010.520428Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.534759782332747,
+      "E_total": 72.84212454212454,
+      "E_artifact": 0.026501774646293424,
+      "E_mirror": 0.011003820634329196,
+      "E_near_dc": 0.05438451779172621,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.01726697126717355,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.01726697126717355,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1552734.375,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          64
+        ],
+        "ble_channels": [
+          31
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "967d32284f80ca6a5761900f6eb2cd38b52f4fdc54f5fd2580c1bca82094bb14"
+    },
+    {
+      "lo_mhz": 2467,
+      "nominal_rf_mhz": 2467,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2467/LOSCAN_LO2467_RATE6_n16380_20261203T155013.539791Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.10531262790602,
+      "E_total": 65.6960927960928,
+      "E_artifact": 0.025951708160219113,
+      "E_mirror": 0.009737065941213862,
+      "E_near_dc": 0.04335221426422354,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.007938366682569321,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.007938366682569321,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 8580078.125,
+      "channel_tags": {
+        "wlan_channels": [
+          12
+        ],
+        "bt_classic_channels": [
+          65
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "e7f98973eca803c5eab6b6a8aab5bbc1908f6a1236cff3769c85756f090413d9"
+    },
+    {
+      "lo_mhz": 2468,
+      "nominal_rf_mhz": 2468,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2468/LOSCAN_LO2468_RATE6_n16380_20261203T155016.499548Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0010378510378510379,
+      "rms": 28.120607376416306,
+      "E_total": 790.7685592185592,
+      "E_artifact": 0.013742460527225607,
+      "E_mirror": 0.0004483585959189957,
+      "E_near_dc": 0.007925222357513865,
+      "peak_frequency_hz": -5589843.75,
+      "peak_baseband_hz": -5589843.75,
+      "peak_frac": 0.0017951690823478903,
+      "near_dc_peak_hz": -1406250.0,
+      "near_dc_peak_frac": 0.000448656168998827,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": -1406250.0,
+      "OBW90_hz": 7191406.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          66
+        ],
+        "ble_channels": [
+          32
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b060ff84c414d71b72b36e7c4fcdb6d8f1e777aed687b2a15813703be7ce9904"
+    },
+    {
+      "lo_mhz": 2469,
+      "nominal_rf_mhz": 2469,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2469/LOSCAN_LO2469_RATE6_n16380_20261203T155019.547518Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.4484737484737485,
+      "rms": 124.14511674733733,
+      "E_total": 15412.010012210014,
+      "E_artifact": 0.01531552547994919,
+      "E_mirror": 0.0004645782290471762,
+      "E_near_dc": 0.2107440486992297,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.025818204948998606,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.025818204948998606,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 23437.5,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          67
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "b669f8453efe44fd2243b35cccb4337aa14a8b5cad7d21174073fe3152b5dfc7"
+    },
+    {
+      "lo_mhz": 2470,
+      "nominal_rf_mhz": 2470,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2470/LOSCAN_LO2470_RATE6_n16380_20261203T155022.518670Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.713076639035405,
+      "E_total": 75.91770451770452,
+      "E_artifact": 0.02354090699565156,
+      "E_mirror": 0.007480102254808001,
+      "E_near_dc": 0.09087050991761372,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.04273970272175337,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.04273970272175337,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          68
+        ],
+        "ble_channels": [
+          33
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "72565181561a74fdff38377cf16da40c87131b20732018759ee7501ef3d869de"
+    },
+    {
+      "lo_mhz": 2471,
+      "nominal_rf_mhz": 2471,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2471/LOSCAN_LO2471_RATE6_n16380_20261203T155025.546856Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.450834610652702,
+      "E_total": 71.41660561660562,
+      "E_artifact": 0.02385194603221602,
+      "E_mirror": 0.009404041345281392,
+      "E_near_dc": 0.10114291360233937,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.051287802473360164,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.051287802473360164,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          69
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "8d9bbce82e812eadb8625ded8d5e3cf0ddc7fa363a5a6a318ea431854da1e89d"
+    },
+    {
+      "lo_mhz": 2472,
+      "nominal_rf_mhz": 2472,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2472/LOSCAN_LO2472_RATE6_n16380_20261203T155028.500903Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.002136752136752137,
+      "rms": 19.449317373006856,
+      "E_total": 378.2759462759463,
+      "E_artifact": 0.006053430499385597,
+      "E_mirror": 0.002571684211262518,
+      "E_near_dc": 0.012577170612066464,
+      "peak_frequency_hz": -8000000.0,
+      "peak_baseband_hz": -8000000.0,
+      "peak_frac": 0.010575822076320867,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.003107229504559722,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3027343.75,
+      "channel_tags": {
+        "wlan_channels": [
+          13
+        ],
+        "bt_classic_channels": [
+          70
+        ],
+        "ble_channels": [
+          34
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "eeca88a5f8fc4e3cbaf2ec9a8a518a01a4d775e7276d1813204ad40654aca0fb"
+    },
+    {
+      "lo_mhz": 2473,
+      "nominal_rf_mhz": 2473,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2473/LOSCAN_LO2473_RATE6_n16380_20261203T155031.508087Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.008905511236007,
+      "E_total": 81.16037851037851,
+      "E_artifact": 0.019529115894082037,
+      "E_mirror": 0.013167155154375328,
+      "E_near_dc": 0.05108324802540252,
+      "peak_frequency_hz": -8000000.0,
+      "peak_baseband_hz": -8000000.0,
+      "peak_frac": 0.043624155618851405,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.014011912842556587,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          71
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "0d274d16f23bb68b7ecba2761c5ef6e63d00cd9030679a0dd399ad8c77d5e6eb"
+    },
+    {
+      "lo_mhz": 2474,
+      "nominal_rf_mhz": 2474,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2474/LOSCAN_LO2474_RATE6_n16380_20261203T155038.298269Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.884171901674932,
+      "E_total": 78.92851037851038,
+      "E_artifact": 0.024656272730447404,
+      "E_mirror": 0.011641865217410653,
+      "E_near_dc": 0.07835999460417703,
+      "peak_frequency_hz": -8000000.0,
+      "peak_baseband_hz": -8000000.0,
+      "peak_frac": 0.05921434702390171,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.03565321038960708,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          72
+        ],
+        "ble_channels": [
+          35
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "be4e34a61b22e7cf79c62ec5328a740383f0b8953c2ea8d4e21a7eb7c1284edd"
+    },
+    {
+      "lo_mhz": 2475,
+      "nominal_rf_mhz": 2475,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2475/LOSCAN_LO2475_RATE6_n16380_20261203T155045.087506Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.036261909884491,
+      "E_total": 81.65402930402931,
+      "E_artifact": 0.024856036130598162,
+      "E_mirror": 0.011504593388568674,
+      "E_near_dc": 0.14627268685953468,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.07927958411263349,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.07927958411263349,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 3906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          73
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "7e9eca3fbe73a09d3ed6cac6423a3e8fe7c7b5acb3c1a45158a9510b5533ba98"
+    },
+    {
+      "lo_mhz": 2476,
+      "nominal_rf_mhz": 2476,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2476/LOSCAN_LO2476_RATE6_n16380_20261203T155051.876120Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.739042791089574,
+      "E_total": 162.28321123321123,
+      "E_artifact": 0.021856094672230642,
+      "E_mirror": 0.010404240134960703,
+      "E_near_dc": 0.10167700152099916,
+      "peak_frequency_hz": -8000000.0,
+      "peak_baseband_hz": -8000000.0,
+      "peak_frac": 0.07818374992526196,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.05228354149244882,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 1953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          74
+        ],
+        "ble_channels": [
+          36
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "39598fca27eadef066d3026a4dc77ef3e3599460026d4c0d6e5f834d6ce297a5"
+    },
+    {
+      "lo_mhz": 2477,
+      "nominal_rf_mhz": 2477,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2477/LOSCAN_LO2477_RATE6_n16380_20261203T155058.512843Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 12.193199529824597,
+      "E_total": 148.67411477411477,
+      "E_artifact": 0.0203943288180624,
+      "E_mirror": 0.0075163164463525394,
+      "E_near_dc": 0.07990448953997543,
+      "peak_frequency_hz": -4000000.0,
+      "peak_baseband_hz": -4000000.0,
+      "peak_frac": 0.0444420889394724,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.03666491629862597,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4003906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          75
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "178e316d0096365915ba0112cd1a9e2e085b06e88aac985b0432d7bf91ab5124"
+    },
+    {
+      "lo_mhz": 2478,
+      "nominal_rf_mhz": 2478,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2478/LOSCAN_LO2478_RATE6_n16380_20261203T155101.531828Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 9.347559148080425,
+      "E_total": 87.37686202686203,
+      "E_artifact": 0.018839041760442824,
+      "E_mirror": 0.007991571554057131,
+      "E_near_dc": 0.161865878632948,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.09146898498196236,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.09146898498196236,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          76
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "36820753dd526e3c6d36dfbe49f44f2d429bc3a9fd6191cde8b2cd2a39ddfbf2"
+    },
+    {
+      "lo_mhz": 2479,
+      "nominal_rf_mhz": 2479,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2479/LOSCAN_LO2479_RATE6_n16380_20261203T155104.492839Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 8.963301927346944,
+      "E_total": 80.34078144078144,
+      "E_artifact": 0.021957299461576315,
+      "E_mirror": 0.00908979989168462,
+      "E_near_dc": 0.11839514796978011,
+      "peak_frequency_hz": 0.0,
+      "peak_baseband_hz": 0.0,
+      "peak_frac": 0.0599191641523624,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.0599191641523624,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4001953.125,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          77
+        ],
+        "ble_channels": []
+      },
+      "EXTERNAL_RF_PRESENT": "UNKNOWN",
+      "EXTERNAL_RF_reason": [
+        "ambiguous_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "18b4b5de892079621e30a60a89e86db38d736ffdfde02b629a5cb0a3706e8495"
+    },
+    {
+      "lo_mhz": 2480,
+      "nominal_rf_mhz": 2480,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2480/LOSCAN_LO2480_RATE6_n16380_20261203T155107.501014Z.bin",
+      "format_ok": true,
+      "rail": false,
+      "clip_frac": 0.0,
+      "rms": 37.52593730602836,
+      "E_total": 1408.1959706959708,
+      "E_artifact": 0.020594046031408783,
+      "E_mirror": 0.007023645917039711,
+      "E_near_dc": 0.05332547452189589,
+      "peak_frequency_hz": -4000000.0,
+      "peak_baseband_hz": -4000000.0,
+      "peak_frac": 0.05113697513039881,
+      "near_dc_peak_hz": 0.0,
+      "near_dc_peak_frac": 0.020243005305715215,
+      "expected_bb_hz": 0.0,
+      "frequency_error_hz": 0.0,
+      "OBW90_hz": 4003906.25,
+      "channel_tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          78
+        ],
+        "ble_channels": [
+          39
+        ]
+      },
+      "EXTERNAL_RF_PRESENT": "NO",
+      "EXTERNAL_RF_reason": [
+        "near_DC_not_elevated_vs_scan_floor"
+      ],
+      "nfft": 8192,
+      "sample_count": 16380,
+      "sample_rate_hz": 16000000,
+      "capture_duration_us": 1023.7499999999999,
+      "sha256": "1e1ed7d4da38dcaa295b1bd8e4a2a3d3123dd9fdf9f750c59268d9131a20fab0"
+    }
+  ],
+  "wlan_n": 13,
+  "bt_classic_n": 79,
+  "ble_n": 39,
+  "plots": {
+    "heatmap": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/plots/heatmap_lo_vs_bb.png",
+    "mapping": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/plots/lo_rf_mapping_scatter.png"
+  }
+}

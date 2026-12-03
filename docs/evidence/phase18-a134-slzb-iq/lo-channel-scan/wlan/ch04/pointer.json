@@ -1,0 +1,7 @@
+{
+  "wlan_channel": 4,
+  "nominal_rf_mhz": 2427,
+  "lo_mhz": 2427,
+  "raw_rel": "by_lo/lo2427/LOSCAN_LO2427_RATE6_n16380_20261203T154726.884927Z.bin",
+  "sidecar_rel": "by_lo/lo2427/LOSCAN_LO2427_RATE6_n16380_20261203T154726.884927Z.json"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "esp-iq.lo_channel_scan.v1",
+  "wifich": {
+    "raw": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+    "ok": true,
+    "chan": 11,
+    "mhz": 2462
+  },
+  "n_captures": 79,
+  "format_ok": 79,
+  "EXTERNAL_RF_YES": 8,
+  "EXTERNAL_RF_NO": 19,
+  "EXTERNAL_RF_UNKNOWN": 52,
+  "LO_MIN_TESTED": 2402,
+  "LO_MAX_TESTED": 2480,
+  "RF_MIN_VERIFIED": 2402.0,
+  "RF_MAX_VERIFIED": 2411.0,
+  "linear_fit_LO_to_RF": {
+    "a": 1.0,
+    "b": 0.0,
+    "n": 8,
+    "rmse_hz": 0.0,
+    "model": "RF_est = a*LO + b with RF_est=LO+BB"
+  },
+  "wlan_n": 13,
+  "bt_classic_n": 79,
+  "ble_n": 39,
+  "plots": {
+    "heatmap": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/plots/heatmap_lo_vs_bb.png",
+    "mapping": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/plots/lo_rf_mapping_scatter.png"
+  }
+}

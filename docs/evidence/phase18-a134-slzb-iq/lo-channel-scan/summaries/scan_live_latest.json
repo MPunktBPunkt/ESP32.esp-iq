@@ -1,0 +1,1569 @@
+{
+  "utc": "20261203T155107.542657Z",
+  "wifich": {
+    "raw": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+    "ok": true,
+    "chan": 11,
+    "mhz": 2462
+  },
+  "plan": {
+    "phase": "lo-channel-scan",
+    "n": 16380,
+    "rate": 6,
+    "los": [
+      2402,
+      2403,
+      2404,
+      2405,
+      2406,
+      2407,
+      2408,
+      2409,
+      2410,
+      2411,
+      2412,
+      2413,
+      2414,
+      2415,
+      2416,
+      2417,
+      2418,
+      2419,
+      2420,
+      2421,
+      2422,
+      2423,
+      2424,
+      2425,
+      2426,
+      2427,
+      2428,
+      2429,
+      2430,
+      2431,
+      2432,
+      2433,
+      2434,
+      2435,
+      2436,
+      2437,
+      2438,
+      2439,
+      2440,
+      2441,
+      2442,
+      2443,
+      2444,
+      2445,
+      2446,
+      2447,
+      2448,
+      2449,
+      2450,
+      2451,
+      2452,
+      2453,
+      2454,
+      2455,
+      2456,
+      2457,
+      2458,
+      2459,
+      2460,
+      2461,
+      2462,
+      2463,
+      2464,
+      2465,
+      2466,
+      2467,
+      2468,
+      2469,
+      2470,
+      2471,
+      2472,
+      2473,
+      2474,
+      2475,
+      2476,
+      2477,
+      2478,
+      2479,
+      2480
+    ],
+    "n_los": 79,
+    "wlan_map": {
+      "1": 2412,
+      "2": 2417,
+      "3": 2422,
+      "4": 2427,
+      "5": 2432,
+      "6": 2437,
+      "7": 2442,
+      "8": 2447,
+      "9": 2452,
+      "10": 2457,
+      "11": 2462,
+      "12": 2467,
+      "13": 2472
+    },
+    "ble_adv": {
+      "37": 2402,
+      "38": 2426,
+      "39": 2480
+    },
+    "note": "Unique LO=RF centers; WLAN/BT/BLE are views/tags on the same LO grid"
+  },
+  "elapsed_s": 382.10804176330566,
+  "captures": [
+    {
+      "lo_mhz": 2402,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2402/LOSCAN_LO2402_RATE6_n16380_20261203T154448.412729Z.bin",
+      "sha256": "30e75c3656f71c2194cb9e36621ce56ed36309f8b12b3919d21ebed66302c526",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          0
+        ],
+        "ble_channels": [
+          37
+        ]
+      },
+      "header": "DATA 16380 789abf1a 1027",
+      "timestamp": "20261203T154448.412729Z"
+    },
+    {
+      "lo_mhz": 2403,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2403/LOSCAN_LO2403_RATE6_n16380_20261203T154451.493541Z.bin",
+      "sha256": "b3b4937ecfd0c7ac1b12ab3991c0677fdac0eb2b5275682e3a4476093a1bf7af",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          1
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 9c98d44d 1028",
+      "timestamp": "20261203T154451.493541Z"
+    },
+    {
+      "lo_mhz": 2404,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2404/LOSCAN_LO2404_RATE6_n16380_20261203T154458.780741Z.bin",
+      "sha256": "e9d9f8baa7d343b28038a9561993ce34f676464f1d18053857268b5a5b47e998",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          2
+        ],
+        "ble_channels": [
+          0
+        ]
+      },
+      "header": "DATA 16380 518a1b54 1029",
+      "timestamp": "20261203T154458.780741Z"
+    },
+    {
+      "lo_mhz": 2405,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2405/LOSCAN_LO2405_RATE6_n16380_20261203T154505.569805Z.bin",
+      "sha256": "e14be2fe39fca0426243e195b4db82c02290f89905466ad9b101448c9bac9bb6",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          3
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 5c679c2f 1028",
+      "timestamp": "20261203T154505.569805Z"
+    },
+    {
+      "lo_mhz": 2406,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2406/LOSCAN_LO2406_RATE6_n16380_20261203T154512.249745Z.bin",
+      "sha256": "396cb3e633cce4905a5a3a63c16adeb4fee9bc4662f7147900340f3203255a5b",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          4
+        ],
+        "ble_channels": [
+          1
+        ]
+      },
+      "header": "DATA 16380 87909a70 1029",
+      "timestamp": "20261203T154512.249745Z"
+    },
+    {
+      "lo_mhz": 2407,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2407/LOSCAN_LO2407_RATE6_n16380_20261203T154515.268065Z.bin",
+      "sha256": "549f241c6273ef5a0ccfef2a664fbf01e4aec1bfc93b00d9f23da271c2c7f137",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          5
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 55a5f726 1026",
+      "timestamp": "20261203T154515.268065Z"
+    },
+    {
+      "lo_mhz": 2408,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2408/LOSCAN_LO2408_RATE6_n16380_20261203T154522.077129Z.bin",
+      "sha256": "b1b3118fe2b947c94070f39049b7f5298f48e3c2ab5f0311a07804e0f3057dd7",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          6
+        ],
+        "ble_channels": [
+          2
+        ]
+      },
+      "header": "DATA 16380 141e78ea 1029",
+      "timestamp": "20261203T154522.077129Z"
+    },
+    {
+      "lo_mhz": 2409,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2409/LOSCAN_LO2409_RATE6_n16380_20261203T154528.862774Z.bin",
+      "sha256": "f5ace88b6218350e999c7877dedad4f702cd17b14ee336ec0b0c67615d3ac7c8",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          7
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 fd3e5ebd 1028",
+      "timestamp": "20261203T154528.862774Z"
+    },
+    {
+      "lo_mhz": 2410,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2410/LOSCAN_LO2410_RATE6_n16380_20261203T154531.874000Z.bin",
+      "sha256": "023c47454ed3928c4f8d4d81046c4675f9d32c4072b0b2fdfb59f540ec516650",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          8
+        ],
+        "ble_channels": [
+          3
+        ]
+      },
+      "header": "DATA 16380 d1113303 1026",
+      "timestamp": "20261203T154531.874000Z"
+    },
+    {
+      "lo_mhz": 2411,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2411/LOSCAN_LO2411_RATE6_n16380_20261203T154538.462996Z.bin",
+      "sha256": "c5c45aa94761fc3e6d84f0437e1fe34328bd1550e2a6e6463aaf911d9630a411",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          9
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 92c5cd24 1028",
+      "timestamp": "20261203T154538.462996Z"
+    },
+    {
+      "lo_mhz": 2412,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2412/LOSCAN_LO2412_RATE6_n16380_20261203T154545.248379Z.bin",
+      "sha256": "a31ff6a17b6eba4b9b99d2b516ca93926c03957629fbcdf9d6ab9d17461f082b",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          1
+        ],
+        "bt_classic_channels": [
+          10
+        ],
+        "ble_channels": [
+          4
+        ]
+      },
+      "header": "DATA 16380 9d9fea7a 1029",
+      "timestamp": "20261203T154545.248379Z"
+    },
+    {
+      "lo_mhz": 2413,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2413/LOSCAN_LO2413_RATE6_n16380_20261203T154552.083675Z.bin",
+      "sha256": "40edc81930e3169f67cd81adfb47f078686417c69ba18cf850c4c4517385c741",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          11
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 9687c69e 1029",
+      "timestamp": "20261203T154552.083675Z"
+    },
+    {
+      "lo_mhz": 2414,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2414/LOSCAN_LO2414_RATE6_n16380_20261203T154558.872749Z.bin",
+      "sha256": "5214c0c51562f0e255f7ea90278d8cbdaa91a6882ec32e676326e599bab2eebc",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          12
+        ],
+        "ble_channels": [
+          5
+        ]
+      },
+      "header": "DATA 16380 ed946282 1028",
+      "timestamp": "20261203T154558.872749Z"
+    },
+    {
+      "lo_mhz": 2415,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2415/LOSCAN_LO2415_RATE6_n16380_20261203T154605.661554Z.bin",
+      "sha256": "cee4506acfc4003de76d083b5e8598883d7d21fe3a6cc61a777a6c5206f087f3",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          13
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 f69c20d8 1028",
+      "timestamp": "20261203T154605.661554Z"
+    },
+    {
+      "lo_mhz": 2416,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2416/LOSCAN_LO2416_RATE6_n16380_20261203T154612.450731Z.bin",
+      "sha256": "fdb648f9881f8e375685adf7b2c9e4db72596a6c9183e677f020305ad95857ca",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          14
+        ],
+        "ble_channels": [
+          6
+        ]
+      },
+      "header": "DATA 16380 df47ecdc 1029",
+      "timestamp": "20261203T154612.450731Z"
+    },
+    {
+      "lo_mhz": 2417,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2417/LOSCAN_LO2417_RATE6_n16380_20261203T154619.239695Z.bin",
+      "sha256": "d6ebb465fb2fde545b8c71234abab65e16457a8d802875fd99ead4f4e5f43950",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          2
+        ],
+        "bt_classic_channels": [
+          15
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 1fd81e39 1028",
+      "timestamp": "20261203T154619.239695Z"
+    },
+    {
+      "lo_mhz": 2418,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2418/LOSCAN_LO2418_RATE6_n16380_20261203T154626.025952Z.bin",
+      "sha256": "31c283a5c8c739774e0edf0bd61d1b25854c285a5abd0c0ef65c9119e07cea39",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          16
+        ],
+        "ble_channels": [
+          7
+        ]
+      },
+      "header": "DATA 16380 b5df1bd9 1028",
+      "timestamp": "20261203T154626.025952Z"
+    },
+    {
+      "lo_mhz": 2419,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2419/LOSCAN_LO2419_RATE6_n16380_20261203T154632.635134Z.bin",
+      "sha256": "c73e131d2996566348de3fabd4cf48c66bd36d602b600e92d05e83c0eb8c290d",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          17
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 bbce40fe 1029",
+      "timestamp": "20261203T154632.635134Z"
+    },
+    {
+      "lo_mhz": 2420,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2420/LOSCAN_LO2420_RATE6_n16380_20261203T154639.423934Z.bin",
+      "sha256": "39042168c07fbea9e14ed74924f07774c9447af3c6a637505d48519da23bebf8",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          18
+        ],
+        "ble_channels": [
+          8
+        ]
+      },
+      "header": "DATA 16380 50cbcdb4 1028",
+      "timestamp": "20261203T154639.423934Z"
+    },
+    {
+      "lo_mhz": 2421,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2421/LOSCAN_LO2421_RATE6_n16380_20261203T154646.296927Z.bin",
+      "sha256": "0abd75f7113dc9e31eb24b94da730c7558fa5c95cd662ce233ace9ce810a13cc",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          19
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 76f50ab7 1029",
+      "timestamp": "20261203T154646.296927Z"
+    },
+    {
+      "lo_mhz": 2422,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2422/LOSCAN_LO2422_RATE6_n16380_20261203T154652.942061Z.bin",
+      "sha256": "d356896f99509aeb26ad1555e5a9ca7d881349f2a05117fed2edc961ce85d6d2",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          3
+        ],
+        "bt_classic_channels": [
+          20
+        ],
+        "ble_channels": [
+          9
+        ]
+      },
+      "header": "DATA 16380 2399d48e 1029",
+      "timestamp": "20261203T154652.942061Z"
+    },
+    {
+      "lo_mhz": 2423,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2423/LOSCAN_LO2423_RATE6_n16380_20261203T154659.731276Z.bin",
+      "sha256": "a21d2af42e713e2b303e728f34c3e0a6840e853a2931bbb2d5ae4a0c1df7aff9",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          21
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 5b902f51 1030",
+      "timestamp": "20261203T154659.731276Z"
+    },
+    {
+      "lo_mhz": 2424,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2424/LOSCAN_LO2424_RATE6_n16380_20261203T154706.520121Z.bin",
+      "sha256": "2fcb773de3d436da763d462356448eef58aa23b53a26fc394128f7fe43180850",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          22
+        ],
+        "ble_channels": [
+          10
+        ]
+      },
+      "header": "DATA 16380 9719ea4e 1029",
+      "timestamp": "20261203T154706.520121Z"
+    },
+    {
+      "lo_mhz": 2425,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2425/LOSCAN_LO2425_RATE6_n16380_20261203T154713.309401Z.bin",
+      "sha256": "d0177e9f1a9ef5bb5a63cf55f107f6fe71813563d4592fcd55565b3b18d37b7a",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          23
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 54ad8902 1028",
+      "timestamp": "20261203T154713.309401Z"
+    },
+    {
+      "lo_mhz": 2426,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2426/LOSCAN_LO2426_RATE6_n16380_20261203T154720.098521Z.bin",
+      "sha256": "c454e6488f1c56cd5120dd57c7f355c40f2927bf783ce7f4ccb12850a375f9c7",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          24
+        ],
+        "ble_channels": [
+          11,
+          38
+        ]
+      },
+      "header": "DATA 16380 98ad2a88 1028",
+      "timestamp": "20261203T154720.098521Z"
+    },
+    {
+      "lo_mhz": 2427,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2427/LOSCAN_LO2427_RATE6_n16380_20261203T154726.884927Z.bin",
+      "sha256": "a666bfe2a3285e0aa23f4f9a03ae523fce5f7f4381eeadda74103644c310ba44",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          4
+        ],
+        "bt_classic_channels": [
+          25
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 ad9ed9b1 1029",
+      "timestamp": "20261203T154726.884927Z"
+    },
+    {
+      "lo_mhz": 2428,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2428/LOSCAN_LO2428_RATE6_n16380_20261203T154729.893419Z.bin",
+      "sha256": "ea47aa114f5982bdeefec8643636754b293b9cb289f107b4953efc01ebcf9e8c",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          26
+        ],
+        "ble_channels": [
+          12
+        ]
+      },
+      "header": "DATA 16380 7abf9d30 1026",
+      "timestamp": "20261203T154729.893419Z"
+    },
+    {
+      "lo_mhz": 2429,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2429/LOSCAN_LO2429_RATE6_n16380_20261203T154732.853954Z.bin",
+      "sha256": "8596933d7277410016a0acc56c0f0e3daba7c61a3e7729917ab9096e9aa3ee5c",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          27
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 b42e22fe 1029",
+      "timestamp": "20261203T154732.853954Z"
+    },
+    {
+      "lo_mhz": 2430,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2430/LOSCAN_LO2430_RATE6_n16380_20261203T154735.861302Z.bin",
+      "sha256": "3bc334c231ea2aed29d057cb4dfd39e06b2880afeea801a968cf221dfea51600",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          28
+        ],
+        "ble_channels": [
+          13
+        ]
+      },
+      "header": "DATA 16380 187d72fe 1026",
+      "timestamp": "20261203T154735.861302Z"
+    },
+    {
+      "lo_mhz": 2431,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2431/LOSCAN_LO2431_RATE6_n16380_20261203T154742.660506Z.bin",
+      "sha256": "6ae93bf3d35a5ff67e1b28c0c6adda890f76358f7ea6a181ddbe50e98164f840",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          29
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 2b64d453 1029",
+      "timestamp": "20261203T154742.660506Z"
+    },
+    {
+      "lo_mhz": 2432,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2432/LOSCAN_LO2432_RATE6_n16380_20261203T154749.449540Z.bin",
+      "sha256": "1fb7a918f5b2041c4fff5cdb7e82949a09835dbdce2d739fe7aa1fcc407f79d2",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          5
+        ],
+        "bt_classic_channels": [
+          30
+        ],
+        "ble_channels": [
+          14
+        ]
+      },
+      "header": "DATA 16380 22668d37 1029",
+      "timestamp": "20261203T154749.449540Z"
+    },
+    {
+      "lo_mhz": 2433,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2433/LOSCAN_LO2433_RATE6_n16380_20261203T154756.286048Z.bin",
+      "sha256": "b910b018ef0eb18f4310bc85f979716a174547cf7bba6438c7ecadf044dedc66",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          31
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 b66fb742 1029",
+      "timestamp": "20261203T154756.286048Z"
+    },
+    {
+      "lo_mhz": 2434,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2434/LOSCAN_LO2434_RATE6_n16380_20261203T154803.084755Z.bin",
+      "sha256": "525ebe5dbe8198eccdcb118293ff00efda67618ea643318c2ca5f35e758e87b4",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          32
+        ],
+        "ble_channels": [
+          15
+        ]
+      },
+      "header": "DATA 16380 63a25fea 1029",
+      "timestamp": "20261203T154803.084755Z"
+    },
+    {
+      "lo_mhz": 2435,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2435/LOSCAN_LO2435_RATE6_n16380_20261203T154809.873602Z.bin",
+      "sha256": "3843472019a659556c25c381bf833549e067a2629bb43c89d6c69371d751ee9d",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          33
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 95222df2 1028",
+      "timestamp": "20261203T154809.873602Z"
+    },
+    {
+      "lo_mhz": 2436,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2436/LOSCAN_LO2436_RATE6_n16380_20261203T154816.746747Z.bin",
+      "sha256": "6f8375407a98dba1b1e4dd85c282a6df9d7d4add30fc40af269862d742573966",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          34
+        ],
+        "ble_channels": [
+          16
+        ]
+      },
+      "header": "DATA 16380 314f7951 1029",
+      "timestamp": "20261203T154816.746747Z"
+    },
+    {
+      "lo_mhz": 2437,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2437/LOSCAN_LO2437_RATE6_n16380_20261203T154823.535871Z.bin",
+      "sha256": "b9fb9566238459bf4a48bf793cdea4b1f643b2c5e0e8dd6f24b14bc24a9ed22b",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          6
+        ],
+        "bt_classic_channels": [
+          35
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 7ee64b69 1029",
+      "timestamp": "20261203T154823.535871Z"
+    },
+    {
+      "lo_mhz": 2438,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2438/LOSCAN_LO2438_RATE6_n16380_20261203T154826.490688Z.bin",
+      "sha256": "3f17bbe19176ac443328e036cb9c68b42152d4fbb41c0df158ecfacf7b4a0af2",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          36
+        ],
+        "ble_channels": [
+          17
+        ]
+      },
+      "header": "DATA 16380 44b96277 1029",
+      "timestamp": "20261203T154826.490688Z"
+    },
+    {
+      "lo_mhz": 2439,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2439/LOSCAN_LO2439_RATE6_n16380_20261203T154829.498822Z.bin",
+      "sha256": "ea4686f11f4a9eae5e99203cf2efc9a266a18a7eaad4c21b27c08f98626611b6",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          37
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 b3fea5c4 1028",
+      "timestamp": "20261203T154829.498822Z"
+    },
+    {
+      "lo_mhz": 2440,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2440/LOSCAN_LO2440_RATE6_n16380_20261203T154832.506466Z.bin",
+      "sha256": "7cef524dc92d27cc4059b7708bb4705e3cd60bec9cb88a6828d7b7df3a1f4b42",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          38
+        ],
+        "ble_channels": [
+          18
+        ]
+      },
+      "header": "DATA 16380 e06ae957 1029",
+      "timestamp": "20261203T154832.506466Z"
+    },
+    {
+      "lo_mhz": 2441,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2441/LOSCAN_LO2441_RATE6_n16380_20261203T154835.514550Z.bin",
+      "sha256": "b4d7e0c0fd2fe05c0e5ea3bbc8090eb923f9505f7c95e7f109217612f15ee3a3",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          39
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 da7288ac 1029",
+      "timestamp": "20261203T154835.514550Z"
+    },
+    {
+      "lo_mhz": 2442,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2442/LOSCAN_LO2442_RATE6_n16380_20261203T154838.522578Z.bin",
+      "sha256": "40c25d13bae53dde9b2f30eacafa37085ea117f1e727b3a790744f986a42caf1",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          7
+        ],
+        "bt_classic_channels": [
+          40
+        ],
+        "ble_channels": [
+          19
+        ]
+      },
+      "header": "DATA 16380 6feadc57 1029",
+      "timestamp": "20261203T154838.522578Z"
+    },
+    {
+      "lo_mhz": 2443,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2443/LOSCAN_LO2443_RATE6_n16380_20261203T154841.483843Z.bin",
+      "sha256": "cc6a1ff4a18a278d37ce8e6a5e1c37d169afc44c62bbe107d6fd4ddd4c163c40",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          41
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 5ad3f65b 1028",
+      "timestamp": "20261203T154841.483843Z"
+    },
+    {
+      "lo_mhz": 2444,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2444/LOSCAN_LO2444_RATE6_n16380_20261203T154844.433575Z.bin",
+      "sha256": "fec282450b7e626c9f4525473c530d9e4c3fbee435dc670257ac2b32cf81570d",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          42
+        ],
+        "ble_channels": [
+          20
+        ]
+      },
+      "header": "DATA 16380 cf996f13 1029",
+      "timestamp": "20261203T154844.433575Z"
+    },
+    {
+      "lo_mhz": 2445,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2445/LOSCAN_LO2445_RATE6_n16380_20261203T154847.452983Z.bin",
+      "sha256": "8a26c641e250dee772f0eff7d49d55c50172723424e497e499fbc3061297020e",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          43
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 9b4080f0 1025",
+      "timestamp": "20261203T154847.452983Z"
+    },
+    {
+      "lo_mhz": 2446,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2446/LOSCAN_LO2446_RATE6_n16380_20261203T154850.528943Z.bin",
+      "sha256": "b230a10e9434c564f11683e90e9c5f0b170a366a6c8a983ff5c4c906f8be7680",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          44
+        ],
+        "ble_channels": [
+          21
+        ]
+      },
+      "header": "DATA 16380 8d757e83 1028",
+      "timestamp": "20261203T154850.528943Z"
+    },
+    {
+      "lo_mhz": 2447,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2447/LOSCAN_LO2447_RATE6_n16380_20261203T154853.535999Z.bin",
+      "sha256": "21ede4e463b8dd3f1b88f9dffff5e2b123843bc0a2eaddda27d6ebedb630a57f",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          8
+        ],
+        "bt_classic_channels": [
+          45
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 219f45d5 1028",
+      "timestamp": "20261203T154853.535999Z"
+    },
+    {
+      "lo_mhz": 2448,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2448/LOSCAN_LO2448_RATE6_n16380_20261203T154900.333357Z.bin",
+      "sha256": "fced5988ddfc1a519ae8d65311532ae3df4a24b87923cbc0a91b37e25a14a7df",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          46
+        ],
+        "ble_channels": [
+          22
+        ]
+      },
+      "header": "DATA 16380 34dd51cf 1028",
+      "timestamp": "20261203T154900.333357Z"
+    },
+    {
+      "lo_mhz": 2449,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2449/LOSCAN_LO2449_RATE6_n16380_20261203T154907.122179Z.bin",
+      "sha256": "ed027b22294d8a38b4ea08a7caddbb90e80abc2a2b98585dd28c3aa23eecb676",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          47
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 b3604929 1028",
+      "timestamp": "20261203T154907.122179Z"
+    },
+    {
+      "lo_mhz": 2450,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2450/LOSCAN_LO2450_RATE6_n16380_20261203T154914.041376Z.bin",
+      "sha256": "e2589290e966bdde97cc8cdb3184fa748eb0994e582e2b0469fb11977e9277b7",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          48
+        ],
+        "ble_channels": [
+          23
+        ]
+      },
+      "header": "DATA 16380 376d7565 1028",
+      "timestamp": "20261203T154914.041376Z"
+    },
+    {
+      "lo_mhz": 2451,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2451/LOSCAN_LO2451_RATE6_n16380_20261203T154920.830539Z.bin",
+      "sha256": "5a39d821b3e2a3f49324eb2b23bf25a986d9bafc88b497ff972d0ce8bd4d547f",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          49
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 d4a6bc47 1029",
+      "timestamp": "20261203T154920.830539Z"
+    },
+    {
+      "lo_mhz": 2452,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2452/LOSCAN_LO2452_RATE6_n16380_20261203T154928.046958Z.bin",
+      "sha256": "c3cc2e93853bac06b0bc35bf8993d24e04cfaf869456ca5c7fca36a3ca7b9825",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          9
+        ],
+        "bt_classic_channels": [
+          50
+        ],
+        "ble_channels": [
+          24
+        ]
+      },
+      "header": "DATA 16380 6b7fbf97 1028",
+      "timestamp": "20261203T154928.046958Z"
+    },
+    {
+      "lo_mhz": 2453,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2453/LOSCAN_LO2453_RATE6_n16380_20261203T154931.055111Z.bin",
+      "sha256": "b264d68231b28533e80d4bcaea0269eafb9bee16693f18af303feef75fa3eb9a",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          51
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 c7952043 1026",
+      "timestamp": "20261203T154931.055111Z"
+    },
+    {
+      "lo_mhz": 2454,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2454/LOSCAN_LO2454_RATE6_n16380_20261203T154934.131057Z.bin",
+      "sha256": "bdc4197b4028e74367df647524694bbd4ecd8a135a3ae75cf542f020c6e7be4e",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          52
+        ],
+        "ble_channels": [
+          25
+        ]
+      },
+      "header": "DATA 16380 b8f512b8 1026",
+      "timestamp": "20261203T154934.131057Z"
+    },
+    {
+      "lo_mhz": 2455,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2455/LOSCAN_LO2455_RATE6_n16380_20261203T154937.207317Z.bin",
+      "sha256": "60157b9c411c6fed363eead69038ff3f8af609f9efd7f4d5879d8d956062ee05",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          53
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 c04d8993 1026",
+      "timestamp": "20261203T154937.207317Z"
+    },
+    {
+      "lo_mhz": 2456,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2456/LOSCAN_LO2456_RATE6_n16380_20261203T154940.283188Z.bin",
+      "sha256": "edeab0df32e1dd292e87cef900bb8d5f635f86138aa8ee20ef09487d8f5b6375",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          54
+        ],
+        "ble_channels": [
+          26
+        ]
+      },
+      "header": "DATA 16380 ed5f9369 1026",
+      "timestamp": "20261203T154940.283188Z"
+    },
+    {
+      "lo_mhz": 2457,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2457/LOSCAN_LO2457_RATE6_n16380_20261203T154943.438740Z.bin",
+      "sha256": "9f3ae398ab4bd9895daa387dac0996fa40e9bf72eb92476fbe4900484abdc0be",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          10
+        ],
+        "bt_classic_channels": [
+          55
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 9d63ef71 1028",
+      "timestamp": "20261203T154943.438740Z"
+    },
+    {
+      "lo_mhz": 2458,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2458/LOSCAN_LO2458_RATE6_n16380_20261203T154946.514271Z.bin",
+      "sha256": "ab6b50eef1a2cf3052797cdb4ad47d340a2fb7f013b69c6de6dd2c7e8596be01",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          56
+        ],
+        "ble_channels": [
+          27
+        ]
+      },
+      "header": "DATA 16380 414eab95 1028",
+      "timestamp": "20261203T154946.514271Z"
+    },
+    {
+      "lo_mhz": 2459,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2459/LOSCAN_LO2459_RATE6_n16380_20261203T154949.532257Z.bin",
+      "sha256": "32c89deb82f4c8d8ea7b657cda4fd8b2ecb1c2f5af192012acdae858eb6d8fa5",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          57
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 b007b1e6 1028",
+      "timestamp": "20261203T154949.532257Z"
+    },
+    {
+      "lo_mhz": 2460,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2460/LOSCAN_LO2460_RATE6_n16380_20261203T154952.503459Z.bin",
+      "sha256": "e331c92558def2df790d925a919df19f0615fda7bbc444a57da50a85f9778ebb",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          58
+        ],
+        "ble_channels": [
+          28
+        ]
+      },
+      "header": "DATA 16380 3eb74b04 1029",
+      "timestamp": "20261203T154952.503459Z"
+    },
+    {
+      "lo_mhz": 2461,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2461/LOSCAN_LO2461_RATE6_n16380_20261203T154955.531721Z.bin",
+      "sha256": "f8558e059df0d2c0532b94288ca6195f74d60ec96505fa705053a7d1ec726873",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          59
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 8ac4c52b 1028",
+      "timestamp": "20261203T154955.531721Z"
+    },
+    {
+      "lo_mhz": 2462,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2462/LOSCAN_LO2462_RATE6_n16380_20261203T154958.495467Z.bin",
+      "sha256": "ec5ddb3e12db8ae2785c304dc76477182670004713f442514df27a277bebe5c9",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          11
+        ],
+        "bt_classic_channels": [
+          60
+        ],
+        "ble_channels": [
+          29
+        ]
+      },
+      "header": "DATA 16380 c109ddc0 1028",
+      "timestamp": "20261203T154958.495467Z"
+    },
+    {
+      "lo_mhz": 2463,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2463/LOSCAN_LO2463_RATE6_n16380_20261203T155001.513371Z.bin",
+      "sha256": "46e9f30b08829f373dc63975b820bfd5e17e8165733dd9799a9e39eb32e51f77",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          61
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 54981d8f 1028",
+      "timestamp": "20261203T155001.513371Z"
+    },
+    {
+      "lo_mhz": 2464,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2464/LOSCAN_LO2464_RATE6_n16380_20261203T155004.531560Z.bin",
+      "sha256": "6cc9843235d080f2ca297ef0ef031961dd3c70eb6c9695c9e1537f06798d9b2d",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          62
+        ],
+        "ble_channels": [
+          30
+        ]
+      },
+      "header": "DATA 16380 132c681f 1029",
+      "timestamp": "20261203T155004.531560Z"
+    },
+    {
+      "lo_mhz": 2465,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2465/LOSCAN_LO2465_RATE6_n16380_20261203T155007.502273Z.bin",
+      "sha256": "a6cbe4e33f970f9a7360eca89ae2bc1340b6655018294fd6a69e4a0ae8983f26",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          63
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 3bc2dbde 1029",
+      "timestamp": "20261203T155007.502273Z"
+    },
+    {
+      "lo_mhz": 2466,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2466/LOSCAN_LO2466_RATE6_n16380_20261203T155010.520428Z.bin",
+      "sha256": "967d32284f80ca6a5761900f6eb2cd38b52f4fdc54f5fd2580c1bca82094bb14",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          64
+        ],
+        "ble_channels": [
+          31
+        ]
+      },
+      "header": "DATA 16380 9922755c 1029",
+      "timestamp": "20261203T155010.520428Z"
+    },
+    {
+      "lo_mhz": 2467,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2467/LOSCAN_LO2467_RATE6_n16380_20261203T155013.539791Z.bin",
+      "sha256": "e7f98973eca803c5eab6b6a8aab5bbc1908f6a1236cff3769c85756f090413d9",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          12
+        ],
+        "bt_classic_channels": [
+          65
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 d8452676 1029",
+      "timestamp": "20261203T155013.539791Z"
+    },
+    {
+      "lo_mhz": 2468,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2468/LOSCAN_LO2468_RATE6_n16380_20261203T155016.499548Z.bin",
+      "sha256": "b060ff84c414d71b72b36e7c4fcdb6d8f1e777aed687b2a15813703be7ce9904",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          66
+        ],
+        "ble_channels": [
+          32
+        ]
+      },
+      "header": "DATA 16380 d8e9fea2 1029",
+      "timestamp": "20261203T155016.499548Z"
+    },
+    {
+      "lo_mhz": 2469,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2469/LOSCAN_LO2469_RATE6_n16380_20261203T155019.547518Z.bin",
+      "sha256": "b669f8453efe44fd2243b35cccb4337aa14a8b5cad7d21174073fe3152b5dfc7",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          67
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 2939738e 1029",
+      "timestamp": "20261203T155019.547518Z"
+    },
+    {
+      "lo_mhz": 2470,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2470/LOSCAN_LO2470_RATE6_n16380_20261203T155022.518670Z.bin",
+      "sha256": "72565181561a74fdff38377cf16da40c87131b20732018759ee7501ef3d869de",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          68
+        ],
+        "ble_channels": [
+          33
+        ]
+      },
+      "header": "DATA 16380 81c984bb 1028",
+      "timestamp": "20261203T155022.518670Z"
+    },
+    {
+      "lo_mhz": 2471,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2471/LOSCAN_LO2471_RATE6_n16380_20261203T155025.546856Z.bin",
+      "sha256": "8d9bbce82e812eadb8625ded8d5e3cf0ddc7fa363a5a6a318ea431854da1e89d",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          69
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 2d6d8968 1029",
+      "timestamp": "20261203T155025.546856Z"
+    },
+    {
+      "lo_mhz": 2472,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2472/LOSCAN_LO2472_RATE6_n16380_20261203T155028.500903Z.bin",
+      "sha256": "eeca88a5f8fc4e3cbaf2ec9a8a518a01a4d775e7276d1813204ad40654aca0fb",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [
+          13
+        ],
+        "bt_classic_channels": [
+          70
+        ],
+        "ble_channels": [
+          34
+        ]
+      },
+      "header": "DATA 16380 6460081a 1029",
+      "timestamp": "20261203T155028.500903Z"
+    },
+    {
+      "lo_mhz": 2473,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2473/LOSCAN_LO2473_RATE6_n16380_20261203T155031.508087Z.bin",
+      "sha256": "0d274d16f23bb68b7ecba2761c5ef6e63d00cd9030679a0dd399ad8c77d5e6eb",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          71
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 436dccf3 1029",
+      "timestamp": "20261203T155031.508087Z"
+    },
+    {
+      "lo_mhz": 2474,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2474/LOSCAN_LO2474_RATE6_n16380_20261203T155038.298269Z.bin",
+      "sha256": "be4e34a61b22e7cf79c62ec5328a740383f0b8953c2ea8d4e21a7eb7c1284edd",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          72
+        ],
+        "ble_channels": [
+          35
+        ]
+      },
+      "header": "DATA 16380 25fb2144 1030",
+      "timestamp": "20261203T155038.298269Z"
+    },
+    {
+      "lo_mhz": 2475,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2475/LOSCAN_LO2475_RATE6_n16380_20261203T155045.087506Z.bin",
+      "sha256": "7e9eca3fbe73a09d3ed6cac6423a3e8fe7c7b5acb3c1a45158a9510b5533ba98",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          73
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 8a99a592 1029",
+      "timestamp": "20261203T155045.087506Z"
+    },
+    {
+      "lo_mhz": 2476,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2476/LOSCAN_LO2476_RATE6_n16380_20261203T155051.876120Z.bin",
+      "sha256": "39598fca27eadef066d3026a4dc77ef3e3599460026d4c0d6e5f834d6ce297a5",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          74
+        ],
+        "ble_channels": [
+          36
+        ]
+      },
+      "header": "DATA 16380 90377594 1028",
+      "timestamp": "20261203T155051.876120Z"
+    },
+    {
+      "lo_mhz": 2477,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2477/LOSCAN_LO2477_RATE6_n16380_20261203T155058.512843Z.bin",
+      "sha256": "178e316d0096365915ba0112cd1a9e2e085b06e88aac985b0432d7bf91ab5124",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          75
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 fc8840c1 1029",
+      "timestamp": "20261203T155058.512843Z"
+    },
+    {
+      "lo_mhz": 2478,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2478/LOSCAN_LO2478_RATE6_n16380_20261203T155101.531828Z.bin",
+      "sha256": "36820753dd526e3c6d36dfbe49f44f2d429bc3a9fd6191cde8b2cd2a39ddfbf2",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          76
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 a9dce64d 1029",
+      "timestamp": "20261203T155101.531828Z"
+    },
+    {
+      "lo_mhz": 2479,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2479/LOSCAN_LO2479_RATE6_n16380_20261203T155104.492839Z.bin",
+      "sha256": "18b4b5de892079621e30a60a89e86db38d736ffdfde02b629a5cb0a3706e8495",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          77
+        ],
+        "ble_channels": []
+      },
+      "header": "DATA 16380 464f861b 1029",
+      "timestamp": "20261203T155104.492839Z"
+    },
+    {
+      "lo_mhz": 2480,
+      "file": "docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/by_lo/lo2480/LOSCAN_LO2480_RATE6_n16380_20261203T155107.501014Z.bin",
+      "sha256": "1e1ed7d4da38dcaa295b1bd8e4a2a3d3123dd9fdf9f750c59268d9131a20fab0",
+      "format_ok": true,
+      "rail": false,
+      "aperture_s": 0.00102375,
+      "tags": {
+        "wlan_channels": [],
+        "bt_classic_channels": [
+          78
+        ],
+        "ble_channels": [
+          39
+        ]
+      },
+      "header": "DATA 16380 2caca90b 1029",
+      "timestamp": "20261203T155107.501014Z"
+    }
+  ],
+  "format_ok_frac": 1.0
+}

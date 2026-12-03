@@ -1,0 +1,7 @@
+{
+  "ble_channel": 15,
+  "ble_kind": "data",
+  "nominal_rf_mhz": 2434,
+  "lo_mhz": 2434,
+  "raw_rel": "by_lo/lo2434/LOSCAN_LO2434_RATE6_n16380_20261203T154803.084755Z.bin"
+}
