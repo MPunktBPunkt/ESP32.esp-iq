@@ -1,0 +1,178 @@
+{
+  "audit": "A-2026-135",
+  "started": "2026-12-03T18:24:52Z",
+  "rx_port": "/dev/ttyACM0",
+  "tx_port": "/dev/ttyACM1",
+  "plan_source": "eSpDR lo_plan.h @ f279bf8, step 30 MHz",
+  "probes": [
+    {
+      "raw": "PLLPROBE path=product req=2405 chanfreq=2405 offset=0 w_h1=306666 w_h0=306666 r63_0_h1=17 r63_3_h1=30 r63_4_h1=66 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20",
+      "path": "product",
+      "req": "2405",
+      "chanfreq": "2405",
+      "offset": "0",
+      "w_h1": "306666",
+      "w_h0": "306666",
+      "r63_0_h1": "17",
+      "r63_3_h1": "30",
+      "r63_4_h1": "66",
+      "r63_5_h1": "66",
+      "r62_7_h1": "03",
+      "r62_12_h1": "00",
+      "r65_0_h1": "63",
+      "bit4": "0",
+      "r67_4_h0": "20",
+      "r67_5_h0": "20",
+      "r67_4_h1": "20",
+      "r67_5_h1": "20",
+      "classify": {
+        "w_h1": "306666",
+        "plan_w": "302aab",
+        "match": "product_disagrees_plan",
+        "note": "product path compared to lo_plan.h for the requested MHz",
+        "bit4": "0",
+        "r62_12_h1": "00",
+        "r62_7_h1": "03",
+        "r67_4_h0": "20",
+        "r67_5_h0": "20",
+        "r67_4_h1": "20",
+        "r67_5_h1": "20"
+      }
+    },
+    {
+      "raw": "PLLPROBE path=product req=2437 chanfreq=2437 offset=0 w_h1=313bbb w_h0=313bbb r63_0_h1=17 r63_3_h1=31 r63_4_h1=3b r63_5_h1=bb r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20",
+      "path": "product",
+      "req": "2437",
+      "chanfreq": "2437",
+      "offset": "0",
+      "w_h1": "313bbb",
+      "w_h0": "313bbb",
+      "r63_0_h1": "17",
+      "r63_3_h1": "31",
+      "r63_4_h1": "3b",
+      "r63_5_h1": "bb",
+      "r62_7_h1": "03",
+      "r62_12_h1": "00",
+      "r65_0_h1": "63",
+      "bit4": "0",
+      "r67_4_h0": "20",
+      "r67_5_h0": "20",
+      "r67_4_h1": "20",
+      "r67_5_h1": "20",
+      "classify": {
+        "w_h1": "313bbb",
+        "plan_w": "313bbc",
+        "match": "product_disagrees_plan",
+        "note": "product path compared to lo_plan.h for the requested MHz",
+        "bit4": "0",
+        "r62_12_h1": "00",
+        "r62_7_h1": "03",
+        "r67_4_h0": "20",
+        "r67_5_h0": "20",
+        "r67_4_h1": "20",
+        "r67_5_h1": "20"
+      }
+    },
+    {
+      "raw": "PLLPROBE path=offset req=2405 chanfreq=2412 offset=1 w_h1=000000 w_h0=000000 r63_0_h1=00 r63_3_h1=00 r63_4_h1=00 r63_5_h1=00 r62_7_h1=00 r62_12_h1=00 r65_0_h1=00 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20",
+      "path": "offset",
+      "req": "2405",
+      "chanfreq": "2412",
+      "offset": "1",
+      "w_h1": "000000",
+      "w_h0": "000000",
+      "r63_0_h1": "00",
+      "r63_3_h1": "00",
+      "r63_4_h1": "00",
+      "r63_5_h1": "00",
+      "r62_7_h1": "00",
+      "r62_12_h1": "00",
+      "r65_0_h1": "00",
+      "bit4": "0",
+      "r67_4_h0": "20",
+      "r67_5_h0": "20",
+      "r67_4_h1": "20",
+      "r67_5_h1": "20",
+      "classify": {
+        "w_h1": "000000",
+        "plan_w": "302aab",
+        "match": "offset_word_other",
+        "note": "offset path word matches neither the requested plan nor the 2412 plan",
+        "bit4": "0",
+        "r62_12_h1": "00",
+        "r62_7_h1": "00",
+        "r67_4_h0": "20",
+        "r67_5_h0": "20",
+        "r67_4_h1": "20",
+        "r67_5_h1": "20"
+      }
+    }
+  ],
+  "cw": {
+    "status": "RUN",
+    "stimulus": "TX FREQ 2412 + IQ tone +500 kHz, NCO clear, amp 400, n 1024",
+    "expectation": {
+      "rx_lo_2405_peak_hz": 7500000,
+      "rx_lo_still_2412_peak_hz": 500000,
+      "note": "differential only; TX absolute Hz is the same ROM class"
+    },
+    "info": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+    "freq": "OK freq=2412 ch=1",
+    "nco": "OK",
+    "load": {
+      "n": 1024,
+      "crc32": "42fc9cdd",
+      "reply": "LOADED 1024",
+      "ready": "READY 4096"
+    },
+    "start": "STARTED nco=1 play=80080400",
+    "captures": [
+      {
+        "path": "product",
+        "header": "DATA 4096 e0a08b61 261",
+        "nbytes": 8192,
+        "file": "docs/evidence/phase18-a134-slzb-iq/pll-probe/pllcap_product_2405.bin",
+        "spectrum": {
+          "n": 4096,
+          "fs_hz": 16000000,
+          "bin_hz": 3906.25,
+          "peak_hz": 507812.5,
+          "peak_db": 0.0,
+          "rms": 89.97871791559588
+        }
+      },
+      {
+        "path": "offset",
+        "header": "DATA 4096 f8577a98 258",
+        "nbytes": 8192,
+        "file": "docs/evidence/phase18-a134-slzb-iq/pll-probe/pllcap_offset_2405.bin",
+        "spectrum": {
+          "n": 4096,
+          "fs_hz": 16000000,
+          "bin_hz": 3906.25,
+          "peak_hz": 7503906.25,
+          "peak_db": 0.0,
+          "rms": 74.22037333751007
+        }
+      }
+    ]
+  },
+  "rom_disassembly": "DONE",
+  "absolute_rf": "UNKNOWN",
+  "status": "IQSTATUS supported=1 busy=0 cfg_n=4096 cfg_rate=0 cfg_freq=2442 last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "rom_disassembly_reason": "product-path W disagreed with lo_plan.h round(); disassembly explains both misses",
+  "conclusion": {
+    "product_2405_w": "306666",
+    "product_2405_is": "2412 channel word, not the 2405 word",
+    "product_2437_w": "313bbb",
+    "product_2437_is": "truncation of the 30 MHz formula, one count under lo_plan.h round",
+    "offset_registers": "0x63/0x62/0x65 read 0 after set_rf_freq_offset; 0x67 still 0x20. Not interpreted as W=0",
+    "cw_product_peak_hz": 507812.5,
+    "cw_offset_peak_hz": 7503906.25,
+    "cw_delta_hz": 6996093.75,
+    "formula_sel0": "W = trunc(f_Hz * 65536 / 30000000) - 32*65536",
+    "predicted_offset_2405_w": "302aaa"
+  },
+  "ended": "2026-12-03T18:25:14Z"
+}

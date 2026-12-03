@@ -36,12 +36,15 @@ SOC_RESERVE_MEMORY_REGION(0x3fcb0000, 0x3fce0000, espiq_s3_rf_dump);
 /* ROM / libphy symbols used by esp-sdr S3 prepare_rx (names as linked in Arduino 3.3.11). */
 extern "C" {
 void set_chanfreq(unsigned mhz, unsigned);
+void set_rf_freq_offset(unsigned crystal, unsigned mhz, int offsetKhz);
 void stop_tx_tone(unsigned);
 void rom_pbus_workmode(void);
 void rom_pbus_xpd_rx_on(unsigned);
 void rom_pbus_xpd_tx_off(void);
 void rom_set_rxclk_en(unsigned);
 void rom_rx_gain_force(unsigned manual, unsigned index);
+unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
+void rom_chip_i2c_writeReg(unsigned block, unsigned host, unsigned reg, unsigned value);
 }
 
 static void pack_iq8_to(const uint32_t* words, unsigned n, uint8_t* out) {
@@ -68,29 +71,67 @@ static bool wifi_channel_mhz(uint16_t freqMhz) {
     return (freqMhz >= 2412 && freqMhz <= 2472 && ((freqMhz - 2412) % 5) == 0) || freqMhz == 2484;
 }
 
-static bool prepare_rx(uint16_t freqMhz, uint16_t* freqUsedOut) {
-    /* Wi-Fi channel freqs: set_chanfreq(mhz,0) as esp-sdr.
-     * Non-WiFi labels (e.g. Zigbee 2405/2475): still TRY set_chanfreq(requested) —
-     * silent clamp-to-2412 hid Phase2d LO intent (FACT from prior source). Fallback
-     * to 2412 only if outside 2400..2484. */
+static void wait_sta_assoc(uint32_t timeoutMs);
+static void wifi_cycle_restore(uint8_t pri, wifi_second_chan_t sec, bool haveChan);
+
+struct TuneInfo {
+    uint16_t chanfreq = 0;
+    uint8_t offsetCalled = 0;
+};
+
+static uint8_t i2c_read(unsigned block, unsigned host, unsigned reg) {
+    return (uint8_t)rom_chip_i2c_readReg(block, host, reg);
+}
+
+/** esp-sdr rx_lo_select(false): CKGEN 0x65 host 1 reg 0 bit 4 clear, other bits kept. */
+static void ckgen_force_normal() {
+    unsigned old = rom_chip_i2c_readReg(0x65, 1, 0);
+    unsigned value = old & ~0x10u;
+    if (value != old) {
+        rom_chip_i2c_writeReg(0x65, 1, 0, value);
+    }
+}
+
+/**
+ * path 0: product set_chanfreq(requested) inside 2400..2484.
+ * path 1: esp-sdr s3_tune — Wi-Fi grid stays set_chanfreq(mhz); otherwise
+ * set_chanfreq(2412) then set_rf_freq_offset(0, mhz, 0). CKGEN 5/6 forced off first.
+ */
+static bool tune_rx(uint8_t path, uint16_t freqMhz, TuneInfo* info) {
     uint16_t use = freqMhz;
     if (freqMhz < 2400 || freqMhz > 2484) {
-        DiagLog::printf("[IQ] prepare_rx: freq %u out of 2400..2484 — using 2412\n",
+        DiagLog::printf("[IQ] tune_rx: freq %u out of 2400..2484 — using 2412\n",
                         (unsigned)freqMhz);
         use = 2412;
-    } else if (!wifi_channel_mhz(freqMhz)) {
-        DiagLog::printf("[IQ] prepare_rx: freq %u not WiFi channel — trying set_chanfreq as-is\n",
+    } else if (path == 0 && !wifi_channel_mhz(freqMhz)) {
+        DiagLog::printf("[IQ] tune_rx: freq %u not WiFi channel — set_chanfreq as-is\n",
                         (unsigned)freqMhz);
     }
-    if (freqUsedOut) *freqUsedOut = use;
 
-    /* Ensure radio stack is up (Hub already started WiFi STA). */
     wifi_mode_t mode = WIFI_MODE_NULL;
     if (esp_wifi_get_mode(&mode) != ESP_OK) {
         return false;
     }
 
-    set_chanfreq(use, 0);
+    const bool grid = wifi_channel_mhz(use);
+    if (path == 0) {
+        if (info) {
+            info->chanfreq = use;
+            info->offsetCalled = 0;
+        }
+        set_chanfreq(use, 0);
+    } else {
+        ckgen_force_normal();
+        const uint16_t parked = grid ? use : (uint16_t)2412;
+        if (info) {
+            info->chanfreq = parked;
+            info->offsetCalled = grid ? 0 : 1;
+        }
+        set_chanfreq(parked, 0);
+        if (!grid) {
+            set_rf_freq_offset(0, use, 0);
+        }
+    }
     stop_tx_tone(1);
     rom_pbus_workmode();
     rom_pbus_xpd_tx_off();
@@ -100,6 +141,59 @@ static bool prepare_rx(uint16_t freqMhz, uint16_t* freqUsedOut) {
     /* Hardware AGC (manual=0). Full rx_gain_verified_apply wrap not ported. */
     rom_rx_gain_force(0, 0);
     return true;
+}
+
+static bool prepare_rx(uint16_t freqMhz, uint16_t* freqUsedOut) {
+    TuneInfo info{};
+    bool ok = tune_rx(0, freqMhz, &info);
+    if (freqUsedOut) *freqUsedOut = info.chanfreq;
+    return ok;
+}
+
+static void fill_pll_snap(IqPllSnap* out) {
+    out->r63_0_h1 = i2c_read(0x63, 1, 0);
+    out->r63_3_h1 = i2c_read(0x63, 1, 3);
+    out->r63_4_h1 = i2c_read(0x63, 1, 4);
+    out->r63_5_h1 = i2c_read(0x63, 1, 5);
+    out->r63_3_h0 = i2c_read(0x63, 0, 3);
+    out->r63_4_h0 = i2c_read(0x63, 0, 4);
+    out->r63_5_h0 = i2c_read(0x63, 0, 5);
+    out->r62_7_h1 = i2c_read(0x62, 1, 7);
+    out->r62_12_h1 = i2c_read(0x62, 1, 12);
+    out->r65_0_h1 = i2c_read(0x65, 1, 0);
+    /* esp-sdr S3 LPF? reads host 0. eSpDR writes host 1. Keep both. */
+    out->r67_4_h0 = i2c_read(0x67, 0, 4);
+    out->r67_5_h0 = i2c_read(0x67, 0, 5);
+    out->r67_4_h1 = i2c_read(0x67, 1, 4);
+    out->r67_5_h1 = i2c_read(0x67, 1, 5);
+}
+
+bool EspSdrCaptureAdapter::probePll(uint8_t path, uint16_t freqMhz, IqPllSnap* out) {
+    if (!begun_ || !out) return false;
+    if (path > 1) return false;
+
+    wait_sta_assoc(2500);
+    uint8_t pri = 0;
+    wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+    bool haveChan = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1;
+
+    _lock_t phyLock = phy_get_lock();
+    _lock_acquire(&phyLock);
+
+    *out = IqPllSnap{};
+    out->path = path;
+    out->requestedMhz = freqMhz;
+    TuneInfo info{};
+    bool ok = tune_rx(path, freqMhz, &info);
+    if (ok) {
+        out->chanfreqMhz = info.chanfreq;
+        out->offsetCalled = info.offsetCalled;
+        fill_pll_snap(out);
+    }
+
+    _lock_release(&phyLock);
+    wifi_cycle_restore(pri, sec, haveChan);
+    return ok;
 }
 
 /** Wait until STA reports an AP (post previous capture's wifi cycle). */
@@ -144,6 +238,57 @@ static IqCaptureError dump_once(unsigned n, unsigned rateCode, uint32_t* elapsed
         if (IQ_BUFFER[j] == MARKER) return IQ_ERR_INCOMPLETE;
     }
     return IQ_OK;
+}
+
+IqCaptureError EspSdrCaptureAdapter::captureVia(uint8_t path, const IqCaptureConfig& cfg,
+                                                  uint8_t* outPayload, uint32_t* crc32,
+                                                  uint32_t* durationUs) {
+    if (!begun_) return IQ_ERR_NOT_READY;
+    if (path > 1) return IQ_ERR_BAD_RATE;
+    if (!outPayload || !crc32 || !durationUs) return IQ_ERR_NO_MEM;
+    if (cfg.samples < 256 || cfg.samples > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
+    if (cfg.rateCode != 0 && cfg.rateCode != 1 && cfg.rateCode != 6) return IQ_ERR_BAD_RATE;
+
+    wait_sta_assoc(2500);
+    uint8_t pri = 0;
+    wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+    bool haveChan = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1;
+
+    _lock_t phyLock = phy_get_lock();
+    _lock_acquire(&phyLock);
+
+    IqCaptureError err = IQ_ERR_NOT_READY;
+    uint32_t elapsed = 0;
+    const unsigned kMaxAttempts = 4;
+    for (unsigned attempts = 1; attempts <= kMaxAttempts; attempts++) {
+        if (!tune_rx(path, cfg.freqMhz, nullptr)) {
+            err = IQ_ERR_NOT_READY;
+            break;
+        }
+        err = dump_once(cfg.samples, cfg.rateCode, &elapsed);
+        if (err != IQ_OK) break;
+        pack_iq8_to(IQ_BUFFER, cfg.samples, outPayload);
+        if (!packed_iq_is_constant(outPayload, cfg.samples)) {
+            *crc32 = esp_rom_crc32_le(0, outPayload, (size_t)cfg.samples * 2u);
+            *durationUs = elapsed;
+            break;
+        }
+        err = IQ_ERR_INCOMPLETE;
+        if (attempts == kMaxAttempts) {
+            *crc32 = 0;
+            *durationUs = elapsed;
+        } else {
+            _lock_release(&phyLock);
+            esp_rom_delay_us(50000);
+            _lock_acquire(&phyLock);
+        }
+    }
+
+    _lock_release(&phyLock);
+    if (cfg.restoreWifi) {
+        wifi_cycle_restore(pri, sec, haveChan);
+    }
+    return err;
 }
 
 void EspSdrCaptureAdapter::begin() {
@@ -378,6 +523,15 @@ IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig&, uint8_t*, u
 
 IqCaptureError EspSdrCaptureAdapter::cadence(const IqCaptureConfig&, uint16_t, uint16_t, uint8_t*,
                                              uint32_t*, uint32_t*, IqCadenceStats*) {
+    return IQ_ERR_UNSUPPORTED_TARGET;
+}
+
+bool EspSdrCaptureAdapter::probePll(uint8_t, uint16_t, IqPllSnap*) {
+    return false;
+}
+
+IqCaptureError EspSdrCaptureAdapter::captureVia(uint8_t, const IqCaptureConfig&, uint8_t*, uint32_t*,
+                                                uint32_t*) {
     return IQ_ERR_UNSUPPORTED_TARGET;
 }
 

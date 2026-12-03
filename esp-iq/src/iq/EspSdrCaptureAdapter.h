@@ -35,6 +35,21 @@ public:
                            uint8_t* outPayload, uint32_t* crc32, uint32_t* durationUs,
                            IqCadenceStats* stats);
 
+    /**
+     * Read RFPLL / CKGEN / BBTOP after one tune, then restore WiFi.
+     * path 0: product prepare_rx (set_chanfreq only).
+     * path 1: esp-sdr off-grid (set_chanfreq(2412) + set_rf_freq_offset) when mhz is not a Wi-Fi channel.
+     * Does not change the CAP16 path.
+     */
+    bool probePll(uint8_t path, uint16_t freqMhz, IqPllSnap* out);
+
+    /**
+     * One CAP16 dump after the selected tune path. path 0 is the product path
+     * (same radio sequence as capture). path 1 is the esp-sdr offset path.
+     */
+    IqCaptureError captureVia(uint8_t path, const IqCaptureConfig& cfg, uint8_t* outPayload,
+                              uint32_t* crc32, uint32_t* durationUs);
+
     /** Provenance string for status / VERSION. */
     static const char* upstreamPin() {
         return "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294";

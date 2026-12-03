@@ -47,7 +47,8 @@ static void handleLine(const String& raw) {
     if (s.equalsIgnoreCase("IQ HELP") || s.equalsIgnoreCase("HELP IQ")) {
         reply("IQ HELP|STATUS|CFG <n> <rate> <freq>|CAP|DUMP|CAP16 <n> <rate>|"
               "CAP16NW <n> <rate>|CADENCE <n> <rate> <freq> <count>|"
-              "SENTINEL <n> <rate> <freq> <count> <mult_x100>|WIFICH\n");
+              "SENTINEL <n> <rate> <freq> <count> <mult_x100>|WIFICH|"
+              "PLLPROBE <product|offset> <mhz>|PLLCAP <product|offset> <n> <rate> <mhz>\n");
         return;
     }
     /* Phase 2h: report STA primary channel as independent WLAN frequency anchor. */
@@ -219,6 +220,108 @@ static void handleLine(const String& raw) {
         if (st.triggered && e == IQ_OK) {
             sendCap16Framing(ctrl_->last());
         }
+        return;
+    }
+    /* A-2026-135: read 0x63/0x62/0x65/0x67 after one tune. Does not replace CAP16. */
+    if (s.startsWith("PLLPROBE ")) {
+        char pathName[16] = {0};
+        unsigned mhz = 0;
+        if (sscanf(s.c_str() + 9, "%15s %u", pathName, &mhz) != 2 || mhz > 65535) {
+            reply("ERR parse\n");
+            return;
+        }
+        uint8_t path = 0;
+        if (strcmp(pathName, "product") == 0) {
+            path = 0;
+        } else if (strcmp(pathName, "offset") == 0) {
+            path = 1;
+        } else {
+            reply("ERR path\n");
+            return;
+        }
+        if (!ctrl_) {
+            reply("ERR not_ready\n");
+            return;
+        }
+        IqPllSnap snap;
+        if (!ctrl_->adapter().probePll(path, (uint16_t)mhz, &snap)) {
+            reply("ERR not_ready\n");
+            return;
+        }
+        const unsigned wH1 = ((unsigned)snap.r63_3_h1 << 16) | ((unsigned)snap.r63_4_h1 << 8) |
+                             (unsigned)snap.r63_5_h1;
+        const unsigned wH0 = ((unsigned)snap.r63_3_h0 << 16) | ((unsigned)snap.r63_4_h0 << 8) |
+                             (unsigned)snap.r63_5_h0;
+        char buf[420];
+        snprintf(buf, sizeof(buf),
+                 "PLLPROBE path=%s req=%u chanfreq=%u offset=%u "
+                 "w_h1=%06x w_h0=%06x "
+                 "r63_0_h1=%02x r63_3_h1=%02x r63_4_h1=%02x r63_5_h1=%02x "
+                 "r62_7_h1=%02x r62_12_h1=%02x r65_0_h1=%02x bit4=%u "
+                 "r67_4_h0=%02x r67_5_h0=%02x r67_4_h1=%02x r67_5_h1=%02x\n",
+                 pathName, (unsigned)snap.requestedMhz, (unsigned)snap.chanfreqMhz,
+                 (unsigned)snap.offsetCalled, wH1, wH0, snap.r63_0_h1, snap.r63_3_h1,
+                 snap.r63_4_h1, snap.r63_5_h1, snap.r62_7_h1, snap.r62_12_h1, snap.r65_0_h1,
+                 (snap.r65_0_h1 & 0x10) ? 1u : 0u, snap.r67_4_h0, snap.r67_5_h0, snap.r67_4_h1,
+                 snap.r67_5_h1);
+        reply(buf);
+        return;
+    }
+    /* Same tune paths as PLLPROBE, then one CAP16 dump. */
+    if (s.startsWith("PLLCAP ")) {
+        char pathName[16] = {0};
+        unsigned n = 0, rate = 0, mhz = 0;
+        if (sscanf(s.c_str() + 7, "%15s %u %u %u", pathName, &n, &rate, &mhz) != 4) {
+            reply("ERR parse\n");
+            return;
+        }
+        uint8_t path = 0;
+        if (strcmp(pathName, "product") == 0) {
+            path = 0;
+        } else if (strcmp(pathName, "offset") == 0) {
+            path = 1;
+        } else {
+            reply("ERR path\n");
+            return;
+        }
+        if (!ctrl_) {
+            reply("ERR not_ready\n");
+            return;
+        }
+        IqCaptureConfig cfg = ctrl_->config();
+        cfg.samples = (uint16_t)n;
+        cfg.rateCode = (uint8_t)rate;
+        cfg.freqMhz = (uint16_t)mhz;
+        cfg.restoreWifi = true;
+        uint8_t* buf = nullptr;
+        /* Reuse the controller payload by running through a local buffer owned here
+         * only for the reply; the controller buffer is the last capture. Allocate
+         * on the controller by configuring and using adapter directly. */
+        static uint8_t* cap = nullptr;
+        static size_t capN = 0;
+        size_t need = (size_t)n * 2u;
+        if (need > capN) {
+            uint8_t* grown = (uint8_t*)realloc(cap, need);
+            if (!grown) {
+                reply("ERR no_mem\n");
+                return;
+            }
+            cap = grown;
+            capN = need;
+        }
+        buf = cap;
+        uint32_t crc = 0, us = 0;
+        IqCaptureError e = ctrl_->adapter().captureVia(path, cfg, buf, &crc, &us);
+        if (e != IQ_OK) {
+            char err[64];
+            snprintf(err, sizeof(err), "ERR %s\n", iqErrorName(e));
+            reply(err);
+            return;
+        }
+        char h[96];
+        snprintf(h, sizeof(h), "DATA %u %08lx %lu\n", n, (unsigned long)crc, (unsigned long)us);
+        Serial.print(h);
+        Serial.write(buf, need);
         return;
     }
 }

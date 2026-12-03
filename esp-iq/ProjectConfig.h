@@ -13,7 +13,7 @@
 #define DEVICE_NAME            "ESP32.esp-iq"
 #endif
 #ifndef FW_VERSION
-#define FW_VERSION             "0.3.1"
+#define FW_VERSION             "0.3.2"
 #endif
 
 /**

@@ -33,6 +33,28 @@ enum IqCaptureError : uint8_t {
     IQ_ERR_NOT_READY,
 };
 
+/** A-2026-135 live read after one tune. Bytes are raw regi2c values. */
+struct IqPllSnap {
+    uint8_t path = 0; /* 0 product set_chanfreq, 1 esp-sdr offset path */
+    uint16_t requestedMhz = 0;
+    uint16_t chanfreqMhz = 0;
+    uint8_t offsetCalled = 0;
+    uint8_t r63_0_h1 = 0;
+    uint8_t r63_3_h1 = 0;
+    uint8_t r63_4_h1 = 0;
+    uint8_t r63_5_h1 = 0;
+    uint8_t r63_3_h0 = 0;
+    uint8_t r63_4_h0 = 0;
+    uint8_t r63_5_h0 = 0;
+    uint8_t r62_7_h1 = 0;
+    uint8_t r62_12_h1 = 0;
+    uint8_t r65_0_h1 = 0;
+    uint8_t r67_4_h0 = 0;
+    uint8_t r67_5_h0 = 0;
+    uint8_t r67_4_h1 = 0;
+    uint8_t r67_5_h1 = 0;
+};
+
 struct IqCaptureConfig {
     uint16_t samples = IQ_CAP16_DEFAULT_SAMPLES;
     uint8_t rateCode = IQ_RATE_80MS;  // ESP-SDR rate argument
