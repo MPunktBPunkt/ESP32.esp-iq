@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.6 — 2026-12-03
+
+### Phase 2H — Unicast MAC window ↔ CAP16 RX decision
+
+- Dense CAP16 during `0x6DE4` MAC_NO_ACK windows @ LO2403/2407; overlap PROVEN
+- No reproducible Zigbee-band A-vs-IDLE effect ⇒ `SLZB_RF_AT_CAP16: NOT_OBSERVED`; RX-side hypothesis strengthened
+- Report: `docs/evidence/phase18-a134-slzb-iq/phase2h-rx-decision/PHASE2H-RX-DECISION-REPORT.md`
+
 ## 0.9.5 — 2026-12-03
 
 ### Phase 2G-STIMULUS-CONFIRM (MAC-level TX)

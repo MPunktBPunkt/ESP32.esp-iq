@@ -1,0 +1,1755 @@
+{
+  "lo": 2403,
+  "utc": "20261203T152047.999173Z",
+  "idle": [
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152123.303019Z.bin",
+      "seq": 0,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311280.3884335,
+        "t_done_wall": 1796311283.303008,
+        "t_CAP16_est_start": 1796311280.397374,
+        "t_CAP16_est_end": 1796311280.3983977,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311280.3884351,
+        "t_dump_start": 1796311280.397374,
+        "t_header": 1796311280.4660304,
+        "t_done": 1796311283.3030028
+      },
+      "sha256": "adcac2a606d56b02d327e0baecaf673576ae01c102d6f7812fe407cc07e78df9"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152126.372980Z.bin",
+      "seq": 1,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311283.3424056,
+        "t_done_wall": 1796311286.3729713,
+        "t_CAP16_est_start": 1796311283.350362,
+        "t_CAP16_est_end": 1796311283.3513858,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311283.342408,
+        "t_dump_start": 1796311283.350362,
+        "t_header": 1796311283.5310483,
+        "t_done": 1796311286.372967
+      },
+      "sha256": "7ffe6fef39ee80bd2b000865a87a50fbf07db07ebce8be4d2d72b757bfdd5174"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152133.157039Z.bin",
+      "seq": 2,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311286.4109437,
+        "t_done_wall": 1796311293.1570332,
+        "t_CAP16_est_start": 1796311290.2584941,
+        "t_CAP16_est_end": 1796311290.259518,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311286.4109457,
+        "t_dump_start": 1796311290.2584941,
+        "t_header": 1796311290.3201697,
+        "t_done": 1796311293.1570306
+      },
+      "sha256": "daf0a11422b0de41cdafa6abc9031e7be25d4e6d1e4076a72f19d476a322fbb2"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152136.178939Z.bin",
+      "seq": 3,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311293.1988053,
+        "t_done_wall": 1796311296.1789336,
+        "t_CAP16_est_start": 1796311293.21538,
+        "t_CAP16_est_end": 1796311293.2164037,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311293.198807,
+        "t_dump_start": 1796311293.21538,
+        "t_header": 1796311293.3391414,
+        "t_done": 1796311296.1789308
+      },
+      "sha256": "524a30aa096101a9fa01f6bf8a6f76b6b1ae926d6ab338bb5ab930aa24bc13e8"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152142.968270Z.bin",
+      "seq": 4,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311296.220152,
+        "t_done_wall": 1796311302.9682624,
+        "t_CAP16_est_start": 1796311300.066225,
+        "t_CAP16_est_end": 1796311300.0672488,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311296.2201536,
+        "t_dump_start": 1796311300.066225,
+        "t_header": 1796311300.1284401,
+        "t_done": 1796311302.9682589
+      },
+      "sha256": "b3770385c0d73264614d81539d950d8ba2290be152858570969b72f8010c493d"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152150.311210Z.bin",
+      "seq": 5,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311303.010709,
+        "t_done_wall": 1796311310.3112023,
+        "t_CAP16_est_start": 1796311307.405665,
+        "t_CAP16_est_end": 1796311307.4066887,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311303.0107107,
+        "t_dump_start": 1796311307.405665,
+        "t_header": 1796311307.467522,
+        "t_done": 1796311310.3111985
+      },
+      "sha256": "0ae3ab913d9e45f1c4633207bea354f99266c5d6c0f35334d8ed2da8efb11729"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152153.273144Z.bin",
+      "seq": 6,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311310.3566835,
+        "t_done_wall": 1796311313.2731395,
+        "t_CAP16_est_start": 1796311310.3654776,
+        "t_CAP16_est_end": 1796311310.3665013,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311310.3566852,
+        "t_dump_start": 1796311310.3654776,
+        "t_header": 1796311310.4312477,
+        "t_done": 1796311313.2731366
+      },
+      "sha256": "15b866d3ecf3ed00faa8d34b2052a8c9080334f273751dc3f546064b11545e29"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152200.103725Z.bin",
+      "seq": 7,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311313.3154445,
+        "t_done_wall": 1796311320.103719,
+        "t_CAP16_est_start": 1796311317.1586409,
+        "t_CAP16_est_end": 1796311317.1596646,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311313.3154464,
+        "t_dump_start": 1796311317.1586409,
+        "t_header": 1796311317.2203681,
+        "t_done": 1796311320.1037157
+      },
+      "sha256": "7901fe24b7e7bdccfb38d838f3ad7291137760bc14bccdbf4b524008aadeab82"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152206.916452Z.bin",
+      "seq": 8,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311320.1463685,
+        "t_done_wall": 1796311326.9164453,
+        "t_CAP16_est_start": 1796311324.0144742,
+        "t_CAP16_est_end": 1796311324.015498,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311320.1463704,
+        "t_dump_start": 1796311324.0144742,
+        "t_header": 1796311324.076821,
+        "t_done": 1796311326.9164414
+      },
+      "sha256": "fc653786eed5af1cea2137d17787ac0303175effe9732828e9e58e694bca4559"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152213.702911Z.bin",
+      "seq": 9,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311326.955453,
+        "t_done_wall": 1796311333.7029045,
+        "t_CAP16_est_start": 1796311330.8036127,
+        "t_CAP16_est_end": 1796311330.8046365,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311326.9554543,
+        "t_dump_start": 1796311330.8036127,
+        "t_header": 1796311330.8660734,
+        "t_done": 1796311333.7029006
+      },
+      "sha256": "c7b9d7660290ed727e185ffcc3e85fcf9e490b9499efe911fe64a73ca9fbac1e"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152216.724461Z.bin",
+      "seq": 10,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311333.7453985,
+        "t_done_wall": 1796311336.7244532,
+        "t_CAP16_est_start": 1796311333.7606277,
+        "t_CAP16_est_end": 1796311333.7616515,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311333.7454,
+        "t_dump_start": 1796311333.7606277,
+        "t_header": 1796311333.8844426,
+        "t_done": 1796311336.7244494
+      },
+      "sha256": "2441794c10e5afc2fad8da5ae7171965709a23ba5f18079ea81d7e5d1419be5a"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152223.586873Z.bin",
+      "seq": 11,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311336.7664623,
+        "t_done_wall": 1796311343.5868661,
+        "t_CAP16_est_start": 1796311340.6482882,
+        "t_CAP16_est_end": 1796311340.649312,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311336.7664635,
+        "t_dump_start": 1796311340.6482882,
+        "t_header": 1796311340.7495074,
+        "t_done": 1796311343.5868623
+      },
+      "sha256": "8f6345f302f6d680bb1202af39f25770bb4b797241d7287d0b4adede56360f85"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152226.541287Z.bin",
+      "seq": 12,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311343.6259413,
+        "t_done_wall": 1796311346.5412805,
+        "t_CAP16_est_start": 1796311343.6339064,
+        "t_CAP16_est_end": 1796311343.6349301,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311343.6259432,
+        "t_dump_start": 1796311343.6339064,
+        "t_header": 1796311343.699568,
+        "t_done": 1796311346.5412767
+      },
+      "sha256": "174d7e09dcd141f9350aa61e50a958c8fce95657620f7138b3de5565afa3fe28"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152233.325815Z.bin",
+      "seq": 13,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311346.583769,
+        "t_done_wall": 1796311353.3258078,
+        "t_CAP16_est_start": 1796311350.4267867,
+        "t_CAP16_est_end": 1796311350.4278104,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311346.5837703,
+        "t_dump_start": 1796311350.4267867,
+        "t_header": 1796311350.4888873,
+        "t_done": 1796311353.3258035
+      },
+      "sha256": "1b937da9b8e938ca420723cc96ff11bdf4f776cc59ca5910ad1a2e5e3378ba8a"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152236.393636Z.bin",
+      "seq": 14,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311353.3638132,
+        "t_done_wall": 1796311356.39363,
+        "t_CAP16_est_start": 1796311353.372883,
+        "t_CAP16_est_end": 1796311353.3739069,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311353.3638144,
+        "t_dump_start": 1796311353.372883,
+        "t_header": 1796311353.553596,
+        "t_done": 1796311356.393627
+      },
+      "sha256": "b30f6b81e41702178fcdbc22ba998211d58e36b59dfa82b34d430b918bc3f8b4"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152243.182992Z.bin",
+      "seq": 15,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311356.4336102,
+        "t_done_wall": 1796311363.182985,
+        "t_CAP16_est_start": 1796311360.280925,
+        "t_CAP16_est_end": 1796311360.2819488,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311356.4336119,
+        "t_dump_start": 1796311360.280925,
+        "t_header": 1796311360.342731,
+        "t_done": 1796311363.182981
+      },
+      "sha256": "6e066d6036f39a233b2d0a8767c07df1f0e7b0f5fa3cc755c0ee0ed3bde2bc8a"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152249.969105Z.bin",
+      "seq": 16,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311363.222123,
+        "t_done_wall": 1796311369.9690983,
+        "t_CAP16_est_start": 1796311367.0698793,
+        "t_CAP16_est_end": 1796311367.070903,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311363.2221243,
+        "t_dump_start": 1796311367.0698793,
+        "t_header": 1796311367.1317544,
+        "t_done": 1796311369.9690945
+      },
+      "sha256": "da645316422a456b2bf55a36bda5695075f47b7c5ddfbd9fbad329576ecaecb8"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152252.997488Z.bin",
+      "seq": 17,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311370.012547,
+        "t_done_wall": 1796311372.997481,
+        "t_CAP16_est_start": 1796311370.0270908,
+        "t_CAP16_est_end": 1796311370.0281146,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311370.0125487,
+        "t_dump_start": 1796311370.0270908,
+        "t_header": 1796311370.1508322,
+        "t_done": 1796311372.9974773
+      },
+      "sha256": "6423acbb155c139a90562702d38ff8d75ff1092b0d442f4ff98ce1d5cc2a0da7"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152259.777069Z.bin",
+      "seq": 18,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311373.0381107,
+        "t_done_wall": 1796311379.7770615,
+        "t_CAP16_est_start": 1796311376.874836,
+        "t_CAP16_est_end": 1796311376.8758597,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311373.038112,
+        "t_dump_start": 1796311376.874836,
+        "t_header": 1796311376.9368675,
+        "t_done": 1796311379.7770576
+      },
+      "sha256": "699922301c00e97c8104d5b9f235f2e9e9a1dd80114e1146932e26542ab1937a"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152307.016375Z.bin",
+      "seq": 19,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311379.8187158,
+        "t_done_wall": 1796311387.016367,
+        "t_CAP16_est_start": 1796311384.1138842,
+        "t_CAP16_est_end": 1796311384.114908,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311379.8187177,
+        "t_dump_start": 1796311384.1138842,
+        "t_header": 1796311384.1762557,
+        "t_done": 1796311387.0163627
+      },
+      "sha256": "9e39e17615387fc0a17f582a5a2b0689d5e89e8e0ba2bf679f503398b440ebb7"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152313.822069Z.bin",
+      "seq": 20,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311387.0572298,
+        "t_done_wall": 1796311393.8220613,
+        "t_CAP16_est_start": 1796311390.9230235,
+        "t_CAP16_est_end": 1796311390.9240472,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311387.0572317,
+        "t_dump_start": 1796311390.9230235,
+        "t_header": 1796311390.9850016,
+        "t_done": 1796311393.8220577
+      },
+      "sha256": "b932939213c49823789998e41b6ae492c137ef58c42d6e5eee6d95965e676d34"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152316.833098Z.bin",
+      "seq": 21,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311393.8630233,
+        "t_done_wall": 1796311396.8330908,
+        "t_CAP16_est_start": 1796311393.8692029,
+        "t_CAP16_est_end": 1796311393.8702266,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311393.8630247,
+        "t_dump_start": 1796311393.8692029,
+        "t_header": 1796311393.992977,
+        "t_done": 1796311396.8330872
+      },
+      "sha256": "ce5966ea8751df2489aa233172eeed8baca8ab04db47450ec9a8004ac00da174"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152323.428806Z.bin",
+      "seq": 22,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311396.870483,
+        "t_done_wall": 1796311403.428799,
+        "t_CAP16_est_start": 1796311400.5201347,
+        "t_CAP16_est_end": 1796311400.5211585,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311396.8704846,
+        "t_dump_start": 1796311400.5201347,
+        "t_header": 1796311400.5822499,
+        "t_done": 1796311403.428795
+      },
+      "sha256": "dd7dcda9bda309b0e3e1738d9a04050b30ac48206d07dd686746465d76e26011"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152330.207870Z.bin",
+      "seq": 23,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311403.467818,
+        "t_done_wall": 1796311410.207865,
+        "t_CAP16_est_start": 1796311407.3061824,
+        "t_CAP16_est_end": 1796311407.3072062,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311403.4678195,
+        "t_dump_start": 1796311407.3061824,
+        "t_header": 1796311407.3684726,
+        "t_done": 1796311410.2078624
+      },
+      "sha256": "0ce9c97b212d4e94e23657bd499536e8d0e28b2c0cc0ab8ed5a9a4bd0f7f992c"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152337.087068Z.bin",
+      "seq": 24,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311410.2495027,
+        "t_done_wall": 1796311417.0870624,
+        "t_CAP16_est_start": 1796311414.1853595,
+        "t_CAP16_est_end": 1796311414.1863832,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311410.2495043,
+        "t_dump_start": 1796311414.1853595,
+        "t_header": 1796311414.2475731,
+        "t_done": 1796311417.0870597
+      },
+      "sha256": "1029974a912748d1649f03331e33f1c71591b5af404e549599ac8131c9b7fb0c"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152343.876205Z.bin",
+      "seq": 25,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311417.129102,
+        "t_done_wall": 1796311423.8761995,
+        "t_CAP16_est_start": 1796311420.9742312,
+        "t_CAP16_est_end": 1796311420.975255,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311417.129104,
+        "t_dump_start": 1796311420.9742312,
+        "t_header": 1796311421.0366762,
+        "t_done": 1796311423.8761964
+      },
+      "sha256": "2770005aca0214836d476b7caab36b99835277137a54d540cacb927eb04780a7"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152351.345498Z.bin",
+      "seq": 26,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311423.9143686,
+        "t_done_wall": 1796311431.345491,
+        "t_CAP16_est_start": 1796311428.443389,
+        "t_CAP16_est_end": 1796311428.4444127,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311423.9143698,
+        "t_dump_start": 1796311428.443389,
+        "t_header": 1796311428.5052605,
+        "t_done": 1796311431.345487
+      },
+      "sha256": "0888783aa6986a4fafb9c0fc2c9b58ec7f8e584622197ec4c945d80c307fac5b"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152358.323229Z.bin",
+      "seq": 27,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311431.386184,
+        "t_done_wall": 1796311438.3232226,
+        "t_CAP16_est_start": 1796311435.2391038,
+        "t_CAP16_est_end": 1796311435.2401276,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311431.3861854,
+        "t_dump_start": 1796311435.2391038,
+        "t_header": 1796311435.4812741,
+        "t_done": 1796311438.3232186
+      },
+      "sha256": "9862d0cebd6a00c352691ed165b6f50984105a24bf71c32c9fe2a7da864e0ed8"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152405.990241Z.bin",
+      "seq": 28,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311438.3609505,
+        "t_done_wall": 1796311445.9902346,
+        "t_CAP16_est_start": 1796311443.088496,
+        "t_CAP16_est_end": 1796311443.0895197,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311438.360952,
+        "t_dump_start": 1796311443.088496,
+        "t_header": 1796311443.150517,
+        "t_done": 1796311445.9902313
+      },
+      "sha256": "2e39610df31a8490a8ba42673c239438ccca76763801c482d4cd7132ca0c1392"
+    },
+    {
+      "kind": "IDLE",
+      "file": "P2H_IDLE_LO2403_RATE6_n16380_20261203T152412.776432Z.bin",
+      "seq": 29,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311446.02799,
+        "t_done_wall": 1796311452.7764208,
+        "t_CAP16_est_start": 1796311449.8774142,
+        "t_CAP16_est_end": 1796311449.878438,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311446.0279915,
+        "t_dump_start": 1796311449.8774142,
+        "t_header": 1796311449.9395092,
+        "t_done": 1796311452.7764165
+      },
+      "sha256": "3e53e4867448fad1df1557ded32cc149b2495fcb4ca6ad48fe6641e2c013f990"
+    }
+  ],
+  "tx_caps": [
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152415.852467Z.bin",
+      "seq": 0,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311452.8187988,
+        "t_done_wall": 1796311455.852458,
+        "t_CAP16_est_start": 1796311452.834767,
+        "t_CAP16_est_end": 1796311452.8357909,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311452.8188002,
+        "t_dump_start": 1796311452.834767,
+        "t_header": 1796311453.0154305,
+        "t_done": 1796311455.8524542
+      },
+      "sha256": "5147f63ffe3ae7513b8ba9a068ab7e656996832f4c9d1831c8d809b545aa948b"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152418.874472Z.bin",
+      "seq": 1,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311455.8959193,
+        "t_done_wall": 1796311458.874465,
+        "t_CAP16_est_start": 1796311455.9107919,
+        "t_CAP16_est_end": 1796311455.9118156,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311455.8959212,
+        "t_dump_start": 1796311455.9107919,
+        "t_header": 1796311456.0344882,
+        "t_done": 1796311458.8744607
+      },
+      "sha256": "ff013035ee82274b5fe49a2c6d60b10e911956f5ab414fc35e5c27c531b26d8e"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152425.670332Z.bin",
+      "seq": 2,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311458.9102364,
+        "t_done_wall": 1796311465.6703255,
+        "t_CAP16_est_start": 1796311462.761613,
+        "t_CAP16_est_end": 1796311462.7626367,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311458.910238,
+        "t_dump_start": 1796311462.761613,
+        "t_header": 1796311462.8238,
+        "t_done": 1796311465.6703217
+      },
+      "sha256": "f873a2c8baf30af7ca9586345d37c2f72406efbb7478ba1711c2ad0d784eda83"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152432.607071Z.bin",
+      "seq": 3,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311465.7124107,
+        "t_done_wall": 1796311472.6070638,
+        "t_CAP16_est_start": 1796311469.707936,
+        "t_CAP16_est_end": 1796311469.7089598,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311465.7124119,
+        "t_dump_start": 1796311469.707936,
+        "t_header": 1796311469.7698822,
+        "t_done": 1796311472.6070602
+      },
+      "sha256": "e2197e0156a477f5eb08093630d7c9e49937e78d536064f5a4b9fffa3e42e3ad"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152435.559603Z.bin",
+      "seq": 4,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311472.644607,
+        "t_done_wall": 1796311475.5595958,
+        "t_CAP16_est_start": 1796311472.653976,
+        "t_CAP16_est_end": 1796311472.6549997,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311472.6446085,
+        "t_dump_start": 1796311472.653976,
+        "t_header": 1796311472.7196507,
+        "t_done": 1796311475.5595925
+      },
+      "sha256": "5b515cc2c607d5f7eef09b56e42e4621b84851e6538c2e450fcb935c96872a83"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152442.545688Z.bin",
+      "seq": 5,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311475.6012366,
+        "t_done_wall": 1796311482.5456815,
+        "t_CAP16_est_start": 1796311479.647223,
+        "t_CAP16_est_end": 1796311479.6482468,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311475.6012383,
+        "t_dump_start": 1796311479.647223,
+        "t_header": 1796311479.708982,
+        "t_done": 1796311482.5456777
+      },
+      "sha256": "701c45547325355ce6fcd9c18ef3dd55010aa0c2695ec496ab83bc280433938c"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152445.498504Z.bin",
+      "seq": 6,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311482.5829244,
+        "t_done_wall": 1796311485.4984982,
+        "t_CAP16_est_start": 1796311482.5930612,
+        "t_CAP16_est_end": 1796311482.594085,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311482.5829258,
+        "t_dump_start": 1796311482.5930612,
+        "t_header": 1796311482.6587024,
+        "t_done": 1796311485.4984958
+      },
+      "sha256": "715c75b3e889550d1c37f13179838b499cf8c90e6fa17287246acb34b7015ea4"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152452.287995Z.bin",
+      "seq": 7,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311485.5427706,
+        "t_done_wall": 1796311492.2879822,
+        "t_CAP16_est_start": 1796311489.3859036,
+        "t_CAP16_est_end": 1796311489.3869274,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311485.542773,
+        "t_dump_start": 1796311489.3859036,
+        "t_header": 1796311489.4482353,
+        "t_done": 1796311492.2879775
+      },
+      "sha256": "4e12ae2b5a277354f99cb69d5a5ef77ab9f41cdb5a9fb49378806072e781192e"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152459.125056Z.bin",
+      "seq": 8,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311492.326761,
+        "t_done_wall": 1796311499.1250494,
+        "t_CAP16_est_start": 1796311496.1816182,
+        "t_CAP16_est_end": 1796311496.182642,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311492.326762,
+        "t_dump_start": 1796311496.1816182,
+        "t_header": 1796311496.283279,
+        "t_done": 1796311499.1250453
+      },
+      "sha256": "6ebd185f99312ffce332be241677920af2f26bd576c6b05b7fd2075e0612adfc"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152505.766449Z.bin",
+      "seq": 9,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311499.1659591,
+        "t_done_wall": 1796311505.766441,
+        "t_CAP16_est_start": 1796311502.8099656,
+        "t_CAP16_est_end": 1796311502.8109894,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311499.1659608,
+        "t_dump_start": 1796311502.8099656,
+        "t_header": 1796311502.8719628,
+        "t_done": 1796311505.766437
+      },
+      "sha256": "1a7b26ce9716fd1c44943a4c370a93828c05b2ea27816ec15f3b508a2a22ddcb"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152512.559040Z.bin",
+      "seq": 10,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311505.8049388,
+        "t_done_wall": 1796311512.5590281,
+        "t_CAP16_est_start": 1796311509.6572926,
+        "t_CAP16_est_end": 1796311509.6583164,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311505.8049405,
+        "t_dump_start": 1796311509.6572926,
+        "t_header": 1796311509.719245,
+        "t_done": 1796311512.5590217
+      },
+      "sha256": "95b324935f37cd9d458e12a8c46c961ee7c9acb88bd377d77b76919f264ea301"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152519.347822Z.bin",
+      "seq": 11,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311512.597947,
+        "t_done_wall": 1796311519.347817,
+        "t_CAP16_est_start": 1796311516.4463584,
+        "t_CAP16_est_end": 1796311516.4473822,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311512.597948,
+        "t_dump_start": 1796311516.4463584,
+        "t_header": 1796311516.5083053,
+        "t_done": 1796311519.3478146
+      },
+      "sha256": "b28222bd51902b47345bd1a9a1b98eebefbc4a98c1e6c392860d97eb5bd34054"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152526.138199Z.bin",
+      "seq": 12,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311519.3908155,
+        "t_done_wall": 1796311526.1381927,
+        "t_CAP16_est_start": 1796311523.2362413,
+        "t_CAP16_est_end": 1796311523.237265,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311519.3908167,
+        "t_dump_start": 1796311523.2362413,
+        "t_header": 1796311523.298252,
+        "t_done": 1796311526.1381886
+      },
+      "sha256": "0e4584c785136821633bc0305c0628a2b7799c4615edf3d2cc9c3e06659dc4b8"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152535.186116Z.bin",
+      "seq": 13,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311526.1775267,
+        "t_done_wall": 1796311535.1861095,
+        "t_CAP16_est_start": 1796311530.0321958,
+        "t_CAP16_est_end": 1796311530.0332196,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311526.1775281,
+        "t_dump_start": 1796311530.0321958,
+        "t_header": 1796311532.34452,
+        "t_done": 1796311535.1861055
+      },
+      "sha256": "afc1b4cf823c2789d185e4bad78f349241e8ea22e627447d719643ef9e1e3d5b"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152541.970086Z.bin",
+      "seq": 14,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311535.2309434,
+        "t_done_wall": 1796311541.9700813,
+        "t_CAP16_est_start": 1796311539.071204,
+        "t_CAP16_est_end": 1796311539.0722277,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311535.230945,
+        "t_dump_start": 1796311539.071204,
+        "t_header": 1796311539.1332057,
+        "t_done": 1796311541.9700782
+      },
+      "sha256": "449eca462e08837084b6c370e805de5a926d3b4da199c91fa1567fef1a08431f"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152545.035089Z.bin",
+      "seq": 15,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311542.0077567,
+        "t_done_wall": 1796311545.0350838,
+        "t_CAP16_est_start": 1796311542.0174909,
+        "t_CAP16_est_end": 1796311542.0185146,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311542.0077584,
+        "t_dump_start": 1796311542.0174909,
+        "t_header": 1796311542.1983027,
+        "t_done": 1796311545.0350811
+      },
+      "sha256": "47441880a5cb8c4c4b0bdcfc05c7b6f17a4eaa199dc17124bc0f248cb999c6e5"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152548.103132Z.bin",
+      "seq": 16,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311545.0731688,
+        "t_done_wall": 1796311548.1031227,
+        "t_CAP16_est_start": 1796311545.0827005,
+        "t_CAP16_est_end": 1796311545.0837243,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311545.0731697,
+        "t_dump_start": 1796311545.0827005,
+        "t_header": 1796311545.2632143,
+        "t_done": 1796311548.1031187
+      },
+      "sha256": "08409cdd79d0e27eb2a460c9741023cb58a3bd445175e4a66bcf7ab97761da93"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152554.892489Z.bin",
+      "seq": 17,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311548.147351,
+        "t_done_wall": 1796311554.8924828,
+        "t_CAP16_est_start": 1796311551.9905772,
+        "t_CAP16_est_end": 1796311551.991601,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311548.1473522,
+        "t_dump_start": 1796311551.9905772,
+        "t_header": 1796311552.0526714,
+        "t_done": 1796311554.892479
+      },
+      "sha256": "18051d498523cb173b4e7796dccd8040b94e33fc113fc130731e01cfdaf150a6"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152601.688247Z.bin",
+      "seq": 18,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311554.9332802,
+        "t_done_wall": 1796311561.6882403,
+        "t_CAP16_est_start": 1796311558.7794204,
+        "t_CAP16_est_end": 1796311558.7804441,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311554.933282,
+        "t_dump_start": 1796311558.7794204,
+        "t_header": 1796311558.8422246,
+        "t_done": 1796311561.6882365
+      },
+      "sha256": "1319210f8a926814ed70c94d0f4549221148ac867ceff833e6f005020b8c2e87"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152608.667559Z.bin",
+      "seq": 19,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311561.7249947,
+        "t_done_wall": 1796311568.667552,
+        "t_CAP16_est_start": 1796311565.7654512,
+        "t_CAP16_est_end": 1796311565.766475,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311561.724996,
+        "t_dump_start": 1796311565.7654512,
+        "t_header": 1796311565.8274004,
+        "t_done": 1796311568.6675484
+      },
+      "sha256": "c6b5bed6c5cb504f5e06e2e4c066e0d0a9df35726517bed9c27e4e5b5eab0efa"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152615.456715Z.bin",
+      "seq": 20,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311568.7074933,
+        "t_done_wall": 1796311575.4567084,
+        "t_CAP16_est_start": 1796311572.5546474,
+        "t_CAP16_est_end": 1796311572.5556712,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311568.7074952,
+        "t_dump_start": 1796311572.5546474,
+        "t_header": 1796311572.61675,
+        "t_done": 1796311575.456705
+      },
+      "sha256": "8743b15d9177fb5bb7a1e875e3a5df75f9f3c2ff5adf8a6d0fbade3c2493b002"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152622.245367Z.bin",
+      "seq": 21,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311575.5010276,
+        "t_done_wall": 1796311582.2453618,
+        "t_CAP16_est_start": 1796311579.3435287,
+        "t_CAP16_est_end": 1796311579.3445525,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311575.5010297,
+        "t_dump_start": 1796311579.3435287,
+        "t_header": 1796311579.4055011,
+        "t_done": 1796311582.2453597
+      },
+      "sha256": "5046d572304ec3f4e7a7f67579c4b461240cc9be7883ee262df490a2a7300df4"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152629.035038Z.bin",
+      "seq": 22,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311582.292566,
+        "t_done_wall": 1796311589.0350304,
+        "t_CAP16_est_start": 1796311586.132569,
+        "t_CAP16_est_end": 1796311586.1335928,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311582.292568,
+        "t_dump_start": 1796311586.132569,
+        "t_header": 1796311586.1945612,
+        "t_done": 1796311589.0350258
+      },
+      "sha256": "6ad76d5d7217f7849e63708363c6fcee52161127f825c56f9fd0340928afdaf9"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152635.882505Z.bin",
+      "seq": 23,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311589.0793152,
+        "t_done_wall": 1796311595.8825004,
+        "t_CAP16_est_start": 1796311592.9384513,
+        "t_CAP16_est_end": 1796311592.939475,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311589.0793161,
+        "t_dump_start": 1796311592.9384513,
+        "t_header": 1796311593.0408695,
+        "t_done": 1796311595.8824975
+      },
+      "sha256": "c39539c47004e67921aed8d6621b2523d1770deea13ba37a3f879e4dfe152fed"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152642.549671Z.bin",
+      "seq": 24,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311595.9261374,
+        "t_done_wall": 1796311602.5496643,
+        "t_CAP16_est_start": 1796311599.6479394,
+        "t_CAP16_est_end": 1796311599.6489632,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311595.9261394,
+        "t_dump_start": 1796311599.6479394,
+        "t_header": 1796311599.710215,
+        "t_done": 1796311602.5496607
+      },
+      "sha256": "d41b177fdac7f3d7d2a8c192df74b5ac3b42f3b957986baa00d20ebe61caa26c"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152649.338668Z.bin",
+      "seq": 25,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311602.5864735,
+        "t_done_wall": 1796311609.3386617,
+        "t_CAP16_est_start": 1796311606.4370468,
+        "t_CAP16_est_end": 1796311606.4380705,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311602.5864756,
+        "t_dump_start": 1796311606.4370468,
+        "t_header": 1796311606.499036,
+        "t_done": 1796311609.338658
+      },
+      "sha256": "1724193d2bedad33d29706f4ebe6d7ba12a743edbf09b8b9118807a64c463998"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152656.148050Z.bin",
+      "seq": 26,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311609.3854206,
+        "t_done_wall": 1796311616.1480427,
+        "t_CAP16_est_start": 1796311613.24601,
+        "t_CAP16_est_end": 1796311613.2470338,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311609.3854353,
+        "t_dump_start": 1796311613.24601,
+        "t_header": 1796311613.3079069,
+        "t_done": 1796311616.1480386
+      },
+      "sha256": "d171fb5690e836615f913a16a646cfda9bc258639e2641f4ed0b3040844126b2"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152702.963578Z.bin",
+      "seq": 27,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311616.1881812,
+        "t_done_wall": 1796311622.963573,
+        "t_CAP16_est_start": 1796311620.0551775,
+        "t_CAP16_est_end": 1796311620.0562012,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311616.1881826,
+        "t_dump_start": 1796311620.0551775,
+        "t_header": 1796311620.1169183,
+        "t_done": 1796311622.96357
+      },
+      "sha256": "b2f50500e37094b3de9830310690230a153b70662930f278275ea969f808ea65"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152709.752893Z.bin",
+      "seq": 28,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311623.0009892,
+        "t_done_wall": 1796311629.7528882,
+        "t_CAP16_est_start": 1796311626.8513937,
+        "t_CAP16_est_end": 1796311626.8524175,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311623.0009909,
+        "t_dump_start": 1796311626.8513937,
+        "t_header": 1796311626.9134603,
+        "t_done": 1796311629.752886
+      },
+      "sha256": "52a98ef49b078aea63ba75c9c9a96faf0ebc3ccb4438616d3884a75e135b92b6"
+    },
+    {
+      "kind": "TX",
+      "file": "P2H_TX_LO2403_RATE6_n16380_20261203T152716.542018Z.bin",
+      "seq": 29,
+      "lo": 2403,
+      "format_ok": true,
+      "rail": false,
+      "timing": {
+        "t_cmd_wall": 1796311629.790068,
+        "t_done_wall": 1796311636.5420132,
+        "t_CAP16_est_start": 1796311633.6402543,
+        "t_CAP16_est_end": 1796311633.641278,
+        "aperture_s": 0.00102375,
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "note": "est aperture uses host t_dump_start; device delay UNKNOWN"
+      },
+      "stamps": {
+        "t_cmd": 1796311629.79007,
+        "t_dump_start": 1796311633.6402543,
+        "t_header": 1796311633.7021606,
+        "t_done": 1796311636.5420108
+      },
+      "sha256": "f25f7a9bbecc83f8cb019b675e7e44eca78fd66506953283d3657515c9c38bc6"
+    }
+  ],
+  "unicast": {
+    "requests": [
+      {
+        "seq": 0,
+        "t_request": 1796311454.3611224,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311466.3837333,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311454.3611224,
+          1796311466.3837333
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.022610902786255
+      },
+      {
+        "seq": 1,
+        "t_request": 1796311466.4339476,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311478.4546394,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311466.4339476,
+          1796311478.4546394
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.020691871643066
+      },
+      {
+        "seq": 2,
+        "t_request": 1796311478.5048878,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311490.526696,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311478.5048878,
+          1796311490.526696
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.02180814743042
+      },
+      {
+        "seq": 3,
+        "t_request": 1796311490.576896,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311502.5980492,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311490.576896,
+          1796311502.5980492
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.021153211593628
+      },
+      {
+        "seq": 4,
+        "t_request": 1796311502.6482995,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311514.668766,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311502.6482995,
+          1796311514.668766
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.020466566085815
+      },
+      {
+        "seq": 5,
+        "t_request": 1796311514.7193146,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311526.7387867,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311514.7193146,
+          1796311526.7387867
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.019472122192383
+      },
+      {
+        "seq": 6,
+        "t_request": 1796311526.7889655,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311538.8097372,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311526.7889655,
+          1796311538.8097372
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.020771741867065
+      },
+      {
+        "seq": 7,
+        "t_request": 1796311538.859987,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311550.8794074,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311538.859987,
+          1796311550.8794074
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.019420385360718
+      },
+      {
+        "seq": 8,
+        "t_request": 1796311550.9296315,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311562.9514008,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311550.9296315,
+          1796311562.9514008
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.021769285202026
+      },
+      {
+        "seq": 9,
+        "t_request": 1796311563.001678,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311575.0221667,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311563.001678,
+          1796311575.0221667
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.020488739013672
+      },
+      {
+        "seq": 10,
+        "t_request": 1796311575.0724003,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311587.0982435,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311575.0724003,
+          1796311587.0982435
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.025843143463135
+      },
+      {
+        "seq": 11,
+        "t_request": 1796311587.1485107,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311599.1699016,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311587.1485107,
+          1796311599.1699016
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.021390914916992
+      },
+      {
+        "seq": 12,
+        "t_request": 1796311599.220158,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311611.242759,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311599.220158,
+          1796311611.242759
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.022600889205933
+      },
+      {
+        "seq": 13,
+        "t_request": 1796311611.293037,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311623.313,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311611.293037,
+          1796311623.313
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.019963026046753
+      },
+      {
+        "seq": 14,
+        "t_request": 1796311623.3632128,
+        "dst": "0x6DE4",
+        "ep": 1,
+        "sreq_ok": true,
+        "t_SREQ_note": "SRSP accepted inside request_callback_rsp (exact t_SREQ UNKNOWN)",
+        "t_DataConfirm": 1796311635.3826723,
+        "DataConfirm_status": 233,
+        "DataConfirm_name": "MAC_NO_ACK",
+        "MAC_TX_window": [
+          1796311623.3632128,
+          1796311635.3826723
+        ],
+        "MAC_TX_ATTEMPT_WINDOW": "PROVEN",
+        "EXACT_RF_TIMESTAMP": "UNKNOWN",
+        "latency_s": 12.01945948600769
+      }
+    ],
+    "tx_power_req_value": 5,
+    "tx_power_absolute_dbm": "UNKNOWN",
+    "dst": "0x6DE4",
+    "network": {
+      "channel": 11,
+      "pan_id": 5706,
+      "ieee": "00:12:4b:00:2f:8e:55:d1",
+      "nominal_center_mhz": 2405
+    },
+    "tx_power_rsp_StatusOrPower": 0
+  },
+  "toggle": {
+    "disable": {
+      "before": true,
+      "requested": false,
+      "utc": "20261203T152052.389343Z"
+    },
+    "socket_free": {
+      "clients": 0,
+      "wait_s": 23.971435070037842,
+      "ok": true
+    },
+    "enable": {
+      "before": false,
+      "requested": true,
+      "utc": "20261203T152724.689326Z"
+    }
+  },
+  "control_89": "NOT_RUN",
+  "post": {
+    "zigbee_connection": true,
+    "smlight_socket_clients": 1,
+    "wsdcgq_available": true
+  }
+}

@@ -1,0 +1,44 @@
+disabling zigbee.0 …
+=== IDLE LO2407 n=15 ===
+IDLE 1/15 rail=False
+IDLE 2/15 rail=False
+IDLE 3/15 rail=False
+IDLE 4/15 rail=False
+IDLE 5/15 rail=False
+IDLE 6/15 rail=False
+IDLE 7/15 rail=False
+IDLE 8/15 rail=False
+IDLE 9/15 rail=False
+IDLE 10/15 rail=False
+IDLE 11/15 rail=False
+IDLE 12/15 rail=False
+IDLE 13/15 rail=False
+IDLE 14/15 rail=False
+IDLE 15/15 rail=False
+=== TX dense CAP + unicast LO2407 n_ucast=8 ===
+CAP TX 1 lo=2407 t0=1796311795.353
+UCAST 1/8 status=233 lat=12.020448446273804
+CAP TX 2 lo=2407 t0=1796311802.224
+CAP TX 3 lo=2407 t0=1796311809.543
+UCAST 2/8 status=233 lat=12.02079963684082
+CAP TX 4 lo=2407 t0=1796311816.332
+CAP TX 5 lo=2407 t0=1796311823.121
+UCAST 3/8 status=233 lat=12.019723415374756
+CAP TX 6 lo=2407 t0=1796311829.907
+CAP TX 7 lo=2407 t0=1796311836.697
+UCAST 4/8 status=233 lat=12.024930953979492
+CAP TX 8 lo=2407 t0=1796311843.285
+CAP TX 9 lo=2407 t0=1796311850.075
+UCAST 5/8 status=233 lat=12.019131898880005
+CAP TX 10 lo=2407 t0=1796311856.870
+UCAST 6/8 status=233 lat=12.021351099014282
+CAP TX 11 lo=2407 t0=1796311863.499
+CAP TX 12 lo=2407 t0=1796311870.288
+UCAST 7/8 status=233 lat=12.01891541481018
+CAP TX 13 lo=2407 t0=1796311877.077
+CAP TX 14 lo=2407 t0=1796311884.046
+UCAST 8/8 status=233 lat=12.021789789199829
+CAP TX 15 lo=2407 t0=1796311891.012
+re-enabling zigbee.0 …
+post {'zigbee_connection': True, 'smlight_socket_clients': 1, 'wsdcgq_available': True}
+wrote /home/martin/projects/esp-iq/docs/evidence/phase18-a134-slzb-iq/phase2h-rx-decision/summaries/phase2h_live_lo2407.json
