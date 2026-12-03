@@ -331,7 +331,25 @@ static void handleLine(const String& raw) {
         }
         buf = cap;
         uint32_t crc = 0, us = 0;
-        IqCaptureError e = ctrl_->adapter().captureVia(path, cfg, buf, &crc, &us);
+        IqPllSnap snap{};
+        IqCaptureError e = ctrl_->adapter().captureVia(path, cfg, buf, &crc, &us, &snap);
+        const unsigned w = ((unsigned)snap.r63_3_h1 << 16) | ((unsigned)snap.r63_4_h1 << 8) |
+                           (unsigned)snap.r63_5_h1;
+        const unsigned preW = ((unsigned)snap.pre_r63_3 << 16) | ((unsigned)snap.pre_r63_4 << 8) |
+                              (unsigned)snap.pre_r63_5;
+        const unsigned postW = ((unsigned)snap.post_r63_3 << 16) | ((unsigned)snap.post_r63_4 << 8) |
+                               (unsigned)snap.post_r63_5;
+        char reg[320];
+        snprintf(reg, sizeof(reg),
+                 "PLLCAPREG path=%s req=%u chanfreq=%u offset=%u edge=%u base=%u "
+                 "pre_w=%06x post_w=%06x w=%06x r63_0=%02x "
+                 "r62_1=%02x r62_2=%02x r62_7=%02x r62_11=%02x r62_12=%02x "
+                 "pre_r62_1=%02x post_r62_1=%02x\n",
+                 pathName, (unsigned)snap.requestedMhz, (unsigned)snap.chanfreqMhz,
+                 (unsigned)snap.offsetCalled, (unsigned)snap.edgeValid, (unsigned)snap.baseValid,
+                 preW, postW, w, snap.r63_0_h1, snap.r62_1_h1, snap.r62_2_h1, snap.r62_7_h1,
+                 snap.r62_11_h1, snap.r62_12_h1, snap.pre_r62_1, snap.post_r62_1);
+        reply(reg);
         if (e != IQ_OK) {
             char err[64];
             snprintf(err, sizeof(err), "ERR %s\n", iqErrorName(e));

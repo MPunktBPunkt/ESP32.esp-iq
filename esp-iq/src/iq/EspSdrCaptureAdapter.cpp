@@ -332,7 +332,7 @@ static IqCaptureError dump_once(unsigned n, unsigned rateCode, uint32_t* elapsed
 
 IqCaptureError EspSdrCaptureAdapter::captureVia(uint8_t path, const IqCaptureConfig& cfg,
                                                   uint8_t* outPayload, uint32_t* crc32,
-                                                  uint32_t* durationUs) {
+                                                  uint32_t* durationUs, IqPllSnap* snap) {
     if (!begun_) return IQ_ERR_NOT_READY;
     if (path > 1) return IQ_ERR_BAD_RATE;
     if (!outPayload || !crc32 || !durationUs) return IQ_ERR_NO_MEM;
@@ -350,10 +350,19 @@ IqCaptureError EspSdrCaptureAdapter::captureVia(uint8_t path, const IqCaptureCon
     IqCaptureError err = IQ_ERR_NOT_READY;
     uint32_t elapsed = 0;
     const unsigned kMaxAttempts = 4;
+    if (snap) *snap = IqPllSnap{};
     for (unsigned attempts = 1; attempts <= kMaxAttempts; attempts++) {
-        if (!tune_rx(path, cfg.freqMhz, nullptr)) {
+        TuneInfo info{};
+        if (!tune_rx(path, cfg.freqMhz, &info, snap)) {
             err = IQ_ERR_NOT_READY;
             break;
+        }
+        if (snap) {
+            snap->path = path;
+            snap->requestedMhz = cfg.freqMhz;
+            snap->chanfreqMhz = info.chanfreq;
+            snap->offsetCalled = info.offsetCalled;
+            fill_pll_snap(snap);
         }
         err = dump_once(cfg.samples, cfg.rateCode, &elapsed);
         if (err != IQ_OK) break;
@@ -632,7 +641,7 @@ bool EspSdrCaptureAdapter::probePll(uint8_t, uint16_t, IqPllSnap*) {
 }
 
 IqCaptureError EspSdrCaptureAdapter::captureVia(uint8_t, const IqCaptureConfig&, uint8_t*, uint32_t*,
-                                                uint32_t*) {
+                                                uint32_t*, IqPllSnap*) {
     return IQ_ERR_UNSUPPORTED_TARGET;
 }
 

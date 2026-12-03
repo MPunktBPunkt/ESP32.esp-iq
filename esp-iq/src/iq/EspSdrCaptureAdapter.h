@@ -48,7 +48,7 @@ public:
      * (same radio sequence as capture). path 1 is the esp-sdr offset path.
      */
     IqCaptureError captureVia(uint8_t path, const IqCaptureConfig& cfg, uint8_t* outPayload,
-                              uint32_t* crc32, uint32_t* durationUs);
+                              uint32_t* crc32, uint32_t* durationUs, IqPllSnap* snap = nullptr);
 
     /** Last product-path register sample. Invalid until capture() tunes. */
     const IqFreqBaseline& freqBaseline() const { return baseline_; }
