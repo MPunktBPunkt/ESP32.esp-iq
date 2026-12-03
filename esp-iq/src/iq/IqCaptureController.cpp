@@ -12,6 +12,7 @@
 
 #include <esp_heap_caps.h>
 #include <esp_rom_crc.h>
+#include <stdio.h>
 #include <string.h>
 
 void IqCaptureController::begin() {
@@ -97,6 +98,26 @@ IqCaptureError IqCaptureController::capture() {
         (unsigned long)last_.captureId, (unsigned)last_.samples, (unsigned)last_.rateCode,
         (unsigned)last_.freqMhz, (unsigned long)last_.durationUs, (unsigned long)last_.crc32,
         last_.crcValid ? 1 : 0, iqErrorName(last_.error), cfg_.restoreWifi ? 0 : 1);
+
+    const IqFreqBaseline& b = adapter_.freqBaseline();
+    if (b.valid) {
+        const unsigned w = ((unsigned)b.r63_3_h1 << 16) | ((unsigned)b.r63_4_h1 << 8) |
+                           (unsigned)b.r63_5_h1;
+        const unsigned pack0 = ((unsigned)b.r67_4_h0 << 8) | (unsigned)b.r67_5_h0;
+        const unsigned pack1 = ((unsigned)b.r67_4_h1 << 8) | (unsigned)b.r67_5_h1;
+        char line[360];
+        snprintf(line, sizeof(line),
+                 "RFBASE capture_id=%lu requested_freq_mhz=%u selected_channel_mhz=%u W=%06x "
+                 "sample_rate=%lu RFPLL_62=r7:%02x,r12:%02x SIGMA_63=r0:%02x,r3:%02x,r4:%02x,r5:%02x "
+                 "CKGEN_65_0=%02x CKGEN_65_0_BIT4=%u "
+                 "BBTOP_67_4=h0:%02x,h1:%02x BBTOP_67_5=h0:%02x,h1:%02x "
+                 "BBTOP_67_PACK=h0:%04x,h1:%04x\n",
+                 (unsigned long)last_.captureId, (unsigned)b.requestedMhz, (unsigned)b.selectedMhz, w,
+                 (unsigned long)b.sampleRateHz, b.r62_7_h1, b.r62_12_h1, b.r63_0_h1, b.r63_3_h1,
+                 b.r63_4_h1, b.r63_5_h1, b.r65_0_h1, (b.r65_0_h1 & 0x10) ? 1u : 0u, b.r67_4_h0,
+                 b.r67_4_h1, b.r67_5_h0, b.r67_5_h1, pack0, pack1);
+        Serial.print(line);
+    }
 
     busy_ = false;
     return err;

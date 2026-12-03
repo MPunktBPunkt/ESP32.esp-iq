@@ -50,6 +50,9 @@ public:
     IqCaptureError captureVia(uint8_t path, const IqCaptureConfig& cfg, uint8_t* outPayload,
                               uint32_t* crc32, uint32_t* durationUs);
 
+    /** Last product-path register sample. Invalid until capture() tunes. */
+    const IqFreqBaseline& freqBaseline() const { return baseline_; }
+
     /** Provenance string for status / VERSION. */
     static const char* upstreamPin() {
         return "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294";
@@ -57,4 +60,5 @@ public:
 
 private:
     bool begun_ = false;
+    IqFreqBaseline baseline_{};
 };

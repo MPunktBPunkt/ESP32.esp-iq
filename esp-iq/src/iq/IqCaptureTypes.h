@@ -55,6 +55,31 @@ struct IqPllSnap {
     uint8_t r67_5_h1 = 0;
 };
 
+/**
+ * Raw regi2c bytes sampled after the product prepare_rx (set_chanfreq path)
+ * and before the CAP16 dump. Names are register labels, not physical claims.
+ * Host 1 is the host the existing reader uses for 0x62/0x63/0x65.
+ * 0x67 is reported for host 0 and host 1 because those readers disagree.
+ */
+struct IqFreqBaseline {
+    bool valid = false;
+    uint16_t requestedMhz = 0;
+    /** Megahertz argument passed to set_chanfreq. Not a measured LO. */
+    uint16_t selectedMhz = 0;
+    uint32_t sampleRateHz = 0;
+    uint8_t r62_7_h1 = 0;
+    uint8_t r62_12_h1 = 0;
+    uint8_t r63_0_h1 = 0;
+    uint8_t r63_3_h1 = 0;
+    uint8_t r63_4_h1 = 0;
+    uint8_t r63_5_h1 = 0;
+    uint8_t r65_0_h1 = 0;
+    uint8_t r67_4_h0 = 0;
+    uint8_t r67_5_h0 = 0;
+    uint8_t r67_4_h1 = 0;
+    uint8_t r67_5_h1 = 0;
+};
+
 struct IqCaptureConfig {
     uint16_t samples = IQ_CAP16_DEFAULT_SAMPLES;
     uint8_t rateCode = IQ_RATE_80MS;  // ESP-SDR rate argument

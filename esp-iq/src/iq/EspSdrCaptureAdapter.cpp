@@ -150,6 +150,26 @@ static bool prepare_rx(uint16_t freqMhz, uint16_t* freqUsedOut) {
     return ok;
 }
 
+/** Product path only. Call after prepare_rx, before dump_once, phy lock held. */
+static void fill_freq_baseline(IqFreqBaseline* b, uint16_t requested, uint16_t selected,
+                               uint32_t sampleRateHz) {
+    b->valid = true;
+    b->requestedMhz = requested;
+    b->selectedMhz = selected;
+    b->sampleRateHz = sampleRateHz;
+    b->r62_7_h1 = i2c_read(0x62, 1, 7);
+    b->r62_12_h1 = i2c_read(0x62, 1, 12);
+    b->r63_0_h1 = i2c_read(0x63, 1, 0);
+    b->r63_3_h1 = i2c_read(0x63, 1, 3);
+    b->r63_4_h1 = i2c_read(0x63, 1, 4);
+    b->r63_5_h1 = i2c_read(0x63, 1, 5);
+    b->r65_0_h1 = i2c_read(0x65, 1, 0);
+    b->r67_4_h0 = i2c_read(0x67, 0, 4);
+    b->r67_5_h0 = i2c_read(0x67, 0, 5);
+    b->r67_4_h1 = i2c_read(0x67, 1, 4);
+    b->r67_5_h1 = i2c_read(0x67, 1, 5);
+}
+
 static void fill_pll_snap(IqPllSnap* out) {
     out->r63_0_h1 = i2c_read(0x63, 1, 0);
     out->r63_3_h1 = i2c_read(0x63, 1, 3);
@@ -345,6 +365,13 @@ IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig& cfg, uint8_t
 
     uint16_t freqUsed = cfg.freqMhz;
     bool prepOk = prepare_rx(cfg.freqMhz, &freqUsed);
+    /* No separate PHY-AUTO step exists after set_chanfreq. prepare_rx already
+     * finished its own pbus / 3 ms / AGC sequence. Sample here, before dump_once
+     * and before wifi_cycle_restore. The UART line is printed later with captureId. */
+    baseline_ = IqFreqBaseline{};
+    if (prepOk) {
+        fill_freq_baseline(&baseline_, cfg.freqMhz, freqUsed, iqRateCodeToHz(cfg.rateCode));
+    }
     IqCaptureError err = IQ_ERR_NOT_READY;
     uint32_t elapsed = 0;
     unsigned attempts = 0;
@@ -369,7 +396,10 @@ IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig& cfg, uint8_t
                 _lock_release(&phyLock);
                 esp_rom_delay_us(50000);
                 _lock_acquire(&phyLock);
-                (void)prepare_rx(cfg.freqMhz, &freqUsed);
+                if (prepare_rx(cfg.freqMhz, &freqUsed)) {
+                    fill_freq_baseline(&baseline_, cfg.freqMhz, freqUsed,
+                                       iqRateCodeToHz(cfg.rateCode));
+                }
             } else {
                 /* Last attempt still constant: do not publish as OK (Phase 2e). */
                 *crc32 = 0;
@@ -518,6 +548,7 @@ bool EspSdrCaptureAdapter::supported() const {
 }
 
 IqCaptureError EspSdrCaptureAdapter::capture(const IqCaptureConfig&, uint8_t*, uint32_t*, uint32_t*) {
+    baseline_ = IqFreqBaseline{};
     return IQ_ERR_UNSUPPORTED_TARGET;
 }
 

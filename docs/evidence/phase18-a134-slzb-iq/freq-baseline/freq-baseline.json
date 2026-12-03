@@ -1,0 +1,110 @@
+{
+  "started": "2026-12-03T19:35:58Z",
+  "rx_port": "/dev/ttyACM0",
+  "n": 4096,
+  "rate_code": 6,
+  "path": "IQ CFG then CAP16. Product prepare_rx calls set_chanfreq only.",
+  "prior_2405_note": "Prior evidence: set_chanfreq(2405, 0) wrote W=306666, the 2412 word. This run records the new raw row and does not restate that as a new conclusion.",
+  "rows": [
+    {
+      "requested_freq_mhz": 2412,
+      "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+      "cfg": "OK",
+      "rfbase_raw": "RFBASE capture_id=1 requested_freq_mhz=2412 selected_channel_mhz=2412 W=306666 sample_rate=16000000 RFPLL_62=r7:03,r12:00 SIGMA_63=r0:17,r3:30,r4:66,r5:66 CKGEN_65_0=63 CKGEN_65_0_BIT4=0 BBTOP_67_4=h0:20,h1:20 BBTOP_67_5=h0:20,h1:20 BBTOP_67_PACK=h0:2020,h1:2020",
+      "rfbase": {
+        "capture_id": "1",
+        "requested_freq_mhz": "2412",
+        "selected_channel_mhz": "2412",
+        "W": "306666",
+        "sample_rate": "16000000",
+        "RFPLL_62": "r7:03,r12:00",
+        "SIGMA_63": "r0:17,r3:30,r4:66,r5:66",
+        "CKGEN_65_0": "63",
+        "CKGEN_65_0_BIT4": "0",
+        "BBTOP_67_4": "h0:20,h1:20",
+        "BBTOP_67_5": "h0:20,h1:20",
+        "BBTOP_67_PACK": "h0:2020,h1:2020"
+      },
+      "cap16_header": "DATA 4096 47b0977d 258",
+      "cap16_nbytes": 8192,
+      "result": "PASS"
+    },
+    {
+      "requested_freq_mhz": 2437,
+      "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+      "cfg": "OK",
+      "rfbase_raw": "RFBASE capture_id=2 requested_freq_mhz=2437 selected_channel_mhz=2437 W=313bbb sample_rate=16000000 RFPLL_62=r7:03,r12:00 SIGMA_63=r0:17,r3:31,r4:3b,r5:bb CKGEN_65_0=63 CKGEN_65_0_BIT4=0 BBTOP_67_4=h0:20,h1:20 BBTOP_67_5=h0:20,h1:20 BBTOP_67_PACK=h0:2020,h1:2020",
+      "rfbase": {
+        "capture_id": "2",
+        "requested_freq_mhz": "2437",
+        "selected_channel_mhz": "2437",
+        "W": "313bbb",
+        "sample_rate": "16000000",
+        "RFPLL_62": "r7:03,r12:00",
+        "SIGMA_63": "r0:17,r3:31,r4:3b,r5:bb",
+        "CKGEN_65_0": "63",
+        "CKGEN_65_0_BIT4": "0",
+        "BBTOP_67_4": "h0:20,h1:20",
+        "BBTOP_67_5": "h0:20,h1:20",
+        "BBTOP_67_PACK": "h0:2020,h1:2020"
+      },
+      "cap16_header": "DATA 4096 3384f405 258",
+      "cap16_nbytes": 8192,
+      "result": "PASS"
+    },
+    {
+      "requested_freq_mhz": 2462,
+      "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+      "cfg": "OK",
+      "rfbase_raw": "RFBASE capture_id=3 requested_freq_mhz=2462 selected_channel_mhz=2462 W=321111 sample_rate=16000000 RFPLL_62=r7:03,r12:00 SIGMA_63=r0:17,r3:32,r4:11,r5:11 CKGEN_65_0=63 CKGEN_65_0_BIT4=0 BBTOP_67_4=h0:20,h1:20 BBTOP_67_5=h0:20,h1:20 BBTOP_67_PACK=h0:2020,h1:2020",
+      "rfbase": {
+        "capture_id": "3",
+        "requested_freq_mhz": "2462",
+        "selected_channel_mhz": "2462",
+        "W": "321111",
+        "sample_rate": "16000000",
+        "RFPLL_62": "r7:03,r12:00",
+        "SIGMA_63": "r0:17,r3:32,r4:11,r5:11",
+        "CKGEN_65_0": "63",
+        "CKGEN_65_0_BIT4": "0",
+        "BBTOP_67_4": "h0:20,h1:20",
+        "BBTOP_67_5": "h0:20,h1:20",
+        "BBTOP_67_PACK": "h0:2020,h1:2020"
+      },
+      "cap16_header": "DATA 4096 7cd431df 261",
+      "cap16_nbytes": 8192,
+      "result": "PASS"
+    },
+    {
+      "requested_freq_mhz": 2405,
+      "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+      "cfg": "OK",
+      "rfbase_raw": "RFBASE capture_id=4 requested_freq_mhz=2405 selected_channel_mhz=2405 W=306666 sample_rate=16000000 RFPLL_62=r7:03,r12:00 SIGMA_63=r0:17,r3:30,r4:66,r5:66 CKGEN_65_0=63 CKGEN_65_0_BIT4=0 BBTOP_67_4=h0:20,h1:20 BBTOP_67_5=h0:20,h1:20 BBTOP_67_PACK=h0:2020,h1:2020",
+      "rfbase": {
+        "capture_id": "4",
+        "requested_freq_mhz": "2405",
+        "selected_channel_mhz": "2405",
+        "W": "306666",
+        "sample_rate": "16000000",
+        "RFPLL_62": "r7:03,r12:00",
+        "SIGMA_63": "r0:17,r3:30,r4:66,r5:66",
+        "CKGEN_65_0": "63",
+        "CKGEN_65_0_BIT4": "0",
+        "BBTOP_67_4": "h0:20,h1:20",
+        "BBTOP_67_5": "h0:20,h1:20",
+        "BBTOP_67_PACK": "h0:2020,h1:2020"
+      },
+      "cap16_header": "DATA 4096 2eec490b 257",
+      "cap16_nbytes": 8192,
+      "result": "PASS"
+    }
+  ],
+  "status": "IQSTATUS supported=1 busy=0 cfg_n=4096 cfg_rate=0 cfg_freq=2442 last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "ended": "2026-12-03T19:36:09Z",
+  "matrix": {
+    "2412": "PASS",
+    "2437": "PASS",
+    "2462": "PASS",
+    "2405": "PASS"
+  }
+}
