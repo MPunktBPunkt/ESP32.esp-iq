@@ -92,20 +92,57 @@ static void ckgen_force_normal() {
     }
 }
 
-static void read_offset_edge(uint8_t* r62_7, uint8_t* r62_12, uint8_t* r63_0, uint8_t* r63_3,
-                            uint8_t* r63_4, uint8_t* r63_5, uint8_t* r65_0, uint8_t* r67_4_h0,
-                            uint8_t* r67_5_h0, uint8_t* r67_4_h1, uint8_t* r67_5_h1) {
-    *r62_7 = i2c_read(0x62, 1, 7);
-    *r62_12 = i2c_read(0x62, 1, 12);
-    *r63_0 = i2c_read(0x63, 1, 0);
-    *r63_3 = i2c_read(0x63, 1, 3);
-    *r63_4 = i2c_read(0x63, 1, 4);
-    *r63_5 = i2c_read(0x63, 1, 5);
-    *r65_0 = i2c_read(0x65, 1, 0);
-    *r67_4_h0 = i2c_read(0x67, 0, 4);
-    *r67_5_h0 = i2c_read(0x67, 0, 5);
-    *r67_4_h1 = i2c_read(0x67, 1, 4);
-    *r67_5_h1 = i2c_read(0x67, 1, 5);
+/** Host 1. post=false fills pre_* and sets baseValid. post=true fills post_* only. */
+static void read_tune_edge(IqPllSnap* edge, bool post) {
+    const uint8_t r62_0 = i2c_read(0x62, 1, 0);
+    const uint8_t r62_1 = i2c_read(0x62, 1, 1);
+    const uint8_t r62_2 = i2c_read(0x62, 1, 2);
+    const uint8_t r62_7 = i2c_read(0x62, 1, 7);
+    const uint8_t r62_11 = i2c_read(0x62, 1, 11);
+    const uint8_t r62_12 = i2c_read(0x62, 1, 12);
+    const uint8_t r63_0 = i2c_read(0x63, 1, 0);
+    const uint8_t r63_3 = i2c_read(0x63, 1, 3);
+    const uint8_t r63_4 = i2c_read(0x63, 1, 4);
+    const uint8_t r63_5 = i2c_read(0x63, 1, 5);
+    const uint8_t r65_0 = i2c_read(0x65, 1, 0);
+    const uint8_t r67_4_h0 = i2c_read(0x67, 0, 4);
+    const uint8_t r67_5_h0 = i2c_read(0x67, 0, 5);
+    const uint8_t r67_4_h1 = i2c_read(0x67, 1, 4);
+    const uint8_t r67_5_h1 = i2c_read(0x67, 1, 5);
+    if (!post) {
+        edge->pre_r62_0 = r62_0;
+        edge->pre_r62_1 = r62_1;
+        edge->pre_r62_2 = r62_2;
+        edge->pre_r62_7 = r62_7;
+        edge->pre_r62_11 = r62_11;
+        edge->pre_r62_12 = r62_12;
+        edge->pre_r63_0 = r63_0;
+        edge->pre_r63_3 = r63_3;
+        edge->pre_r63_4 = r63_4;
+        edge->pre_r63_5 = r63_5;
+        edge->pre_r65_0 = r65_0;
+        edge->pre_r67_4_h0 = r67_4_h0;
+        edge->pre_r67_5_h0 = r67_5_h0;
+        edge->pre_r67_4_h1 = r67_4_h1;
+        edge->pre_r67_5_h1 = r67_5_h1;
+        edge->baseValid = 1;
+    } else {
+        edge->post_r62_0 = r62_0;
+        edge->post_r62_1 = r62_1;
+        edge->post_r62_2 = r62_2;
+        edge->post_r62_7 = r62_7;
+        edge->post_r62_11 = r62_11;
+        edge->post_r62_12 = r62_12;
+        edge->post_r63_0 = r63_0;
+        edge->post_r63_3 = r63_3;
+        edge->post_r63_4 = r63_4;
+        edge->post_r63_5 = r63_5;
+        edge->post_r65_0 = r65_0;
+        edge->post_r67_4_h0 = r67_4_h0;
+        edge->post_r67_5_h0 = r67_5_h0;
+        edge->post_r67_4_h1 = r67_4_h1;
+        edge->post_r67_5_h1 = r67_5_h1;
+    }
 }
 
 /**
@@ -137,6 +174,9 @@ static bool tune_rx(uint8_t path, uint16_t freqMhz, TuneInfo* info, IqPllSnap* e
             info->offsetCalled = 0;
         }
         set_chanfreq(use, 0);
+        if (edge) {
+            read_tune_edge(edge, false);
+        }
     } else {
         ckgen_force_normal();
         const uint16_t parked = grid ? use : (uint16_t)2412;
@@ -147,19 +187,15 @@ static bool tune_rx(uint8_t path, uint16_t freqMhz, TuneInfo* info, IqPllSnap* e
         set_chanfreq(parked, 0);
         if (!grid) {
             if (edge) {
-                read_offset_edge(&edge->pre_r62_7, &edge->pre_r62_12, &edge->pre_r63_0,
-                                 &edge->pre_r63_3, &edge->pre_r63_4, &edge->pre_r63_5,
-                                 &edge->pre_r65_0, &edge->pre_r67_4_h0, &edge->pre_r67_5_h0,
-                                 &edge->pre_r67_4_h1, &edge->pre_r67_5_h1);
+                read_tune_edge(edge, false);
             }
             set_rf_freq_offset(0, use, 0);
             if (edge) {
-                read_offset_edge(&edge->post_r62_7, &edge->post_r62_12, &edge->post_r63_0,
-                                 &edge->post_r63_3, &edge->post_r63_4, &edge->post_r63_5,
-                                 &edge->post_r65_0, &edge->post_r67_4_h0, &edge->post_r67_5_h0,
-                                 &edge->post_r67_4_h1, &edge->post_r67_5_h1);
+                read_tune_edge(edge, true);
                 edge->edgeValid = 1;
             }
+        } else if (edge) {
+            read_tune_edge(edge, false);
         }
     }
     stop_tx_tone(1);
@@ -210,6 +246,10 @@ static void fill_pll_snap(IqPllSnap* out) {
     out->r63_5_h0 = i2c_read(0x63, 0, 5);
     out->r62_7_h1 = i2c_read(0x62, 1, 7);
     out->r62_12_h1 = i2c_read(0x62, 1, 12);
+    out->r62_0_h1 = i2c_read(0x62, 1, 0);
+    out->r62_1_h1 = i2c_read(0x62, 1, 1);
+    out->r62_2_h1 = i2c_read(0x62, 1, 2);
+    out->r62_11_h1 = i2c_read(0x62, 1, 11);
     out->r65_0_h1 = i2c_read(0x65, 1, 0);
     /* esp-sdr S3 LPF? reads host 0. eSpDR writes host 1. Keep both. */
     out->r67_4_h0 = i2c_read(0x67, 0, 4);

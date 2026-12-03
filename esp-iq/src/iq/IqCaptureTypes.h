@@ -48,14 +48,25 @@ struct IqPllSnap {
     uint8_t r63_5_h0 = 0;
     uint8_t r62_7_h1 = 0;
     uint8_t r62_12_h1 = 0;
+    /* Raw 0x62 bytes after pbus. eSpDR uses :1 and :2[4] as a capacitor code and :11[6] as manual hold. */
+    uint8_t r62_0_h1 = 0;
+    uint8_t r62_1_h1 = 0;
+    uint8_t r62_2_h1 = 0;
+    uint8_t r62_11_h1 = 0;
     uint8_t r65_0_h1 = 0;
     uint8_t r67_4_h0 = 0;
     uint8_t r67_5_h0 = 0;
     uint8_t r67_4_h1 = 0;
     uint8_t r67_5_h1 = 0;
-    /* Immediate edges of the one set_rf_freq_offset call. 0 when that call is skipped. */
+    /* Immediate edges of the one set_rf_freq_offset call. 0 when that call is skipped.
+     * baseValid means the pre_* bytes were read after set_chanfreq. post_* stays unread when edgeValid is 0. */
     uint8_t edgeValid = 0;
+    uint8_t baseValid = 0;
+    uint8_t pre_r62_0 = 0;
+    uint8_t pre_r62_1 = 0;
+    uint8_t pre_r62_2 = 0;
     uint8_t pre_r62_7 = 0;
+    uint8_t pre_r62_11 = 0;
     uint8_t pre_r62_12 = 0;
     uint8_t pre_r63_0 = 0;
     uint8_t pre_r63_3 = 0;
@@ -66,7 +77,11 @@ struct IqPllSnap {
     uint8_t pre_r67_5_h0 = 0;
     uint8_t pre_r67_4_h1 = 0;
     uint8_t pre_r67_5_h1 = 0;
+    uint8_t post_r62_0 = 0;
+    uint8_t post_r62_1 = 0;
+    uint8_t post_r62_2 = 0;
     uint8_t post_r62_7 = 0;
+    uint8_t post_r62_11 = 0;
     uint8_t post_r62_12 = 0;
     uint8_t post_r63_0 = 0;
     uint8_t post_r63_3 = 0;
