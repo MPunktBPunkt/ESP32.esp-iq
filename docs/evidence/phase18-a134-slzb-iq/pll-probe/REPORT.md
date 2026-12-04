@@ -27,9 +27,9 @@ RX: `PLLCAP` rate 6 (16 MS/s), N=4096, bin 3906.25 Hz. Decode is CAP16 I and −
 | product `set_chanfreq(2405)` | +507812.5 Hz |
 | offset `set_chanfreq(2412)` + `set_rf_freq_offset(0, 2405, 0)` | +7503906.25 Hz |
 
-Difference: 6996093.75 Hz, one bin under 7 MHz. Both peaks sit two bins above the ideal +0.5 MHz and +7.5 MHz marks; that common offset cancels in the difference. The product call left the LO on the 2412 parking. The offset call moved it 7 MHz down.
+Difference: 6996093.75 Hz, one bin under 7 MHz. Both peaks sit two bins above the ideal +0.5 MHz and +7.5 MHz marks; that common offset cancels in the difference. The +507812.5 Hz peak is the +500 kHz tone, not a separate LO error. The product call left the LO on the 2412 parking. On this one CW the offset call moved the peak 7 MHz up.
 
-The TX is the same ROM class as the RX. This is a differential result. Absolute hertz of either radio stays unknown.
+The TX is the same ROM class as the RX. This is a differential result. Absolute hertz of either radio stays unknown. It does not carry over to the later held-on softap: `rfpll-vco-calibration/AIR-HOLD.md`, where every valid offset capture already reads `W=302aaa` and cap 224, and the loud captures are not reproducibly 7 MHz above the product path.
 
 ## What the PHY blob does
 
