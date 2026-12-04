@@ -9,6 +9,8 @@
 
 /** Max snapshot words on ESP32-S3 dump aperture (esp-sdr IQ_WORDS). */
 static constexpr uint16_t IQ_CAP16_MAX_SAMPLES = 16380;
+/** One tune, then this many dumps, with no set_chanfreq between them. */
+static constexpr uint16_t IQ_HOLD_MAX_DUMPS = 8;
 /** Default first lab gate (A-2026-121). */
 static constexpr uint16_t IQ_CAP16_DEFAULT_SAMPLES = 4096;
 
@@ -117,6 +119,22 @@ struct IqFreqBaseline {
     uint8_t r67_5_h0 = 0;
     uint8_t r67_4_h1 = 0;
     uint8_t r67_5_h1 = 0;
+};
+
+/** One dump inside a held tune. Registers are a read after that dump, not a new tune. */
+struct IqHoldDump {
+    IqCaptureError error = IQ_ERR_NOT_READY;
+    uint8_t rail = 0;
+    uint32_t crc32 = 0;
+    uint32_t durationUs = 0;
+    uint8_t r63_0_h1 = 0;
+    uint8_t r63_3_h1 = 0;
+    uint8_t r63_4_h1 = 0;
+    uint8_t r63_5_h1 = 0;
+    uint8_t r62_1_h1 = 0;
+    uint8_t r62_2_h1 = 0;
+    uint8_t r62_7_h1 = 0;
+    uint8_t r62_12_h1 = 0;
 };
 
 struct IqCaptureConfig {

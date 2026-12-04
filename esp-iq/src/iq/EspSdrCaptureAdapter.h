@@ -50,6 +50,15 @@ public:
     IqCaptureError captureVia(uint8_t path, const IqCaptureConfig& cfg, uint8_t* outPayload,
                               uint32_t* crc32, uint32_t* durationUs, IqPllSnap* snap = nullptr);
 
+    /**
+     * Tune once, then dump `count` times without set_chanfreq or set_rf_freq_offset.
+     * WiFi is restored once after the series, not between dumps.
+     * outPayload holds count packed CAP16 frames, each samples*2 bytes.
+     * Does not change the CAP16 path.
+     */
+    IqCaptureError captureHold(uint8_t path, const IqCaptureConfig& cfg, uint16_t count,
+                               uint8_t* outPayload, IqPllSnap* snap, IqHoldDump* dumps);
+
     /** Last product-path register sample. Invalid until capture() tunes. */
     const IqFreqBaseline& freqBaseline() const { return baseline_; }
 

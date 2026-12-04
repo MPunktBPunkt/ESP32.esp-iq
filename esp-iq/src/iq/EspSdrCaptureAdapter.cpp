@@ -258,6 +258,17 @@ static void fill_pll_snap(IqPllSnap* out) {
     out->r67_5_h1 = i2c_read(0x67, 1, 5);
 }
 
+static void fill_hold_regs(IqHoldDump* d) {
+    d->r63_0_h1 = i2c_read(0x63, 1, 0);
+    d->r63_3_h1 = i2c_read(0x63, 1, 3);
+    d->r63_4_h1 = i2c_read(0x63, 1, 4);
+    d->r63_5_h1 = i2c_read(0x63, 1, 5);
+    d->r62_1_h1 = i2c_read(0x62, 1, 1);
+    d->r62_2_h1 = i2c_read(0x62, 1, 2);
+    d->r62_7_h1 = i2c_read(0x62, 1, 7);
+    d->r62_12_h1 = i2c_read(0x62, 1, 12);
+}
+
 bool EspSdrCaptureAdapter::probePll(uint8_t path, uint16_t freqMhz, IqPllSnap* out) {
     if (!begun_ || !out) return false;
     if (path > 1) return false;
@@ -388,6 +399,71 @@ IqCaptureError EspSdrCaptureAdapter::captureVia(uint8_t path, const IqCaptureCon
         wifi_cycle_restore(pri, sec, haveChan);
     }
     return err;
+}
+
+IqCaptureError EspSdrCaptureAdapter::captureHold(uint8_t path, const IqCaptureConfig& cfg,
+                                                  uint16_t count, uint8_t* outPayload,
+                                                  IqPllSnap* snap, IqHoldDump* dumps) {
+    if (!begun_ || !outPayload || !snap || !dumps) return IQ_ERR_NO_MEM;
+    if (path > 1) return IQ_ERR_BAD_RATE;
+    if (count < 1 || count > IQ_HOLD_MAX_DUMPS) return IQ_ERR_BAD_SAMPLES;
+    if (cfg.samples < 256 || cfg.samples > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
+    if (cfg.rateCode != 0 && cfg.rateCode != 1 && cfg.rateCode != 6) return IQ_ERR_BAD_RATE;
+
+    /* 80 ms covers neither a retune nor a WiFi restart. Eight gaps span several
+     * softap beacons while the tune call stays the one at the start. */
+    static constexpr uint32_t kGapUs = 80000;
+
+    wait_sta_assoc(2500);
+    uint8_t pri = 0;
+    wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+    bool haveChan = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1;
+
+    _lock_t phyLock = phy_get_lock();
+    _lock_acquire(&phyLock);
+
+    *snap = IqPllSnap{};
+    TuneInfo info{};
+    if (!tune_rx(path, cfg.freqMhz, &info, snap)) {
+        _lock_release(&phyLock);
+        if (cfg.restoreWifi) {
+            wifi_cycle_restore(pri, sec, haveChan);
+        }
+        return IQ_ERR_NOT_READY;
+    }
+    snap->path = path;
+    snap->requestedMhz = cfg.freqMhz;
+    snap->chanfreqMhz = info.chanfreq;
+    snap->offsetCalled = info.offsetCalled;
+    fill_pll_snap(snap);
+
+    const size_t frame = (size_t)cfg.samples * 2u;
+    for (uint16_t i = 0; i < count; i++) {
+        if (i > 0) {
+            esp_rom_delay_us(kGapUs);
+        }
+        dumps[i] = IqHoldDump{};
+        uint32_t elapsed = 0;
+        uint8_t* dst = outPayload + (size_t)i * frame;
+        IqCaptureError err = dump_once(cfg.samples, cfg.rateCode, &elapsed);
+        dumps[i].durationUs = elapsed;
+        if (err == IQ_OK) {
+            pack_iq8_to(IQ_BUFFER, cfg.samples, dst);
+            dumps[i].rail = packed_iq_is_constant(dst, cfg.samples) ? 1 : 0;
+            dumps[i].crc32 = esp_rom_crc32_le(0, dst, frame);
+            dumps[i].error = IQ_OK;
+        } else {
+            dumps[i].error = err;
+            memset(dst, 0, frame);
+        }
+        fill_hold_regs(&dumps[i]);
+    }
+
+    _lock_release(&phyLock);
+    if (cfg.restoreWifi) {
+        wifi_cycle_restore(pri, sec, haveChan);
+    }
+    return IQ_OK;
 }
 
 void EspSdrCaptureAdapter::begin() {

@@ -1,6 +1,6 @@
 # Stand, RF-Empfang auf .89, 2026-12-04
 
-Firmware 0.3.6 auf `.89`. `.88` ist nicht geöffnet und nicht geflasht. Produkt-`CAP16` ruft `set_rf_freq_offset` nicht auf. Zigbee-Empfang bleibt `NOT_PROVEN`.
+`.89` läuft nach dem PLLHOLD-Flash mit Firmware 0.3.7. Die Luftreihen davor sind Firmware 0.3.6. `.88` ist nicht geöffnet und nicht geflasht. Produkt-`CAP16` ruft `set_rf_freq_offset` nicht auf. Zigbee-Empfang bleibt `NOT_PROVEN`.
 
 ## STATUS
 
@@ -49,8 +49,8 @@ Fünf Aufnahmen der gehaltenen Reihe lieferten `ERR incomplete` und `W=000000`. 
 
 ## OFFEN
 
-Ob die zwei Bilder innerhalb eines Tune-Aufrufs wechseln oder nur von Aufruf zu Aufruf. Absolute LO-Frequenz. Warum einzelne Lesungen `000000` sind.
+Absolute LO-Frequenz. Warum einzelne Lesungen `000000` sind. Ob ein anderer Offset-Tune das obere Bild hält, so wie dieser eine Tune das DC-Bild gehalten hat.
 
-Der eine Versuch, der die zwei Bilder mit dem vorhandenen Sender trennt: einmal Offset stimmen, danach mehrere Dumps ohne neuen `set_chanfreq` und ohne `set_rf_freq_offset`, WLAN nicht zwischendurch neu starten, SoftAP an lassen. Gleiches Bild auf allen lauten Dumps eines Tune heißt, der Wechsel sitzt in der Abstimmung. Beide Bilder in einem Tune heißen, der Wechsel sitzt danach. Das ist noch keine Frequenzaussage. Die absolute Referenz braucht einen Sender mit bekannter Hertz-Zahl.
+Ein Offset-Tune auf Firmware 0.3.7, danach acht Dumps ohne neuen `set_chanfreq` und ohne `set_rf_freq_offset`, hat auf allen sieben lauten Dumps das DC-Bild geliefert. Das obere Bild ist in diesem Tune nicht erschienen. Der Wechsel zwischen den zwei Bildern der früheren Reihen sitzt damit zwischen den Abstimmungen, nicht in der Zeit nach dieser einen. Das ist keine Hertz-Aussage. Die absolute Referenz braucht einen Sender mit bekannter Hertz-Zahl.
 
-Einzelreihen: `AIR-SOFTAP.md`, `AIR-PAIRS.md`, `AIR-HOLD.md`, `REPORT.md`, `pll-probe/REPORT.md`.
+Einzelreihen: `AIR-SOFTAP.md`, `AIR-PAIRS.md`, `AIR-HOLD.md`, `PLLHOLD.md`, `BOUNDARY.md`, `REPORT.md`, `pll-probe/REPORT.md`.
