@@ -11,6 +11,10 @@
 static constexpr uint16_t IQ_CAP16_MAX_SAMPLES = 16380;
 /** One tune, then this many dumps, with no set_chanfreq between them. */
 static constexpr uint16_t IQ_HOLD_MAX_DUMPS = 8;
+/** Calls logged through the PHY function table while set_rf_freq_offset runs. */
+static constexpr uint16_t IQ_TRACE_MAX_WRITES = 8192;
+static constexpr uint8_t IQ_TRACE_TAIL = 32;
+static constexpr uint8_t IQ_TRACE_SNAPS = 11;
 /** Default first lab gate (A-2026-121). */
 static constexpr uint16_t IQ_CAP16_DEFAULT_SAMPLES = 4096;
 
@@ -135,6 +139,55 @@ struct IqHoldDump {
     uint8_t r62_2_h1 = 0;
     uint8_t r62_7_h1 = 0;
     uint8_t r62_12_h1 = 0;
+};
+
+/** One regi2c snapshot. tUs is microseconds after the S0 sample. */
+struct IqTraceSnap {
+    char id[6];
+    uint32_t tUs = 0;
+    uint8_t r62[13] = {};
+    uint8_t r63[6] = {};
+    uint8_t r65_0 = 0;
+    uint8_t r67_4_h0 = 0;
+    uint8_t r67_5_h0 = 0;
+    uint8_t r67_4_h1 = 0;
+    uint8_t r67_5_h1 = 0;
+};
+
+/** One call through the PHY function table during set_rf_freq_offset. */
+struct IqTraceWrite {
+    uint32_t tUs = 0;
+    uint16_t slot = 0;
+    uint8_t isRead = 0;
+    uint8_t blk = 0;
+    uint8_t host = 0;
+    uint8_t reg = 0;
+    uint32_t val = 0;
+    uint32_t retAddr = 0;
+};
+
+/**
+ * Bookkeeping for one PLLTRACE run. Addresses are the function pointers that
+ * were installed, not an identification of what those functions do.
+ */
+struct IqTraceMeta {
+    uint8_t hookOk = 0;
+    uint8_t ckgenWrote = 0;
+    uint32_t writeTotal = 0;
+    uint16_t writeStored = 0;
+    uint8_t tailCount = 0;
+    uint32_t table = 0;
+    uint32_t fn188 = 0;
+    uint32_t fn190 = 0;
+    uint32_t fn194 = 0;
+    uint32_t fn198 = 0;
+    uint32_t t0AbsUs = 0;
+    uint32_t s1Us = 0;
+    uint32_t s1DoneUs = 0;
+    uint32_t s3Us = 0;
+    uint32_t s3DoneUs = 0;
+    uint32_t ownerBefore[2] = {};
+    uint8_t doneBit[2] = {};
 };
 
 struct IqCaptureConfig {

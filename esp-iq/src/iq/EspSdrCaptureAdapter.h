@@ -59,6 +59,17 @@ public:
     IqCaptureError captureHold(uint8_t path, const IqCaptureConfig& cfg, uint16_t count,
                                uint8_t* outPayload, IqPllSnap* snap, IqHoldDump* dumps);
 
+    /**
+     * Lab-only trace of one set_chanfreq(2412, 0) then one set_rf_freq_offset(0, 2405, 0).
+     * Neither call is repeated. CAP16 product path is not used.
+     * outPayload holds two CAP16 frames of samples*2 bytes.
+     * writes holds the first IQ_TRACE_MAX_WRITES table calls. tail holds the last
+     * IQ_TRACE_TAIL calls, including those that did not fit in writes.
+     */
+    IqCaptureError tuneTrace(const IqCaptureConfig& cfg, uint8_t* outPayload, IqTraceSnap* snaps,
+                             IqTraceWrite* writes, IqTraceWrite* tail, IqHoldDump* caps,
+                             IqTraceMeta* meta);
+
     /** Last product-path register sample. Invalid until capture() tunes. */
     const IqFreqBaseline& freqBaseline() const { return baseline_; }
 

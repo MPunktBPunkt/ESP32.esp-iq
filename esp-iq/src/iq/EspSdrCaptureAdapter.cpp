@@ -45,6 +45,8 @@ void rom_set_rxclk_en(unsigned);
 void rom_rx_gain_force(unsigned manual, unsigned index);
 unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
 void rom_chip_i2c_writeReg(unsigned block, unsigned host, unsigned reg, unsigned value);
+/* First word is a pointer to the PHY function table. Filled at runtime. */
+extern uint32_t g_phyFuns;
 }
 
 static void pack_iq8_to(const uint32_t* words, unsigned n, uint8_t* out) {
@@ -309,13 +311,15 @@ static void wait_sta_assoc(uint32_t timeoutMs) {
     }
 }
 
-static IqCaptureError dump_once(unsigned n, unsigned rateCode, uint32_t* elapsedUs) {
+static IqCaptureError dump_once(unsigned n, unsigned rateCode, uint32_t* elapsedUs,
+                                uint32_t* ownerBefore = nullptr, uint8_t* doneOut = nullptr) {
     if (n < 256 || n > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
     if (rateCode != 0 && rateCode != 1 && rateCode != 6) return IQ_ERR_BAD_RATE;
 
     for (unsigned j = 0; j < n; j++) IQ_BUFFER[j] = MARKER;
 
     uint32_t owner = REG_READ(SRAM_OWNER_REG);
+    if (ownerBefore) *ownerBefore = owner;
     int64_t start = esp_timer_get_time();
     REG_WRITE(DUMP_CTRL_REG, 0);
     /* rx_pack=0 lanes 0..3 (I/Q), rx_agc=0 — release defaults from esp-sdr. */
@@ -330,6 +334,7 @@ static IqCaptureError dump_once(unsigned n, unsigned rateCode, uint32_t* elapsed
     while (!(REG_READ(DUMP_CTRL_REG) & (1u << 18)) && esp_timer_get_time() - start < 20000) {
     }
     bool done = (REG_READ(DUMP_CTRL_REG) & (1u << 18)) != 0;
+    if (doneOut) *doneOut = done ? 1 : 0;
     *elapsedUs = (uint32_t)(esp_timer_get_time() - start);
     REG_WRITE(DUMP_CTRL_REG, 0);
     REG_WRITE(SRAM_OWNER_REG, owner);
@@ -458,6 +463,259 @@ IqCaptureError EspSdrCaptureAdapter::captureHold(uint8_t path, const IqCaptureCo
         }
         fill_hold_regs(&dumps[i]);
     }
+
+    _lock_release(&phyLock);
+    if (cfg.restoreWifi) {
+        wifi_cycle_restore(pri, sec, haveChan);
+    }
+    return IQ_OK;
+}
+
+namespace {
+
+using Phy3 = uint32_t (*)(uint32_t, uint32_t, uint32_t);
+using Phy4 = uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t);
+
+static IqTraceWrite* g_tw = nullptr;
+static uint16_t g_tstored = 0;
+static uint32_t g_ttotal = 0;
+static IqTraceWrite g_tail[IQ_TRACE_TAIL];
+static uint8_t g_tail_i = 0;
+static uint8_t g_tail_n = 0;
+static int64_t g_t0 = 0;
+
+static Phy3 g_orig188 = nullptr;
+static Phy4 g_orig190 = nullptr;
+static Phy4 g_orig194 = nullptr;
+static Phy4 g_orig198 = nullptr;
+static volatile uint32_t* g_cell188 = nullptr;
+static volatile uint32_t* g_cell190 = nullptr;
+static volatile uint32_t* g_cell194 = nullptr;
+static volatile uint32_t* g_cell198 = nullptr;
+
+static bool looks_code(uint32_t p) {
+    return (p >= 0x40000000u && p < 0x40080000u) || (p >= 0x40370000u && p < 0x40400000u) ||
+           (p >= 0x42000000u && p < 0x44000000u);
+}
+
+static void log_call(uint16_t slot, uint8_t isRead, uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    int64_t dt = esp_timer_get_time() - g_t0;
+    IqTraceWrite rec{};
+    rec.tUs = dt > 0 ? (uint32_t)dt : 0;
+    rec.slot = slot;
+    rec.isRead = isRead;
+    rec.blk = (uint8_t)a;
+    rec.host = (uint8_t)b;
+    rec.reg = (uint8_t)c;
+    rec.val = d;
+    rec.retAddr = (uint32_t)__builtin_return_address(0);
+    g_ttotal++;
+    if (g_tw && g_tstored < IQ_TRACE_MAX_WRITES) {
+        g_tw[g_tstored++] = rec;
+    }
+    g_tail[g_tail_i] = rec;
+    g_tail_i = (uint8_t)((g_tail_i + 1) % IQ_TRACE_TAIL);
+    if (g_tail_n < IQ_TRACE_TAIL) g_tail_n++;
+}
+
+static uint32_t hook188(uint32_t a, uint32_t b, uint32_t c) {
+    uint32_t v = g_orig188 ? g_orig188(a, b, c) : 0;
+    log_call(0x188, 1, a, b, c, v);
+    return v;
+}
+
+static uint32_t hook190(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    log_call(0x190, 0, a, b, c, d);
+    return g_orig190 ? g_orig190(a, b, c, d) : 0;
+}
+
+static uint32_t hook194(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    uint32_t v = g_orig194 ? g_orig194(a, b, c, d) : 0;
+    log_call(0x194, 1, a, b, c, v);
+    return v;
+}
+
+static uint32_t hook198(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    log_call(0x198, 0, a, b, c, d);
+    return g_orig198 ? g_orig198(a, b, c, d) : 0;
+}
+
+static void trace_restore() {
+    if (g_cell188) *g_cell188 = (uint32_t)g_orig188;
+    if (g_cell190) *g_cell190 = (uint32_t)g_orig190;
+    if (g_cell194) *g_cell194 = (uint32_t)g_orig194;
+    if (g_cell198) *g_cell198 = (uint32_t)g_orig198;
+    g_cell188 = g_cell190 = g_cell194 = g_cell198 = nullptr;
+    __asm__ __volatile__("memw" ::: "memory");
+}
+
+static bool trace_install(IqTraceMeta* meta) {
+    uint32_t table = g_phyFuns;
+    meta->table = table;
+    if ((table & 3u) != 0 || table < 0x3c000000u || table >= 0x3fd00000u) {
+        return false;
+    }
+    volatile uint32_t* base = (volatile uint32_t*)table;
+    uint32_t f188 = base[0x188 / 4];
+    uint32_t f190 = base[0x190 / 4];
+    uint32_t f194 = base[0x194 / 4];
+    uint32_t f198 = base[0x198 / 4];
+    meta->fn188 = f188;
+    meta->fn190 = f190;
+    meta->fn194 = f194;
+    meta->fn198 = f198;
+    if (!looks_code(f188) || !looks_code(f190) || !looks_code(f194) || !looks_code(f198)) {
+        return false;
+    }
+    g_orig188 = (Phy3)f188;
+    g_orig190 = (Phy4)f190;
+    g_orig194 = (Phy4)f194;
+    g_orig198 = (Phy4)f198;
+    g_cell188 = &base[0x188 / 4];
+    g_cell190 = &base[0x190 / 4];
+    g_cell194 = &base[0x194 / 4];
+    g_cell198 = &base[0x198 / 4];
+    *g_cell188 = (uint32_t)hook188;
+    *g_cell190 = (uint32_t)hook190;
+    *g_cell194 = (uint32_t)hook194;
+    *g_cell198 = (uint32_t)hook198;
+    __asm__ __volatile__("memw" ::: "memory");
+    return true;
+}
+
+static void snap_into(IqTraceSnap* s, const char* id, int64_t t0) {
+    memset(s, 0, sizeof(*s));
+    size_t n = strlen(id);
+    if (n > 5) n = 5;
+    memcpy(s->id, id, n);
+    int64_t dt = esp_timer_get_time() - t0;
+    s->tUs = dt > 0 ? (uint32_t)dt : 0;
+    for (unsigned i = 0; i < 13; i++) s->r62[i] = i2c_read(0x62, 1, i);
+    for (unsigned i = 0; i < 6; i++) s->r63[i] = i2c_read(0x63, 1, i);
+    s->r65_0 = i2c_read(0x65, 1, 0);
+    s->r67_4_h0 = i2c_read(0x67, 0, 4);
+    s->r67_5_h0 = i2c_read(0x67, 0, 5);
+    s->r67_4_h1 = i2c_read(0x67, 1, 4);
+    s->r67_5_h1 = i2c_read(0x67, 1, 5);
+}
+
+static void wait_until(int64_t absUs) {
+    while (esp_timer_get_time() < absUs) {
+    }
+}
+
+static void copy_tail(IqTraceWrite* tail, uint8_t* count) {
+    uint8_t n = g_tail_n;
+    uint8_t start = (uint8_t)((g_tail_i + IQ_TRACE_TAIL - n) % IQ_TRACE_TAIL);
+    for (uint8_t i = 0; i < n; i++) {
+        tail[i] = g_tail[(start + i) % IQ_TRACE_TAIL];
+    }
+    *count = n;
+}
+
+}  // namespace
+
+IqCaptureError EspSdrCaptureAdapter::tuneTrace(const IqCaptureConfig& cfg, uint8_t* outPayload,
+                                                IqTraceSnap* snaps, IqTraceWrite* writes,
+                                                IqTraceWrite* tail, IqHoldDump* caps,
+                                                IqTraceMeta* meta) {
+    if (!begun_ || !outPayload || !snaps || !writes || !tail || !caps || !meta) return IQ_ERR_NO_MEM;
+    if (cfg.samples < 256 || cfg.samples > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
+    if (cfg.rateCode != 0 && cfg.rateCode != 1 && cfg.rateCode != 6) return IQ_ERR_BAD_RATE;
+
+    wait_sta_assoc(2500);
+    uint8_t pri = 0;
+    wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+    bool haveChan = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1;
+
+    _lock_t phyLock = phy_get_lock();
+    _lock_acquire(&phyLock);
+
+    *meta = IqTraceMeta{};
+    g_tw = writes;
+    g_tstored = 0;
+    g_ttotal = 0;
+    g_tail_i = 0;
+    g_tail_n = 0;
+    memset(writes, 0, sizeof(IqTraceWrite) * IQ_TRACE_MAX_WRITES);
+    memset(tail, 0, sizeof(IqTraceWrite) * IQ_TRACE_TAIL);
+
+    const int64_t t0 = esp_timer_get_time();
+    g_t0 = t0;
+    meta->t0AbsUs = (uint32_t)t0;
+
+    /* S0: phy lock held, no tune in this command yet. */
+    snap_into(&snaps[0], "S0", t0);
+    /* Same CKGEN bit clear PLLHOLD's offset path does, isolated as its own sample. */
+    ckgen_force_normal();
+    snap_into(&snaps[1], "S0B", t0);
+    meta->ckgenWrote = snaps[0].r65_0 != snaps[1].r65_0 ? 1 : 0;
+
+    /* S1. Not repeated. */
+    meta->s1Us = (uint32_t)(esp_timer_get_time() - t0);
+    set_chanfreq(2412, 0);
+    meta->s1DoneUs = (uint32_t)(esp_timer_get_time() - t0);
+    /* S2. */
+    snap_into(&snaps[2], "S2", t0);
+
+    /* S3. Hooks cover only this call, then the table is restored. */
+    bool hooked = trace_install(meta);
+    meta->hookOk = hooked ? 1 : 0;
+    const int64_t t3 = esp_timer_get_time();
+    meta->s3Us = (uint32_t)(t3 - t0);
+    set_rf_freq_offset(0, 2405, 0);
+    const int64_t t3done = esp_timer_get_time();
+    meta->s3DoneUs = (uint32_t)(t3done - t0);
+    if (hooked) trace_restore();
+
+    /* S4 immediate, then +1 ms, +10 ms, +80 ms from the offset return. */
+    snap_into(&snaps[3], "S4", t0);
+    wait_until(t3done + 1000);
+    snap_into(&snaps[4], "S5", t0);
+    wait_until(t3done + 10000);
+    snap_into(&snaps[5], "S6", t0);
+    wait_until(t3done + 80000);
+    snap_into(&snaps[6], "S7", t0);
+
+    /* S7R: PLLHOLD's post-tune RX enable. No second set_chanfreq or offset. */
+    stop_tx_tone(1);
+    rom_pbus_workmode();
+    rom_pbus_xpd_tx_off();
+    rom_pbus_xpd_rx_on(1);
+    rom_set_rxclk_en(1);
+    esp_rom_delay_us(3000);
+    rom_rx_gain_force(0, 0);
+    snap_into(&snaps[7], "S7R", t0);
+
+    const size_t frame = (size_t)cfg.samples * 2u;
+    for (unsigned i = 0; i < 2; i++) {
+        if (i == 1) {
+            /* S10 is taken 80 ms after S9, then the second capture. */
+            wait_until((int64_t)t0 + (int64_t)snaps[8].tUs + 80000);
+            snap_into(&snaps[9], "S10", t0);
+        }
+        caps[i] = IqHoldDump{};
+        uint32_t elapsed = 0;
+        uint8_t* dst = outPayload + (size_t)i * frame;
+        IqCaptureError err =
+            dump_once(cfg.samples, cfg.rateCode, &elapsed, &meta->ownerBefore[i], &meta->doneBit[i]);
+        caps[i].durationUs = elapsed;
+        if (err == IQ_OK) {
+            pack_iq8_to(IQ_BUFFER, cfg.samples, dst);
+            caps[i].rail = packed_iq_is_constant(dst, cfg.samples) ? 1 : 0;
+            caps[i].crc32 = esp_rom_crc32_le(0, dst, frame);
+            caps[i].error = IQ_OK;
+        } else {
+            caps[i].error = err;
+            memset(dst, 0, frame);
+        }
+        snap_into(&snaps[8 + (i == 0 ? 0 : 2)], i == 0 ? "S9" : "S12", t0);
+    }
+
+    meta->writeTotal = g_ttotal;
+    meta->writeStored = g_tstored;
+    copy_tail(tail, &meta->tailCount);
+    g_tw = nullptr;
 
     _lock_release(&phyLock);
     if (cfg.restoreWifi) {

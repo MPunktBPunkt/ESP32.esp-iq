@@ -1,6 +1,6 @@
 # Stand, RF-Empfang auf .89, 2026-12-04
 
-`.89` läuft nach dem PLLHOLD-Flash mit Firmware 0.3.7. Die Luftreihen davor sind Firmware 0.3.6. `.88` ist nicht geöffnet und nicht geflasht. Produkt-`CAP16` ruft `set_rf_freq_offset` nicht auf. Zigbee-Empfang bleibt `NOT_PROVEN`.
+`.89` läuft nach dem Tune-Trace mit Firmware 0.3.8. Die PLLHOLD-Reihen davor sind Firmware 0.3.7, die Luftreihen davor 0.3.6. `.88` ist nicht geöffnet und nicht geflasht. Produkt-`CAP16` ruft `set_rf_freq_offset` nicht auf. Zigbee-Empfang bleibt `NOT_PROVEN`.
 
 ## STATUS
 
@@ -53,4 +53,6 @@ Absolute LO-Frequenz. Warum einzelne Lesungen `000000` sind.
 
 Zwei Offset-Tunes auf Firmware 0.3.7, jeweils acht Dumps ohne neuen `set_chanfreq` und ohne `set_rf_freq_offset`, haben je sieben laute Dumps im DC-Bild geliefert. Das obere Bild ist in keinem der beiden Tunes erschienen. Wort `302aaa` und Cap 224 blieben innerhalb jedes Tune gleich. Der Wechsel der früheren Reihen sitzt zwischen Abstimmungen. Diese zwei Tunes haben beide das DC-Bild gewählt. Das sagt nicht, dass jeder weitere Tune dasselbe tut, und es ist keine Hertz-Aussage.
 
-Einzelreihen: `AIR-SOFTAP.md`, `AIR-PAIRS.md`, `AIR-HOLD.md`, `PLLHOLD.md`, `PLLHOLD-2.md`, `BOUNDARY.md`, `REPORT.md`, `pll-probe/REPORT.md`.
+Ein einzelner Tune-Trace auf Firmware 0.3.8 hat denselben Byte-Wechsel `306666`/220 nach `302aaa`/224 während `set_rf_freq_offset(0, 2405, 0)` gesehen und danach beide CAP16 bei −2 Bins im DC-Bild gehalten. Der Schreiblog dieses einen Aufrufs enthält 13 Werte auf `0x62:1`, nicht 512. Einzelheit: `PLLTRACE.md`. Klassifikation: technology-audit A-2026-139.
+
+Einzelreihen: `AIR-SOFTAP.md`, `AIR-PAIRS.md`, `AIR-HOLD.md`, `PLLHOLD.md`, `PLLHOLD-2.md`, `PLLTRACE.md`, `BOUNDARY.md`, `REPORT.md`, `pll-probe/REPORT.md`.
