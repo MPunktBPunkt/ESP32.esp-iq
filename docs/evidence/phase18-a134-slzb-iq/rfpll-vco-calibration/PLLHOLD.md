@@ -33,4 +33,4 @@ In diesem einen Tune bleibt das laute Bild das DC-Bild. Der Wechsel, den die fr�
 
 Das sagt nicht, dass jeder Offset-Tune das DC-Bild wählt. Es sagt, dass dieser Tune eines gewählt und gehalten hat. Eine absolute LO-Frequenz ist daraus nicht ablesbar. Der SoftAP ist kein kalibrierter Sender.
 
-Rohwerte: `pllhold.json`.
+Rohwerte: `pllhold.json`. Ein zweiter Tune derselben Art steht in `PLLHOLD-2.md`.

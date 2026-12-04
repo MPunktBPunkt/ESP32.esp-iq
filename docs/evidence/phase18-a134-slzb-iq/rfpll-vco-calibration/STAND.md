@@ -49,8 +49,8 @@ Fünf Aufnahmen der gehaltenen Reihe lieferten `ERR incomplete` und `W=000000`. 
 
 ## OFFEN
 
-Absolute LO-Frequenz. Warum einzelne Lesungen `000000` sind. Ob ein anderer Offset-Tune das obere Bild hält, so wie dieser eine Tune das DC-Bild gehalten hat.
+Absolute LO-Frequenz. Warum einzelne Lesungen `000000` sind.
 
-Ein Offset-Tune auf Firmware 0.3.7, danach acht Dumps ohne neuen `set_chanfreq` und ohne `set_rf_freq_offset`, hat auf allen sieben lauten Dumps das DC-Bild geliefert. Das obere Bild ist in diesem Tune nicht erschienen. Der Wechsel zwischen den zwei Bildern der früheren Reihen sitzt damit zwischen den Abstimmungen, nicht in der Zeit nach dieser einen. Das ist keine Hertz-Aussage. Die absolute Referenz braucht einen Sender mit bekannter Hertz-Zahl.
+Zwei Offset-Tunes auf Firmware 0.3.7, jeweils acht Dumps ohne neuen `set_chanfreq` und ohne `set_rf_freq_offset`, haben je sieben laute Dumps im DC-Bild geliefert. Das obere Bild ist in keinem der beiden Tunes erschienen. Wort `302aaa` und Cap 224 blieben innerhalb jedes Tune gleich. Der Wechsel der früheren Reihen sitzt zwischen Abstimmungen. Diese zwei Tunes haben beide das DC-Bild gewählt. Das sagt nicht, dass jeder weitere Tune dasselbe tut, und es ist keine Hertz-Aussage.
 
-Einzelreihen: `AIR-SOFTAP.md`, `AIR-PAIRS.md`, `AIR-HOLD.md`, `PLLHOLD.md`, `BOUNDARY.md`, `REPORT.md`, `pll-probe/REPORT.md`.
+Einzelreihen: `AIR-SOFTAP.md`, `AIR-PAIRS.md`, `AIR-HOLD.md`, `PLLHOLD.md`, `PLLHOLD-2.md`, `BOUNDARY.md`, `REPORT.md`, `pll-probe/REPORT.md`.
