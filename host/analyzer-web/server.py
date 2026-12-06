@@ -64,6 +64,7 @@ _LIMITS = {
     "baseband": "Trusted BB ±5 MHz on an analyzed window (A-2026-127)",
     "absolute_rf": "UNKNOWN",
     "power_dbm": "UNKNOWN",
+    "eirp": "UNKNOWN",
     "phy": "NOT_PROVEN",
 }
 _engine = TriggerEngine()
@@ -246,6 +247,8 @@ def _session(port: str) -> ProductSerial:
     conn = _link["conn"]
     if conn is not None and _link["port"] == port:
         return conn
+    sys.stderr.write(f"[analyzer-web] open {port}\n")
+    sys.stderr.flush()
     if conn is not None:
         try:
             conn.close()
@@ -370,6 +373,11 @@ def _arm_loop():
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(STATIC), **kwargs)
+
+    def setup(self):
+        super().setup()
+        # Idle browser sockets must not sit forever. Serial work does not read this socket.
+        self.connection.settimeout(90)
 
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write("[analyzer-web] " + (fmt % args) + "\n")

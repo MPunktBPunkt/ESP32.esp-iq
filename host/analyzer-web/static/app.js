@@ -2,7 +2,23 @@
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
-  return r.json();
+  const text = await r.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new Error(text.slice(0, 180) || r.statusText);
+  }
+}
+
+function setBusy(text) {
+  const el = document.getElementById("busy");
+  if (!text) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  el.hidden = false;
+  el.textContent = text;
 }
 
 function clearCanvas(c) {
@@ -381,12 +397,22 @@ document.getElementById("btnLoadIqcap").onclick = async () => {
 };
 document.getElementById("btnLive").onclick = async () => {
   if (!requireDevice()) return;
-  const r = await api("/api/live/capture", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(liveBody()),
-  });
-  if (r.error) return alert(r.error);
-  await loadBursts();
-  await refreshViews();
+  setBusy("Capturing. A new session reboots the board first.");
+  try {
+    const r = await api("/api/live/capture", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(liveBody()),
+    });
+    if (r.error) {
+      paintClaim("txResult", r.error, true);
+      return;
+    }
+    await loadBursts();
+    await refreshViews();
+  } catch (e) {
+    paintClaim("txResult", String(e), true);
+  } finally {
+    setBusy("");
+  }
 };
 document.getElementById("btnFreeze").onclick = async () => {
   await api("/api/freeze", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
@@ -579,21 +605,30 @@ async function refreshEvidence() {
     `baseband        ${lim.baseband || "—"}`,
     `absolute RF     ${lim.absolute_rf || "UNKNOWN"}`,
     `power           ${lim.power_dbm || "UNKNOWN"}`,
+    `EIRP            ${lim.eirp || "UNKNOWN"}`,
     `PHY             ${lim.phy || "NOT_PROVEN"}`,
   ].join("\n"), false);
 }
 
 async function txSend(path, extra, method) {
   if (!requireDevice()) return null;
+  setBusy("Working. A new session reboots the board and can take half a minute.");
   const opts = method === "GET" ? undefined : {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...txPortBody(), ...extra }),
   };
-  const row = await api(path, opts);
-  paintTx(row);
-  await refreshEvidence();
-  return row;
+  try {
+    const row = await api(path, opts);
+    paintTx(row);
+    await refreshEvidence();
+    return row;
+  } catch (e) {
+    paintClaim("txResult", String(e), true);
+    return null;
+  } finally {
+    setBusy("");
+  }
 }
 
 async function iq10FileB64() {
@@ -645,9 +680,15 @@ document.getElementById("btnReconnect").onclick = async () => {
 };
 
 (async () => {
-  await loadDevices();
-  await loadBursts();
-  await refreshViews();
-  await loadCharacterization();
-  await refreshEvidence();
+  try {
+    await loadDevices();
+    const n = document.getElementById("device").options.length - 1;
+    document.getElementById("meta").textContent = n ? `${n} devices` : "no device";
+    await loadBursts();
+    await refreshViews();
+    await loadCharacterization();
+    await refreshEvidence();
+  } catch (e) {
+    document.getElementById("meta").textContent = "page error: " + e;
+  }
 })();

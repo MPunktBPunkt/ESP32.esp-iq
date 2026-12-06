@@ -15,7 +15,8 @@
       </select>
     </label>
     <button id="btnReconnect" type="button" title="Close the serial session. The next command boots the device.">Reconnect</button>
-    <div class="meta" id="meta">—</div>
+    <div class="meta" id="meta">loading</div>
+    <div class="arm" id="busy" hidden>working</div>
     <div class="trust" id="trustBadge">BB —</div>
     <div class="absrf" id="absRf">Absolute RF: UNKNOWN</div>
     <div class="arm" id="trigState">DISARMED</div>
@@ -149,7 +150,7 @@
   <section class="mode" id="mode-tx">
     <div class="sheet">
       <h2>TX playback</h2>
-      <p class="hint">IQ10 waveform player. Channel is a label 1–13. Rate 40 is the only accepted rate. Amplitude is the 10-bit IQ count, not dBm. Absolute RF and TX power stay UNKNOWN. Release drops the hub STA before Start. After Stop the owner stays tx.</p>
+      <p class="hint">IQ10 waveform player. Channel is a label 1–13. Rate 40 is the only accepted rate. Amplitude is the 10-bit IQ count, not dBm. Absolute RF, TX power and EIRP stay UNKNOWN. Release drops the hub STA before Start. After Stop the owner stays tx.</p>
       <div class="toolbar">
         <label class="cfg">Channel label <input id="txChannel" type="number" min="1" max="13" value="1" style="width:4rem" /></label>
         <label class="cfg">Rate
