@@ -188,7 +188,7 @@
   <section class="mode" id="mode-loopback">
     <div class="sheet">
       <h2>Loopback</h2>
-      <p class="hint">Two-board run is not wired. A-2026-176 measured .88 TX → .89 RX and the reverse outside this page. This view does not start a test and does not report a peak.</p>
+      <p class="hint">One direction per run. The receiver takes CAP16 while the transmitter stays open. The peak is the strongest FFT bin of those samples, not the tone written into the IQ words. Absolute RF, dBm and EIRP stay UNKNOWN. PHY stays NOT_PROVEN. One direction is not the two-board gate.</p>
       <div class="toolbar">
         <label class="cfg">TX device
           <select id="lbTx"><option value="">choose</option></select>
@@ -199,17 +199,25 @@
       </div>
       <div class="toolbar">
         <label class="cfg">Waveform <input type="text" value="Host 1 MHz IQ10 tone" disabled /></label>
-        <label class="cfg">Fs <input type="text" value="40 MS/s" disabled style="width:6rem" /></label>
-        <label class="cfg">Samples <input type="text" value="2560" disabled style="width:5rem" /></label>
-        <button id="btnLoop" type="button" disabled>Run</button>
+        <label class="cfg">TX Fs <input type="text" value="40 MS/s" disabled style="width:6rem" /></label>
+        <label class="cfg">TX samples <input type="text" value="2560" disabled style="width:5rem" /></label>
+        <button id="btnLoop" type="button">Run</button>
+        <button id="btnLoopAbort" type="button">Stop</button>
       </div>
       <pre class="claim" id="lbResult">Direction: —
+Verdict: —
 Peak: —
 CRC: —
-RMS: —
-Expected vs measured: not run
 Absolute RF: UNKNOWN
-Power: UNKNOWN</pre>
+Power: UNKNOWN
+EIRP: UNKNOWN
+PHY: NOT_PROVEN</pre>
+      <h3>RX spectrum</h3>
+      <p class="hint">Baseband MHz, relative spectral amplitude from the CAP16 FFT. Not an absolute RF scale.</p>
+      <canvas id="cLoopSpec" width="900" height="360"></canvas>
+      <h3>RX IQ</h3>
+      <p class="hint">Relative baseband I/Q from the CAP16 samples. Not a demodulated constellation.</p>
+      <canvas id="cLoopIq" width="420" height="420"></canvas>
     </div>
   </section>
 

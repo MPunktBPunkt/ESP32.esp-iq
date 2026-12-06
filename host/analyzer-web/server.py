@@ -30,6 +30,7 @@ from cap16_source import capture_cap16  # noqa: E402
 from events import SelectionRange  # noqa: E402
 from export_iqcap import capture_to_iqcap  # noqa: E402
 from iqcap_source import load_iqcap  # noqa: E402
+from iqviz import spectrum as iq_spectrum  # noqa: E402
 from trigger.conditions import BandTrigger, IqTrigger, PeakTrigger, PowerTrigger  # noqa: E402
 from trigger.engine import PrePostConfig, TriggerEngine  # noqa: E402
 from trigger.forensics import export_event_iqcap  # noqa: E402
@@ -59,7 +60,16 @@ _link: dict = {
     "identity": None,
     "last_tx": None,
     "last_capture": None,
+    "loopbacks": [],
 }
+_open_ports: dict[str, ProductSerial] = {}
+_loop_abort = threading.Event()
+OFF_DC_HZ = 200_000.0
+TONE_TOL_HZ = 50_000.0
+LOOP_SAMPLES = 16380
+LOOP_RATE_CODE = 6
+LOOP_RX_LABEL_MHZ = 2412
+LOOP_EVIDENCE = ROOT / "docs" / "evidence" / "loopback-web" / "latest.json"
 _LIMITS = {
     "baseband": "Trusted BB ±5 MHz on an analyzed window (A-2026-127)",
     "absolute_rf": "UNKNOWN",
@@ -242,26 +252,77 @@ def _identity_for(port: str) -> dict:
     return base
 
 
-def _session(port: str) -> ProductSerial:
-    """Caller holds _serial_lock. A new port closes the previous session."""
-    conn = _link["conn"]
-    if conn is not None and _link["port"] == port:
-        return conn
-    sys.stderr.write(f"[analyzer-web] open {port}\n")
-    sys.stderr.flush()
+def _close_port_locked(port: str) -> None:
+    """Caller holds _serial_lock."""
+    conn = _open_ports.pop(port, None)
+    if conn is None and _link.get("port") == port:
+        conn = _link.get("conn")
     if conn is not None:
         try:
             conn.close()
         except Exception:
             pass
+    if _link.get("port") == port:
         _link["conn"] = None
+        _link["port"] = ""
+
+
+def _session(port: str, *, keep_others: bool = False) -> ProductSerial:
+    """Caller holds _serial_lock.
+
+    The ordinary product path closes every other port. A loopback passes
+    keep_others so the transmitter stays open while the receiver is opened.
+    Opening a port still resets that board.
+    """
+    if not keep_others:
+        for other in list(_open_ports):
+            if other != port:
+                _close_port_locked(other)
+        if _link.get("conn") is not None and _link.get("port") not in ("", port):
+            try:
+                _link["conn"].close()
+            except Exception:
+                pass
+            _link["conn"] = None
+            _link["port"] = ""
+    if port in _open_ports:
+        _link["conn"] = _open_ports[port]
+        _link["port"] = port
+        return _open_ports[port]
+    sys.stderr.write(f"[analyzer-web] open {port}\n")
+    sys.stderr.flush()
     opened = ProductSerial(port)
     ident = _identity_for(port)
     ident.update(opened.identity)
+    _open_ports[port] = opened
     _link["conn"] = opened
     _link["port"] = port
     _link["identity"] = ident
     return opened
+
+
+def strongest_off_dc(freqs, magnitudes, min_hz: float = OFF_DC_HZ):
+    """Strongest FFT bin outside the DC neighbourhood. None if there is no such bin."""
+    best = None
+    for freq, mag in zip(freqs, magnitudes):
+        freq = float(freq)
+        mag = float(mag)
+        if abs(freq) < min_hz:
+            continue
+        if best is None or mag > best[1]:
+            best = (freq, mag)
+    return best
+
+
+def loopback_verdict(*, started: bool, capture_ok: bool, crc_ok: bool, peak_hz: float | None) -> str:
+    """One direction. TX start alone is not a pass."""
+    if not started or not capture_ok or not crc_ok or peak_hz is None:
+        return "FAIL"
+    if abs(peak_hz) < OFF_DC_HZ:
+        return "FAIL"
+    if abs(peak_hz - float(TONE_HZ)) <= TONE_TOL_HZ:
+        return "PASS"
+    return "FAIL"
 
 
 def _remember_tx(lines: list[str], extra: dict | None = None) -> dict:
@@ -298,9 +359,192 @@ def evidence_view() -> dict:
         "identity": _link["identity"],
         "last_tx": _link["last_tx"],
         "last_capture": _link["last_capture"],
+        "loopbacks": [_public_loop(row) for row in _link.get("loopbacks") or []],
         "limits": dict(_LIMITS),
         "connected_port": _link["port"] or None,
     }
+
+
+def _public_loop(row: dict) -> dict:
+    return {key: value for key, value in row.items() if key not in ("spectrum", "iq")}
+
+
+def _lean_loop(row: dict) -> dict:
+    """Disk record. The IQ arrays stay in the iqcap; the spectrum stays here."""
+    out = {key: value for key, value in row.items() if key != "iq"}
+    return out
+
+
+def _store_loop(summary: dict) -> None:
+    direction = summary.get("direction")
+    LOOP_EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
+    previous = []
+    if LOOP_EVIDENCE.exists():
+        try:
+            previous = json.loads(LOOP_EVIDENCE.read_text()).get("runs") or []
+        except (OSError, json.JSONDecodeError):
+            previous = []
+    prior = next((row for row in previous if row.get("direction") == direction), None)
+    if prior and prior.get("verdict") == "PASS" and summary.get("verdict") != "PASS":
+        return
+    kept = [row for row in _link.get("loopbacks") or [] if row.get("direction") != direction]
+    kept.append(summary)
+    _link["loopbacks"] = kept
+    runs = [_lean_loop(row) for row in previous if row.get("direction") != direction]
+    runs.append(_lean_loop(summary))
+    LOOP_EVIDENCE.write_text(json.dumps({"runs": runs, "limits": dict(_LIMITS)}, indent=2) + "\n")
+
+
+def run_loopback(tx_port: str, rx_port: str) -> dict:
+    """One direction. Caller does not hold the serial lock.
+
+    Both ports stay open until the capture returns. TX STOP runs even when
+    the capture or the client abort fails. A started transmitter without a
+    CRC-valid capture is FAIL.
+    """
+    _loop_abort.clear()
+    tx_ident = _identity_for(tx_port)
+    rx_ident = _identity_for(rx_port)
+    started = False
+    start_line = ""
+    stop_line = ""
+    cap = None
+    error = ""
+    tone_crc = 0
+    with _serial_lock:
+        tx = None
+        try:
+            for other in list(_open_ports):
+                if other not in (tx_port, rx_port):
+                    _close_port_locked(other)
+            tx = _session(tx_port, keep_others=True)
+            rx = _session(rx_port, keep_others=True)
+            tx_ident = _identity_for(tx_port)
+            tx_ident.update(tx.identity)
+            rx_ident = _identity_for(rx_port)
+            rx_ident.update(rx.identity)
+            if _loop_abort.is_set():
+                raise RuntimeError("aborted")
+            cfg = tx.command("TX CONFIG 1 40", 12.0)
+            if str(cfg).startswith("ERR"):
+                raise RuntimeError(cfg)
+            raw, tone_crc = tone_iq10()
+            loaded = tx.load_iq10(raw)
+            if not any(str(line).startswith("LOADED") for line in loaded):
+                raise RuntimeError(loaded[-1] if loaded else "load failed")
+            released = tx.command("TX RADIO release", 12.0)
+            if str(released).startswith("ERR"):
+                raise RuntimeError(released)
+            if _loop_abort.is_set():
+                raise RuntimeError("aborted")
+            start_line = tx.command("TX START", 45.0)
+            started = str(start_line).startswith("STARTED")
+            if not started:
+                raise RuntimeError(start_line or "start failed")
+            if _loop_abort.is_set():
+                raise RuntimeError("aborted")
+            cap = capture_cap16(
+                port=rx_port,
+                samples=LOOP_SAMPLES,
+                rate_code=LOOP_RATE_CODE,
+                lo_mhz=LOOP_RX_LABEL_MHZ,
+                rx=rx,
+            )
+        except Exception as exc:  # noqa: BLE001
+            error = str(exc)
+        finally:
+            if tx is not None:
+                try:
+                    stop_line = tx.command("TX STOP", 15.0)
+                except Exception as exc:  # noqa: BLE001
+                    stop_line = f"ERR stop {exc}"
+            for port in (tx_port, rx_port):
+                _close_port_locked(port)
+    capture_ok = cap is not None and bool(getattr(cap, "valid", False)) and not error
+    crc_ok = bool(capture_ok and cap.payload_crc32)
+    peak = None
+    spectrum = None
+    iq = None
+    if capture_ok:
+        _remember_capture(cap)
+        full = iq_spectrum(cap.z, cap.sample_rate_hz)
+        peak = strongest_off_dc(full["freqs_hz"], full["dbfs"])
+        analysis = analyze_capture(cap)
+        spectrum = dict(analysis["spectrum"])
+        spectrum.pop("absolute_peak", None)
+        if peak is not None:
+            spectrum["peak_bb_hz"] = peak[0]
+            spectrum["peak_dbfs"] = peak[1]
+            overlays = [item for item in spectrum.get("overlays") or [] if item.get("kind") != "peak"]
+            overlays.append({"kind": "peak", "bb_start_hz": peak[0], "bb_stop_hz": peak[0]})
+            spectrum["overlays"] = overlays
+        scatter = analysis.get("constellation") or {}
+        iq = {
+            "i": scatter.get("i") or [],
+            "q": scatter.get("q") or [],
+            "view": "relative baseband IQ from the CAP16 samples",
+        }
+        try:
+            LOOP_EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
+            stem = f"{tx_ident.get('name', 'tx')}-to-{rx_ident.get('name', 'rx')}".replace(".", "")
+            capture_to_iqcap(cap, LOOP_EVIDENCE.parent / f"{stem}.iqcap")
+        except Exception as exc:  # noqa: BLE001
+            sys.stderr.write(f"[analyzer-web] loopback evidence: {exc}\n")
+    peak_hz = None if peak is None else peak[0]
+    verdict = loopback_verdict(
+        started=started,
+        capture_ok=capture_ok,
+        crc_ok=crc_ok,
+        peak_hz=peak_hz,
+    )
+    summary = {
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "direction": f"{tx_ident.get('name')} TX → {rx_ident.get('name')} RX",
+        "verdict": verdict,
+        "error": error,
+        "tx": {
+            "device": tx_ident.get("name"),
+            "usb_serial": tx_ident.get("usb_serial"),
+            "port": tx_port,
+            "channel_label": 1,
+            "fs_hz": 40_000_000,
+            "waveform": "IQ10 host tone",
+            "tone_hz_in_words": TONE_HZ,
+            "sample_count": 2560,
+            "amplitude_counts": 400,
+            "tone_crc32": f"{tone_crc:08x}",
+            "nco_clear": "forced",
+            "started": started,
+            "start": start_line,
+            "stop": stop_line,
+            "state_after_stop": parse_kv(stop_line).get("state"),
+        },
+        "rx": {
+            "device": rx_ident.get("name"),
+            "usb_serial": rx_ident.get("usb_serial"),
+            "port": rx_port,
+            "fs_hz": None if cap is None else cap.sample_rate_hz,
+            "sample_count": None if cap is None else cap.sample_count,
+            "rate_code": LOOP_RATE_CODE,
+            "rf_label_mhz": LOOP_RX_LABEL_MHZ,
+            "crc32": None if cap is None else cap.payload_crc32,
+            "capture_id": None if cap is None else cap.capture_id,
+            "valid": bool(capture_ok),
+        },
+        "measurement": {
+            "peak_bb_hz": peak_hz,
+            "peak_relative_db": None if peak is None else peak[1],
+            "peak_source": "strongest FFT bin with |f| >= 200 kHz, from the CAP16 samples",
+            "tone_window_hz": TONE_TOL_HZ,
+            "fft_size": None if spectrum is None else spectrum.get("fft_size"),
+            "frequency_resolution_hz": None if spectrum is None else spectrum.get("frequency_resolution_hz"),
+        },
+        "limits": dict(_LIMITS),
+        "spectrum": spectrum,
+        "iq": iq,
+    }
+    _store_loop(summary)
+    return summary
 
 
 def _configured_port() -> str:
@@ -377,7 +621,7 @@ class Handler(SimpleHTTPRequestHandler):
     def setup(self):
         super().setup()
         # Idle browser sockets must not sit forever. Serial work does not read this socket.
-        self.connection.settimeout(90)
+        self.connection.settimeout(180)
 
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write("[analyzer-web] " + (fmt % args) + "\n")
@@ -470,16 +714,24 @@ class Handler(SimpleHTTPRequestHandler):
     def _close_session(self, port: str):
         if not port:
             return self._json(400, {"error": "no_device"})
+        _loop_abort.set()
         with _serial_lock:
-            conn = _link["conn"]
-            if conn is not None and _link["port"] == port:
-                try:
-                    conn.close()
-                except Exception:
-                    pass
-                _link["conn"] = None
-                _link["port"] = ""
+            _close_port_locked(port)
         return self._json(200, {"ok": True, "closed": True})
+
+    def _loopback_run(self, body: dict):
+        tx_port = str(body.get("tx_port") or "").strip()
+        rx_port = str(body.get("rx_port") or "").strip()
+        waveform = str(body.get("waveform") or "tone")
+        if not tx_port:
+            return self._json(400, {"error": "no_tx_device", "verdict": "FAIL", "limits": dict(_LIMITS)})
+        if not rx_port:
+            return self._json(400, {"error": "no_rx_device", "verdict": "FAIL", "limits": dict(_LIMITS)})
+        if tx_port == rx_port:
+            return self._json(400, {"error": "tx_equals_rx", "verdict": "FAIL", "limits": dict(_LIMITS)})
+        if waveform != "tone":
+            return self._json(400, {"error": "invalid_waveform", "verdict": "FAIL", "limits": dict(_LIMITS)})
+        return self._json(200, run_loopback(tx_port, rx_port))
 
     def _tx_simple(self, body: dict, command: str, timeout_s: float):
         port = self._port(body)
@@ -519,7 +771,7 @@ class Handler(SimpleHTTPRequestHandler):
                     "ok": True,
                     "surface": "rx_tx",
                     "mode": "product",
-                    "loopback": "not_wired",
+                    "loopback": "one_direction",
                     "absolute_rf": "UNKNOWN",
                     "power_dbm": "UNKNOWN",
                     "phy": "NOT_PROVEN",
@@ -841,6 +1093,11 @@ class Handler(SimpleHTTPRequestHandler):
             return self._tx_simple(body, "TX STOP", 15.0)
         if u.path == "/api/session/close":
             return self._close_session(self._port(body))
+        if u.path == "/api/loopback/run":
+            return self._loopback_run(body)
+        if u.path == "/api/loopback/abort":
+            _loop_abort.set()
+            return self._json(200, {"ok": True, "stopping": True})
         if u.path == "/api/event/export":
             eid = body.get("id")
             with _lock:

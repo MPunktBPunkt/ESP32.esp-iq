@@ -14,7 +14,7 @@ Open `http://<host-ip>:8746/`
 - Reconnect closes the session. The next command boots the device. After Release, RX on the open session can return `not_ready` until that boot
 - The only built-in waveform is a host-generated 1 MHz IQ10 tone at 40 MS/s. Amplitude is an IQ count, not dBm
 - Rate 80 is sent only so the firmware can answer `ERR bad_rate`
-- Loopback is a placeholder. It does not start a two-board test
+- Loopback runs one direction: the TX port stays open while the RX port captures CAP16. The spectrum and IQ scatter are that capture. Absolute RF, dBm and EIRP stay UNKNOWN
 - Evidence shows the boot line and the last command. Image SHA and MAC are not reported by the device
 - BB trust is separate from Absolute RF: UNKNOWN
 - 16-QAM and characterization stay under Research

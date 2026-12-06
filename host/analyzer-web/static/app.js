@@ -602,6 +602,8 @@ async function refreshEvidence() {
     `RF label MHz    ${cap.rf_label_mhz ?? "—"}`,
     `capture CRC     ${cap.payload_crc32 || "—"}`,
     `last TX         ${tx.last || "—"}`,
+    ...((ev.loopbacks || []).map((row) =>
+      `loopback        ${row.direction || "—"}  ${row.verdict || "—"}  peak ${row.measurement?.peak_bb_hz ?? "—"} Hz  crc ${row.rx?.crc32 || "—"}`)),
     `baseband        ${lim.baseband || "—"}`,
     `absolute RF     ${lim.absolute_rf || "UNKNOWN"}`,
     `power           ${lim.power_dbm || "UNKNOWN"}`,
@@ -667,6 +669,71 @@ document.getElementById("btnTxLoad").onclick = async () => {
 document.getElementById("btnTxRelease").onclick = () => txSend("/api/tx/release", {});
 document.getElementById("btnTxStart").onclick = () => txSend("/api/tx/start", {});
 document.getElementById("btnTxStop").onclick = () => txSend("/api/tx/stop", {});
+
+function paintLoop(row) {
+  const tx = row.tx || {};
+  const rx = row.rx || {};
+  const m = row.measurement || {};
+  const lim = row.limits || {};
+  const peak = m.peak_bb_hz;
+  paintClaim("lbResult", [
+    `direction       ${row.direction || "—"}`,
+    `verdict         ${row.verdict || "FAIL"}`,
+    row.error ? `error           ${row.error}` : "",
+    `TX device       ${tx.device || "—"} · ${tx.usb_serial || "—"}`,
+    `TX channel      ${tx.channel_label ?? "—"}    Fs ${tx.fs_hz ?? "—"}`,
+    `TX waveform     ${tx.waveform || "—"}    n ${tx.sample_count ?? "—"}    amp counts ${tx.amplitude_counts ?? "—"}`,
+    `TX state        started ${tx.started === true}    after stop ${tx.state_after_stop || tx.stop || "—"}`,
+    `RX device       ${rx.device || "—"} · ${rx.usb_serial || "—"}`,
+    `RX Fs           ${rx.fs_hz ?? "—"}    samples ${rx.sample_count ?? "—"}`,
+    `RX CRC          ${rx.crc32 || "—"}`,
+    `capture         ${rx.capture_id || "—"}`,
+    `measured peak   ${peak == null ? "—" : peak + " Hz"}    relative ${m.peak_relative_db ?? "—"}`,
+    "peak is from the received samples",
+    `absolute RF     ${lim.absolute_rf || "UNKNOWN"}`,
+    `power dBm       ${lim.power_dbm || "UNKNOWN"}`,
+    `EIRP            ${lim.eirp || "UNKNOWN"}`,
+    `PHY             ${lim.phy || "NOT_PROVEN"}`,
+  ].filter(Boolean).join("\n"), row.verdict !== "PASS");
+  const spec = row.spectrum;
+  const specCtx = clearCanvas(document.getElementById("cLoopSpec"));
+  if (spec && spec.frequencies_bb_hz && spec.frequencies_bb_hz.length) plotSpectrum(specCtx, spec);
+  const iq = row.iq || {};
+  const iqCtx = clearCanvas(document.getElementById("cLoopIq"));
+  if (iq.i && iq.i.length) plotScatter(iqCtx, iq.i, iq.q || []);
+}
+
+document.getElementById("btnLoop").onclick = async () => {
+  const tx = document.getElementById("lbTx").value;
+  const rx = document.getElementById("lbRx").value;
+  if (!tx) { paintClaim("lbResult", "no TX device", true); return; }
+  if (!rx) { paintClaim("lbResult", "no RX device", true); return; }
+  if (tx === rx) { paintClaim("lbResult", "TX and RX are the same device", true); return; }
+  setBusy("Loopback. Both boards boot, then the receiver captures. This can take a minute.");
+  try {
+    const row = await api("/api/loopback/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tx_port: tx, rx_port: rx, waveform: "tone" }),
+    });
+    paintLoop(row);
+    await refreshEvidence();
+  } catch (e) {
+    paintClaim("lbResult", String(e), true);
+  } finally {
+    setBusy("");
+  }
+};
+document.getElementById("btnLoopAbort").onclick = async () => {
+  setBusy("Stopping the transmitter.");
+  try {
+    await api("/api/loopback/abort", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  } catch (e) {
+    paintClaim("lbResult", String(e), true);
+  } finally {
+    setBusy("");
+  }
+};
 document.getElementById("btnEvidence").onclick = () => refreshEvidence();
 document.getElementById("btnReconnect").onclick = async () => {
   if (!requireDevice()) return;
