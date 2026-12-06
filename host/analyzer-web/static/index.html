@@ -3,24 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ESP32 IQ Analyzer · Phase 17B</title>
+  <title>ESP32 IQ Analyzer</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="top">
-    <div class="brand">ESP32 IQ Analyzer <span class="badge">P17B</span></div>
+    <div class="brand">ESP32 IQ Analyzer</div>
     <div class="meta" id="meta">—</div>
-    <div class="trust" id="trustBadge">UNKNOWN</div>
-    <div class="trust" id="trigState">DISARMED</div>
+    <div class="trust" id="trustBadge">BB —</div>
+    <div class="absrf" id="absRf">Absolute RF: UNKNOWN</div>
+    <div class="arm" id="trigState">DISARMED</div>
   </header>
 
   <div class="toolbar">
-    <button id="btnReload" type="button">Load IQCAP</button>
+    <label class="cfg">Device
+      <select id="device">
+        <option value="">choose</option>
+      </select>
+    </label>
     <button id="btnLive" type="button">Live CAP16</button>
     <button id="btnFreeze" type="button">Freeze</button>
     <button id="btnUnfreeze" type="button">Unfreeze</button>
     <button id="btnExport" type="button">Export Capture</button>
-    <label class="cfg">LO MHz <input id="loMhz" type="number" placeholder="label" value="2437" style="width:5rem" /></label>
+    <label class="cfg">RF label <input id="loMhz" type="number" placeholder="MHz label" value="2412" style="width:5rem" /></label>
     <label class="cfg">N <input id="samples" type="number" value="16380" style="width:4.5rem" /></label>
     <label class="cfg">Rate
       <select id="rateCode">
@@ -36,12 +41,11 @@
       <select id="trigType">
         <option value="OFF">Off</option>
         <option value="POWER" selected>Power</option>
-        <option value="BAND">Band</option>
         <option value="PEAK">Peak</option>
         <option value="IQ">I/Q</option>
       </select>
     </label>
-    <label class="cfg">Thr/RMS <input id="trigThr" type="number" value="30" step="1" style="width:4rem" /></label>
+    <label class="cfg">Thr/RMS <input id="trigThr" type="number" value="40" step="1" style="width:4rem" /></label>
     <label class="cfg">Band MHz <input id="bandLo" type="number" value="-2" step="0.1" style="width:3.5rem" /> …
       <input id="bandHi" type="number" value="2" step="0.1" style="width:3.5rem" /></label>
     <label class="cfg">Pre <input id="preFrac" type="number" value="0.25" step="0.05" style="width:3.5rem" /></label>
@@ -51,6 +55,7 @@
     <button id="btnArm" type="button">ARM Live</button>
     <button id="btnDisarm" type="button">DISARM</button>
     <button id="btnAbort" type="button">ABORT</button>
+    <span class="hint">Host evaluation of this window. hardware_pretrigger: NOT_PROVEN. Software defaults POWER 40, PEAK 15, IQ 60 are not a specification.</span>
   </div>
 
   <main class="layout">
@@ -68,7 +73,8 @@
       <div class="claim">
         <strong>Limits</strong>
         <ul>
-          <li>Trusted BB ±5 MHz (A-127)</li>
+          <li>Trusted BB ±5 MHz (A-2026-127)</li>
+          <li>RF label is a command, not absolute RF</li>
           <li>Abs RF / dBm UNKNOWN</li>
           <li>No continuous 80 MS/s stream</li>
           <li>No WLAN detect without PHY</li>
@@ -82,8 +88,6 @@
         <button class="tab active" data-tab="spectrum">Spectrum</button>
         <button class="tab" data-tab="iq">I/Q</button>
         <button class="tab" data-tab="rawiq">Raw IQ Scatter</button>
-        <button class="tab" data-tab="symbol">Symbol / 16-QAM</button>
-        <button class="tab" data-tab="char">Characterization</button>
         <button class="tab" data-tab="waterfall">Waterfall</button>
       </div>
       <div class="panel active" id="panel-spectrum">
@@ -99,7 +103,14 @@
         <p class="axis" id="rawIqTitle">Raw complex samples — time-domain scatter</p>
         <pre class="claim" id="rawIqMetrics"></pre>
       </div>
-      <div class="panel" id="panel-symbol">
+      <details class="research">
+        <summary>Research / Capability — not a product function</summary>
+        <p class="hint">16-QAM and characterization read the stored Phase 17B file. They are not the current window. A-2026-175 rejects 16-QAM as a product feature. 802.11 channel markers are not drawn on the product spectrum.</p>
+        <div class="toolbar">
+          <label class="cfg">IQCAP path <input id="iqcapPath" type="text" placeholder="path to an .iqcap file" style="width:28rem" /></label>
+          <button id="btnLoadIqcap" type="button">Load IQCAP</button>
+        </div>
+      <div class="research-block" id="panel-symbol">
         <div style="display:flex;gap:1rem;flex-wrap:wrap">
           <div>
             <p class="axis">Symbol Scatter (matched filter samples)</p>
@@ -110,13 +121,14 @@
             <canvas id="cQam" width="360" height="360"></canvas>
           </div>
         </div>
-        <pre class="claim" id="qamMeta">Load evidence via Characterization tab / live 17B run</pre>
+        <pre class="claim" id="qamMeta">Stored Phase 17B file. Estimated known-waveform view, not a product demodulator.</pre>
       </div>
-      <div class="panel" id="panel-char">
+      <div class="research-block" id="panel-char">
         <pre class="claim" id="charBox">Loading…</pre>
         <canvas id="cResp" width="900" height="280"></canvas>
-        <p class="axis">Relative CW frequency response (live evidence) — dBFS not absolute</p>
+        <p class="axis">Relative CW frequency response from the stored file — digital dBFS, not dBm</p>
       </div>
+      </details>
       <div class="panel" id="panel-waterfall">
         <canvas id="cWater" width="900" height="320"></canvas>
       </div>

@@ -52,6 +52,17 @@ html, body {
 .trust.VISIBLE_NOT_TRUSTED { color: var(--warn); border-color: var(--warn); }
 .trust.INVALID_SATURATED { color: var(--bad); border-color: var(--bad); }
 .trust.UNKNOWN { color: var(--muted); }
+.absrf, .arm {
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.arm.ERROR, .arm.TIMEOUT, .arm.ABORTED { color: var(--bad); border-color: var(--bad); }
+.arm.ARMED, .arm.WAITING, .arm.TRIGGERED, .arm.CAPTURING, .arm.POSTTRIGGER { color: var(--warn); border-color: var(--warn); }
 
 .toolbar {
   display: flex;
@@ -122,6 +133,14 @@ button:hover { border-color: var(--accent); }
 .tab.active { color: var(--ink); border-color: var(--line); background: var(--panel); }
 .panel { display: none; }
 .panel.active { display: block; }
+.research {
+  margin-top: 1.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.research summary { cursor: pointer; color: var(--ink); }
+.research-block { margin-top: 0.8rem; }
 canvas {
   width: 100%;
   max-width: 960px;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 15–17B — Live IQ Analyzer + Trigger + Measurement + RF Characterization."""
+"""RX product view for the IQ analyzer. Research files stay behind /api/char."""
 from __future__ import annotations
 
 import argparse
@@ -33,9 +33,13 @@ from trigger.engine import PrePostConfig, TriggerEngine  # noqa: E402
 from trigger.forensics import export_event_iqcap  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
-DEFAULT_IQCAP = ROOT / "docs" / "evidence" / "phase3" / "iqcap" / "capture_A_4096_80Msps.iqcap"
 EVIDENCE_LIVE = ROOT / "docs" / "evidence" / "phase15" / "live"
 EVIDENCE_P16 = ROOT / "docs" / "evidence" / "phase16" / "live"
+# Lab names from A-2026-174. The ACM index is not an identity.
+LAB_USB_SERIAL = {
+    "54CE026242": ".88",
+    "54CE025095": ".89",
+}
 
 _lock = threading.Lock()
 _engine = TriggerEngine()
@@ -46,7 +50,7 @@ _state: dict = {
     "frozen": False,
     "history": [],  # spectrum frame summaries for waterfall
     "rx": None,
-    "live_cfg": {"port": "/dev/ttyACM0", "samples": 4096, "rate_code": 0, "lo_mhz": None},
+    "live_cfg": {"port": "", "samples": 16380, "rate_code": 6, "lo_mhz": 2412},
     "events": [],
     "selected_event_id": None,
     "arm_thread": None,
@@ -160,6 +164,49 @@ def _run_trigger_on_current(*, clear: bool = True) -> list:
     return ev
 
 
+def _usb_serial(port: Path) -> str:
+    cur = (Path("/sys/class/tty") / port.name).resolve()
+    for _ in range(8):
+        serial_path = cur / "serial"
+        if serial_path.is_file():
+            return serial_path.read_text().strip()
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+    return ""
+
+
+def list_devices() -> list[dict]:
+    found = []
+    for node in sorted(Path("/dev").glob("ttyACM*")):
+        serial = _usb_serial(node)
+        if not serial:
+            continue
+        found.append(
+            {
+                "port": str(node),
+                "usb_serial": serial,
+                "name": LAB_USB_SERIAL.get(serial, "unbekannt"),
+            }
+        )
+    return found
+
+
+def _iqcap_path(raw: str) -> Path | None:
+    text = (raw or "").strip()
+    if not text:
+        return None
+    path = Path(text)
+    if not path.is_absolute():
+        path = (ROOT / path).resolve()
+    return path
+
+
+def _configured_port() -> str:
+    with _lock:
+        return str(_state["live_cfg"].get("port") or "").strip()
+
+
 def _arm_loop():
     t_arm = time.time()
     while True:
@@ -177,10 +224,13 @@ def _arm_loop():
             break
         try:
             t0 = time.time()
+            port = str(cfg.get("port") or "").strip()
+            if not port:
+                raise RuntimeError("no_device")
             cap = capture_cap16(
-                port=cfg.get("port") or "/dev/ttyACM0",
-                samples=int(cfg.get("samples") or 4096),
-                rate_code=int(cfg.get("rate_code") or 0),
+                port=port,
+                samples=int(cfg.get("samples") or 16380),
+                rate_code=int(cfg.get("rate_code") if cfg.get("rate_code") is not None else 6),
                 lo_mhz=cfg.get("lo_mhz"),
             )
             cap_s = time.time() - t0
@@ -242,13 +292,15 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         u = urlparse(self.path)
+        if u.path == "/api/devices":
+            return self._json(200, {"devices": list_devices()})
         if u.path == "/api/health":
             return self._json(
                 200,
                 {
                     "ok": True,
-                    "phase": "17B",
-                    "mode": "rf_iq_characterization",
+                    "surface": "rx",
+                    "mode": "rx_product",
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
                     "trigger_state": _engine.state.value,
@@ -375,9 +427,9 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, {"bursts": bursts})
         if u.path == "/api/load":
             qs = parse_qs(u.query)
-            path = Path(qs.get("path", [str(DEFAULT_IQCAP)])[0])
-            if not path.is_absolute():
-                path = (ROOT / path).resolve()
+            path = _iqcap_path(qs.get("path", [""])[0])
+            if path is None:
+                return self._json(400, {"error": "path_required"})
             try:
                 cap = load_iqcap(path)
                 return self._json(200, _set_capture(cap))
@@ -389,9 +441,9 @@ class Handler(SimpleHTTPRequestHandler):
         u = urlparse(self.path)
         body = self._read_json()
         if u.path == "/api/load":
-            path = Path(body.get("path", str(DEFAULT_IQCAP)))
-            if not path.is_absolute():
-                path = (ROOT / path).resolve()
+            path = _iqcap_path(str(body.get("path") or ""))
+            if path is None:
+                return self._json(400, {"error": "path_required"})
             try:
                 return self._json(200, _set_capture(load_iqcap(path)))
             except Exception as e:  # noqa: BLE001
@@ -429,10 +481,13 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(400, {"error": "frozen — unfreeze first"})
             try:
                 cfg.update({k: body[k] for k in ("port", "samples", "rate_code", "lo_mhz") if k in body})
+                port = str(cfg.get("port") or "").strip()
+                if not port:
+                    return self._json(400, {"error": "no_device"})
                 cap = capture_cap16(
-                    port=cfg.get("port") or "/dev/ttyACM0",
-                    samples=int(cfg.get("samples") or 4096),
-                    rate_code=int(cfg.get("rate_code") or 0),
+                    port=port,
+                    samples=int(cfg.get("samples") or 16380),
+                    rate_code=int(cfg.get("rate_code") if cfg.get("rate_code") is not None else 6),
                     lo_mhz=cfg.get("lo_mhz"),
                 )
                 with _lock:
@@ -479,6 +534,8 @@ class Handler(SimpleHTTPRequestHandler):
                 _engine.timeout_s = float(body["timeout_s"])
             return self._json(200, {"ok": True, "status": _engine.status()})
         if u.path == "/api/trigger/arm":
+            if not _configured_port():
+                return self._json(400, {"error": "no_device"})
             if _engine.condition is None:
                 return self._json(400, {"error": "configure trigger first"})
             with _lock:
@@ -568,18 +625,19 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8746)
-    ap.add_argument("--iqcap", type=Path, default=DEFAULT_IQCAP)
-    ap.add_argument("--rx-port", default="/dev/ttyACM0")
+    ap.add_argument("--iqcap", type=Path, default=None)
+    ap.add_argument("--rx-port", default="")
     args = ap.parse_args()
     STATIC.mkdir(parents=True, exist_ok=True)
-    with _lock:
-        _state["live_cfg"]["port"] = args.rx_port
-    if args.iqcap.exists():
+    if args.rx_port:
+        with _lock:
+            _state["live_cfg"]["port"] = args.rx_port
+    if args.iqcap is not None and args.iqcap.exists():
         _set_capture(load_iqcap(args.iqcap.resolve()), append_history=True)
         print("Loaded", args.iqcap)
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"ESP32 IQ Analyzer Phase16  http://{args.host}:{args.port}/")
-    print(f"Trusted BB ±{SOT.trusted_bb_hz/1e6:.0f} MHz (A-127); TriggerEngine ready")
+    print(f"ESP32 IQ Analyzer  http://{args.host}:{args.port}/")
+    print(f"Trusted BB ±{SOT.trusted_bb_hz/1e6:.0f} MHz (A-127); absolute RF UNKNOWN")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

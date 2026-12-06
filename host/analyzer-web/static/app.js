@@ -1,4 +1,4 @@
-/* Phase 17B — RF/IQ Characterization (+ 17A measurement + Phase 16 trigger) */
+/* RX product view. Research files stay in the closed section. */
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -58,6 +58,7 @@ function plotSpectrum(ctx, spec) {
   };
   (spec.overlays || []).forEach((ov) => {
     if (ov.kind === "capture") return; // full span = plot width
+    if (ov.kind === "nominal_channel" || ov.kind === "ofdm_subcarriers") return;
     const col = colors[ov.kind] || "rgba(255,255,255,0.2)";
     if (ov.kind === "peak") {
       const x = xOf(ov.bb_start_hz);
@@ -171,17 +172,37 @@ function plotTimeline(tl) {
   });
 }
 
-function setBadge(id, label, cls) {
+function setBadge(id, label) {
   const el = document.getElementById(id);
-  el.className = "trust " + (cls || label || "UNKNOWN");
-  el.textContent = label || "UNKNOWN";
+  const name = label || "UNKNOWN";
+  el.className = "trust " + name;
+  el.textContent = "BB " + name;
+}
+
+function setArm(label) {
+  const el = document.getElementById("trigState");
+  const name = label || "DISARMED";
+  el.className = "arm " + name;
+  el.textContent = name;
+}
+
+function selectedPort() {
+  return document.getElementById("device").value;
+}
+
+function requireDevice() {
+  if (selectedPort()) return true;
+  alert("Choose a device. The ACM index is not an identity.");
+  return false;
 }
 
 function liveBody() {
   const lo = document.getElementById("loMhz").value;
+  const rate = document.getElementById("rateCode").value;
   return {
-    samples: Number(document.getElementById("samples").value) || 4096,
-    rate_code: Number(document.getElementById("rateCode").value) || 0,
+    port: selectedPort(),
+    samples: Number(document.getElementById("samples").value) || 16380,
+    rate_code: rate === "" ? 6 : Number(rate),
     lo_mhz: lo === "" ? null : Number(lo),
   };
 }
@@ -219,21 +240,20 @@ async function refreshViews() {
     api("/api/bandwidths"),
   ]);
 
+  if (sess && sess.trigger) setArm(sess.trigger.state || "DISARMED");
   if (sess && !sess.error) {
-    setBadge("trigState", (sess.trigger && sess.trigger.state) || "DISARMED");
     const c = sess.capture;
     const pk = sess.spectrum_peak;
     const ax = sess.frequency_axis || {};
     const lo = ax.lo_programmed_mhz != null ? ax.lo_programmed_mhz : c.lo_programmed_mhz;
-    const pipeS = sess.pipeline_status || pipe || {};
     document.getElementById("meta").textContent =
       `${c.source} · Fs=${(c.sample_rate_hz/1e6).toFixed(0)} MS/s · N=${c.sample_count}` +
-      (lo != null ? ` · LO label ${lo} MHz` : " · LO —") +
+      (lo != null ? ` · RF label ${lo} MHz` : " · RF label —") +
       (sess.frozen ? " · FROZEN" : "") +
       ` · events=${(sess.events || []).length}` +
-      ` · signal=${pipeS.signal_present ? "yes" : "no"}` +
       ` · peak ${mhz(pk.bb_hz)} MHz BB`;
     setBadge("trustBadge", pk.label || sess.quality?.trust_label);
+    document.getElementById("absRf").textContent = "Absolute RF: UNKNOWN";
     const tr = sess.trust_region;
     document.getElementById("trustDetail").innerHTML =
       `<div>RMS ${sess.quality.rms.toFixed(1)} · sat=${sess.quality.saturation}</div>` +
@@ -244,12 +264,13 @@ async function refreshViews() {
       `Selection: ${sess.selection.capture_id.slice(0, 8)}… i=[${sess.selection.start_sample},${sess.selection.end_sample})`;
   } else {
     setBadge("trustBadge", "UNKNOWN");
+    document.getElementById("absRf").textContent = "Absolute RF: UNKNOWN";
   }
 
   if (pipe && !pipe.error) {
     document.getElementById("pipelineBox").innerHTML =
       `<div><strong>${pipe.highest_state}</strong></div>` +
-      `<div>captured=${pipe.captured} signal=${pipe.signal_present}</div>` +
+      `<div>captured=${pipe.captured} energy_est=${pipe.signal_present ? "yes" : "no"}</div>` +
       `<div>burst_cand=${pipe.burst_candidate} events=${pipe.n_events}</div>` +
       `<div>PHY/Protocol: not evaluated (17A)</div>` +
       (pipe.notes || []).map((n) => `<div class="s">${n}</div>`).join("");
@@ -262,7 +283,7 @@ async function refreshViews() {
     document.getElementById("bwBox").innerHTML =
       `<div>Capture ±${((dig.half_bandwidth_hz||0)/1e6).toFixed(1)} MHz</div>` +
       `<div>Trust ±${((tr.half_bandwidth_hz||0)/1e6).toFixed(1)} MHz</div>` +
-      `<div>Occupied ~${oc.estimate_hz != null ? (oc.estimate_hz/1e6).toFixed(2)+" MHz" : "—"} [${oc.status||""}]</div>`;
+      `<div>Occupied, relative ~${oc.estimate_hz != null ? (oc.estimate_hz/1e6).toFixed(2)+" MHz" : "—"} [${oc.status||""}]</div>`;
   }
 
   if (spec.frequencies_bb_hz) {
@@ -271,8 +292,8 @@ async function refreshViews() {
     const ax = spec.frequency_axis || {};
     const res = spec.frequency_resolution_hz;
     document.getElementById("specMeta").textContent =
-      `Center/LO label: ${ax.lo_programmed_mhz != null ? ax.lo_programmed_mhz + " MHz (command)" : "—"} · ` +
-      `RF abs: UNKNOWN · Fs=${(spec.sample_rate_hz/1e6).toFixed(0)} MS/s · ` +
+      `RF label: ${ax.lo_programmed_mhz != null ? ax.lo_programmed_mhz + " MHz (command)" : "—"} · ` +
+      `absolute RF UNKNOWN · digital dBFS, not dBm · Fs=${(spec.sample_rate_hz/1e6).toFixed(0)} MS/s · ` +
       `BB ${mhz(ax.bb_lower_hz||(-spec.sample_rate_hz/2))}…${mhz(ax.bb_upper_hz||(spec.sample_rate_hz/2))} MHz · ` +
       `FFT ${spec.fft_size} · Δf=${res ? (res/1e3).toFixed(2)+" kHz" : "—"} · window=${spec.window} · ` +
       `peak ${mhz(spec.peak_bb_hz)} MHz @ ${spec.peak_dbfs.toFixed(1)} dBFS`;
@@ -337,12 +358,20 @@ document.querySelectorAll(".tab").forEach((btn) => {
   });
 });
 
-document.getElementById("btnReload").onclick = async () => {
-  await api("/api/load");
+document.getElementById("btnLoadIqcap").onclick = async () => {
+  const path = document.getElementById("iqcapPath").value.trim();
+  if (!path) return alert("Enter an IQCAP path.");
+  const r = await api("/api/load", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path }),
+  });
+  if (r.error) return alert(r.error);
   await loadBursts();
   await refreshViews();
 };
 document.getElementById("btnLive").onclick = async () => {
+  if (!requireDevice()) return;
   const r = await api("/api/live/capture", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(liveBody()),
   });
@@ -381,6 +410,10 @@ document.getElementById("btnRun").onclick = async () => {
   await refreshViews();
 };
 document.getElementById("btnArm").onclick = async () => {
+  if (!requireDevice()) return;
+  await api("/api/live/cfg", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(liveBody()),
+  });
   await api("/api/trigger/configure", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(trigCfg()),
   });
@@ -458,7 +491,26 @@ async function loadCharacterization() {
   }
 }
 
+async function loadDevices() {
+  const sel = document.getElementById("device");
+  const current = sel.value;
+  const data = await api("/api/devices");
+  sel.innerHTML = "";
+  const blank = document.createElement("option");
+  blank.value = "";
+  blank.textContent = "choose";
+  sel.appendChild(blank);
+  (data.devices || []).forEach((d) => {
+    const opt = document.createElement("option");
+    opt.value = d.port;
+    opt.textContent = `${d.name}  ${d.usb_serial}  ${d.port}`;
+    sel.appendChild(opt);
+  });
+  if ([...sel.options].some((opt) => opt.value === current)) sel.value = current;
+}
+
 (async () => {
+  await loadDevices();
   await loadBursts();
   await refreshViews();
   await loadCharacterization();
