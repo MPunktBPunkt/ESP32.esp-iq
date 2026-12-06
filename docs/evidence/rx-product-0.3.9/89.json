@@ -1,0 +1,39 @@
+{
+  "started": "2026-12-06T14:45:20Z",
+  "port": "/dev/ttyACM1",
+  "usb_serial": "54CE025095",
+  "boot_tail": "\n[SYS] state=services_up (from wifi_up)\n[MOD] begin iq\n[IQ] EspSdrCaptureAdapter begin pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\n[IQ] CaptureController ready supported=1\n[IQ] SerialLab ready (IQ HELP / CAP16)\n[IQ] IqRemoteTcp begin port=8745\n[IQ] IqRemoteTcp listen 192.168.178.89:8745\n[IQ] module enabled\n[IQ] module initialized (phase5, CAP16+IQTX)\n[IQ] targetSupported=1\n[CKPT]",
+  "fw_expected": "0.3.9",
+  "help": "IQ HELP product|IQ STATUS|RX STATUS|IQ CFG <n> <rate> <freq_label>|RX CONFIG <n> <rate> <freq_label>|IQ CAP|RX CAPTURE|IQ DUMP|CAP16 <n> <rate>|WIFICH|IQ TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|RX TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|freq_abs=UNKNOWN|trigger_eval=host|hardware_pretrigger=NOT_PROVEN",
+  "lab_command": "ERR unknown",
+  "errors": {
+    "bad_samples": "ERR bad_samples",
+    "bad_rate": "ERR bad_rate",
+    "bad_freq": "ERR bad_freq",
+    "trigger": "ERR trigger"
+  },
+  "config": "OK n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN",
+  "trigger": "IQTRIGGER mode=POWER threshold=40 units=relative_complex_rms source=software_default eval=host spec=not_a_hardware_specification",
+  "status": "IQSTATUS supported=1 enabled=1 busy=0 capture_state=idle cfg_n=16380 cfg_rate=6 fs_hz=16000000 cfg_freq=2412 cfg_freq_label=2412 freq_abs=UNKNOWN last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready trigger_mode=POWER trigger_threshold=40 trigger_source=software_default trigger_eval=host hardware_pretrigger=NOT_PROVEN pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "capture": "IQCAP id=1 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=dceed11d valid=1 us=1029 err=ok",
+  "dump_header": "DATA 16380 dceed11d 1029",
+  "dump_crc_match": true,
+  "dump_n": 16380,
+  "payload_sha256": "9e3fe8ed1c2402007137bfd8e3590543d1e52d67e300bb5f71651b12faa786c6",
+  "host": {
+    "rms": 18.72174468509076,
+    "fft_peak_bb_hz": -7921875.0,
+    "fft_size": 8192,
+    "power_threshold": 40,
+    "power_threshold_source": "software_default",
+    "power_hits": 0,
+    "peak_engine": "host PeakTrigger min_rms default 15, not run as a specification",
+    "iq_engine": "host IqTrigger default 60, not run as a specification",
+    "freq_abs": "UNKNOWN"
+  },
+  "ended": "2026-12-06T14:45:26Z",
+  "pass": true,
+  "failures": [],
+  "image_sha256": "b594e90607f0a63d124e09cf694245518dba93e2afb74ddd4ea53186a80ecfee",
+  "image_bytes": 1284064
+}

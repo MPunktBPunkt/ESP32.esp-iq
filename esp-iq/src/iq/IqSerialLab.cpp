@@ -27,6 +27,136 @@ static void reply(const char* s) {
     Serial.print(s);
 }
 
+static bool upperPrefix(const String& s, const char* prefix) {
+    const size_t n = strlen(prefix);
+    if ((size_t)s.length() < n) return false;
+    for (size_t i = 0; i < n; i++) {
+        if (toupper((unsigned char)s[i]) != prefix[i]) return false;
+    }
+    return true;
+}
+
+static bool applyProductConfig(unsigned n, unsigned rate, unsigned freq) {
+    if (!ctrl_) {
+        reply("ERR not_ready\n");
+        return false;
+    }
+    if (ctrl_->busy()) {
+        reply("ERR busy\n");
+        return false;
+    }
+    if (n < 256 || n > IQ_CAP16_MAX_SAMPLES) {
+        reply("ERR bad_samples\n");
+        return false;
+    }
+    if (rate > 255 || iqRateCodeToHz((uint8_t)rate) == 0) {
+        reply("ERR bad_rate\n");
+        return false;
+    }
+    /* Label passed to set_chanfreq. Not a measured carrier. */
+    if (freq < 2400 || freq > 2484) {
+        reply("ERR bad_freq\n");
+        return false;
+    }
+    IqCaptureConfig cfg = ctrl_->config();
+    cfg.samples = (uint16_t)n;
+    cfg.rateCode = (uint8_t)rate;
+    cfg.freqMhz = (uint16_t)freq;
+    ctrl_->configure(cfg);
+    char buf[160];
+    snprintf(buf, sizeof(buf),
+             "OK n=%u rate=%u fs_hz=%lu freq_label=%u freq_abs=UNKNOWN\n", (unsigned)cfg.samples,
+             (unsigned)cfg.rateCode, (unsigned long)iqRateCodeToHz(cfg.rateCode),
+             (unsigned)cfg.freqMhz);
+    reply(buf);
+    return true;
+}
+
+static void replyStatus() {
+    if (!ctrl_) {
+        reply("ERR not_ready\n");
+        return;
+    }
+    const IqCaptureResult& r = ctrl_->last();
+    const IqCaptureConfig& c = ctrl_->config();
+    const int thr = ctrl_->productTriggerThreshold();
+    char thrBuf[16];
+    if (thr < 0) {
+        snprintf(thrBuf, sizeof(thrBuf), "none");
+    } else {
+        snprintf(thrBuf, sizeof(thrBuf), "%d", thr);
+    }
+    char buf[640];
+    snprintf(buf, sizeof(buf),
+             "IQSTATUS supported=%d enabled=%d busy=%d capture_state=%s "
+             "cfg_n=%u cfg_rate=%u fs_hz=%lu cfg_freq=%u cfg_freq_label=%u freq_abs=UNKNOWN "
+             "last_id=%lu last_n=%u last_crc=%08lx last_valid=%d last_us=%lu last_err=%s "
+             "trigger_mode=%s trigger_threshold=%s trigger_source=%s trigger_eval=host "
+             "hardware_pretrigger=NOT_PROVEN pin=%s\n",
+             ctrl_->supported() ? 1 : 0, ctrl_->supported() ? 1 : 0, ctrl_->busy() ? 1 : 0,
+             ctrl_->busy() ? "busy" : "idle", (unsigned)c.samples, (unsigned)c.rateCode,
+             (unsigned long)iqRateCodeToHz(c.rateCode), (unsigned)c.freqMhz, (unsigned)c.freqMhz,
+             (unsigned long)r.captureId, (unsigned)r.samples, (unsigned long)r.crc32,
+             r.crcValid ? 1 : 0, (unsigned long)r.durationUs, iqErrorName(r.error),
+             ctrl_->productTriggerMode(), thrBuf, ctrl_->productTriggerSource(),
+             EspSdrCaptureAdapter::upstreamPin());
+    reply(buf);
+}
+
+static void replyCapture() {
+    if (!ctrl_) {
+        reply("ERR not_ready\n");
+        return;
+    }
+    IqCaptureError e = ctrl_->capture();
+    const IqCaptureResult& r = ctrl_->last();
+    char buf[240];
+    snprintf(buf, sizeof(buf),
+             "IQCAP id=%lu n=%u rate=%u fs_hz=%lu freq_label=%u freq_abs=UNKNOWN "
+             "bytes=%lu crc=%08lx valid=%d us=%lu err=%s\n",
+             (unsigned long)r.captureId, (unsigned)r.samples, (unsigned)r.rateCode,
+             (unsigned long)iqRateCodeToHz(r.rateCode), (unsigned)r.freqMhz,
+             (unsigned long)r.payloadBytes, (unsigned long)r.crc32, r.crcValid ? 1 : 0,
+             (unsigned long)r.durationUs, iqErrorName(e));
+    reply(buf);
+}
+
+static void replyTrigger(const char* args) {
+    if (!ctrl_) {
+        reply("ERR not_ready\n");
+        return;
+    }
+    char mode[16] = {0};
+    long threshold = 0;
+    const int got = sscanf(args, "%15s %ld", mode, &threshold);
+    if (got < 1) {
+        reply("ERR trigger\n");
+        return;
+    }
+    const bool hasThreshold = got >= 2;
+    if (!ctrl_->setProductTrigger(mode, threshold, hasThreshold)) {
+        reply("ERR trigger\n");
+        return;
+    }
+    const int thr = ctrl_->productTriggerThreshold();
+    const char* units = "none";
+    if (strcmp(ctrl_->productTriggerMode(), "POWER") == 0) units = "relative_complex_rms";
+    if (strcmp(ctrl_->productTriggerMode(), "PEAK") == 0) units = "relative_min_rms";
+    if (strcmp(ctrl_->productTriggerMode(), "IQ") == 0) units = "relative_magnitude";
+    char buf[240];
+    if (thr < 0) {
+        snprintf(buf, sizeof(buf),
+                 "IQTRIGGER mode=off threshold=none source=none eval=host "
+                 "spec=not_a_hardware_specification\n");
+    } else {
+        snprintf(buf, sizeof(buf),
+                 "IQTRIGGER mode=%s threshold=%d units=%s source=%s eval=host "
+                 "spec=not_a_hardware_specification\n",
+                 ctrl_->productTriggerMode(), thr, units, ctrl_->productTriggerSource());
+    }
+    reply(buf);
+}
+
 static void sendCap16Framing(const IqCaptureResult& r) {
     if (r.error != IQ_OK || !r.payload || !r.crcValid) {
         char err[96];
@@ -46,12 +176,16 @@ static void handleLine(const String& raw) {
     s.trim();
     if (s.length() == 0) return;
 
-    if (s.equalsIgnoreCase("IQ HELP") || s.equalsIgnoreCase("HELP IQ")) {
-        reply("IQ HELP|STATUS|CFG <n> <rate> <freq>|CAP|DUMP|CAP16 <n> <rate>|"
-              "CAP16NW <n> <rate>|CADENCE <n> <rate> <freq> <count>|"
-              "SENTINEL <n> <rate> <freq> <count> <mult_x100>|WIFICH|"
-              "PLLPROBE <product|offset> <mhz>|PLLCAP <product|offset> <n> <rate> <mhz>|"
-              "PLLHOLD <product|offset> <count> <n> <rate> <mhz>|PLLTRACE\n");
+    if (s.equalsIgnoreCase("IQ HELP") || s.equalsIgnoreCase("HELP IQ") ||
+        s.equalsIgnoreCase("RX HELP")) {
+        reply("IQ HELP product|IQ STATUS|RX STATUS|"
+              "IQ CFG <n> <rate> <freq_label>|RX CONFIG <n> <rate> <freq_label>|"
+              "IQ CAP|RX CAPTURE|IQ DUMP|CAP16 <n> <rate>|WIFICH|"
+              "IQ TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|RX TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|"
+              "freq_abs=UNKNOWN|trigger_eval=host|hardware_pretrigger=NOT_PROVEN\n");
+#if ESPHUB_IQ_LAB
+        reply("IQ LAB CAP16NW|CADENCE|SENTINEL|PLLPROBE|PLLCAP|PLLHOLD|PLLTRACE\n");
+#endif
         return;
     }
     /* Phase 2h: report STA primary channel as independent WLAN frequency anchor. */
@@ -72,49 +206,30 @@ static void handleLine(const String& raw) {
         reply(buf);
         return;
     }
-    if (s.equalsIgnoreCase("IQ STATUS")) {
-        if (!ctrl_) {
-            reply("ERR not_ready\n");
-            return;
-        }
-        const IqCaptureResult& r = ctrl_->last();
-        const IqCaptureConfig& c = ctrl_->config();
-        char buf[256];
-        snprintf(buf, sizeof(buf),
-                 "IQSTATUS supported=%d busy=%d cfg_n=%u cfg_rate=%u cfg_freq=%u "
-                 "last_id=%lu last_n=%u last_crc=%08lx last_valid=%d last_us=%lu last_err=%s pin=%s\n",
-                 ctrl_->supported() ? 1 : 0, ctrl_->busy() ? 1 : 0, (unsigned)c.samples,
-                 (unsigned)c.rateCode, (unsigned)c.freqMhz, (unsigned long)r.captureId,
-                 (unsigned)r.samples, (unsigned long)r.crc32, r.crcValid ? 1 : 0,
-                 (unsigned long)r.durationUs, iqErrorName(r.error),
-                 EspSdrCaptureAdapter::upstreamPin());
-        reply(buf);
+    if (s.equalsIgnoreCase("IQ STATUS") || s.equalsIgnoreCase("RX STATUS")) {
+        replyStatus();
         return;
     }
-    if (s.startsWith("IQ CFG ")) {
+    if (upperPrefix(s, "IQ CFG ") || upperPrefix(s, "RX CONFIG ")) {
+        const char* args = s.c_str() + (upperPrefix(s, "IQ CFG ") ? 7 : 10);
         unsigned n = 0, rate = 0, freq = 0;
-        if (sscanf(s.c_str() + 7, "%u %u %u", &n, &rate, &freq) != 3) {
+        if (sscanf(args, "%u %u %u", &n, &rate, &freq) != 3) {
             reply("ERR cfg\n");
             return;
         }
-        IqCaptureConfig cfg;
-        cfg.samples = (uint16_t)n;
-        cfg.rateCode = (uint8_t)rate;
-        cfg.freqMhz = (uint16_t)freq;
-        ctrl_->configure(cfg);
-        reply("OK\n");
+        applyProductConfig(n, rate, freq);
         return;
     }
-    if (s.equalsIgnoreCase("IQ CAP")) {
-        IqCaptureError e = ctrl_->capture();
-        const IqCaptureResult& r = ctrl_->last();
-        char buf[192];
-        snprintf(buf, sizeof(buf),
-                 "IQCAP id=%lu n=%u rate=%u freq=%u bytes=%lu crc=%08lx valid=%d us=%lu err=%s\n",
-                 (unsigned long)r.captureId, (unsigned)r.samples, (unsigned)r.rateCode,
-                 (unsigned)r.freqMhz, (unsigned long)r.payloadBytes, (unsigned long)r.crc32,
-                 r.crcValid ? 1 : 0, (unsigned long)r.durationUs, iqErrorName(e));
-        reply(buf);
+    if (s.equalsIgnoreCase("IQ CAP") || s.equalsIgnoreCase("RX CAPTURE")) {
+        replyCapture();
+        return;
+    }
+    if (upperPrefix(s, "IQ TRIGGER ") || upperPrefix(s, "RX TRIGGER ")) {
+        replyTrigger(s.c_str() + 11);
+        return;
+    }
+    if (s.equalsIgnoreCase("IQ TRIGGER") || s.equalsIgnoreCase("RX TRIGGER")) {
+        reply("ERR trigger\n");
         return;
     }
     if (s.equalsIgnoreCase("IQ DUMP")) {
@@ -143,6 +258,7 @@ static void handleLine(const String& raw) {
         sendCap16Framing(ctrl_->last());
         return;
     }
+#if ESPHUB_IQ_LAB
     /* Phase 2g: single dump without WiFi teardown (follow with CAP16 to restore). */
     if (s.startsWith("CAP16NW ")) {
         unsigned n = 0, rate = 0;
@@ -604,6 +720,8 @@ static void handleLine(const String& raw) {
         heap_caps_free(writes);
         return;
     }
+#endif /* ESPHUB_IQ_LAB */
+    reply("ERR unknown\n");
 }
 
 void begin(IqCaptureController* ctrl) {

@@ -13,7 +13,7 @@
 #define DEVICE_NAME            "ESP32.esp-iq"
 #endif
 #ifndef FW_VERSION
-#define FW_VERSION             "0.3.8"
+#define FW_VERSION             "0.3.9"
 #endif
 
 /**
@@ -22,6 +22,15 @@
  */
 #ifndef ESPHUB_ENABLE_IQ_MODULE
 #define ESPHUB_ENABLE_IQ_MODULE 1
+#endif
+
+/**
+ * Lab serial commands (PLLPROBE, PLLCAP, PLLHOLD, PLLTRACE, CAP16NW,
+ * CADENCE, SENTINEL). Default off so the product image exposes the RX
+ * contract only. Capture, pack, and IQTX do not use this switch.
+ */
+#ifndef ESPHUB_IQ_LAB
+#define ESPHUB_IQ_LAB 0
 #endif
 
 #ifndef ESPHUB_ENABLE_EXAMPLE_MODULE

@@ -15,15 +15,26 @@ if [[ ! -f "$SKETCH/src/core/AppCore.h" ]]; then
   exit 1
 fi
 
-# Optional: IQ=0|1 overrides ProjectConfig default via -D
+# Optional: IQ=0|1 and LAB=0|1 override ProjectConfig defaults via -D.
+# One extra_flags property, so the two switches combine instead of replacing each other.
 IQ_OVERRIDE="${IQ:-}"
+LAB_OVERRIDE="${LAB:-}"
 EXTRA_FLAGS=()
 SUFFIX=""
+CPP_FLAGS=""
 if [[ -n "$IQ_OVERRIDE" ]]; then
-  EXTRA_FLAGS+=(--build-property "compiler.cpp.extra_flags=-DESPHUB_ENABLE_IQ_MODULE=${IQ_OVERRIDE}")
-  EXTRA_FLAGS+=(--build-property "compiler.c.extra_flags=-DESPHUB_ENABLE_IQ_MODULE=${IQ_OVERRIDE}")
-  SUFFIX=".iq${IQ_OVERRIDE}"
+  CPP_FLAGS+=" -DESPHUB_ENABLE_IQ_MODULE=${IQ_OVERRIDE}"
+  SUFFIX+=".iq${IQ_OVERRIDE}"
   echo "ESPHUB_ENABLE_IQ_MODULE override=$IQ_OVERRIDE"
+fi
+if [[ -n "$LAB_OVERRIDE" ]]; then
+  CPP_FLAGS+=" -DESPHUB_IQ_LAB=${LAB_OVERRIDE}"
+  SUFFIX+=".lab${LAB_OVERRIDE}"
+  echo "ESPHUB_IQ_LAB override=$LAB_OVERRIDE"
+fi
+if [[ -n "$CPP_FLAGS" ]]; then
+  EXTRA_FLAGS+=(--build-property "compiler.cpp.extra_flags=${CPP_FLAGS}")
+  EXTRA_FLAGS+=(--build-property "compiler.c.extra_flags=${CPP_FLAGS}")
 fi
 
 build_one() {

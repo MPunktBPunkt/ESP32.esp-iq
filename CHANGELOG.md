@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.9 — 2026-12-06
+
+Patch, not 0.4.0: the CAP16 dump, pack, CRC, and IQTX path are unchanged, and TX is not in this image. The product serial contract is the existing `IQ` commands. `RX` names are aliases of those commands, with the same argument order and the same replies.
+
+- `IQ CFG` / `RX CONFIG` reject a bad sample count, rate code, or channel label instead of accepting it and failing later. The megahertz argument stays a `set_chanfreq` label. `freq_abs` is reported as UNKNOWN.
+- `IQ TRIGGER` / `RX TRIGGER` store POWER, PEAK, or IQ for the existing host engine. BAND is rejected. Defaults 40, 15, and 60 are the host software defaults, not the A-2026-172 held-out scores.
+- `PLLPROBE`, `PLLCAP`, `PLLHOLD`, `PLLTRACE`, `CAP16NW`, `CADENCE`, and `SENTINEL` compile only with `ESPHUB_IQ_LAB=1`. The product build leaves that switch off.
+- The device capture button uses the current configuration instead of forcing 4096 samples at rate 0.
+
 ## 0.9.6 — 2026-12-03
 
 ### Phase 2H — Unicast MAC window ↔ CAP16 RX decision

@@ -2,7 +2,7 @@
 
 **Modulares IQ-Capture-/RF-Instrumentierungsmodul auf esp-hub-base.**
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.9-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 `MPunktBPunkt ESP32 · PLATFORM`
@@ -101,7 +101,7 @@ Local forensics: [`docs/PHASE0-FORENSICS.md`](docs/PHASE0-FORENSICS.md).
 
 Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
 
-Current version: **0.3.0** (remote IQTX + host IQCAP/FFT)
+Current version: **0.3.9** (RX command surface on the existing CAP16 path)
 
 Serial lab: `IQ HELP` · `IQ CAP` · `CAP16 4096 0` on UART (`/dev/ttyACM0`).  
 Remote: `python3 tools/iqtx_recv.py --host 192.168.178.88 ping` · `cap` / `last`  

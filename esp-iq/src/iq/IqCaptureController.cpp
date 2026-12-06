@@ -14,6 +14,7 @@
 #include <esp_rom_crc.h>
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
 
 void IqCaptureController::begin() {
     adapter_.begin();
@@ -186,6 +187,95 @@ IqCaptureError IqCaptureController::cadence(uint16_t count, uint16_t energyMultX
 
     busy_ = false;
     return err;
+}
+
+namespace {
+
+uint16_t softwareTriggerDefault(uint8_t mode) {
+    switch (mode) {
+        case 1:
+            return 40; /* POWER: host PowerTrigger relative complex RMS */
+        case 2:
+            return 15; /* PEAK: host PeakTrigger min_rms */
+        case 3:
+            return 60; /* IQ: host IqTrigger magnitude */
+        default:
+            return 0;
+    }
+}
+
+bool triggerModeToken(const char* mode, uint8_t* out) {
+    if (!mode || !out) return false;
+    if (strcasecmp(mode, "OFF") == 0) {
+        *out = 0;
+        return true;
+    }
+    if (strcasecmp(mode, "POWER") == 0) {
+        *out = 1;
+        return true;
+    }
+    if (strcasecmp(mode, "PEAK") == 0) {
+        *out = 2;
+        return true;
+    }
+    if (strcasecmp(mode, "IQ") == 0) {
+        *out = 3;
+        return true;
+    }
+    return false;
+}
+
+}  // namespace
+
+bool IqCaptureController::setProductTrigger(const char* mode, long threshold, bool hasThreshold) {
+    uint8_t parsed = 0;
+    if (!triggerModeToken(mode, &parsed)) return false;
+    if (parsed == 0) {
+        if (hasThreshold) return false;
+        triggerMode_ = 0;
+        triggerThreshold_ = 0;
+        triggerSource_ = 0;
+        return true;
+    }
+    if (hasThreshold) {
+        if (threshold < 0 || threshold > 10000) return false;
+        triggerThreshold_ = (uint16_t)threshold;
+        triggerSource_ = 2;
+    } else {
+        triggerThreshold_ = softwareTriggerDefault(parsed);
+        triggerSource_ = 1;
+    }
+    triggerMode_ = parsed;
+    return true;
+}
+
+const char* IqCaptureController::productTriggerMode() const {
+    switch (triggerMode_) {
+        case 1:
+            return "POWER";
+        case 2:
+            return "PEAK";
+        case 3:
+            return "IQ";
+        default:
+            return "off";
+    }
+}
+
+const char* IqCaptureController::productTriggerSource() const {
+    switch (triggerSource_) {
+        case 1:
+            return "software_default";
+        case 2:
+            return "set";
+        default:
+            return "none";
+    }
+}
+
+int IqCaptureController::productTriggerThreshold() const {
+    if (triggerMode_ == 0) return -1;
+    return (int)triggerThreshold_;
 }
 
 #endif /* ESPHUB_ENABLE_IQ_MODULE */

@@ -20,8 +20,8 @@ static const char PANEL_HTML[] PROGMEM =
     "<tr><td>Samples</td><td id=\"iq-n\">-</td></tr>"
     "<tr><td>Error</td><td id=\"iq-err\">-</td></tr>"
     "</table>"
-    "<div class=\"btnrow\"><button type=\"button\" class=\"btn row\" id=\"iq-cap\">Capture "
-    "4096@80</button></div>"
+    "<div class=\"btnrow\"><button type=\"button\" class=\"btn row\" id=\"iq-cap\">Capture"
+    "</button></div>"
     "<div class=\"msg\" id=\"iq-msg\"></div></div>";
 
 static const char PANEL_JS[] PROGMEM =
@@ -130,6 +130,14 @@ void IqModule::handleApiStatus() {
     body += String(c.rateCode);
     body += ",\"cfgFreqMhz\":";
     body += String(c.freqMhz);
+    body += ",\"freqAbs\":\"UNKNOWN\"";
+    body += ",\"triggerMode\":\"";
+    body += ctrl_.productTriggerMode();
+    body += "\",\"triggerSource\":\"";
+    body += ctrl_.productTriggerSource();
+    body += "\",\"triggerEval\":\"host\"";
+    body += ",\"triggerThreshold\":";
+    body += String(ctrl_.productTriggerThreshold());
     body += ",\"lastId\":";
     body += String(r.captureId);
     body += ",\"samples\":";
@@ -161,11 +169,8 @@ void IqModule::handleApiStatus() {
 
 void IqModule::handleApiCapture() {
     if (!server_) return;
-    /* Metadata-only HTTP path — no bulk IQ over HTTP (Phase 0 REJECTED). */
-    IqCaptureConfig cfg = ctrl_.config();
-    cfg.samples = IQ_CAP16_DEFAULT_SAMPLES;
-    cfg.rateCode = IQ_RATE_80MS;
-    ctrl_.configure(cfg);
+    /* Metadata-only HTTP path — no bulk IQ over HTTP (Phase 0 REJECTED).
+     * Uses the current IQ CFG. The button does not override rate or length. */
     IqCaptureError e = ctrl_.capture();
     const IqCaptureResult& r = ctrl_.last();
     char crcHex[12];
@@ -179,6 +184,11 @@ void IqModule::handleApiCapture() {
     body += String(r.captureId);
     body += ",\"samples\":";
     body += String(r.samples);
+    body += ",\"rate\":";
+    body += String(r.rateCode);
+    body += ",\"freqLabel\":";
+    body += String(r.freqMhz);
+    body += ",\"freqAbs\":\"UNKNOWN\"";
     body += ",\"crc\":\"";
     body += crcHex;
     body += "\",\"crcValid\":";
