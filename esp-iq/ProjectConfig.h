@@ -26,8 +26,9 @@
 
 /**
  * Lab serial commands (PLLPROBE, PLLCAP, PLLHOLD, PLLTRACE, CAP16NW,
- * CADENCE, SENTINEL). Default off so the product image exposes the RX
- * contract only. Capture, pack, and IQTX do not use this switch.
+ * CADENCE, SENTINEL). Default off. The product image exposes the RX
+ * contract and IQ10 playback, not these lab commands. Capture, pack,
+ * and IQTX do not use this switch.
  */
 #ifndef ESPHUB_IQ_LAB
 #define ESPHUB_IQ_LAB 0

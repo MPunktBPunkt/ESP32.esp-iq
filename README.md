@@ -1,61 +1,48 @@
 # ESP32.esp-iq
 
-**Modulares IQ-Capture-/RF-Instrumentierungsmodul auf esp-hub-base.**
+**RX-Capture und IQ10-Playback auf esp-hub-base. Kein WLAN-, BLE-, 802.15.4- oder Zigbee-Sender.**
 
 ![Version](https://img.shields.io/badge/version-0.4.0-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 `MPunktBPunkt ESP32 · PLATFORM`
 
-Referenz-Firmware: **Raw-IQ / CAP16 Instrument** auf **esp-hub-base** (Ziel-Pin: 1.12.0).
+Referenz-Firmware: **0.4.0** auf **esp-hub-base** 1.12.0. Commit der Produktfirmware: `333e114`. Die Weboberfläche darüber ist `858d558` und zeigt vorerst nur RX.
 
-- WiFi / Hub-Heartbeat / OTA / Status-UI bleiben die Basis  
-- IQ-Capture ist ein gekapseltes Feature-Modul (nicht die Analyse-App)  
-- **Kein** Folding in `esp32.rfmonitor` — Env-Monitor und IQ-Instrument bleiben getrennt  
-- Host-Analyse bleibt in **esp32-iq-capture** (IQCAP / FFT / Viz)
+Technische Aussagen stehen in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). Dieses Repo hat kein zweites Registerhandbuch. Die Phasenberichte unter `docs/PHASE*.md` und [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md) sind der Stand von Ende November 2026, nicht der Produktvertrag von 0.4.0.
 
-Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-audit) · Entscheidung: [`PROJECT-DECISION.md`](PROJECT-DECISION.md) · Architektur: [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md).
-
-## Stand 0.3.0 — Phase 6 (SoftAP RF loopback + remote IQ)
+## Stand 0.4.0
 
 | Bereich | Status |
 |---------|--------|
-| esp-hub-base **1.12.0** + Define-Gate | ✅ |
-| EspSdrCaptureAdapter (`esp-sdr@3ab3b65`) | ✅ |
-| CAP16 + IQTX remote (`:8745`) | ✅ |
-| Host IQCAP / FFT / Waterfall / quality | ✅ |
-| SoftAP ON/OFF → CAP16 RMS correlation | ✅ Phase 6 |
-| IQ10 playback (`TX CONFIG/LOAD/START/STOP`, rate 40, channel label) | 0.4.0, `freq_abs` and `power_dbm` UNKNOWN |
-| Absolute LO / dBm / CW-Ton Peak-Lock | UNKNOWN |
-| BLE-Demod | offen (nicht diese Phase) |
+| RX `IQ`/`RX` Status, Config, Capture, Dump, Trigger | Produkt, A-2026-174. `freq_abs=UNKNOWN`, `hardware_pretrigger=NOT_PROVEN` |
+| CAP16 und IQTX auf Port 8745 | Produkt. IQTX ist der RX-Transport, kein Sender |
+| IQ10-Playback `TX STATUS/CONFIG/LOAD/RADIO release/START/STOP` | Produkt, A-2026-175 und A-2026-176. Rate nur 40. Kanal ist ein Label 1..13 |
+| Relativer 1-MHz-Ton, beide Richtungen, dasselbe Image | Gemessen, A-2026-176. Abstand im Basisband, keine absolute Frequenz |
+| Absolute RF, TX-Leistung, EIRP | UNKNOWN |
+| WLAN-, BLE-, 802.15.4-, Zigbee-PHY, 16-QAM als Funktion | keine Produktfunktion |
+| Debian-Weboberfläche `host/analyzer-web` | RX-Ansicht. Gerät über USB-Seriennummer. TX und Loopback sind noch nicht in der UI |
+| `ESPHUB_IQ_LAB` | 0 im Produktimage. `PLLPROBE`, `PLLCAP`, `PLLHOLD`, `PLLTRACE`, `CAP16NW`, `CADENCE`, `SENTINEL` sind damit nicht auf der seriellen Fläche |
+| RX-Gain, CSI, regi2c als Forensic-API | nicht hier. Das bleibt `ESP32.esp-capability` 0.17.4 |
+
+Laborgeräte, nur nach USB-Seriennummer, nicht nach `/dev/ttyACM*`: `.88` ist `54CE026242`, `.89` ist `54CE025095`. Der ACM-Index kann sich ändern.
 
 **Lab-Basis (übernommen, nicht neu gemessen):** ESP32-S3 `.88` CAP16 über UART/USB mit esp-sdr@`3ab3b65` — siehe A-2026-121.
 
 ## Zielbild
 
 ```text
-                 technology-audit
-                       │
-                       │ Knowledge / Evidence
-                       ▼
-                ESP32.esp-hub
-                       │
-              #define / Modul
-                       │
-                       ▼
-                 ESP32.esp-iq
-                       │
-                 Raw IQ / CAP16
-                       │
-                       ▼
-                USB / Transport
-                       │
-                       ▼
-              esp32-iq-capture
-                       │
-             ┌─────────┼──────────┐
-             ▼         ▼          ▼
-           IQCAP      FFT      Visualization
+technology-audit          ESP32.esp-capability
+claims, UNKNOWN,          RX-Gain, CSI, regi2c reads
+REJECTED                        │
+     │                          │ eigenes Image, nicht 0.4.0
+     ▼                          ▼
+ESP32.esp-iq 0.4.0
+RX CAP16 + IQ10 playback
+     │
+     ├── Serial 115200  IQ/RX und TX
+     ├── TCP :8745      IQTX, nur RX-Dump
+     └── host/analyzer-web   RX-Ansicht, Research getrennt
 ```
 
 ## Build
@@ -82,30 +69,30 @@ Siehe [`PROJECT-DECISION.md`](PROJECT-DECISION.md) § Define-Strategie.
 
 ## Abgrenzung
 
-| Gehört in ESP32.esp-iq | Gehört NICHT hinein |
+| Gehört in ESP32.esp-iq | Gehört nicht hinein |
 |------------------------|---------------------|
-| Capture-Control, CAP16, Metadaten | FFT / Waterfall / Spectrum-UI |
-| Session-/Capture-ID, Transport | Constellation / C# Host |
-| Firmware-Validierung, Status | BLE-PHY-Komplettdecoder |
-| S3 Burst-/PHY-Forensik-Instrument | Langfristige Messdatenbank / MeasSession |
+| CAP16, IQTX, IQ10-Playback, Status | Absolute Frequenz, dBm, EIRP |
+| RF-Label und Kanal-Label | WLAN-, BLE-, 802.15.4-, Zigbee-PHY |
+| Host-Spektrum der aufgenommenen Fenster | 16-QAM als Produktfunktion |
+| Produktbild auf `.88` und `.89` | RX-Gain-Force, CSI und freie Register-API. Das ist esp-capability |
 
 ## Technical Evidence
 
-Investigation, validation and evidence:
-[MPunktBPunkt/technology-audit — A-2026-125 (geplant)](https://github.com/MPunktBPunkt/technology-audit) · Priors: A-2026-121…124.
+Produktnachweise: A-2026-174 (RX), A-2026-175 (TX-Grenze), A-2026-176 (TX auf beiden Boards). Ältere Audits A-2026-121 und folgende bleiben die Capability-Grundlage und sind nicht der Produktvertrag.
 
-The audit holds facts, lab evidence, limits, procedures and open questions.
-Local forensics: [`docs/PHASE0-FORENSICS.md`](docs/PHASE0-FORENSICS.md).
+Ein Register- und ROM-Katalog liegt nicht in diesem Repo. Die belegten Gain- und regi2c-Läufe stehen in `ESP32.esp-capability` unter `docs/evidence/` und `docs/STATUS.md`.
 
 ## Releases
 
 Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
 
-Current version: **0.4.0** (RX command surface plus IQ10 playback)
+Current version: **0.4.0**
 
-Serial lab: `IQ HELP` · `IQ CAP` · `CAP16 4096 0` on UART (`/dev/ttyACM0`).  
-Remote: `python3 tools/iqtx_recv.py --host 192.168.178.88 ping` · `cap` / `last`  
-IQCAP + plots: [`docs/PHASE3-IQ-VISUALIZATION.md`](docs/PHASE3-IQ-VISUALIZATION.md) · remote: [`docs/PHASE5-RF-REMOTE.md`](docs/PHASE5-RF-REMOTE.md).
+Seriell, 115200, Produktbild: `IQ HELP` und `TX HELP`. `RX` ist der Alias von `IQ`. TX startet erst nach `TX RADIO release`. Antworten nennen `freq_abs=UNKNOWN` und, auf TX, `power_dbm=UNKNOWN`.
+
+Web: `python3 host/analyzer-web/server.py --host 0.0.0.0 --port 8746`. Das Gerät wird in der Seite gewählt. Ein ACM-Default gibt es nicht.
+
+Remote-RX: `python3 tools/iqtx_recv.py --host <device-ip> ping`. Die Adresse ist die gespeicherte Stationsadresse, keine zweite Firmware.
 
 ## License & Support
 
