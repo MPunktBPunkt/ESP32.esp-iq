@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RX product view for the IQ analyzer. Research files stay behind /api/char."""
+"""RX and TX product view. Research files stay behind /api/char."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ import json
 import sys
 import threading
 import time
+import zlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -14,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parents[2]
 ANALYZER = ROOT / "host" / "analyzer"
 TOOLS = ROOT / "tools"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(ANALYZER))
 sys.path.insert(0, str(ANALYZER / "sources"))
@@ -31,6 +33,14 @@ from iqcap_source import load_iqcap  # noqa: E402
 from trigger.conditions import BandTrigger, IqTrigger, PeakTrigger, PowerTrigger  # noqa: E402
 from trigger.engine import PrePostConfig, TriggerEngine  # noqa: E402
 from trigger.forensics import export_event_iqcap  # noqa: E402
+from product_serial import (  # noqa: E402
+    TONE_HZ,
+    ProductSerial,
+    check_iq10,
+    decode_iq10_b64,
+    parse_kv,
+    tone_iq10,
+)
 
 STATIC = Path(__file__).resolve().parent / "static"
 EVIDENCE_LIVE = ROOT / "docs" / "evidence" / "phase15" / "live"
@@ -42,6 +52,20 @@ LAB_USB_SERIAL = {
 }
 
 _lock = threading.Lock()
+_serial_lock = threading.Lock()
+_link: dict = {
+    "conn": None,
+    "port": "",
+    "identity": None,
+    "last_tx": None,
+    "last_capture": None,
+}
+_LIMITS = {
+    "baseband": "Trusted BB ±5 MHz on an analyzed window (A-2026-127)",
+    "absolute_rf": "UNKNOWN",
+    "power_dbm": "UNKNOWN",
+    "phy": "NOT_PROVEN",
+}
 _engine = TriggerEngine()
 _state: dict = {
     "capture": None,
@@ -202,6 +226,80 @@ def _iqcap_path(raw: str) -> Path | None:
     return path
 
 
+def _identity_for(port: str) -> dict:
+    serial = _usb_serial(Path(port))
+    base = {
+        "port": port,
+        "usb_serial": serial,
+        "name": LAB_USB_SERIAL.get(serial, "unbekannt") if serial else "unbekannt",
+        "firmware": "not reported",
+        "ip": "not reported",
+        "mdns": "not reported",
+        "image_sha256": "not reported by the device",
+        "mac": "not reported by serial status",
+    }
+    return base
+
+
+def _session(port: str) -> ProductSerial:
+    """Caller holds _serial_lock. A new port closes the previous session."""
+    conn = _link["conn"]
+    if conn is not None and _link["port"] == port:
+        return conn
+    if conn is not None:
+        try:
+            conn.close()
+        except Exception:
+            pass
+        _link["conn"] = None
+    opened = ProductSerial(port)
+    ident = _identity_for(port)
+    ident.update(opened.identity)
+    _link["conn"] = opened
+    _link["port"] = port
+    _link["identity"] = ident
+    return opened
+
+
+def _remember_tx(lines: list[str], extra: dict | None = None) -> dict:
+    last = lines[-1] if lines else ""
+    row = {
+        "lines": lines,
+        "last": last,
+        "fields": parse_kv(last),
+        "ok": bool(last) and not last.startswith("ERR"),
+        "freq_abs": "UNKNOWN",
+        "power_dbm": "UNKNOWN",
+    }
+    if extra:
+        row.update(extra)
+    _link["last_tx"] = row
+    return row
+
+
+def _remember_capture(cap) -> None:
+    _link["last_capture"] = {
+        "capture_id": cap.capture_id,
+        "timestamp_utc": cap.timestamp_utc,
+        "sample_count": cap.sample_count,
+        "sample_rate_hz": cap.sample_rate_hz,
+        "rate_code": cap.rate_code,
+        "rf_label_mhz": cap.lo_programmed_mhz,
+        "payload_crc32": cap.payload_crc32,
+        "freq_abs": "UNKNOWN",
+    }
+
+
+def evidence_view() -> dict:
+    return {
+        "identity": _link["identity"],
+        "last_tx": _link["last_tx"],
+        "last_capture": _link["last_capture"],
+        "limits": dict(_LIMITS),
+        "connected_port": _link["port"] or None,
+    }
+
+
 def _configured_port() -> str:
     with _lock:
         return str(_state["live_cfg"].get("port") or "").strip()
@@ -227,12 +325,15 @@ def _arm_loop():
             port = str(cfg.get("port") or "").strip()
             if not port:
                 raise RuntimeError("no_device")
-            cap = capture_cap16(
-                port=port,
-                samples=int(cfg.get("samples") or 16380),
-                rate_code=int(cfg.get("rate_code") if cfg.get("rate_code") is not None else 6),
-                lo_mhz=cfg.get("lo_mhz"),
-            )
+            with _serial_lock:
+                cap = capture_cap16(
+                    port=port,
+                    samples=int(cfg.get("samples") or 16380),
+                    rate_code=int(cfg.get("rate_code") if cfg.get("rate_code") is not None else 6),
+                    lo_mhz=cfg.get("lo_mhz"),
+                    rx=_session(port),
+                )
+                _remember_capture(cap)
             cap_s = time.time() - t0
             _set_capture(cap, append_history=True)
             t1 = time.time()
@@ -282,6 +383,109 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _port(self, body: dict) -> str:
+        return str(body.get("port") or "").strip()
+
+    def _tx_status(self, port: str):
+        if not port:
+            return self._json(400, {"error": "no_device"})
+        try:
+            with _serial_lock:
+                line = _session(port).command("TX STATUS", 12.0)
+                row = _remember_tx([line])
+                row["identity"] = dict(_link["identity"] or {})
+            return self._json(200, row)
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"error": str(e), "freq_abs": "UNKNOWN", "power_dbm": "UNKNOWN"})
+
+    def _tx_config(self, body: dict):
+        port = self._port(body)
+        if not port:
+            return self._json(400, {"error": "no_device"})
+        try:
+            channel = int(body.get("channel"))
+            rate = int(body.get("rate_msps"))
+        except (TypeError, ValueError):
+            return self._json(400, {"error": "cfg"})
+        try:
+            with _serial_lock:
+                line = _session(port).command(f"TX CONFIG {channel} {rate}", 12.0)
+                row = _remember_tx([line], {"channel_label": channel, "rate_msps": rate})
+                row["identity"] = dict(_link["identity"] or {})
+            return self._json(200, row)
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"error": str(e), "freq_abs": "UNKNOWN", "power_dbm": "UNKNOWN"})
+
+    def _tx_load(self, body: dict):
+        port = self._port(body)
+        if not port:
+            return self._json(400, {"error": "no_device"})
+        kind = str(body.get("waveform") or "tone")
+        try:
+            if kind == "tone":
+                n = int(body.get("samples") or 2560)
+                amp = int(body.get("amplitude") if body.get("amplitude") is not None else 400)
+                raw, crc = tone_iq10(n, amp)
+                extra = {
+                    "waveform": "host_iq10_tone",
+                    "tone_hz_in_iq": TONE_HZ,
+                    "fs_hz": 40_000_000,
+                    "amplitude_counts": amp,
+                    "n": n,
+                    "crc32": f"{crc:08x}",
+                    "note": "1 MHz is the tone in the IQ10 words at 40 MS/s, not absolute RF",
+                }
+            elif kind == "file":
+                raw = decode_iq10_b64(str(body.get("iq10_b64") or ""))
+                n = len(raw) // 4
+                crc = zlib.crc32(raw) & 0xFFFFFFFF
+                extra = {
+                    "waveform": "host_iq10_file",
+                    "n": n,
+                    "crc32": f"{crc:08x}",
+                    "note": "Loaded IQ10 words. No frequency or power is inferred.",
+                }
+            else:
+                return self._json(400, {"error": "waveform"})
+            check_iq10(raw)
+        except ValueError as e:
+            return self._json(400, {"error": str(e), "freq_abs": "UNKNOWN", "power_dbm": "UNKNOWN"})
+        try:
+            with _serial_lock:
+                lines = _session(port).load_iq10(raw)
+                row = _remember_tx(lines, extra)
+                row["identity"] = dict(_link["identity"] or {})
+            return self._json(200, row)
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"error": str(e), "freq_abs": "UNKNOWN", "power_dbm": "UNKNOWN"})
+
+    def _close_session(self, port: str):
+        if not port:
+            return self._json(400, {"error": "no_device"})
+        with _serial_lock:
+            conn = _link["conn"]
+            if conn is not None and _link["port"] == port:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+                _link["conn"] = None
+                _link["port"] = ""
+        return self._json(200, {"ok": True, "closed": True})
+
+    def _tx_simple(self, body: dict, command: str, timeout_s: float):
+        port = self._port(body)
+        if not port:
+            return self._json(400, {"error": "no_device"})
+        try:
+            with _serial_lock:
+                line = _session(port).command(command, timeout_s)
+                row = _remember_tx([line], {"command": command})
+                row["identity"] = dict(_link["identity"] or {})
+            return self._json(200, row)
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"error": str(e), "freq_abs": "UNKNOWN", "power_dbm": "UNKNOWN"})
+
     def _read_json(self) -> dict:
         n = int(self.headers.get("Content-Length", "0"))
         raw = self.rfile.read(n) if n else b"{}"
@@ -294,13 +498,23 @@ class Handler(SimpleHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path == "/api/devices":
             return self._json(200, {"devices": list_devices()})
+        if u.path == "/api/evidence":
+            return self._json(200, evidence_view())
+        if u.path == "/api/tx/status":
+            qs = parse_qs(u.query)
+            port = (qs.get("port") or [""])[0].strip()
+            return self._tx_status(port)
         if u.path == "/api/health":
             return self._json(
                 200,
                 {
                     "ok": True,
-                    "surface": "rx",
-                    "mode": "rx_product",
+                    "surface": "rx_tx",
+                    "mode": "product",
+                    "loopback": "not_wired",
+                    "absolute_rf": "UNKNOWN",
+                    "power_dbm": "UNKNOWN",
+                    "phy": "NOT_PROVEN",
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
                     "trigger_state": _engine.state.value,
@@ -484,12 +698,15 @@ class Handler(SimpleHTTPRequestHandler):
                 port = str(cfg.get("port") or "").strip()
                 if not port:
                     return self._json(400, {"error": "no_device"})
-                cap = capture_cap16(
-                    port=port,
-                    samples=int(cfg.get("samples") or 16380),
-                    rate_code=int(cfg.get("rate_code") if cfg.get("rate_code") is not None else 6),
-                    lo_mhz=cfg.get("lo_mhz"),
-                )
+                with _serial_lock:
+                    cap = capture_cap16(
+                        port=port,
+                        samples=int(cfg.get("samples") or 16380),
+                        rate_code=int(cfg.get("rate_code") if cfg.get("rate_code") is not None else 6),
+                        lo_mhz=cfg.get("lo_mhz"),
+                        rx=_session(port),
+                    )
+                    _remember_capture(cap)
                 with _lock:
                     _state["live_cfg"] = cfg
                 return self._json(200, _set_capture(cap))
@@ -604,6 +821,18 @@ class Handler(SimpleHTTPRequestHandler):
                 _state["selection"] = sel
                 _state["analysis"] = an
             return self._json(200, {"ok": True, "event": ev.to_dict(), "selection": sel.to_dict()})
+        if u.path == "/api/tx/config":
+            return self._tx_config(body)
+        if u.path == "/api/tx/load":
+            return self._tx_load(body)
+        if u.path == "/api/tx/release":
+            return self._tx_simple(body, "TX RADIO release", 12.0)
+        if u.path == "/api/tx/start":
+            return self._tx_simple(body, "TX START", 45.0)
+        if u.path == "/api/tx/stop":
+            return self._tx_simple(body, "TX STOP", 15.0)
+        if u.path == "/api/session/close":
+            return self._close_session(self._port(body))
         if u.path == "/api/event/export":
             eid = body.get("id")
             with _lock:

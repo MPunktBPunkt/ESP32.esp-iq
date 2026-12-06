@@ -126,6 +126,28 @@ button:hover { border-color: var(--accent); }
   font-size: 0.78rem;
 }
 .claim ul { padding-left: 1.1rem; margin: 0.3rem 0 0; }
+pre.claim {
+  white-space: pre-wrap;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  background: #0c1015;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.75rem;
+}
+.claim.bad { color: var(--bad); border-color: var(--bad); }
+
+.modes {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.modebtn { color: var(--muted); background: transparent; }
+.modebtn.active { color: var(--ink); border-color: var(--accent); }
+.mode { display: none; }
+.mode.active { display: block; }
+.sheet { padding: 1rem 1.25rem 2rem; max-width: 960px; }
+.sheet h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 
 .views { padding: 1rem 1.25rem 2rem; }
 .tabs { display: flex; gap: 0.3rem; margin-bottom: 0.7rem; flex-wrap: wrap; }

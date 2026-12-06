@@ -1,4 +1,4 @@
-/* RX product view. Research files stay in the closed section. */
+/* RX and TX product view. Research files stay in the closed section. */
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -349,6 +349,15 @@ async function loadBursts() {
   });
 }
 
+document.querySelectorAll(".modebtn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".modebtn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".mode").forEach((m) => m.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("mode-" + btn.dataset.mode).classList.add("active");
+  });
+});
+
 document.querySelectorAll(".tab").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
@@ -491,27 +500,154 @@ async function loadCharacterization() {
   }
 }
 
-async function loadDevices() {
-  const sel = document.getElementById("device");
+function fillDeviceSelect(sel, devices) {
   const current = sel.value;
-  const data = await api("/api/devices");
   sel.innerHTML = "";
   const blank = document.createElement("option");
   blank.value = "";
   blank.textContent = "choose";
   sel.appendChild(blank);
-  (data.devices || []).forEach((d) => {
+  devices.forEach((d) => {
     const opt = document.createElement("option");
     opt.value = d.port;
-    opt.textContent = `${d.name}  ${d.usb_serial}  ${d.port}`;
+    opt.textContent = `${d.name} · ${d.usb_serial}`;
+    opt.title = d.port;
     sel.appendChild(opt);
   });
   if ([...sel.options].some((opt) => opt.value === current)) sel.value = current;
 }
+
+async function loadDevices() {
+  const data = await api("/api/devices");
+  const devices = data.devices || [];
+  fillDeviceSelect(document.getElementById("device"), devices);
+  fillDeviceSelect(document.getElementById("lbTx"), devices);
+  fillDeviceSelect(document.getElementById("lbRx"), devices);
+}
+
+function txPortBody() {
+  return { port: selectedPort() };
+}
+
+function paintClaim(id, text, bad) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = bad ? "claim bad" : "claim";
+}
+
+function paintTx(row) {
+  if (!row) return;
+  const ident = row.identity || {};
+  const f = row.fields || {};
+  const status = [
+    `device ${ident.name || "—"} · ${ident.usb_serial || "—"}`,
+    `firmware ${ident.firmware || "not reported"}`,
+    `state ${f.state || "—"}    radio_owner ${f.radio_owner || "—"}`,
+    `configured ${f.configured ?? "—"}    channel label ${f.channel ?? "—"}    rate_msps ${f.rate_msps ?? "—"}`,
+    `n ${f.n ?? "—"}    loaded ${f.loaded ?? "—"}    running ${f.running ?? "—"}`,
+    "nco_clear forced",
+    "freq_abs UNKNOWN",
+    "power_dbm UNKNOWN",
+  ].join("\n");
+  if (f.state || f.radio_owner) paintClaim("txStatus", status, false);
+  const line = row.last || row.error || (row.lines || []).join("\n") || "—";
+  paintClaim("txResult", line, String(line).startsWith("ERR") || row.ok === false || Boolean(row.error && !row.last));
+}
+
+async function refreshEvidence() {
+  const ev = await api("/api/evidence");
+  const id = ev.identity || {};
+  const tx = ev.last_tx || {};
+  const cap = ev.last_capture || {};
+  const lim = ev.limits || {};
+  paintClaim("evidenceBox", [
+    `device          ${id.name || "—"}`,
+    `usb serial      ${id.usb_serial || "—"}`,
+    `firmware        ${id.firmware || "not reported"}`,
+    `image SHA       ${id.image_sha256 || "not reported by the device"}`,
+    `MAC             ${id.mac || "not reported by serial status"}`,
+    `IP              ${id.ip || "not reported"}`,
+    `mDNS            ${id.mdns || "not reported"}`,
+    `transport       ${id.port || "—"}`,
+    `capture         ${cap.capture_id || "—"}`,
+    `capture time    ${cap.timestamp_utc || "—"}`,
+    `samples         ${cap.sample_count ?? "—"}`,
+    `sample rate Hz  ${cap.sample_rate_hz ?? "—"}`,
+    `RF label MHz    ${cap.rf_label_mhz ?? "—"}`,
+    `capture CRC     ${cap.payload_crc32 || "—"}`,
+    `last TX         ${tx.last || "—"}`,
+    `baseband        ${lim.baseband || "—"}`,
+    `absolute RF     ${lim.absolute_rf || "UNKNOWN"}`,
+    `power           ${lim.power_dbm || "UNKNOWN"}`,
+    `PHY             ${lim.phy || "NOT_PROVEN"}`,
+  ].join("\n"), false);
+}
+
+async function txSend(path, extra, method) {
+  if (!requireDevice()) return null;
+  const opts = method === "GET" ? undefined : {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...txPortBody(), ...extra }),
+  };
+  const row = await api(path, opts);
+  paintTx(row);
+  await refreshEvidence();
+  return row;
+}
+
+async function iq10FileB64() {
+  const input = document.getElementById("txFile");
+  const file = input.files && input.files[0];
+  if (!file) throw new Error("choose an IQ10 file");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 4096) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 4096));
+  }
+  return btoa(binary);
+}
+
+document.getElementById("btnTxStatus").onclick = () => txSend("/api/tx/status?port=" + encodeURIComponent(selectedPort()), {}, "GET");
+document.getElementById("btnTxConfig").onclick = () => txSend("/api/tx/config", {
+  channel: Number(document.getElementById("txChannel").value),
+  rate_msps: Number(document.getElementById("txRate").value),
+});
+document.getElementById("btnTxLoad").onclick = async () => {
+  if (document.getElementById("txWave").value === "file") {
+    try {
+      const iq10_b64 = await iq10FileB64();
+      await txSend("/api/tx/load", { waveform: "file", iq10_b64 });
+    } catch (e) {
+      paintClaim("txResult", String(e), true);
+    }
+    return;
+  }
+  await txSend("/api/tx/load", {
+    waveform: "tone",
+    samples: Number(document.getElementById("txSamples").value),
+    amplitude: Number(document.getElementById("txAmp").value),
+  });
+};
+document.getElementById("btnTxRelease").onclick = () => txSend("/api/tx/release", {});
+document.getElementById("btnTxStart").onclick = () => txSend("/api/tx/start", {});
+document.getElementById("btnTxStop").onclick = () => txSend("/api/tx/stop", {});
+document.getElementById("btnEvidence").onclick = () => refreshEvidence();
+document.getElementById("btnReconnect").onclick = async () => {
+  if (!requireDevice()) return;
+  const row = await api("/api/session/close", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(txPortBody()),
+  });
+  paintClaim("txResult", row.error || "Session closed. The next command boots the device.", Boolean(row.error));
+  await refreshEvidence();
+};
 
 (async () => {
   await loadDevices();
   await loadBursts();
   await refreshViews();
   await loadCharacterization();
+  await refreshEvidence();
 })();

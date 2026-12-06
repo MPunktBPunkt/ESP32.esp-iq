@@ -21,7 +21,7 @@ Technische Aussagen stehen in [technology-audit](https://github.com/MPunktBPunkt
 | Relativer 1-MHz-Ton, beide Richtungen, dasselbe Image | Gemessen, A-2026-176. Abstand im Basisband, keine absolute Frequenz |
 | Absolute RF, TX-Leistung, EIRP | UNKNOWN |
 | WLAN-, BLE-, 802.15.4-, Zigbee-PHY, 16-QAM als Funktion | keine Produktfunktion |
-| Debian-Weboberfläche `host/analyzer-web` | RX-Ansicht. Gerät über USB-Seriennummer. TX und Loopback sind noch nicht in der UI |
+| Debian-Weboberfläche `host/analyzer-web` | RX und TX. Gerät über USB-Seriennummer. Loopback ist nur vorbereitet |
 | `ESPHUB_IQ_LAB` | 0 im Produktimage. `PLLPROBE`, `PLLCAP`, `PLLHOLD`, `PLLTRACE`, `CAP16NW`, `CADENCE`, `SENTINEL` sind damit nicht auf der seriellen Fläche |
 | RX-Gain, CSI, regi2c als Forensic-API | nicht hier. Das bleibt `ESP32.esp-capability` 0.17.4 |
 
