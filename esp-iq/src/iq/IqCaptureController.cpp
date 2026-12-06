@@ -7,6 +7,7 @@
 #if ESPHUB_ENABLE_IQ_MODULE
 
 #include "IqCaptureController.h"
+#include "IqTxPlayer.h"
 
 #include "../core/DiagLog.h"
 
@@ -45,6 +46,7 @@ bool IqCaptureController::ensurePayload(size_t need) {
 
 IqCaptureError IqCaptureController::capture() {
     if (!begun_) return IQ_ERR_NOT_READY;
+    if (iqTxPlaybackRunning()) return IQ_ERR_RADIO;
     if (busy_) return IQ_ERR_BUSY;
     if (!adapter_.supported()) {
         last_.error = IQ_ERR_UNSUPPORTED_TARGET;
@@ -126,6 +128,7 @@ IqCaptureError IqCaptureController::capture() {
 
 IqCaptureError IqCaptureController::cadence(uint16_t count, uint16_t energyMultX100) {
     if (!begun_) return IQ_ERR_NOT_READY;
+    if (iqTxPlaybackRunning()) return IQ_ERR_RADIO;
     if (busy_) return IQ_ERR_BUSY;
     if (!adapter_.supported()) {
         last_.error = IQ_ERR_UNSUPPORTED_TARGET;

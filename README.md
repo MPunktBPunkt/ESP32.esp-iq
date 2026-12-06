@@ -2,7 +2,7 @@
 
 **Modulares IQ-Capture-/RF-Instrumentierungsmodul auf esp-hub-base.**
 
-![Version](https://img.shields.io/badge/version-0.3.9-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 `MPunktBPunkt ESP32 · PLATFORM`
@@ -25,7 +25,7 @@ Technische SoT: [technology-audit](https://github.com/MPunktBPunkt/technology-au
 | CAP16 + IQTX remote (`:8745`) | ✅ |
 | Host IQCAP / FFT / Waterfall / quality | ✅ |
 | SoftAP ON/OFF → CAP16 RMS correlation | ✅ Phase 6 |
-| S3 Polar / Wi-Fi Tone / Raw-IQ TX | UNKNOWN (kein 2. S3) |
+| IQ10 playback (`TX CONFIG/LOAD/START/STOP`, rate 40, channel label) | 0.4.0, `freq_abs` and `power_dbm` UNKNOWN |
 | Absolute LO / dBm / CW-Ton Peak-Lock | UNKNOWN |
 | BLE-Demod | offen (nicht diese Phase) |
 
@@ -101,7 +101,7 @@ Local forensics: [`docs/PHASE0-FORENSICS.md`](docs/PHASE0-FORENSICS.md).
 
 Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
 
-Current version: **0.3.9** (RX command surface on the existing CAP16 path)
+Current version: **0.4.0** (RX command surface plus IQ10 playback)
 
 Serial lab: `IQ HELP` · `IQ CAP` · `CAP16 4096 0` on UART (`/dev/ttyACM0`).  
 Remote: `python3 tools/iqtx_recv.py --host 192.168.178.88 ping` · `cap` / `last`  

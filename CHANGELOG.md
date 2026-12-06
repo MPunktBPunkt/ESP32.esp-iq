@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 — 2026-12-06
+
+Minor, not 0.5.0 and not another 0.3 patch: IQ10 playback is a new product function. The CAP16 dump, pack, CRC, and IQTX path are unchanged, so this is not a major break of the RX contract.
+
+- `TX STATUS`, `TX CONFIG <channel> <rate_msps>`, `TX LOAD`, `TX START`, and `TX STOP` call the existing S3 `iq_tx` loop. The rate command accepts only 40. The channel is a WLAN label. Replies say `freq_abs=UNKNOWN` and `power_dbm=UNKNOWN`.
+- `TX RADIO release` is the explicit handoff A-2026-175 requires. `TX START` does not drop the hub STA by itself. While the hub still holds the radio, start answers `ERR radio_busy`.
+- NCO clear stays forced on. `iq_tx_set_rf_mhz` is not called. There is no amplitude command, no modulator, and no PHY name.
+- Capture while playback is running answers `radio_busy`.
+- The playback file calls rftest entry points that Arduino's `libesp_phy` does not ship. The image links `librftest.a` and `libbttestmode.a` from esp-phy-lib `59c1234`, the blob ESP-IDF v5.5.5 pins, which is the IDF inside Arduino-ESP32 3.3.11. `libbttestmode.a` resolves `bt_testmode_init` for `rftest_init`. It is not a BLE command.
+- The vendored playback file's own SRAM reservation is omitted. `EspSdrCaptureAdapter` already reserves `0x3fcb0000..0x3fce0000`, and a second reservation of `0x3fcd0000..0x3fce0000` aborts boot. The write address is unchanged.
+- The PHY prelude asks for dynamic Wi-Fi buffers. The Arduino sdkconfig default is eight static TX DMA buffers, and those do not fit beside that RX reservation. The prelude is still torn down before playback. A failed init names the prelude call and the `esp_err` code.
+
 ## 0.3.9 — 2026-12-06
 
 Patch, not 0.4.0: the CAP16 dump, pack, CRC, and IQTX path are unchanged, and TX is not in this image. The product serial contract is the existing `IQ` commands. `RX` names are aliases of those commands, with the same argument order and the same replies.

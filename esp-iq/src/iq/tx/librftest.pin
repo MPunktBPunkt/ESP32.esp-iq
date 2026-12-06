@@ -1,0 +1,3 @@
+esp-phy-lib 59c1234e929212aec0fdda75769b759951235536
+Pinned by ESP-IDF v5.5.5, the IDF inside Arduino-ESP32 3.3.11.
+librftest.a supplies the playback entry points. libbttestmode.a supplies bt_testmode_init, which rftest_init references. Neither archive is a BLE or 802.15.4 product feature.

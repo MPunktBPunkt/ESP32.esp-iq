@@ -20,6 +20,10 @@
  * Optional second STA (e.g. travel hotspot) is stored in NVS and joined via
  * WiFiMulti without replacing the primary WiFiManager credentials.
  */
+/** While set, maintain() does not reconnect. Playback needs the radio. */
+void networkWifiHoldReconnect(bool hold);
+bool networkWifiReconnectHeld();
+
 class NetworkWifi {
 public:
     void checkResetButton();

@@ -37,6 +37,7 @@ enum IqCaptureError : uint8_t {
     IQ_ERR_INCOMPLETE,  // marker remained in buffer
     IQ_ERR_CRC,         // internal CRC self-check failed (should not happen)
     IQ_ERR_NOT_READY,
+    IQ_ERR_RADIO,  // playback owns the radio; capture is refused
 };
 
 /** A-2026-135 live read after one tune. Bytes are raw regi2c values. */
@@ -266,6 +267,8 @@ inline const char* iqErrorName(IqCaptureError e) {
             return "crc";
         case IQ_ERR_NOT_READY:
             return "not_ready";
+        case IQ_ERR_RADIO:
+            return "radio_busy";
         default:
             return "unknown";
     }

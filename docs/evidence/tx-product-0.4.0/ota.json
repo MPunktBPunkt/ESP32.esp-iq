@@ -1,0 +1,134 @@
+{
+  "when": "2026-12-06T15:46:02Z",
+  "image_sha256": "3c9f8ea6035f281767ef16f720f752e60d3355804d7fbdfb914dc3fe0d1b612f",
+  "image_bytes": 1308208,
+  "ports": {
+    "88": "/dev/ttyACM0",
+    "89": "/dev/ttyACM1"
+  },
+  "directions": [
+    {
+      "tx": "88",
+      "rx": "89",
+      "failures": [],
+      "tx_boot": "ER web arg=0 depth=1\n[WEB] http://192.168.178.88/\r\n[CKPT] LEAVE web arg=0 depth=0\n[BC] web_up arg=0\n[SYS] state=services_up (from wifi_up)\n[MOD] begin iq\n[IQ] EspSdrCaptureAdapter begin pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\n[IQ] CaptureController ready supported=1\n[IQ] SerialLab ready (IQ HELP / CAP16)\n[IQ] IqRemoteTcp begin port=8745\n[IQ] IqRemoteTcp listen 192.168.178.88:8745\n[IQ] module enabled\n[IQ] module initialized (phase5, CAP16+IQTX)\n[IQ] targetSupported=1\n[CKPT] ",
+      "rx_boot": "TER web arg=0 depth=1\n[WEB] http://192.168.178.89/\r\n[CKPT] LEAVE web arg=0 depth=0\n[BC] web_up arg=0\n[SYS] state=services_up (from wifi_up)\n[MOD] begin iq\n[IQ] EspSdrCaptureAdapter begin pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\n[IQ] CaptureController ready supported=1\n[IQ] SerialLab ready (IQ HELP / CAP16)\n[IQ] IqRemoteTcp begin port=8745\n[IQ] IqRemoteTcp listen 192.168.178.89:8745\n[IQ] module enabled\n[IQ] module initialized (phase5, CAP16+IQTX)\n[IQ] targetSupported=1\n[CKPT]",
+      "tx_rx_smoke": {
+        "status": "IQSTATUS supported=1 enabled=1 busy=0 capture_state=idle cfg_n=4096 cfg_rate=0 fs_hz=80000000 cfg_freq=2442 cfg_freq_label=2442 freq_abs=UNKNOWN last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready trigger_mode=off trigger_threshold=none trigger_source=none trigger_eval=host hardware_pretrigger=NOT_PROVEN pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+        "config": "OK n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN",
+        "capture": {
+          "dump": "DATA 16380 e29a2fa8 1028",
+          "crc_match": true,
+          "peak_hz": -7921875.0,
+          "rms": 39.562770637467,
+          "attempt": 1,
+          "line": "IQCAP id=1 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=e29a2fa8 valid=1 us=1028 err=ok"
+        }
+      },
+      "rx_rx_smoke": {
+        "status": "IQSTATUS supported=1 enabled=1 busy=0 capture_state=idle cfg_n=4096 cfg_rate=0 fs_hz=80000000 cfg_freq=2442 cfg_freq_label=2442 freq_abs=UNKNOWN last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready trigger_mode=off trigger_threshold=none trigger_source=none trigger_eval=host hardware_pretrigger=NOT_PROVEN pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+        "config": "OK n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN",
+        "capture": {
+          "dump": "DATA 16380 8c785353 1027",
+          "crc_match": true,
+          "peak_hz": -7921875.0,
+          "rms": 54.292447368578266,
+          "attempt": 1,
+          "line": "IQCAP id=1 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=8c785353 valid=1 us=1027 err=ok"
+        }
+      },
+      "tx_status_before": "TXSTATUS enabled=1 state=idle radio_owner=hub configured=0 channel=0 rate_msps=0 fs_hz=0 n=0 loaded=0 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "bad_rate": "ERR bad_rate",
+      "tx_config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start_before_load": "ERR load",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "start_before_release": "ERR radio_busy",
+      "off": {
+        "line": "IQCAP id=4 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=4e856d14 valid=1 us=1028 err=ok",
+        "dump": "DATA 16380 4e856d14 1028",
+        "crc_match": true,
+        "peak_hz": -7919921.875,
+        "rms": 11.917043847613135,
+        "attempt": 3
+      },
+      "release": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "on": {
+        "line": "IQCAP id=7 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=333f8252 valid=1 us=1028 err=ok",
+        "dump": "DATA 16380 333f8252 1028",
+        "crc_match": true,
+        "peak_hz": 998046.875,
+        "rms": 91.84125265840885,
+        "attempt": 3
+      },
+      "stop": "STOPPED running=0 radio_owner=tx state=stopped",
+      "tx_status_after": "TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "pass": true
+    },
+    {
+      "tx": "89",
+      "rx": "88",
+      "failures": [],
+      "tx_boot": "TER web arg=0 depth=1\n[WEB] http://192.168.178.89/\r\n[CKPT] LEAVE web arg=0 depth=0\n[BC] web_up arg=0\n[SYS] state=services_up (from wifi_up)\n[MOD] begin iq\n[IQ] EspSdrCaptureAdapter begin pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\n[IQ] CaptureController ready supported=1\n[IQ] SerialLab ready (IQ HELP / CAP16)\n[IQ] IqRemoteTcp begin port=8745\n[IQ] IqRemoteTcp listen 192.168.178.89:8745\n[IQ] module enabled\n[IQ] module initialized (phase5, CAP16+IQTX)\n[IQ] targetSupported=1\n[CKPT]",
+      "rx_boot": "8.178.88 Name: Esp-iq Hub: 192.168.178.113:8093\r\n[CKPT] LEAVE wifi arg=0 depth=0\n[SYS] state=wifi_up (from wifi_connecting)\n[BC] wifi_up arg=0\n[mDNS] esphub--68B6B329339C.local\r\n[CKPT] ENTER web arg=0 depth=1\n[WEB] http://192.168.178.88/\r\n[CKPT] LEAVE web arg=0 depth=0\n[BC] web_up arg=0\n[SYS] state=services_up (from wifi_up)\n[MOD] begin iq\n[IQ] EspSdrCaptureAdapter begin pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\n[IQ] CaptureController ready supported=1\n[IQ] SerialLab ready (I",
+      "tx_rx_smoke": {
+        "status": "IQSTATUS supported=1 enabled=1 busy=0 capture_state=idle cfg_n=4096 cfg_rate=0 fs_hz=80000000 cfg_freq=2442 cfg_freq_label=2442 freq_abs=UNKNOWN last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready trigger_mode=off trigger_threshold=none trigger_source=none trigger_eval=host hardware_pretrigger=NOT_PROVEN pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+        "config": "OK n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN",
+        "capture": {
+          "dump": "DATA 16380 01ffb296 1028",
+          "crc_match": true,
+          "peak_hz": -7921875.0,
+          "rms": 37.51510074467059,
+          "attempt": 1,
+          "line": "IQCAP id=1 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=01ffb296 valid=1 us=1028 err=ok"
+        }
+      },
+      "rx_rx_smoke": {
+        "status": "IQSTATUS supported=1 enabled=1 busy=0 capture_state=idle cfg_n=4096 cfg_rate=0 fs_hz=80000000 cfg_freq=2442 cfg_freq_label=2442 freq_abs=UNKNOWN last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready trigger_mode=off trigger_threshold=none trigger_source=none trigger_eval=host hardware_pretrigger=NOT_PROVEN pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+        "config": "OK n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN",
+        "capture": {
+          "dump": "DATA 16380 ef06c17e 1028",
+          "crc_match": true,
+          "peak_hz": 6005859.375,
+          "rms": 24.233468365279226,
+          "attempt": 1,
+          "line": "IQCAP id=1 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=ef06c17e valid=1 us=1028 err=ok"
+        }
+      },
+      "tx_status_before": "TXSTATUS enabled=1 state=idle radio_owner=hub configured=0 channel=0 rate_msps=0 fs_hz=0 n=0 loaded=0 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "bad_rate": "ERR bad_rate",
+      "tx_config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start_before_load": "ERR load",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "start_before_release": "ERR radio_busy",
+      "off": {
+        "line": "IQCAP id=2 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=960272b2 valid=1 us=1028 err=ok",
+        "dump": "DATA 16380 960272b2 1028",
+        "crc_match": true,
+        "peak_hz": 7201171.875,
+        "rms": 9.530178273479354,
+        "attempt": 1
+      },
+      "release": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "on": {
+        "line": "IQCAP id=3 n=16380 rate=6 fs_hz=16000000 freq_label=2412 freq_abs=UNKNOWN bytes=32760 crc=ce631629 valid=1 us=1028 err=ok",
+        "dump": "DATA 16380 ce631629 1028",
+        "crc_match": true,
+        "peak_hz": 998046.875,
+        "rms": 91.23854570422647,
+        "attempt": 1
+      },
+      "stop": "STOPPED running=0 radio_owner=tx state=stopped",
+      "tx_status_after": "TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

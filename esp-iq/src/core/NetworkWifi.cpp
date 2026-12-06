@@ -116,7 +116,18 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
                    " Name: " + deviceName + " Hub: " + hubHost + ":" + String(hubPort));
 }
 
+static bool s_holdReconnect;
+
+void networkWifiHoldReconnect(bool hold) {
+    s_holdReconnect = hold;
+}
+
+bool networkWifiReconnectHeld() {
+    return s_holdReconnect;
+}
+
 void NetworkWifi::maintain() {
+    if (s_holdReconnect) return;
     if (EventCounters::pollWifi() == EventCounters::WifiEdge::Lost) {
         PanicTail::breadcrumb(PanicTail::WifiLost);
     }

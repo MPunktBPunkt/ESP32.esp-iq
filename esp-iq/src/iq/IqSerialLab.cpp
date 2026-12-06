@@ -8,6 +8,7 @@
 
 #include "IqSerialLab.h"
 
+#include "IqTxPlayer.h"
 #include "../core/DiagLog.h"
 
 #include <ctype.h>
@@ -15,8 +16,12 @@
 #include <string.h>
 
 #include <esp_heap_caps.h>
+#include <esp_rom_crc.h>
+#include <esp_timer.h>
 
 #include <esp_wifi.h>
+
+#include "tx/iq_tx.h"
 
 namespace IqSerialLab {
 
@@ -109,6 +114,10 @@ static void replyCapture() {
         return;
     }
     IqCaptureError e = ctrl_->capture();
+    if (e == IQ_ERR_RADIO) {
+        reply("ERR radio_busy\n");
+        return;
+    }
     const IqCaptureResult& r = ctrl_->last();
     char buf[240];
     snprintf(buf, sizeof(buf),
@@ -171,6 +180,138 @@ static void sendCap16Framing(const IqCaptureResult& r) {
     Serial.write(r.payload, r.payloadBytes);
 }
 
+static void replyTxStatus() {
+    IqTxView v;
+    iqTxView(&v);
+    char buf[256];
+    snprintf(buf, sizeof(buf),
+             "TXSTATUS enabled=1 state=%s radio_owner=%s configured=%d channel=%u "
+             "rate_msps=%u fs_hz=%lu n=%u loaded=%d running=%d nco_clear=forced "
+             "freq_abs=UNKNOWN power_dbm=UNKNOWN\n",
+             v.state, v.radioOwner, v.configured, v.channel, v.rateMsps,
+             v.configured ? 40000000ul : 0ul, (unsigned)v.samples, v.loaded, v.running);
+    reply(buf);
+}
+
+static void replyTxConfig(const char* args) {
+    unsigned channel = 0, rate = 0;
+    char extra = 0;
+    if (sscanf(args, "%u %u %c", &channel, &rate, &extra) != 2) {
+        reply("ERR cfg\n");
+        return;
+    }
+    const char* err = "ok";
+    if (!iqTxConfig(channel, rate, &err)) {
+        char buf[40];
+        snprintf(buf, sizeof(buf), "ERR %s\n", err);
+        reply(buf);
+        return;
+    }
+    char buf[160];
+    snprintf(buf, sizeof(buf),
+             "OK channel=%u rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\n",
+             channel);
+    reply(buf);
+}
+
+static void replyTxLoad(const char* args) {
+    unsigned n = 0, crc = 0;
+    char extra = 0;
+    if (sscanf(args, "%u %x %c", &n, &crc, &extra) != 2) {
+        reply("ERR load\n");
+        return;
+    }
+    const iq_tx_caps_t* caps = iq_tx_capabilities();
+    if (n < 256 || n > caps->max_samples) {
+        reply("ERR bad_samples\n");
+        return;
+    }
+    if (n % caps->loop_alignment_samples) {
+        reply("ERR align\n");
+        return;
+    }
+    if (iqTxPlaybackRunning() || (ctrl_ && ctrl_->busy())) {
+        reply("ERR busy\n");
+        return;
+    }
+    char ready[32];
+    snprintf(ready, sizeof(ready), "READY %u\n", n * 4u);
+    reply(ready);
+
+    uint32_t* words = (uint32_t*)heap_caps_malloc((size_t)n * sizeof(uint32_t), MALLOC_CAP_8BIT);
+    if (!words) {
+        reply("ERR no_mem\n");
+        return;
+    }
+    uint8_t* raw = (uint8_t*)words;
+    const size_t need = (size_t)n * 4u;
+    size_t got = 0;
+    const int64_t t0 = esp_timer_get_time();
+    while (got < need && (esp_timer_get_time() - t0) < 20000000) {
+        const int chunk = Serial.readBytes(raw + got, need - got);
+        if (chunk > 0) got += (size_t)chunk;
+    }
+    if (got != need) {
+        heap_caps_free(words);
+        reply("ERR timeout\n");
+        return;
+    }
+    const uint32_t sum = esp_rom_crc32_le(0, raw, need);
+    if (sum != crc) {
+        heap_caps_free(words);
+        char buf[40];
+        snprintf(buf, sizeof(buf), "ERR crc %08lx\n", (unsigned long)sum);
+        reply(buf);
+        return;
+    }
+    const char* err = "ok";
+    if (!iqTxStore(words, n, &err)) {
+        heap_caps_free(words);
+        char buf[40];
+        snprintf(buf, sizeof(buf), "ERR %s\n", err);
+        reply(buf);
+        return;
+    }
+    heap_caps_free(words);
+    char buf[80];
+    snprintf(buf, sizeof(buf), "LOADED n=%u crc=%08lx format=IQ10\n", n, (unsigned long)sum);
+    reply(buf);
+}
+
+static void replyTxStart() {
+    const char* err = "ok";
+    if (!iqTxStart(ctrl_ && ctrl_->busy(), &err)) {
+        char buf[40];
+        snprintf(buf, sizeof(buf), "ERR %s\n", err);
+        reply(buf);
+        return;
+    }
+    IqTxView v;
+    iqTxView(&v);
+    char buf[200];
+    snprintf(buf, sizeof(buf),
+             "STARTED n=%u channel=%u rate_msps=40 nco_clear=forced "
+             "freq_abs=UNKNOWN power_dbm=UNKNOWN\n",
+             (unsigned)v.samples, v.channel);
+    reply(buf);
+}
+
+static void replyTxStop() {
+    const char* err = "ok";
+    if (!iqTxStop(&err)) {
+        char buf[40];
+        snprintf(buf, sizeof(buf), "ERR %s\n", err);
+        reply(buf);
+        return;
+    }
+    IqTxView v;
+    iqTxView(&v);
+    char buf[120];
+    snprintf(buf, sizeof(buf), "STOPPED running=%d radio_owner=%s state=%s\n", v.running,
+             v.radioOwner, v.state);
+    reply(buf);
+}
+
 static void handleLine(const String& raw) {
     String s = raw;
     s.trim();
@@ -183,6 +324,9 @@ static void handleLine(const String& raw) {
               "IQ CAP|RX CAPTURE|IQ DUMP|CAP16 <n> <rate>|WIFICH|"
               "IQ TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|RX TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|"
               "freq_abs=UNKNOWN|trigger_eval=host|hardware_pretrigger=NOT_PROVEN\n");
+        reply("TX HELP product|TX STATUS|TX CONFIG <channel 1..13> <rate_msps>|"
+              "TX LOAD <n> <crc32>|TX RADIO release|TX START|TX STOP|"
+              "rate_msps=40|freq_abs=UNKNOWN|power_dbm=UNKNOWN|nco_clear=forced\n");
 #if ESPHUB_IQ_LAB
         reply("IQ LAB CAP16NW|CADENCE|SENTINEL|PLLPROBE|PLLCAP|PLLHOLD|PLLTRACE\n");
 #endif
@@ -256,6 +400,63 @@ static void handleLine(const String& raw) {
             return;
         }
         sendCap16Framing(ctrl_->last());
+        return;
+    }
+    if (s.equalsIgnoreCase("TX HELP") || s.equalsIgnoreCase("TX STATUS")) {
+        if (s.equalsIgnoreCase("TX HELP")) {
+            reply("TX HELP product|TX STATUS|TX CONFIG <channel 1..13> <rate_msps>|"
+                  "TX LOAD <n> <crc32>|TX RADIO release|TX START|TX STOP|"
+                  "rate_msps=40|freq_abs=UNKNOWN|power_dbm=UNKNOWN|nco_clear=forced\n");
+        } else {
+            replyTxStatus();
+        }
+        return;
+    }
+    if (upperPrefix(s, "TX CONFIG ")) {
+        replyTxConfig(s.c_str() + 10);
+        return;
+    }
+    if (s.equalsIgnoreCase("TX CONFIG")) {
+        reply("ERR cfg\n");
+        return;
+    }
+    if (upperPrefix(s, "TX LOAD ")) {
+        replyTxLoad(s.c_str() + 8);
+        return;
+    }
+    if (s.equalsIgnoreCase("TX LOAD")) {
+        reply("ERR load\n");
+        return;
+    }
+    if (s.equalsIgnoreCase("TX RADIO release")) {
+        if (ctrl_ && ctrl_->busy()) {
+            reply("ERR busy\n");
+            return;
+        }
+        const char* err = "ok";
+        if (!iqTxRelease(&err)) {
+            char buf[40];
+            snprintf(buf, sizeof(buf), "ERR %s\n", err);
+            reply(buf);
+            return;
+        }
+        reply("OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN\n");
+        return;
+    }
+    if (upperPrefix(s, "TX RADIO")) {
+        reply("ERR radio\n");
+        return;
+    }
+    if (s.equalsIgnoreCase("TX START")) {
+        replyTxStart();
+        return;
+    }
+    if (s.equalsIgnoreCase("TX STOP")) {
+        replyTxStop();
+        return;
+    }
+    if (upperPrefix(s, "TX ")) {
+        reply("ERR unknown\n");
         return;
     }
 #if ESPHUB_IQ_LAB
