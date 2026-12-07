@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "host" / "analyzer-web"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from product_analysis import build_analysis, complex_spectrum  # noqa: E402
-from spectrum_trace import SpectrumTrace, mean_power, relative_db  # noqa: E402
+from spectrum_trace import SpectrumTrace, display_peak, mean_power, relative_db, smooth_display  # noqa: E402
 
 FS = 16_000_000
 
@@ -117,6 +117,36 @@ def main() -> None:
     if not reset["axis_reset"] or reset["power"] != [9.0, 1.0, 1.0] or reset["count"] != 1:
         raise SystemExit(f"axis mix {reset['axis_reset']} {reset['power']} {reset['count']}")
     print("PASS axis reset")
+
+    tuned = SpectrumTrace()
+    tuned.configure("max_hold", 8)
+    first = spec([1.0, 5.0, 3.0])
+    first["tune_label_mhz"] = 2412
+    second = spec([2.0, 4.0, 6.0])
+    second["tune_label_mhz"] = 2437
+    tuned.push(first)
+    moved = tuned.push(second)
+    if not moved["axis_reset"] or moved["power"] != [2.0, 4.0, 6.0] or moved["count"] != 1:
+        raise SystemExit(f"tune mix {moved['axis_reset']} {moved['power']} {moved['count']}")
+    if moved["tune_label_mhz"] != 2437:
+        raise SystemExit("tune label was dropped")
+    print("PASS tune label resets the trace")
+
+    raw = [0.0, 9.0, 0.0, 8.0, 8.0, 8.0]
+    if smooth_display(raw, "off") != raw:
+        raise SystemExit("VBW off changed the trace")
+    freqs = [-3_000_000.0, -2_000_000.0, -1_000_000.0, 1_000_000.0, 2_000_000.0, 3_000_000.0]
+    plain = display_peak(freqs, raw, "off")
+    soft = display_peak(freqs, raw, "low")
+    if plain["peak_bin_shifted"] != 1:
+        raise SystemExit(f"raw peak {plain['peak_bin_shifted']}")
+    if soft["peak_bin_shifted"] == plain["peak_bin_shifted"]:
+        raise SystemExit("VBW peak stayed on the unsmoothed bin")
+    if soft["magnitude_dbfs"] == raw:
+        raise SystemExit("VBW low did not smooth")
+    if smooth_display(raw, "low")[1] != 3.0:
+        raise SystemExit("VBW low window")
+    print("PASS display smoothing")
 
     samples = [cmath.rect(80.0, 2.0 * math.pi * 2_000_000 * k / FS) for k in range(8192)]
     measured = complex_spectrum(samples, FS)

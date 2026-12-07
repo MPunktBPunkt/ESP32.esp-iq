@@ -74,10 +74,28 @@
       <aside class="rail">
         <fieldset>
           <legend>Frequency</legend>
+          <label>Channel
+            <select id="rxChannel">
+              <option value="2412" selected>CH1 — 2412 MHz</option>
+              <option value="2417">CH2 — 2417 MHz</option>
+              <option value="2422">CH3 — 2422 MHz</option>
+              <option value="2427">CH4 — 2427 MHz</option>
+              <option value="2432">CH5 — 2432 MHz</option>
+              <option value="2437">CH6 — 2437 MHz</option>
+              <option value="2442">CH7 — 2442 MHz</option>
+              <option value="2447">CH8 — 2447 MHz</option>
+              <option value="2452">CH9 — 2452 MHz</option>
+              <option value="2457">CH10 — 2457 MHz</option>
+              <option value="2462">CH11 — 2462 MHz</option>
+              <option value="2467">CH12 — 2467 MHz</option>
+              <option value="2472">CH13 — 2472 MHz</option>
+            </select>
+          </label>
+          <p class="hint" id="tuneRead">Wi-Fi CH1 · 2412 MHz label. Absolute RF UNKNOWN.</p>
           <label>View center <input id="viewCenter" type="number" value="0" step="0.1" /> MHz</label>
           <label>Span <input id="viewSpan" type="number" value="16" min="0.2" step="0.1" /> MHz</label>
           <p class="hint" id="viewLimits">Start −8.000 MHz · Stop +8.000 MHz. Baseband window of this capture. Not an RF carrier.</p>
-          <p class="hint" id="mixDown">View center is the baseband window, not an RF carrier. The mix-down command is the CAP16 label.</p>
+          <p class="hint" id="mixDown">View center is the baseband window, not an RF carrier. The channel is the CAP16 tune label.</p>
         </fieldset>
         <fieldset>
           <legend>Sweep</legend>
@@ -89,17 +107,6 @@
         <fieldset>
           <legend>Trigger</legend>
           <p class="hint">Free run. Power and hardware trigger are NOT_IMPLEMENTED on this acquire.</p>
-        </fieldset>
-        <fieldset>
-          <legend>Display</legend>
-          <label class="choice"><input id="showGrid" type="checkbox" checked /> Grid</label>
-          <label class="choice"><input id="showPeak" type="checkbox" checked /> Peak marker</label>
-          <label>Scale
-            <select id="ampScale">
-              <option value="auto" selected>Auto</option>
-              <option value="peak">Around peak</option>
-            </select>
-          </label>
         </fieldset>
         <fieldset>
           <legend>Trace</legend>
@@ -121,8 +128,27 @@
               <option value="64">64</option>
             </select>
           </label>
+          <label>VBW
+            <select id="vbw">
+              <option value="off" selected>Off</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
           <button id="btnClearTrace" type="button">CLEAR TRACE</button>
-          <p class="hint" id="traceStatus">Normal shows this capture. Average, max hold, and min hold change the spectrum curve only.</p>
+          <p class="hint" id="traceStatus">Normal shows this capture. Average combines captures. VBW only smooths the drawing.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Display</legend>
+          <label class="choice"><input id="showGrid" type="checkbox" checked /> Grid</label>
+          <label class="choice"><input id="showPeak" type="checkbox" checked /> Peak marker</label>
+          <label>Scale
+            <select id="ampScale">
+              <option value="auto" selected>Auto</option>
+              <option value="peak">Around peak</option>
+            </select>
+          </label>
         </fieldset>
         <fieldset>
           <legend>RX</legend>
@@ -155,18 +181,42 @@
         </span>
       </label>
       <p class="io" id="txIo">USB —</p>
-      <label>Signal
-        <select id="txWave">
-          <option value="tone" selected>IQ10 tone</option>
-          <option value="file">IQ10 file</option>
-        </select>
-      </label>
-      <label id="txFreqLabel">Frequency in the IQ words <input id="txFreq" type="number" value="1" min="0.001" step="0.001" /> MHz</label>
-      <p class="hint">Sample rate 40 MS/s. The frequency is the tone inside the IQ words, not a measured carrier. Amplitude is a count, not dBm.</p>
-      <label>Amplitude <input id="txAmp" type="number" value="400" min="0" max="511" /></label>
-      <label>Samples <input id="txSamples" type="number" value="2560" min="256" max="16128" step="256" /></label>
-      <label class="file" id="txFileLabel" hidden>IQ10 file <input id="txFile" type="file" /></label>
-      <p class="limit">Single burst is NOT_IMPLEMENTED. Transmit repeats the loaded block until stop.</p>
+      <fieldset>
+        <legend>Channel</legend>
+        <label>Channel label
+          <select id="txChannel">
+            <option value="1" selected>CH1 — 2412 MHz</option>
+            <option value="2">CH2 — 2417 MHz</option>
+            <option value="3">CH3 — 2422 MHz</option>
+            <option value="4">CH4 — 2427 MHz</option>
+            <option value="5">CH5 — 2432 MHz</option>
+            <option value="6">CH6 — 2437 MHz</option>
+            <option value="7">CH7 — 2442 MHz</option>
+            <option value="8">CH8 — 2447 MHz</option>
+            <option value="9">CH9 — 2452 MHz</option>
+            <option value="10">CH10 — 2457 MHz</option>
+            <option value="11">CH11 — 2462 MHz</option>
+            <option value="12">CH12 — 2467 MHz</option>
+            <option value="13">CH13 — 2472 MHz</option>
+          </select>
+        </label>
+        <p class="hint" id="txTune">Channel label CH1 · 2412 MHz label. RF carrier UNKNOWN.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Playback</legend>
+        <label>Signal
+          <select id="txWave">
+            <option value="tone" selected>IQ10 tone</option>
+            <option value="file">IQ10 file</option>
+          </select>
+        </label>
+        <label id="txFreqLabel">Tone inside the IQ words <input id="txFreq" type="number" value="1" min="0.001" step="0.001" /> MHz</label>
+        <label>Amplitude <input id="txAmp" type="number" value="400" min="0" max="511" /> counts</label>
+        <label>Words <input id="txSamples" type="number" value="2560" min="256" max="16128" step="256" /></label>
+        <label class="file" id="txFileLabel" hidden>IQ10 file <input id="txFile" type="file" /></label>
+        <p class="hint" id="txPlayback">Loaded IQ block · 2560 IQ10 words · continuous repeat until STOP · amplitude 400 counts.</p>
+        <p class="limit">Single burst is NOT IMPLEMENTED. The tone is inside the IQ words at 40 MS/s, not an RF carrier.</p>
+      </fieldset>
       <button id="btnTransmit" type="button" class="acquire">TRANSMIT</button>
       <p class="txstate" id="txState">READY</p>
       <p class="hint" id="txDetail"></p>
@@ -215,6 +265,6 @@ Power UNKNOWN</pre>
       <div id="evSpectra"></div>
     </div>
   </section>
-  <script src="/app.js?v=7"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>

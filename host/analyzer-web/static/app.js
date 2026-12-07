@@ -187,20 +187,26 @@ const deviceChecks = new Map();
 let expectedFw = "";
 let mixDown = null;
 
+function selectedTune() {
+  const mhz = Number(document.getElementById("rxChannel").value) || 2412;
+  return { mhz, channel: 1 + (mhz - 2412) / 5 };
+}
+
 function paintMix() {
-  const el = document.getElementById("mixDown");
-  const ch = document.getElementById("chMix");
-  if (!mixDown || mixDown.command_label_mhz == null) {
-    el.textContent = "View center is the baseband window, not an RF carrier. The mix-down command is the CAP16 label.";
-    ch.textContent = "CH —";
-    return;
+  const tune = selectedTune();
+  const shown = lastAcquire && lastAcquire.downconversion;
+  document.getElementById("tuneRead").textContent =
+    `Wi-Fi CH${tune.channel} · ${tune.mhz} MHz label. Absolute RF UNKNOWN.`;
+  const bar = document.getElementById("chMix");
+  if (shown && Number(shown.command_label_mhz) !== tune.mhz) {
+    bar.textContent = `TUNE CH${tune.channel} · capture CH${shown.wifi_channel}`;
+  } else {
+    bar.textContent = `CH${tune.channel} · ${tune.mhz} MHz label`;
   }
-  const channel = mixDown.wifi_channel == null ? "no Wi-Fi channel" : `channel ${mixDown.wifi_channel}`;
-  el.textContent =
-    `View center is baseband, not an RF carrier. Mix-down command: ${channel}, ${mixDown.command_label_mhz} MHz label. Absolute RF UNKNOWN.`;
-  ch.textContent = mixDown.wifi_channel == null
-    ? `${mixDown.command_label_mhz} MHz cmd`
-    : `CH ${mixDown.wifi_channel} · ${mixDown.command_label_mhz} MHz cmd`;
+  const same = !shown || Number(shown.command_label_mhz) === tune.mhz;
+  document.getElementById("mixDown").textContent = same
+    ? `Selected tune is Wi-Fi CH${tune.channel}, ${tune.mhz} MHz label. View center is baseband. Absolute RF UNKNOWN.`
+    : `Selected tune is Wi-Fi CH${tune.channel}, ${tune.mhz} MHz label. The capture on screen used ${shown.command_label_mhz} MHz. Press ACQUIRE. Absolute RF UNKNOWN.`;
 }
 
 function fillDeviceSelect(sel, devices, prefer) {
@@ -327,6 +333,7 @@ function updateChannel() {
     : "";
   document.getElementById("acqTime").textContent =
     `Time ${ms.toFixed(3)} ms per CAP16 window.${averageNote} Continuous keeps acquiring until STOP.`;
+  paintMix();
 }
 
 let lastAcquire = null;
@@ -365,8 +372,9 @@ function paintTrace(row) {
     return;
   }
   const reset = trace && trace.axis_reset ? " Trace reset because the FFT axis changed." : "";
+  const vbw = document.getElementById("vbw").value || "off";
   hint.textContent =
-    `${label}. Average is the mean of linear FFT power, then dB. Not an I/Q filter. Constellation and I/Q stay the last capture.${reset}`;
+    `${label}. VBW ${vbw}. Average is the mean of linear FFT power, then dB. VBW only smooths the drawing. Constellation and I/Q stay the last capture.${reset}`;
 }
 
 const VIEW_CANVAS = {
@@ -394,6 +402,49 @@ function showPlot(name) {
   const canvas = document.getElementById(VIEW_CANVAS[name]);
   canvas.hidden = false;
   return canvas;
+}
+
+const VBW_BINS = { off: 1, low: 3, medium: 7, high: 15 };
+
+function smoothDb(values, level) {
+  const width = VBW_BINS[level] || 1;
+  if (width <= 1) return values.slice();
+  const half = Math.floor(width / 2);
+  const out = new Array(values.length);
+  for (let i = 0; i < values.length; i += 1) {
+    const start = Math.max(0, i - half);
+    const stop = Math.min(values.length, i + half + 1);
+    let sum = 0;
+    for (let k = start; k < stop; k += 1) sum += values[k];
+    out[i] = sum / (stop - start);
+  }
+  return out;
+}
+
+function displayedSpectrum(spec) {
+  const level = document.getElementById("vbw").value || "off";
+  const db = smoothDb(spec.magnitude_dbfs, level);
+  let bestI = -1;
+  let best = -Infinity;
+  db.forEach((mag, index) => {
+    if (Math.abs(spec.frequencies_bb_hz[index]) < 200000) return;
+    if (mag > best) {
+      best = mag;
+      bestI = index;
+    }
+  });
+  const peakHz = bestI >= 0 ? spec.frequencies_bb_hz[bestI] : spec.peak_bb_hz;
+  const nfft = spec.fft_size || db.length;
+  return {
+    ...spec,
+    magnitude_dbfs: db,
+    peak_bb_hz: peakHz,
+    peak_dbfs: bestI >= 0 ? best : spec.peak_dbfs,
+    peak_bin: bestI >= 0 ? (bestI + Math.floor(nfft / 2)) % nfft : spec.peak_bin,
+    overlays: [{ kind: "peak", bb_start_hz: peakHz, bb_stop_hz: peakHz }],
+    vbw: level,
+    vbw_bins: VBW_BINS[level] || 1,
+  };
 }
 
 function viewedSpectrum(row) {
@@ -530,7 +581,8 @@ function paintAcquire(row) {
     document.getElementById("specAxis").textContent = component.note || "This spectrum is not available for the capture.";
     return;
   }
-  const source = component ? componentPlot(component) : row;
+  const shown = component ? null : displayedSpectrum(row.spectrum);
+  const source = component ? componentPlot(component) : { spectrum: shown };
   const spec = viewedSpectrum(source);
   const canvas = showPlot(currentView === "spectrum" ? "spectrum" : currentView);
   const ctx = clearCanvas(canvas);
@@ -546,12 +598,16 @@ function paintAcquire(row) {
   document.getElementById("yScale").textContent =
     scale.ymax == null ? "Y —" : `Y ${scale.ymax.toFixed(1)} … ${scale.ymin.toFixed(1)} dB rel`;
   const kind = currentView === "i-spectrum" ? "I Spectrum" : currentView === "q-spectrum" ? "Q Spectrum" : "Spectrum";
+  if (shown) {
+    document.getElementById("peakRead").textContent =
+      `Trace peak ${shown.peak_bb_hz} Hz · bin ${shown.peak_bin} · VBW ${shown.vbw} · ${captureLine}`;
+  }
   if (component && component.peak_bb_hz != null) {
     document.getElementById("peakRead").textContent =
       `${kind} peak ${component.peak_bb_hz} Hz · bin ${component.peak_bin} · ${captureLine}`;
   }
   document.getElementById("specAxis").textContent =
-    `${kind} ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${spec.fft_size || m.fft_size} FFT · Δf ${spec.frequency_resolution_hz || m.frequency_resolution_hz} Hz. ${traceLabel(row.trace)}. ${same} Y is relative dB of the visible curve, not dBm. Absolute RF UNKNOWN.`;
+    `${kind} ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${spec.fft_size || m.fft_size} FFT · Δf ${spec.frequency_resolution_hz || m.frequency_resolution_hz} Hz. ${traceLabel(row.trace)}. ${shown ? `VBW ${shown.vbw} (${shown.vbw_bins} bin). ` : ""}${same} Y is relative dB of the visible curve, not dBm. Absolute RF UNKNOWN.`;
 }
 
 function setView(name) {
@@ -581,6 +637,7 @@ async function acquireOnce() {
       rate_code: Number(document.getElementById("rxRate").value),
       trace_mode: traceMode(),
       averages: averageCount(),
+      label_mhz: selectedTune().mhz,
     }),
   });
   traceCleared = false;
@@ -599,6 +656,7 @@ document.getElementById("btnAcquire").onclick = async () => {
   }
   if (sweepMode() === "continuous") {
     continuous = true;
+    document.getElementById("rxChannel").disabled = true;
     btn.textContent = "STOP";
     btn.classList.add("stop");
     setRun("ACQUIRING");
@@ -614,10 +672,12 @@ document.getElementById("btnAcquire").onclick = async () => {
     }
     btn.textContent = "ACQUIRE";
     btn.classList.remove("stop");
+    document.getElementById("rxChannel").disabled = false;
     if (document.getElementById("runState").textContent !== "ERROR") setRun("READY");
     return;
   }
   btn.disabled = true;
+  document.getElementById("rxChannel").disabled = true;
   setRun("ACQUIRING");
   try {
     if (traceMode() === "average" && averageCount() > 1) {
@@ -637,6 +697,7 @@ document.getElementById("btnAcquire").onclick = async () => {
   } finally {
     btn.textContent = "ACQUIRE";
     btn.disabled = false;
+    document.getElementById("rxChannel").disabled = false;
   }
 };
 
@@ -664,6 +725,24 @@ document.getElementById("traceMode").addEventListener("change", () => {
   updateChannel();
 });
 document.getElementById("traceAverages").addEventListener("change", updateChannel);
+document.getElementById("vbw").addEventListener("change", () => {
+  if (lastAcquire) paintAcquire(lastAcquire);
+});
+document.getElementById("rxChannel").addEventListener("change", async () => {
+  paintMix();
+  updateChannel();
+  try {
+    await api("/api/trace/clear", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    traceCleared = true;
+    paintTrace(null);
+    if (lastAcquire) {
+      document.getElementById("specAxis").textContent =
+        "Trace cleared. The capture on screen is the previous tune. Press ACQUIRE for the selected channel. Absolute RF UNKNOWN.";
+    }
+  } catch (e) {
+    document.getElementById("traceStatus").textContent = String(e);
+  }
+});
 document.getElementById("btnClearTrace").onclick = async () => {
   const btn = document.getElementById("btnClearTrace");
   btn.disabled = true;
@@ -752,7 +831,7 @@ document.getElementById("btnTransmit").onclick = async () => {
     const cfg = await api("/api/tx/config", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ port, channel: 1, rate_msps: 40 }),
+      body: JSON.stringify({ port, channel: Number(document.getElementById("txChannel").value), rate_msps: 40 }),
     });
     if (cfg.ok === false || String(cfg.last || "").startsWith("ERR")) throw new Error(cfg.last || cfg.error || "config");
     const wave = document.getElementById("txWave").value;
@@ -780,7 +859,7 @@ document.getElementById("btnTransmit").onclick = async () => {
     transmitting = true;
     btn.textContent = "STOP TRANSMISSION";
     btn.classList.add("stop");
-    setTx("TRANSMITTING", started.last);
+    setTx("TRANSMITTING", `Repeating the loaded block until STOP. ${document.getElementById("txTune").textContent}`);
   } catch (e) {
     transmitting = false;
     btn.textContent = "TRANSMIT";
@@ -982,10 +1061,58 @@ function bindRead(buttonId, selectId) {
 ["rxDevice", "txDevice", "lbTx", "lbRx"].forEach((id) => {
   document.getElementById(id).addEventListener("change", updateChannel);
 });
+function nominalTxMhz(channel) {
+  return 2412 + 5 * (Number(channel) - 1);
+}
+
+function paintTxTune(fromFirmware) {
+  const channel = Number(document.getElementById("txChannel").value);
+  const prefix = fromFirmware ? "Firmware reports" : "Channel label";
+  document.getElementById("txTune").textContent =
+    `${prefix} CH${channel} · ${nominalTxMhz(channel)} MHz label. RF carrier UNKNOWN.`;
+}
+
+function paintTxPlayback() {
+  const words = document.getElementById("txSamples").value;
+  const amp = document.getElementById("txAmp").value;
+  const tone = document.getElementById("txWave").value === "file"
+    ? "loaded file"
+    : `${document.getElementById("txFreq").value} MHz inside the IQ words`;
+  document.getElementById("txPlayback").textContent =
+    `Loaded IQ block · ${words} IQ10 words · ${tone} · continuous repeat until STOP · amplitude ${amp} counts.`;
+}
+
 bindRead("btnRxRead", "rxDevice");
-bindRead("btnTxRead", "txDevice");
 bindRead("btnLbTxRead", "lbTx");
 bindRead("btnLbRxRead", "lbRx");
+document.getElementById("btnTxRead").onclick = async () => {
+  const btn = document.getElementById("btnTxRead");
+  btn.disabled = true;
+  try {
+    await loadDevices();
+    const port = document.getElementById("txDevice").value;
+    if (!port) return;
+    await probeDevice(port);
+    const row = await api("/api/tx/status?port=" + encodeURIComponent(port));
+    const channel = Number((row.fields || {}).channel);
+    if (channel >= 1 && channel <= 13) {
+      document.getElementById("txChannel").value = String(channel);
+      paintTxTune(true);
+    } else {
+      document.getElementById("txTune").textContent = "Firmware reports no channel label. RF carrier UNKNOWN.";
+    }
+    document.getElementById("txDetail").textContent = row.last || "";
+  } catch (e) {
+    noteIo(["txIo"], String(e.message || e), "bad");
+  } finally {
+    btn.disabled = false;
+  }
+};
+document.getElementById("txChannel").addEventListener("change", () => paintTxTune(false));
+["txSamples", "txAmp", "txFreq", "txWave"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", paintTxPlayback);
+  document.getElementById(id).addEventListener("change", paintTxPlayback);
+});
 
 async function restoreProduct() {
   const saved = await api("/api/product/analysis");

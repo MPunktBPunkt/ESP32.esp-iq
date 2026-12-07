@@ -47,15 +47,59 @@ def min_power(held: list[float] | None, current: list[float]) -> list[float]:
     return [min(old, new) for old, new in zip(held, current)]
 
 
+VBW_BINS = {"off": 1, "low": 3, "medium": 7, "high": 15}
+VBW_DEFINITION = (
+    "Moving average of the displayed relative-dB bins. "
+    "Off is 1 bin and leaves the trace unchanged. "
+    "Low, medium, and high use 3, 7, and 15 bins. "
+    "This follows the trace. It is not the capture average, not an I/Q filter, and not an RF filter."
+)
+
+
 def axis_key(spec: dict) -> tuple:
     freqs = spec["frequencies_bb_hz"]
+    label = spec.get("tune_label_mhz")
     return (
         int(spec["sample_rate_hz"]),
         int(spec["fft_size"]),
         len(freqs),
         float(freqs[0]),
         float(freqs[-1]),
+        None if label is None else int(label),
     )
+
+
+def smooth_display(values: list[float], level: str = "off") -> list[float]:
+    """Smooth the drawn dB trace. Off returns the same values."""
+    if level not in VBW_BINS:
+        raise ValueError("vbw")
+    rows = [float(value) for value in values]
+    width = VBW_BINS[level]
+    if width <= 1:
+        return rows
+    half = width // 2
+    count = len(rows)
+    smoothed = []
+    for index in range(count):
+        start = max(0, index - half)
+        stop = min(count, index + half + 1)
+        window = rows[start:stop]
+        smoothed.append(sum(window) / len(window))
+    return smoothed
+
+
+def display_peak(freqs: list[float], values: list[float], level: str = "off") -> dict:
+    """Peak of the curve that is drawn, after display smoothing."""
+    shown = smooth_display(values, level)
+    index, mag = off_dc_peak(freqs, shown)
+    return {
+        "magnitude_dbfs": shown,
+        "peak_bin_shifted": index,
+        "peak_bb_hz": freqs[index],
+        "peak_relative_db": mag,
+        "vbw": level,
+        "bins": VBW_BINS[level],
+    }
 
 
 class SpectrumTrace:
@@ -157,6 +201,7 @@ class SpectrumTrace:
             "window": spec.get("window") or "hann",
             "frequency_resolution_hz": spec["frequency_resolution_hz"],
             "sample_rate_hz": int(spec["sample_rate_hz"]),
+            "tune_label_mhz": spec.get("tune_label_mhz"),
         }
 
     def status(self) -> dict:

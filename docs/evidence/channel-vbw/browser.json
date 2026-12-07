@@ -1,0 +1,16 @@
+{
+  "read": "USB · FW 0.4.0",
+  "tuneBefore": "Wi-Fi CH1 · 2412 MHz label. Absolute RF UNKNOWN.",
+  "afterSelect": "Wi-Fi CH6 · 2437 MHz label. Absolute RF UNKNOWN.",
+  "axisAfterSelect": "Trace cleared. The capture on screen is the previous tune. Press ACQUIRE for the selected channel. Absolute RF UNKNOWN.",
+  "afterAcquire": "CH6 · 2437 MHz label",
+  "peak": "Trace peak -5968750 Hz · bin 5136 · VBW off · Capture peak -5968750 Hz · bin 5136 · 16380 samples · 16 MS/s · CRC OK · 40164f34-e5ab-45dc-a7ce-9adccb25e605",
+  "vbw": "Trace peak 1937500 Hz · bin 992 · VBW medium · Capture peak -5968750 Hz · bin 5136 · 16380 samples · 16 MS/s · CRC OK · 40164f34-e5ab-45dc-a7ce-9adccb25e605",
+  "vbwAxis": "Spectrum -8.000 … +7.998 MHz baseband · 8192 bins shown · 8192 FFT · Δf 1953.125 Hz. NORMAL. VBW medium (7 bin). Capture 40164f34-e5ab-45dc-a7ce-9adccb25e605. Same samples. No new capture. Y is relative dB of the visible curve, not dBm. Absolute RF UNKNOWN.",
+  "constellation": "I/Q Scatter / Constellation. Capture 40164f34-e5ab-45dc-a7ce-9adccb25e605. Same samples. No new capture. The spectrum trace does not change this view. No modulation is identified. Absolute RF UNKNOWN.",
+  "iq": "I and Q versus sample. Capture 40164f34-e5ab-45dc-a7ce-9adccb25e605. Same samples. No new capture. The spectrum trace does not change this view. I mean -5.86, Q mean -1.83, clips 0. Sample statistics, not dBm.",
+  "tx": "Channel label CH1 · 2412 MHz label. RF carrier UNKNOWN.",
+  "playback": "Loaded IQ block · 2560 IQ10 words · continuous repeat until STOP · amplitude 400 counts.",
+  "single": "Single burst is NOT IMPLEMENTED. The tone is inside the IQ words at 40 MS/s, not an RF carrier.",
+  "sessionClose": 0
+}

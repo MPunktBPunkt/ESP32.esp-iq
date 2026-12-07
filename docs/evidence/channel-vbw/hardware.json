@@ -1,0 +1,265 @@
+{
+  "devices": [
+    {
+      "name": ".88",
+      "usb": "54CE026242",
+      "port": "/dev/ttyACM0"
+    },
+    {
+      "name": ".89",
+      "usb": "54CE025095",
+      "port": "/dev/ttyACM1"
+    }
+  ],
+  "reject_2402": {
+    "http": 400,
+    "error": "channel",
+    "absolute_rf": "UNKNOWN"
+  },
+  "rx": [
+    {
+      "http": 200,
+      "error": null,
+      "capture_id": "4459babb-ae5a-4f88-888a-467e487c4f89",
+      "crc32": "d76e9f79",
+      "samples": 16380,
+      "fs": 16000000,
+      "valid": true,
+      "label": 2412,
+      "wifi_channel": 1,
+      "absolute_rf": "UNKNOWN",
+      "trace_mode": "normal",
+      "trace_count": 1,
+      "trace_target": 1,
+      "axis_reset": false,
+      "tune_label_mhz": 2412,
+      "iq_filter": "NOT_IMPLEMENTED",
+      "display_vbw": "DISPLAY_ONLY",
+      "trace_peak": 1158203.125,
+      "trace_bin": 593,
+      "capture_peak": 1158203.125,
+      "peaks_match": true,
+      "constellation_n": 16380,
+      "iq_n": 16380
+    },
+    {
+      "http": 200,
+      "error": null,
+      "capture_id": "aec59446-3d31-4729-9492-2d5a405ad5a1",
+      "crc32": "82b91ebe",
+      "samples": 16380,
+      "fs": 16000000,
+      "valid": true,
+      "label": 2437,
+      "wifi_channel": 6,
+      "absolute_rf": "UNKNOWN",
+      "trace_mode": "normal",
+      "trace_count": 1,
+      "trace_target": 1,
+      "axis_reset": true,
+      "tune_label_mhz": 2437,
+      "iq_filter": "NOT_IMPLEMENTED",
+      "display_vbw": "DISPLAY_ONLY",
+      "trace_peak": -5000000.0,
+      "trace_bin": 5632,
+      "capture_peak": -5000000.0,
+      "peaks_match": true,
+      "constellation_n": 16380,
+      "iq_n": 16380
+    },
+    {
+      "http": 400,
+      "error": "averages",
+      "capture_id": null,
+      "crc32": null,
+      "samples": null,
+      "fs": null,
+      "valid": null,
+      "label": null,
+      "wifi_channel": null,
+      "absolute_rf": null,
+      "trace_mode": null,
+      "trace_count": null,
+      "trace_target": null,
+      "axis_reset": null,
+      "tune_label_mhz": null,
+      "iq_filter": null,
+      "display_vbw": null,
+      "trace_peak": null,
+      "trace_bin": null,
+      "capture_peak": null,
+      "peaks_match": true,
+      "constellation_n": 0,
+      "iq_n": 0
+    },
+    {
+      "http": 400,
+      "error": "averages",
+      "capture_id": null,
+      "crc32": null,
+      "samples": null,
+      "fs": null,
+      "valid": null,
+      "label": null,
+      "wifi_channel": null,
+      "absolute_rf": null,
+      "trace_mode": null,
+      "trace_count": null,
+      "trace_target": null,
+      "axis_reset": null,
+      "tune_label_mhz": null,
+      "iq_filter": null,
+      "display_vbw": null,
+      "trace_peak": null,
+      "trace_bin": null,
+      "capture_peak": null,
+      "peaks_match": true,
+      "constellation_n": 0,
+      "iq_n": 0
+    },
+    {
+      "http": 400,
+      "error": "averages",
+      "capture_id": null,
+      "crc32": null,
+      "samples": null,
+      "fs": null,
+      "valid": null,
+      "label": null,
+      "wifi_channel": null,
+      "absolute_rf": null,
+      "trace_mode": null,
+      "trace_count": null,
+      "trace_target": null,
+      "axis_reset": null,
+      "tune_label_mhz": null,
+      "iq_filter": null,
+      "display_vbw": null,
+      "trace_peak": null,
+      "trace_bin": null,
+      "capture_peak": null,
+      "peaks_match": true,
+      "constellation_n": 0,
+      "iq_n": 0
+    }
+  ],
+  "tx_read": {
+    "http": 200,
+    "usb": "54CE025095",
+    "firmware": "0.4.0",
+    "match": true
+  },
+  "tx_status_before": {
+    "http": 404,
+    "last": null,
+    "fields": null,
+    "freq_abs": null,
+    "power_dbm": null
+  },
+  "tx_config_ch6": {
+    "http": 200,
+    "last": "OK channel=6 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+    "ok": true,
+    "freq_abs": "UNKNOWN"
+  },
+  "tx_config_37": {
+    "http": 400,
+    "error": "channel"
+  },
+  "tx_status_after": {
+    "http": 404,
+    "last": null,
+    "fields": null
+  },
+  "tx_load": {
+    "http": 200,
+    "ok": true,
+    "last": "LOADED n=2560 crc=96d8d611 format=IQ10",
+    "error": null
+  },
+  "tx_release": {
+    "http": 200,
+    "last": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN"
+  },
+  "tx_start": {
+    "http": 200,
+    "last": "STARTED n=2560 channel=6 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN"
+  },
+  "tx_stop": {
+    "http": 200,
+    "last": "STOPPED running=0 radio_owner=tx state=stopped"
+  },
+  "rx_ch11_and_reset": [
+    {
+      "http": 500,
+      "error": "ERR incomplete",
+      "capture_id": null,
+      "crc32": null,
+      "samples": null,
+      "label": null,
+      "wifi_channel": null,
+      "absolute_rf": null,
+      "mode": null,
+      "count": null,
+      "target": null,
+      "axis_reset": null,
+      "tune": null,
+      "trace_peak": null,
+      "capture_peak": null
+    },
+    {
+      "http": 200,
+      "error": null,
+      "capture_id": "459e2aa5-2393-4728-810f-36967dcb29a6",
+      "crc32": "6aef4073",
+      "samples": 16380,
+      "label": 2462,
+      "wifi_channel": 11,
+      "absolute_rf": "UNKNOWN",
+      "mode": "average",
+      "count": 1,
+      "target": 4,
+      "axis_reset": false,
+      "tune": 2462,
+      "trace_peak": 1255859.375,
+      "capture_peak": 1255859.375
+    },
+    {
+      "http": 200,
+      "error": null,
+      "capture_id": "20884e82-88d0-4a05-9767-99672e1a524e",
+      "crc32": "99b17995",
+      "samples": 16380,
+      "label": 2412,
+      "wifi_channel": 1,
+      "absolute_rf": "UNKNOWN",
+      "mode": "average",
+      "count": 1,
+      "target": 4,
+      "axis_reset": true,
+      "tune": 2412,
+      "trace_peak": -7921875.0,
+      "capture_peak": -7921875.0
+    }
+  ],
+  "tx_status_get": {
+    "last": "TXSTATUS enabled=1 state=idle radio_owner=hub configured=0 channel=0 rate_msps=0 fs_hz=0 n=0 loaded=0 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+    "fields": {
+      "enabled": "1",
+      "state": "idle",
+      "radio_owner": "hub",
+      "configured": "0",
+      "channel": "0",
+      "rate_msps": "0",
+      "fs_hz": "0",
+      "n": "0",
+      "loaded": "0",
+      "running": "0",
+      "nco_clear": "forced",
+      "freq_abs": "UNKNOWN",
+      "power_dbm": "UNKNOWN"
+    },
+    "freq_abs": "UNKNOWN",
+    "power_dbm": "UNKNOWN"
+  }
+}

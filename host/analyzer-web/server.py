@@ -83,6 +83,8 @@ TONE_TOL_HZ = 50_000.0
 LOOP_SAMPLES = 16380
 LOOP_RATE_CODE = 6
 LOOP_RX_LABEL_MHZ = 2412
+# Product IQ CFG labels that are Wi-Fi channels 1..13. Not a measured carrier.
+WIFI_CHANNEL_MHZ = {2407 + 5 * channel: channel for channel in range(1, 14)}
 
 
 def _wifi_channel(mhz: int) -> int | None:
@@ -693,6 +695,7 @@ def spectrum_acquire(
     rate_code: int,
     trace_mode: str = "normal",
     averages: int = 8,
+    label_mhz: int = LOOP_RX_LABEL_MHZ,
 ) -> dict:
     """One product CAP16, then one AnalysisResult. The spectrum curve is the trace.
 
@@ -703,19 +706,23 @@ def spectrum_acquire(
         raise ValueError("rate")
     if samples < 256 or samples > 16380:
         raise ValueError("points")
+    label_mhz = int(label_mhz)
+    if label_mhz not in WIFI_CHANNEL_MHZ:
+        raise ValueError("channel")
     with _serial_lock:
         cap = capture_cap16(
             port=port,
             samples=samples,
             rate_code=rate_code,
-            lo_mhz=LOOP_RX_LABEL_MHZ,
+            lo_mhz=label_mhz,
             rx=_session(port),
         )
         _remember_capture(cap)
     if not cap.valid or cap.sample_count != samples or not cap.payload_crc32:
         raise RuntimeError("capture")
     analysis = build_analysis(cap)
-    measured = analysis["fft"]
+    measured = dict(analysis["fft"])
+    measured["tune_label_mhz"] = label_mhz
     with _lock:
         _trace.configure(trace_mode, averages)
         traced = _trace.push(measured)
@@ -789,7 +796,9 @@ def spectrum_acquire(
             "target": traced["target"],
             "axis_reset": traced["axis_reset"],
             "definition": traced["definition"],
+            "tune_label_mhz": traced.get("tune_label_mhz"),
             "iq_filter": "NOT_IMPLEMENTED",
+            "display_vbw": "DISPLAY_ONLY",
         },
         "spectrum": spectrum,
         "analysis": analysis,
@@ -917,6 +926,8 @@ class Handler(SimpleHTTPRequestHandler):
             rate = int(body.get("rate_msps"))
         except (TypeError, ValueError):
             return self._json(400, {"error": "cfg"})
+        if channel < 1 or channel > 13:
+            return self._json(400, {"error": "channel", "freq_abs": "UNKNOWN", "power_dbm": "UNKNOWN"})
         try:
             with _serial_lock:
                 line = _session(port).command(f"TX CONFIG {channel} {rate}", 12.0)
@@ -1395,7 +1406,13 @@ class Handler(SimpleHTTPRequestHandler):
             if averages not in AVERAGE_COUNTS:
                 return self._json(400, {"error": "averages", "state": "ERROR"})
             try:
-                return self._json(200, spectrum_acquire(port, samples, rate_code, trace_mode, averages))
+                label_mhz = int(body.get("label_mhz") if body.get("label_mhz") is not None else LOOP_RX_LABEL_MHZ)
+            except (TypeError, ValueError):
+                return self._json(400, {"error": "channel", "state": "ERROR"})
+            if label_mhz not in WIFI_CHANNEL_MHZ:
+                return self._json(400, {"error": "channel", "state": "ERROR", "absolute_rf": "UNKNOWN"})
+            try:
+                return self._json(200, spectrum_acquire(port, samples, rate_code, trace_mode, averages, label_mhz))
             except ValueError as exc:
                 return self._json(400, {"error": str(exc), "state": "ERROR"})
             except Exception as exc:  # noqa: BLE001

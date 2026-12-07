@@ -1,0 +1,30 @@
+[
+  {
+    "http": 200,
+    "direction": ".89 TX \u2192 .88 RX",
+    "verdict": "PASS",
+    "error": "",
+    "capture_id": "ca779191-eb33-468d-97ba-8bdb5176fb93",
+    "crc32": "b79f30ed",
+    "samples": 16380,
+    "fs": 16000000,
+    "peak": 1003906.25,
+    "bin": 514,
+    "fft": 8192,
+    "window": "hann"
+  },
+  {
+    "http": 200,
+    "direction": ".88 TX \u2192 .89 RX",
+    "verdict": "PASS",
+    "error": "",
+    "capture_id": "e4bb8e59-0b45-43b2-b716-2da5717cd802",
+    "crc32": "7d650603",
+    "samples": 16380,
+    "fs": 16000000,
+    "peak": 998046.875,
+    "bin": 511,
+    "fft": 8192,
+    "window": "hann"
+  }
+]

@@ -7,7 +7,7 @@
 
 `MPunktBPunkt ESP32 · PLATFORM`
 
-Referenz-Firmware: **0.4.0** auf **esp-hub-base** 1.12.0. Commit der Produktfirmware: `333e114`. Die Weboberfläche in diesem Stand zeigt RX, TX, Evidence und den Zwei-Board-Loopback.
+Referenz-Firmware: **0.4.0** auf **esp-hub-base** 1.12.0. Commit der Produktfirmware: `333e114`. Die Weboberfläche ist ein Spectrum-Analyzer mit Kanal-Label CH1–CH13, Signalgenerator und Zwei-Board-Loopback. Absolute RF bleibt unbekannt.
 
 Technische Aussagen stehen in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). Dieses Repo hat kein zweites Registerhandbuch. Die Phasenberichte unter `docs/PHASE*.md` und [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md) sind der Stand von Ende November 2026, nicht der Produktvertrag von 0.4.0.
 
@@ -21,7 +21,7 @@ Technische Aussagen stehen in [technology-audit](https://github.com/MPunktBPunkt
 | Relativer 1-MHz-Ton, beide Richtungen, dasselbe Image | Gemessen, A-2026-176. Abstand im Basisband, keine absolute Frequenz |
 | Absolute RF, TX-Leistung, EIRP | UNKNOWN |
 | WLAN-, BLE-, 802.15.4-, Zigbee-PHY, 16-QAM als Funktion | keine Produktfunktion |
-| Debian-Weboberfläche `host/analyzer-web` | RX, TX und Zwei-Board-Loopback. Gerät über USB-Seriennummer. Peak aus dem CAP16-FFT, nicht aus der TX-Konfiguration |
+| Debian-Weboberfläche `host/analyzer-web` | Spectrum, Signalgenerator und Loopback. Wi-Fi-Label CH1–CH13, Trace und Anzeige-Glättung. Gerät über USB-Seriennummer. Peak aus der gezeichneten Kurve, nicht aus der TX-Konfiguration |
 | `ESPHUB_IQ_LAB` | 0 im Produktimage. `PLLPROBE`, `PLLCAP`, `PLLHOLD`, `PLLTRACE`, `CAP16NW`, `CADENCE`, `SENTINEL` sind damit nicht auf der seriellen Fläche |
 | RX-Gain, CSI, regi2c als Forensic-API | nicht hier. Das bleibt `ESP32.esp-capability` 0.17.4 |
 
@@ -42,7 +42,7 @@ RX CAP16 + IQ10 playback
      │
      ├── Serial 115200  IQ/RX und TX
      ├── TCP :8745      IQTX, nur RX-Dump
-     └── host/analyzer-web   RX-Ansicht, Research getrennt
+     └── host/analyzer-web   Spectrum, Generator, Loopback
 ```
 
 ## Build
