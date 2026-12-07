@@ -102,9 +102,16 @@ legend {
   text-transform: uppercase;
 }
 label { display: block; margin: 0.35rem 0; }
+.device-row { display: flex; gap: 0.35rem; margin-top: 0.25rem; }
+.device-row select { flex: 1; min-width: 0; }
+.device-row button { padding: 0.35rem 0.55rem; }
 label input[type="number"] { width: 6.2rem; margin-left: 0.35rem; }
 .choice { display: flex; align-items: center; gap: 0.4rem; }
-.hint, .axis { color: var(--muted); font-size: 0.82rem; }
+.hint, .axis, .io { color: var(--muted); font-size: 0.82rem; }
+.io { margin: 0.1rem 0 0.45rem; }
+.io.ok, #chFw.ok { color: var(--ok); }
+.io.bad, #chFw.bad { color: var(--bad); }
+.io.wait, #chFw.wait { color: var(--warn); }
 .limit { color: var(--warn); font-size: 0.88rem; }
 .readout {
   display: flex;

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import threading
 import time
@@ -52,6 +53,17 @@ LAB_USB_SERIAL = {
     "54CE025095": ".89",
 }
 
+
+def _product_firmware() -> str:
+    text = (ROOT / "esp-iq" / "ProjectConfig.h").read_text(encoding="utf-8")
+    found = re.search(r'#define\s+FW_VERSION\s+"([^"]+)"', text)
+    if not found:
+        raise RuntimeError("FW_VERSION missing")
+    return found.group(1)
+
+
+EXPECTED_FW = _product_firmware()
+
 _lock = threading.Lock()
 _serial_lock = threading.Lock()
 _link: dict = {
@@ -69,6 +81,25 @@ TONE_TOL_HZ = 50_000.0
 LOOP_SAMPLES = 16380
 LOOP_RATE_CODE = 6
 LOOP_RX_LABEL_MHZ = 2412
+
+
+def _wifi_channel(mhz: int) -> int | None:
+    """Nominal Wi-Fi label for a command frequency. Not a measured carrier."""
+    if mhz == 2484:
+        return 14
+    if 2412 <= mhz <= 2472 and (mhz - 2412) % 5 == 0:
+        return 1 + (mhz - 2412) // 5
+    return None
+
+
+def downconversion_command(mhz: int | None = None) -> dict:
+    label = LOOP_RX_LABEL_MHZ if mhz is None else int(mhz)
+    return {
+        "command_label_mhz": label,
+        "wifi_channel": _wifi_channel(label),
+        "sent_as": "IQ CFG frequency label, then CAP16",
+        "absolute_rf": "UNKNOWN",
+    }
 LOOP_EVIDENCE = ROOT / "docs" / "evidence" / "loopback-web" / "latest.json"
 _LIMITS = {
     "baseband": "Trusted BB ±5 MHz on an analyzed window (A-2026-127)",
@@ -209,6 +240,46 @@ def _usb_serial(port: Path) -> str:
             break
         cur = cur.parent
     return ""
+
+
+def check_device(port: str) -> dict:
+    """Open the USB serial once and read the boot banner.
+
+    Opening the port restarts that board. A port that is already open
+    keeps its banner. The expected version is the product tree, not a
+    measurement.
+    """
+    known = {row["port"]: row for row in list_devices()}
+    if port not in known:
+        raise ValueError("no_device")
+    base = known[port]
+    try:
+        with _serial_lock:
+            _session(port)
+            ident = dict(_link.get("identity") or {})
+    except TimeoutError:
+        return {
+            "port": port,
+            "usb_serial": base["usb_serial"],
+            "name": base["name"],
+            "firmware": None,
+            "expected_firmware": EXPECTED_FW,
+            "match": False,
+            "replied": False,
+            "error": "no reply",
+        }
+    firmware = ident.get("firmware") or "not reported"
+    return {
+        "port": port,
+        "usb_serial": ident.get("usb_serial") or base["usb_serial"],
+        "name": ident.get("name") or base["name"],
+        "firmware": firmware,
+        "expected_firmware": EXPECTED_FW,
+        "match": firmware == EXPECTED_FW,
+        "replied": True,
+        "ip": ident.get("ip") or "not reported",
+        "mdns": ident.get("mdns") or "not reported",
+    }
 
 
 def list_devices() -> list[dict]:
@@ -719,7 +790,8 @@ def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
         },
         "spectrum": spectrum,
         "limits": dict(_LIMITS),
-        "command_label_mhz": LOOP_RX_LABEL_MHZ,
+        "command_label_mhz": cap.lo_programmed_mhz,
+        "downconversion": downconversion_command(cap.lo_programmed_mhz),
     }
 
 
@@ -801,6 +873,10 @@ class Handler(SimpleHTTPRequestHandler):
 
     def log_message(self, fmt: str, *args) -> None:
         sys.stderr.write("[analyzer-web] " + (fmt % args) + "\n")
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
     def _json(self, code: int, obj: dict) -> None:
         body = json.dumps(obj).encode()
@@ -936,7 +1012,14 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         u = urlparse(self.path)
         if u.path == "/api/devices":
-            return self._json(200, {"devices": list_devices()})
+            return self._json(
+                200,
+                {
+                    "devices": list_devices(),
+                    "expected_firmware": EXPECTED_FW,
+                    "downconversion": downconversion_command(),
+                },
+            )
         if u.path == "/api/evidence":
             return self._json(200, evidence_view())
         if u.path == "/api/tx/status":
@@ -954,6 +1037,8 @@ class Handler(SimpleHTTPRequestHandler):
                     "absolute_rf": "UNKNOWN",
                     "power_dbm": "UNKNOWN",
                     "phy": "NOT_PROVEN",
+                    "expected_firmware": EXPECTED_FW,
+                    "downconversion": downconversion_command(),
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
                     "trigger_state": _engine.state.value,
@@ -1272,6 +1357,16 @@ class Handler(SimpleHTTPRequestHandler):
             return self._tx_simple(body, "TX STOP", 15.0)
         if u.path == "/api/session/close":
             return self._close_session(self._port(body))
+        if u.path == "/api/device/check":
+            port = self._port(body)
+            if not port:
+                return self._json(400, {"error": "no_device", "replied": False, "expected_firmware": EXPECTED_FW})
+            try:
+                return self._json(200, check_device(port))
+            except ValueError as exc:
+                return self._json(400, {"error": str(exc), "replied": False, "expected_firmware": EXPECTED_FW})
+            except Exception as exc:  # noqa: BLE001
+                return self._json(500, {"error": str(exc), "replied": False, "expected_firmware": EXPECTED_FW})
         if u.path == "/api/spectrum/acquire":
             port = self._port(body)
             if not port:

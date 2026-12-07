@@ -34,7 +34,7 @@ function plotSpectrum(ctx, spec) {
   const ys = spec.magnitude_dbfs;
   if (!xs || !xs.length || !ys || ys.length !== xs.length) return;
   const w = ctx.canvas.width, h = ctx.canvas.height;
-  const padL = 52, padR = 16, padT = 28, padB = 40;
+  const padL = 64, padR = 16, padT = 28, padB = 40;
   let xmin = xs[0], xmax = xs[0], ymin = ys[0], ymax = ys[0];
   for (let i = 1; i < xs.length; i++) {
     if (xs[i] < xmin) xmin = xs[i];
@@ -54,15 +54,21 @@ function plotSpectrum(ctx, spec) {
   ctx.stroke();
   ctx.fillStyle = "#8a9bb0";
   ctx.font = "11px sans-serif";
-  ctx.fillText("relative dB", 6, padT + 8);
+  ctx.textAlign = "left";
+  ctx.fillText("dB rel", 8, 14);
   ctx.fillText("baseband MHz", w / 2 - 36, h - 8);
-  if (spec.grid !== false) {
-    ctx.strokeStyle = "#1c2530";
-    for (let g = 1; g <= 3; g++) {
-      const y = padT + ((h - padT - padB) * g) / 4;
+  ctx.textAlign = "right";
+  for (let g = 0; g <= 4; g++) {
+    const v = ymax - (dy * g) / 4;
+    const y = yOf(v);
+    ctx.fillStyle = "#8a9bb0";
+    ctx.fillText(v.toFixed(1), padL - 6, y + 3);
+    if (spec.grid !== false && g > 0 && g < 4) {
+      ctx.strokeStyle = "#1c2530";
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
     }
   }
+  ctx.textAlign = "left";
   [-spec.sample_rate_hz / 2, 0, spec.sample_rate_hz / 2].forEach((f) => {
     if (f < xmin || f > xmax) return;
     const x = xOf(f);
@@ -101,6 +107,7 @@ function plotSpectrum(ctx, spec) {
     ctx.fillStyle = "#f05d5d";
     ctx.fillText(mhz(ov.bb_start_hz) + " MHz", Math.min(x + 6, w - padR - 72), padT + 16);
   });
+  return { ymin, ymax };
 }
 
 function plotScatter(ctx, xs, ys) {
@@ -120,14 +127,41 @@ function plotScatter(ctx, xs, ys) {
   });
 }
 
+const IO_LINES = {
+  rxDevice: "rxIo",
+  txDevice: "txIo",
+  lbTx: "lbTxIo",
+  lbRx: "lbRxIo",
+};
+const deviceChecks = new Map();
+let expectedFw = "";
+let mixDown = null;
+
+function paintMix() {
+  const el = document.getElementById("mixDown");
+  const ch = document.getElementById("chMix");
+  if (!mixDown || mixDown.command_label_mhz == null) {
+    el.textContent = "Center 0 is baseband. The mix-down command is the CAP16 label, not a measured carrier.";
+    ch.textContent = "CH —";
+    return;
+  }
+  const channel = mixDown.wifi_channel == null ? "no Wi-Fi channel" : `channel ${mixDown.wifi_channel}`;
+  el.textContent =
+    `Center 0 is baseband. Mix-down command: ${channel}, ${mixDown.command_label_mhz} MHz label. Absolute RF UNKNOWN.`;
+  ch.textContent = mixDown.wifi_channel == null
+    ? `${mixDown.command_label_mhz} MHz cmd`
+    : `CH ${mixDown.wifi_channel} · ${mixDown.command_label_mhz} MHz cmd`;
+}
+
 function fillDeviceSelect(sel, devices, prefer) {
   const current = sel.value;
   sel.innerHTML = '<option value="">choose</option>';
   devices.forEach((d) => {
     const opt = document.createElement("option");
     opt.value = d.port;
-    opt.textContent = `${d.name} · ${d.usb_serial}`;
+    opt.textContent = "ESP " + d.usb_serial;
     opt.dataset.name = d.name;
+    opt.dataset.usb = d.usb_serial;
     sel.appendChild(opt);
   });
   const keep = [...sel.options].find((opt) => opt.value === current);
@@ -138,9 +172,74 @@ function fillDeviceSelect(sel, devices, prefer) {
   }
 }
 
-function selectedName(sel) {
+function selectedUsb(sel) {
   const opt = sel.selectedOptions[0];
-  return opt && opt.dataset.name ? opt.dataset.name : "—";
+  return opt && opt.dataset.usb ? opt.dataset.usb : "—";
+}
+
+function ioTargets(port) {
+  return Object.entries(IO_LINES)
+    .filter(([sel]) => document.getElementById(sel).value === port)
+    .map(([, line]) => line);
+}
+
+function noteIo(ids, text, kind) {
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = "io" + (kind ? " " + kind : "");
+  });
+}
+
+function paintFirmware() {
+  const listed = [...document.getElementById("rxDevice").options].some((opt) => opt.value);
+  Object.entries(IO_LINES).forEach(([sel, line]) => {
+    const port = document.getElementById(sel).value;
+    const row = deviceChecks.get(port);
+    if (!port) noteIo([line], listed ? "USB —" : "no USB device", listed ? "" : "bad");
+    else if (!row) noteIo([line], "FW not read", "");
+    else if (!row.replied) noteIo([line], "USB · no reply", "bad");
+    else if (row.match) noteIo([line], `USB · FW ${row.firmware}`, "ok");
+    else noteIo([line], `USB · FW ${row.firmware} · expected ${row.expected_firmware}`, "bad");
+  });
+  const ch = document.getElementById("chFw");
+  const hit = deviceChecks.get(document.getElementById("rxDevice").value);
+  if (!hit) {
+    ch.textContent = expectedFw ? `FW expected ${expectedFw}` : "FW —";
+    ch.className = "";
+  } else if (!hit.replied) {
+    ch.textContent = "FW no reply";
+    ch.className = "bad";
+  } else {
+    ch.textContent = `FW ${hit.firmware}`;
+    ch.className = hit.match ? "ok" : "bad";
+  }
+}
+
+async function probeDevice(port) {
+  noteIo(ioTargets(port), "opening · the board restarts", "wait");
+  try {
+    const row = await api("/api/device/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ port }),
+    });
+    deviceChecks.set(port, row);
+  } catch (e) {
+    const sel = Object.keys(IO_LINES)
+      .map((id) => document.getElementById(id))
+      .find((el) => el && el.value === port);
+    const usb = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].dataset.usb : port;
+    deviceChecks.set(port, {
+      usb_serial: usb || port,
+      replied: false,
+      match: false,
+      firmware: null,
+      expected_firmware: expectedFw,
+    });
+  }
+  paintFirmware();
 }
 
 function setRun(name) {
@@ -164,7 +263,8 @@ function updateChannel() {
   const center = Number(document.getElementById("viewCenter").value) || 0;
   const span = Number(document.getElementById("viewSpan").value) || fs / 1e6;
   const half = span / 2;
-  document.getElementById("chDevice").textContent = "RX " + selectedName(document.getElementById("rxDevice"));
+  document.getElementById("chDevice").textContent = "RX " + selectedUsb(document.getElementById("rxDevice"));
+  paintFirmware();
   document.getElementById("chRate").textContent = (fs / 1e6) + " MS/s";
   document.getElementById("chPoints").textContent = points + " pts";
   document.getElementById("chView").textContent = `Center ${center.toFixed(3)} MHz · Span ${span.toFixed(3)} MHz`;
@@ -220,16 +320,23 @@ function paintAcquire(row) {
   document.getElementById("chCrc").textContent = rx.crc === "OK" ? "CRC OK" : "CRC —";
   document.getElementById("chPoints").textContent = (rx.sample_count || "—") + " pts";
   document.getElementById("chRate").textContent = rx.fs_hz ? (rx.fs_hz / 1e6) + " MS/s" : "—";
-  document.getElementById("chDevice").textContent = "RX " + (rx.device || "—");
+  document.getElementById("chDevice").textContent = "RX " + (rx.usb_serial || selectedUsb(document.getElementById("rxDevice")));
   if (!n) {
+    document.getElementById("yScale").textContent = "Y —";
     document.getElementById("specAxis").textContent = "This center and span sit outside the capture. Absolute RF is UNKNOWN.";
     return;
   }
-  plotSpectrum(ctx, spec);
+  const scale = plotSpectrum(ctx, spec) || {};
   const lo = spec.frequencies_bb_hz[0];
   const hi = spec.frequencies_bb_hz[n - 1];
+  document.getElementById("yScale").textContent =
+    scale.ymax == null ? "Y —" : `Y ${scale.ymax.toFixed(1)} … ${scale.ymin.toFixed(1)} dB rel`;
   document.getElementById("specAxis").textContent =
-    `Frequency ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${m.fft_size} FFT · Δf ${m.frequency_resolution_hz} Hz. Absolute RF UNKNOWN.`;
+    `Frequency ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${m.fft_size} FFT · Δf ${m.frequency_resolution_hz} Hz. Y is relative dB, not dBm. Absolute RF UNKNOWN.`;
+  if (row.downconversion) {
+    mixDown = row.downconversion;
+    paintMix();
+  }
   document.getElementById("peakRead").textContent =
     `Peak ${mhz(m.peak_bb_hz)} MHz · ${m.peak_bb_hz} Hz · bin ${m.peak_bin} · ${rx.sample_count} samples · ${rx.fs_hz / 1e6} MS/s · CRC ${rx.crc}`;
 }
@@ -422,18 +529,18 @@ function measureText(row) {
   const lim = row.limits || {};
   const crc = rx.valid && rx.crc32 ? `OK ${rx.crc32}` : "FAIL";
   return [
-    `direction: ${row.direction || "—"}`,
+    `direction: ${tx.usb_serial && rx.usb_serial ? tx.usb_serial + " TX → " + rx.usb_serial + " RX" : (row.direction || "—")}`,
     `verdict: ${row.verdict || "FAIL"}`,
     "",
     "TX",
-    `device: ${tx.device || "—"}`,
+    `usb: ${tx.usb_serial || "—"}`,
     `rate: ${msps(tx.fs_hz)}`,
     `waveform: ${tx.waveform || "IQ10 tone"}`,
     `samples: ${tx.sample_count ?? "—"}`,
     `amplitude: ${tx.amplitude_counts ?? "—"}`,
     "",
     "RX",
-    `device: ${rx.device || "—"}`,
+    `usb: ${rx.usb_serial || "—"}`,
     "capture: CAP16",
     `samples: ${rx.sample_count ?? "—"}`,
     `Fs: ${msps(rx.fs_hz)}`,
@@ -453,7 +560,10 @@ function measureText(row) {
 function paintLoop(row) {
   const bad = row.verdict !== "PASS";
   const box = document.getElementById("lbResult");
-  box.textContent = `${row.direction || "—"}  ${row.verdict || "FAIL"}${row.error ? "  " + row.error : ""}`;
+  const tx = row.tx || {};
+  const rx = row.rx || {};
+  const via = tx.usb_serial && rx.usb_serial ? `${tx.usb_serial} → ${rx.usb_serial}` : (row.direction || "—");
+  box.textContent = `${via}  ${row.verdict || "FAIL"}${row.error ? "  " + row.error : ""}`;
   box.className = bad ? "claim bad" : "claim";
   document.getElementById("lbMeasure").textContent = measureText(row);
   const spec = row.spectrum;
@@ -502,12 +612,11 @@ async function refreshEvidence() {
   const cap = ev.last_capture || {};
   const lim = ev.limits || {};
   document.getElementById("evidenceBox").textContent = [
-    `device          ${id.name || "—"}`,
     `usb serial      ${id.usb_serial || "—"}`,
     `firmware        ${id.firmware || "not reported"}`,
     `image SHA       ${id.image_sha256 || "not reported by the device"}`,
     `MAC             ${id.mac || "not reported by serial status"}`,
-    `IP              ${id.ip || "not reported"}`,
+    `IP              ${id.ip || "not reported"}  (banner only, commands use USB)`,
     `mDNS            ${id.mdns || "not reported"}`,
     `transport       ${id.port || "—"}`,
     `capture         ${cap.capture_id || "—"}`,
@@ -524,7 +633,11 @@ async function refreshEvidence() {
   host.innerHTML = "";
   (ev.loopbacks || []).forEach((row) => {
     const title = document.createElement("h3");
-    title.textContent = row.direction || "Loopback";
+    const tx = row.tx || {};
+    const rx = row.rx || {};
+    title.textContent = tx.usb_serial && rx.usb_serial
+      ? `${tx.usb_serial} TX → ${rx.usb_serial} RX`
+      : (row.direction || "Loopback");
     const canvas = document.createElement("canvas");
     canvas.width = 900;
     canvas.height = 280;
@@ -558,17 +671,48 @@ document.querySelectorAll(".modebtn").forEach((btn) => {
   });
 });
 
-(async () => {
-  try {
-    const data = await api("/api/devices");
-    const devices = data.devices || [];
-    fillDeviceSelect(document.getElementById("rxDevice"), devices, ".88");
-    fillDeviceSelect(document.getElementById("txDevice"), devices, ".89");
-    fillDeviceSelect(document.getElementById("lbTx"), devices, ".89");
-    fillDeviceSelect(document.getElementById("lbRx"), devices, ".88");
-    updateChannel();
-  } catch (e) {
-    setRun("ERROR");
-    document.getElementById("specAxis").textContent = String(e);
+async function loadDevices() {
+  const data = await api("/api/devices");
+  expectedFw = data.expected_firmware || "";
+  if (data.downconversion) {
+    mixDown = data.downconversion;
+    paintMix();
   }
-})();
+  const devices = data.devices || [];
+  fillDeviceSelect(document.getElementById("rxDevice"), devices, ".88");
+  fillDeviceSelect(document.getElementById("txDevice"), devices, ".89");
+  fillDeviceSelect(document.getElementById("lbTx"), devices, ".89");
+  fillDeviceSelect(document.getElementById("lbRx"), devices, ".88");
+  updateChannel();
+  return devices;
+}
+
+function bindRead(buttonId, selectId) {
+  document.getElementById(buttonId).onclick = async () => {
+    const btn = document.getElementById(buttonId);
+    btn.disabled = true;
+    try {
+      await loadDevices();
+      const port = document.getElementById(selectId).value;
+      if (!port) return;
+      await probeDevice(port);
+    } catch (e) {
+      noteIo([IO_LINES[selectId]], String(e.message || e), "bad");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
+["rxDevice", "txDevice", "lbTx", "lbRx"].forEach((id) => {
+  document.getElementById(id).addEventListener("change", updateChannel);
+});
+bindRead("btnRxRead", "rxDevice");
+bindRead("btnTxRead", "txDevice");
+bindRead("btnLbTxRead", "lbTx");
+bindRead("btnLbRxRead", "lbRx");
+
+loadDevices().catch((e) => {
+  setRun("ERROR");
+  document.getElementById("specAxis").textContent = String(e);
+});

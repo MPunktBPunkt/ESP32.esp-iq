@@ -21,11 +21,13 @@
   <section class="mode active" id="mode-spectrum">
     <div class="channel" id="channelBar">
       <span id="chDevice">RX —</span>
+      <span id="chFw">FW —</span>
       <span>CAP16</span>
       <span id="chRate">16 MS/s</span>
       <span id="chPoints">16380 pts</span>
       <span id="chCrc">CRC —</span>
       <span id="chView">Center 0 MHz · Span 16 MHz</span>
+      <span id="chMix">CH —</span>
       <span id="chSweep">SINGLE</span>
       <span>FREE RUN</span>
     </div>
@@ -35,6 +37,7 @@
         <p class="axis" id="specAxis">Frequency axis is baseband. Absolute RF is UNKNOWN.</p>
         <div class="readout" id="specReadout">
           <span id="peakRead">Peak —</span>
+          <span id="yScale">Y —</span>
           <span>RF UNKNOWN</span>
           <span>Power UNKNOWN</span>
         </div>
@@ -46,6 +49,7 @@
           <label>Center <input id="viewCenter" type="number" value="0" step="0.1" /> MHz</label>
           <label>Span <input id="viewSpan" type="number" value="16" min="0.2" step="0.1" /> MHz</label>
           <p class="hint" id="viewLimits">Start −8.000 MHz · Stop +8.000 MHz. Drawn window of this capture. Not a radio tune.</p>
+          <p class="hint" id="mixDown">Center 0 is baseband. The mix-down command is the CAP16 label, not a measured carrier.</p>
         </fieldset>
         <fieldset>
           <legend>Sweep</legend>
@@ -71,7 +75,13 @@
         </fieldset>
         <fieldset>
           <legend>RX</legend>
-          <label>Device <select id="rxDevice"><option value="">choose</option></select></label>
+          <label>Device
+            <span class="device-row">
+              <select id="rxDevice"><option value="">choose</option></select>
+              <button id="btnRxRead" type="button">READ</button>
+            </span>
+          </label>
+          <p class="io" id="rxIo">USB —</p>
           <label>Rate
             <select id="rxRate">
               <option value="6" selected>16 MS/s</option>
@@ -87,7 +97,13 @@
   <section class="mode" id="mode-generator">
     <div class="panel-page">
       <h1>Signal generator</h1>
-      <label>Device <select id="txDevice"><option value="">choose</option></select></label>
+      <label>Device
+        <span class="device-row">
+          <select id="txDevice"><option value="">choose</option></select>
+          <button id="btnTxRead" type="button">READ</button>
+        </span>
+      </label>
+      <p class="io" id="txIo">USB —</p>
       <label>Signal
         <select id="txWave">
           <option value="tone" selected>IQ10 tone</option>
@@ -109,8 +125,20 @@
   <section class="mode" id="mode-loopback">
     <div class="panel-page">
       <h1>Loopback</h1>
-      <label>TX device <select id="lbTx"><option value="">choose</option></select></label>
-      <label>RX device <select id="lbRx"><option value="">choose</option></select></label>
+      <label>TX device
+        <span class="device-row">
+          <select id="lbTx"><option value="">choose</option></select>
+          <button id="btnLbTxRead" type="button">READ</button>
+        </span>
+      </label>
+      <p class="io" id="lbTxIo">USB —</p>
+      <label>RX device
+        <span class="device-row">
+          <select id="lbRx"><option value="">choose</option></select>
+          <button id="btnLbRxRead" type="button">READ</button>
+        </span>
+      </label>
+      <p class="io" id="lbRxIo">USB —</p>
       <p class="hint">Signal 1 MHz IQ10 · 40 MS/s · amplitude 400 · 2560 words. One direction per run.</p>
       <button id="btnLoop" type="button" class="acquire">RUN LOOPBACK</button>
       <pre class="claim" id="lbResult">Result —</pre>
@@ -136,6 +164,6 @@ Power UNKNOWN</pre>
       <div id="evSpectra"></div>
     </div>
   </section>
-  <script src="/app.js"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>
