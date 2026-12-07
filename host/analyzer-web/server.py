@@ -647,6 +647,82 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
     return summary
 
 
+def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
+    """One product CAP16, then the FFT of those samples.
+
+    Center and span are not arguments. The command label stays the existing
+    product label and is not a measured carrier.
+    """
+    if rate_code not in SOT.sample_rates_hz:
+        raise ValueError("rate")
+    if samples < 256 or samples > 16380:
+        raise ValueError("points")
+    with _serial_lock:
+        cap = capture_cap16(
+            port=port,
+            samples=samples,
+            rate_code=rate_code,
+            lo_mhz=LOOP_RX_LABEL_MHZ,
+            rx=_session(port),
+        )
+        _remember_capture(cap)
+    if not cap.valid or cap.sample_count != samples or not cap.payload_crc32:
+        raise RuntimeError("capture")
+    measured = measured_spectrum(cap.z, cap.sample_rate_hz)
+    ident = _identity_for(port)
+    live = _link.get("identity") or {}
+    if live.get("port") == port:
+        ident.update(live)
+    peak_hz = measured["peak_bb_hz"]
+    spectrum = {
+        "frequencies_bb_hz": measured["frequencies_bb_hz"],
+        "magnitude_dbfs": measured["magnitude_dbfs"],
+        "peak_bb_hz": peak_hz,
+        "peak_dbfs": measured["peak_relative_db"],
+        "sample_rate_hz": measured["sample_rate_hz"],
+        "fft_size": measured["fft_size"],
+        "window": measured["window"],
+        "frequency_resolution_hz": measured["frequency_resolution_hz"],
+        "overlays": [{"kind": "peak", "bb_start_hz": peak_hz, "bb_stop_hz": peak_hz}],
+        "axis_note": "Baseband frequency. Absolute RF UNKNOWN. Relative dB is the normalized FFT, not dBm.",
+        "frequency_axis": {
+            "bb_lower_hz": -measured["sample_rate_hz"] / 2,
+            "bb_upper_hz": measured["sample_rate_hz"] / 2,
+            "absolute_rf_hz": "UNKNOWN",
+            "display": "baseband MHz",
+        },
+    }
+    return {
+        "state": "COMPLETE",
+        "rx": {
+            "device": ident.get("name"),
+            "usb_serial": ident.get("usb_serial"),
+            "port": port,
+            "capture": "CAP16",
+            "sample_count": cap.sample_count,
+            "fs_hz": cap.sample_rate_hz,
+            "rate_code": rate_code,
+            "crc32": cap.payload_crc32,
+            "crc": "OK",
+            "capture_id": cap.capture_id,
+            "valid": True,
+        },
+        "measurement": {
+            "peak_bb_hz": peak_hz,
+            "peak_relative_db": measured["peak_relative_db"],
+            "peak_bin": measured["peak_bin"],
+            "peak_bin_shifted": measured["peak_bin_shifted"],
+            "peak_source": "strongest FFT bin with |f| >= 200 kHz, from the CAP16 samples",
+            "fft_size": measured["fft_size"],
+            "window": measured["window"],
+            "frequency_resolution_hz": measured["frequency_resolution_hz"],
+        },
+        "spectrum": spectrum,
+        "limits": dict(_LIMITS),
+        "command_label_mhz": LOOP_RX_LABEL_MHZ,
+    }
+
+
 def _configured_port() -> str:
     with _lock:
         return str(_state["live_cfg"].get("port") or "").strip()
@@ -777,15 +853,18 @@ class Handler(SimpleHTTPRequestHandler):
             if kind == "tone":
                 n = int(body.get("samples") or 2560)
                 amp = int(body.get("amplitude") if body.get("amplitude") is not None else 400)
-                raw, crc = tone_iq10(n, amp)
+                tone_hz = int(body.get("tone_hz") or TONE_HZ)
+                if tone_hz <= 0 or tone_hz >= 20_000_000:
+                    return self._json(400, {"error": "tone_hz"})
+                raw, crc = tone_iq10(n, amp, tone_hz)
                 extra = {
                     "waveform": "host_iq10_tone",
-                    "tone_hz_in_iq": TONE_HZ,
+                    "tone_hz_in_iq": tone_hz,
                     "fs_hz": 40_000_000,
                     "amplitude_counts": amp,
                     "n": n,
                     "crc32": f"{crc:08x}",
-                    "note": "1 MHz is the tone in the IQ10 words at 40 MS/s, not absolute RF",
+                    "note": f"{tone_hz} Hz is the tone in the IQ10 words at 40 MS/s, not absolute RF",
                 }
             elif kind == "file":
                 raw = decode_iq10_b64(str(body.get("iq10_b64") or ""))
@@ -1193,6 +1272,19 @@ class Handler(SimpleHTTPRequestHandler):
             return self._tx_simple(body, "TX STOP", 15.0)
         if u.path == "/api/session/close":
             return self._close_session(self._port(body))
+        if u.path == "/api/spectrum/acquire":
+            port = self._port(body)
+            if not port:
+                return self._json(400, {"error": "no_device", "state": "ERROR"})
+            try:
+                samples = int(body.get("samples") or 16380)
+                rate_code = int(body.get("rate_code") if body.get("rate_code") is not None else 6)
+            except (TypeError, ValueError):
+                return self._json(400, {"error": "points", "state": "ERROR"})
+            try:
+                return self._json(200, spectrum_acquire(port, samples, rate_code))
+            except Exception as exc:  # noqa: BLE001
+                return self._json(500, {"error": str(exc), "state": "ERROR", "limits": dict(_LIMITS)})
         if u.path == "/api/loopback/run":
             return self._loopback_run(body)
         if u.path == "/api/loopback/abort":

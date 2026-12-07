@@ -3,258 +3,139 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ESP32 IQ Analyzer</title>
+  <title>ESP32-S3 Spectrum Analyzer</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header class="top">
-    <div class="brand">ESP32 IQ</div>
-    <label class="cfg">Device
-      <select id="device">
-        <option value="">choose</option>
-      </select>
-    </label>
-    <button id="btnReconnect" type="button" title="Close the serial session. The next command boots the device.">Reconnect</button>
-    <div class="meta" id="meta">loading</div>
-    <div class="arm" id="busy" hidden>working</div>
-    <div class="trust" id="trustBadge">BB —</div>
-    <div class="absrf" id="absRf">Absolute RF: UNKNOWN</div>
-    <div class="arm" id="trigState">DISARMED</div>
+    <div class="brand">ESP32-S3</div>
+    <nav class="modes" aria-label="Instrument">
+      <button class="modebtn active" type="button" data-mode="spectrum">Spectrum</button>
+      <button class="modebtn" type="button" data-mode="generator">Signal generator</button>
+      <button class="modebtn" type="button" data-mode="loopback">Loopback</button>
+    </nav>
+    <div class="state" id="runState">READY</div>
+    <button id="btnDiag" type="button">Diagnostics</button>
   </header>
 
-  <nav class="modes">
-    <button class="modebtn active" type="button" data-mode="rx">RX</button>
-    <button class="modebtn" type="button" data-mode="tx">TX</button>
-    <button class="modebtn" type="button" data-mode="loopback">Loopback</button>
-    <button class="modebtn" type="button" data-mode="evidence">Evidence</button>
-  </nav>
-
-  <div class="mode active" id="mode-rx">
-  <div class="toolbar">
-    <button id="btnLive" type="button">Live CAP16</button>
-    <button id="btnFreeze" type="button">Freeze</button>
-    <button id="btnUnfreeze" type="button">Unfreeze</button>
-    <button id="btnExport" type="button">Export Capture</button>
-    <label class="cfg">RF label <input id="loMhz" type="number" placeholder="MHz label" value="2412" style="width:5rem" /></label>
-    <label class="cfg">N <input id="samples" type="number" value="16380" style="width:4.5rem" /></label>
-    <label class="cfg">Rate
-      <select id="rateCode">
-        <option value="0">80 MS/s</option>
-        <option value="1">40 MS/s</option>
-        <option value="6" selected>16 MS/s</option>
-      </select>
-    </label>
-  </div>
-
-  <div class="toolbar triggerbar">
-    <label class="cfg">Trigger
-      <select id="trigType">
-        <option value="OFF">Off</option>
-        <option value="POWER" selected>Power</option>
-        <option value="PEAK">Peak</option>
-        <option value="IQ">I/Q</option>
-      </select>
-    </label>
-    <label class="cfg">Thr/RMS <input id="trigThr" type="number" value="40" step="1" style="width:4rem" /></label>
-    <label class="cfg">Band MHz <input id="bandLo" type="number" value="-2" step="0.1" style="width:3.5rem" /> …
-      <input id="bandHi" type="number" value="2" step="0.1" style="width:3.5rem" /></label>
-    <label class="cfg">Pre <input id="preFrac" type="number" value="0.25" step="0.05" style="width:3.5rem" /></label>
-    <label class="cfg">Post <input id="postFrac" type="number" value="0.75" step="0.05" style="width:3.5rem" /></label>
-    <button id="btnCfg" type="button">Apply Trigger</button>
-    <button id="btnRun" type="button">Run on Capture</button>
-    <button id="btnArm" type="button">ARM Live</button>
-    <button id="btnDisarm" type="button">DISARM</button>
-    <button id="btnAbort" type="button">ABORT</button>
-    <span class="hint">Host evaluation of this window. hardware_pretrigger: NOT_PROVEN. Software defaults POWER 40, PEAK 15, IQ 60 are not a specification.</span>
-  </div>
-
-  <main class="layout">
-    <aside class="bursts">
-      <h2>Pipeline</h2>
-      <div class="claim" id="pipelineBox">—</div>
-      <h2>Bandwidths</h2>
-      <div class="claim" id="bwBox">—</div>
-      <h2>Burst Explorer</h2>
-      <p class="hint">events=0 ≠ no signal · trigger ≠ trust ≠ PHY ID</p>
-      <ul id="burstList"></ul>
-      <h2>Timeline</h2>
-      <canvas id="cTimeline" width="240" height="80"></canvas>
-      <div class="claim" id="trustDetail"></div>
-      <div class="claim">
-        <strong>Limits</strong>
-        <ul>
-          <li>Trusted BB ±5 MHz (A-2026-127)</li>
-          <li>RF label is a command, not absolute RF</li>
-          <li>Abs RF / dBm UNKNOWN</li>
-          <li>No continuous 80 MS/s stream</li>
-          <li>No WLAN detect without PHY</li>
-          <li>16 MS/s ≠ full 20 MHz channel</li>
-        </ul>
-      </div>
-    </aside>
-
-    <section class="views">
-      <div class="tabs">
-        <button class="tab active" data-tab="spectrum">Spectrum</button>
-        <button class="tab" data-tab="iq">I/Q</button>
-        <button class="tab" data-tab="rawiq">Raw IQ Scatter</button>
-        <button class="tab" data-tab="waterfall">Waterfall</button>
-      </div>
-      <div class="panel active" id="panel-spectrum">
-        <canvas id="cSpectrum" width="900" height="360"></canvas>
-        <p class="axis" id="specMeta"></p>
-        <p class="axis" id="specNote"></p>
-      </div>
-      <div class="panel" id="panel-iq">
-        <canvas id="cIq" width="900" height="320"></canvas>
-      </div>
-      <div class="panel" id="panel-rawiq">
-        <canvas id="cConst" width="420" height="420"></canvas>
-        <p class="axis" id="rawIqTitle">Raw complex samples — time-domain scatter</p>
-        <pre class="claim" id="rawIqMetrics"></pre>
-      </div>
-      <details class="research">
-        <summary>Research / Capability — not a product function</summary>
-        <p class="hint">16-QAM and characterization read the stored Phase 17B file. They are not the current window. A-2026-175 rejects 16-QAM as a product feature. 802.11 channel markers are not drawn on the product spectrum.</p>
-        <div class="toolbar">
-          <label class="cfg">IQCAP path <input id="iqcapPath" type="text" placeholder="path to an .iqcap file" style="width:28rem" /></label>
-          <button id="btnLoadIqcap" type="button">Load IQCAP</button>
+  <section class="mode active" id="mode-spectrum">
+    <div class="channel" id="channelBar">
+      <span id="chDevice">RX —</span>
+      <span>CAP16</span>
+      <span id="chRate">16 MS/s</span>
+      <span id="chPoints">16380 pts</span>
+      <span id="chCrc">CRC —</span>
+      <span id="chView">Center 0 MHz · Span 16 MHz</span>
+      <span id="chSweep">SINGLE</span>
+      <span>FREE RUN</span>
+    </div>
+    <div class="instrument">
+      <div class="measure">
+        <canvas id="cSpectrum" width="960" height="440"></canvas>
+        <p class="axis" id="specAxis">Frequency axis is baseband. Absolute RF is UNKNOWN.</p>
+        <div class="readout" id="specReadout">
+          <span id="peakRead">Peak —</span>
+          <span>RF UNKNOWN</span>
+          <span>Power UNKNOWN</span>
         </div>
-      <div class="research-block" id="panel-symbol">
-        <div style="display:flex;gap:1rem;flex-wrap:wrap">
-          <div>
-            <p class="axis">Symbol Scatter (matched filter samples)</p>
-            <canvas id="cSym" width="360" height="360"></canvas>
-          </div>
-          <div>
-            <p class="axis">Equalized 16-QAM (known-waveform ESTIMATED)</p>
-            <canvas id="cQam" width="360" height="360"></canvas>
-          </div>
-        </div>
-        <pre class="claim" id="qamMeta">Stored Phase 17B file. Estimated known-waveform view, not a product demodulator.</pre>
+        <button id="btnAcquire" type="button" class="acquire">ACQUIRE</button>
       </div>
-      <div class="research-block" id="panel-char">
-        <pre class="claim" id="charBox">Loading…</pre>
-        <canvas id="cResp" width="900" height="280"></canvas>
-        <p class="axis">Relative CW frequency response from the stored file — digital dBFS, not dBm</p>
-      </div>
-      </details>
-      <div class="panel" id="panel-waterfall">
-        <canvas id="cWater" width="900" height="320"></canvas>
-      </div>
-      <footer class="sel" id="selReadout">Selection: —</footer>
-    </section>
-  </main>
-  </div>
+      <aside class="rail">
+        <fieldset>
+          <legend>Frequency</legend>
+          <label>Center <input id="viewCenter" type="number" value="0" step="0.1" /> MHz</label>
+          <label>Span <input id="viewSpan" type="number" value="16" min="0.2" step="0.1" /> MHz</label>
+          <p class="hint" id="viewLimits">Start −8.000 MHz · Stop +8.000 MHz. Drawn window of this capture. Not a radio tune.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Sweep</legend>
+          <label class="choice"><input type="radio" name="sweep" value="single" checked /> Single</label>
+          <label class="choice"><input type="radio" name="sweep" value="continuous" /> Continuous</label>
+          <label>Points <input id="rxPoints" type="number" min="256" max="16380" step="1" value="16380" /></label>
+          <p class="hint" id="acqTime">Time 1.024 ms. One CAP16 window, repeated only while continuous is running.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Trigger</legend>
+          <p class="hint">Free run. Power and hardware trigger are NOT_IMPLEMENTED on this acquire.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Display</legend>
+          <label class="choice"><input id="showGrid" type="checkbox" checked /> Grid</label>
+          <label class="choice"><input id="showPeak" type="checkbox" checked /> Peak marker</label>
+          <label>Scale
+            <select id="ampScale">
+              <option value="auto" selected>Auto</option>
+              <option value="peak">Around peak</option>
+            </select>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>RX</legend>
+          <label>Device <select id="rxDevice"><option value="">choose</option></select></label>
+          <label>Rate
+            <select id="rxRate">
+              <option value="6" selected>16 MS/s</option>
+              <option value="1">40 MS/s</option>
+              <option value="0">80 MS/s</option>
+            </select>
+          </label>
+        </fieldset>
+      </aside>
+    </div>
+  </section>
 
-  <section class="mode" id="mode-tx">
-    <div class="sheet">
-      <h2>TX playback</h2>
-      <p class="hint">IQ10 waveform player. Channel is a label 1–13. Rate 40 is the only accepted rate. Amplitude is the 10-bit IQ count, not dBm. Absolute RF, TX power and EIRP stay UNKNOWN. Release drops the hub STA before Start. After Stop the owner stays tx.</p>
-      <div class="toolbar">
-        <label class="cfg">Channel label <input id="txChannel" type="number" min="1" max="13" value="1" style="width:4rem" /></label>
-        <label class="cfg">Rate
-          <select id="txRate">
-            <option value="40" selected>40 MS/s</option>
-            <option value="80">80 MS/s (firmware rejects)</option>
-          </select>
-        </label>
-        <label class="cfg">Samples <input id="txSamples" type="number" min="256" max="16128" step="256" value="2560" style="width:5rem" /></label>
-        <label class="cfg">Amplitude <input id="txAmp" type="number" min="0" max="511" value="400" style="width:4rem" /></label>
-      </div>
-      <div class="toolbar">
-        <label class="cfg">Waveform
-          <select id="txWave">
-            <option value="tone" selected>Host 1 MHz IQ10 tone</option>
-            <option value="file">IQ10 file</option>
-          </select>
-        </label>
-        <label class="cfg">IQ10 file <input id="txFile" type="file" accept=".bin,.iq10,application/octet-stream" /></label>
-      </div>
-      <div class="toolbar">
-        <button id="btnTxStatus" type="button">Status</button>
-        <button id="btnTxConfig" type="button">Config</button>
-        <button id="btnTxLoad" type="button">Load</button>
-        <button id="btnTxRelease" type="button">Release radio</button>
-        <button id="btnTxStart" type="button">Start</button>
-        <button id="btnTxStop" type="button">Stop</button>
-      </div>
-      <p class="hint">The first command on a device opens the serial port and resets the board. Later commands on that device reuse the session. Reconnect closes it; the next command boots again. After Release, RX on that same session can return not_ready until the next boot. A 1 MHz tone is the tone inside the IQ words at 40 MS/s, not a measured carrier.</p>
-      <pre class="claim" id="txStatus">TX status: —</pre>
-      <pre class="claim" id="txResult">Result: —</pre>
+  <section class="mode" id="mode-generator">
+    <div class="panel-page">
+      <h1>Signal generator</h1>
+      <label>Device <select id="txDevice"><option value="">choose</option></select></label>
+      <label>Signal
+        <select id="txWave">
+          <option value="tone" selected>IQ10 tone</option>
+          <option value="file">IQ10 file</option>
+        </select>
+      </label>
+      <label id="txFreqLabel">Frequency in the IQ words <input id="txFreq" type="number" value="1" min="0.001" step="0.001" /> MHz</label>
+      <p class="hint">Sample rate 40 MS/s. The frequency is the tone inside the IQ words, not a measured carrier. Amplitude is a count, not dBm.</p>
+      <label>Amplitude <input id="txAmp" type="number" value="400" min="0" max="511" /></label>
+      <label>Samples <input id="txSamples" type="number" value="2560" min="256" max="16128" step="256" /></label>
+      <label class="file" id="txFileLabel" hidden>IQ10 file <input id="txFile" type="file" /></label>
+      <p class="limit">Single burst is NOT_IMPLEMENTED. Transmit repeats the loaded block until stop.</p>
+      <button id="btnTransmit" type="button" class="acquire">TRANSMIT</button>
+      <p class="txstate" id="txState">READY</p>
+      <p class="hint" id="txDetail"></p>
     </div>
   </section>
 
   <section class="mode" id="mode-loopback">
-    <div class="sheet">
-      <h2>Loopback</h2>
-      <p class="hint">One direction per run. The receiver takes CAP16 while the transmitter stays open. The curve is the FFT of those samples. The peak is the strongest bin with |f| ≥ 200 kHz, not the tone written into the IQ words. The frequency axis is baseband. Absolute RF, dBm and EIRP stay UNKNOWN. PHY stays NOT_PROVEN.</p>
-      <div class="toolbar">
-        <label class="cfg">TX device
-          <select id="lbTx"><option value="">choose</option></select>
-        </label>
-        <label class="cfg">RX device
-          <select id="lbRx"><option value="">choose</option></select>
-        </label>
-      </div>
-      <div class="toolbar">
-        <label class="cfg">Waveform <input type="text" value="Host 1 MHz IQ10 tone" disabled /></label>
-        <label class="cfg">TX Fs <input type="text" value="40 MS/s" disabled style="width:6rem" /></label>
-        <label class="cfg">TX samples <input type="text" value="2560" disabled style="width:5rem" /></label>
-        <button id="btnLoop" type="button">Run</button>
-        <button id="btnLoopAbort" type="button">Stop</button>
-      </div>
-      <pre class="claim" id="lbResult">Direction: —
-Verdict: —
-Absolute RF: UNKNOWN</pre>
-      <div class="spec-layout">
-        <div>
-          <h3>RX spectrum</h3>
-          <p class="hint" id="lbAxis">Frequency axis is baseband. Absolute RF is UNKNOWN.</p>
-          <canvas id="cLoopSpec" width="900" height="360"></canvas>
-          <p class="hint" id="lbPlotState">No capture yet.</p>
-        </div>
-        <pre class="claim" id="lbMeasure">TX
-device: —
-rate: 40 MS/s
-waveform: IQ10 tone
-samples: 2560
-amplitude: 400
-
-RX
-device: —
-capture: CAP16
-samples: —
-Fs: —
-CRC: —
-
-MEASUREMENT
-peak: —
-peak bin: —
-FFT: —
-absolute RF: UNKNOWN
-power: UNKNOWN
-EIRP: UNKNOWN
-PHY: NOT_PROVEN</pre>
-      </div>
-      <h3>RX IQ</h3>
-      <p class="hint">Relative baseband I/Q from the CAP16 samples. Not a demodulated constellation.</p>
-      <canvas id="cLoopIq" width="420" height="420"></canvas>
+    <div class="panel-page">
+      <h1>Loopback</h1>
+      <label>TX device <select id="lbTx"><option value="">choose</option></select></label>
+      <label>RX device <select id="lbRx"><option value="">choose</option></select></label>
+      <p class="hint">Signal 1 MHz IQ10 · 40 MS/s · amplitude 400 · 2560 words. One direction per run.</p>
+      <button id="btnLoop" type="button" class="acquire">RUN LOOPBACK</button>
+      <pre class="claim" id="lbResult">Result —</pre>
+      <canvas id="cLoopSpec" width="960" height="360"></canvas>
+      <p class="hint" id="lbAxis">Frequency axis is baseband. Absolute RF is UNKNOWN.</p>
+      <p class="hint" id="lbPlotState">No capture yet.</p>
+      <pre class="claim" id="lbMeasure">Peak —
+Samples —
+CRC —
+RF UNKNOWN
+Power UNKNOWN</pre>
     </div>
   </section>
 
-  <section class="mode" id="mode-evidence">
-    <div class="sheet">
-      <h2>Evidence</h2>
-      <p class="hint">Values come from the open serial session and the last command. Image SHA and MAC are not on the product status line, so they stay unreported. A stored audit hash is not shown as a live reading.</p>
-      <div class="toolbar">
-        <button id="btnEvidence" type="button">Refresh</button>
+  <section id="diag" hidden>
+    <div class="diag-card">
+      <div class="diag-head">
+        <h2>Diagnostics</h2>
+        <button id="btnDiagClose" type="button">Close</button>
       </div>
+      <p class="hint">Identity, capture id, command label, and the stored loopback spectra. The command label is not a measured carrier.</p>
       <pre class="claim" id="evidenceBox">—</pre>
       <div id="evSpectra"></div>
     </div>
   </section>
-
   <script src="/app.js"></script>
 </body>
 </html>

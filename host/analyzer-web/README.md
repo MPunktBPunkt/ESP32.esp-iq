@@ -9,12 +9,9 @@ cd /home/martin/projects/esp-iq
 
 Open `http://<host-ip>:8746/`
 
-- Live CAP16 uses the selected device and the visible sample count, rate, and RF label
-- TX uses the same device session: Status, Config, Load, Release radio, Start, Stop
-- Reconnect closes the session. The next command boots the device. After Release, RX on the open session can return `not_ready` until that boot
-- The only built-in waveform is a host-generated 1 MHz IQ10 tone at 40 MS/s. Amplitude is an IQ count, not dBm
-- Rate 80 is sent only so the firmware can answer `ERR bad_rate`
-- Loopback runs one direction: the TX port stays open while the RX port captures CAP16. The filled spectrum is the FFT of that capture, on a baseband MHz axis. Absolute RF, dBm and EIRP stay UNKNOWN
-- Evidence shows the boot line, the last command, and the stored loopback spectra. Image SHA and MAC are not reported by the device
+- Spectrum is the main instrument. ACQUIRE takes one CAP16 and draws its FFT. Continuous repeats that window until STOP. Center and span only crop the drawing. Absolute RF stays UNKNOWN
+- The signal generator TRANSMIT loads an IQ10 block and repeats it until STOP TRANSMISSION. A one-buffer burst is not a product command. The tone frequency is inside the IQ words at 40 MS/s
+- Loopback runs one direction and draws the CAP16 FFT
+- Diagnostics holds identity, the command label, and stored loopback spectra. Image SHA and MAC are not reported by the device
 - BB trust is separate from Absolute RF: UNKNOWN
 - 16-QAM and characterization stay under Research
