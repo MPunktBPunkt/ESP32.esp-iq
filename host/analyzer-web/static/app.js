@@ -51,8 +51,8 @@ function plotSpectrum(ctx, spec) {
   ctx.stroke();
   ctx.fillStyle = "#8a9bb0";
   ctx.font = "11px sans-serif";
-  ctx.fillText("dBFS rel", 6, padT + 8);
-  ctx.fillText("BB MHz", w / 2 - 20, h - 8);
+  ctx.fillText("relative dB", 6, padT + 8);
+  ctx.fillText("baseband MHz", w / 2 - 36, h - 8);
   // tick labels
   [-fsHalf(spec), 0, fsHalf(spec)].forEach((f) => {
     if (f < xmin || f > xmax) return;
@@ -76,13 +76,7 @@ function plotSpectrum(ctx, spec) {
     if (ov.kind === "capture") return; // full span = plot width
     if (ov.kind === "nominal_channel" || ov.kind === "ofdm_subcarriers") return;
     const col = colors[ov.kind] || "rgba(255,255,255,0.2)";
-    if (ov.kind === "peak") {
-      const x = xOf(ov.bb_start_hz);
-      ctx.strokeStyle = col;
-      ctx.setLineDash([]);
-      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
-      return;
-    }
+    if (ov.kind === "peak") return;
     const x0 = xOf(ov.bb_start_hz), x1 = xOf(ov.bb_stop_hz);
     ctx.fillStyle = col.replace("0.55", "0.08").replace("0.45", "0.08").replace("0.35", "0.1").replace("0.25", "0.08");
     if (ov.kind === "trust" || ov.kind === "nominal_channel" || ov.kind === "ofdm_subcarriers" || ov.kind === "occupied") {
@@ -95,7 +89,17 @@ function plotSpectrum(ctx, spec) {
     ctx.setLineDash([]);
   });
 
-  // spectrum line
+  ctx.beginPath();
+  xs.forEach((x, i) => {
+    const px = xOf(x), py = yOf(ys[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.lineTo(xOf(xs[xs.length - 1]), h - padB);
+  ctx.lineTo(xOf(xs[0]), h - padB);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(61, 156, 240, 0.38)";
+  ctx.fill();
+
   ctx.strokeStyle = "#3d9cf0";
   ctx.lineWidth = 1.25;
   ctx.beginPath();
@@ -104,6 +108,16 @@ function plotSpectrum(ctx, spec) {
     if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
   });
   ctx.stroke();
+
+  (spec.overlays || []).forEach((ov) => {
+    if (ov.kind !== "peak") return;
+    const x = xOf(ov.bb_start_hz);
+    ctx.strokeStyle = "#f05d5d";
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+    ctx.fillStyle = "#f05d5d";
+    ctx.fillText(mhz(ov.bb_start_hz) + " MHz", Math.min(x + 6, w - padR - 64), padT + 16);
+  });
 }
 
 function fsHalf(spec) {
@@ -603,13 +617,14 @@ async function refreshEvidence() {
     `capture CRC     ${cap.payload_crc32 || "—"}`,
     `last TX         ${tx.last || "—"}`,
     ...((ev.loopbacks || []).map((row) =>
-      `loopback        ${row.direction || "—"}  ${row.verdict || "—"}  peak ${row.measurement?.peak_bb_hz ?? "—"} Hz  crc ${row.rx?.crc32 || "—"}`)),
+      `loopback        ${row.direction || "—"}  ${row.verdict || "—"}  peak ${row.measurement?.peak_bb_hz ?? "—"} Hz  bin ${row.measurement?.peak_bin ?? "—"}  crc ${row.rx?.crc32 || "—"}`)),
     `baseband        ${lim.baseband || "—"}`,
     `absolute RF     ${lim.absolute_rf || "UNKNOWN"}`,
     `power           ${lim.power_dbm || "UNKNOWN"}`,
     `EIRP            ${lim.eirp || "UNKNOWN"}`,
     `PHY             ${lim.phy || "NOT_PROVEN"}`,
   ].join("\n"), false);
+  paintEvidenceSpectra(ev.loopbacks || []);
 }
 
 async function txSend(path, extra, method) {
@@ -670,37 +685,116 @@ document.getElementById("btnTxRelease").onclick = () => txSend("/api/tx/release"
 document.getElementById("btnTxStart").onclick = () => txSend("/api/tx/start", {});
 document.getElementById("btnTxStop").onclick = () => txSend("/api/tx/stop", {});
 
-function paintLoop(row) {
+function msps(hz) {
+  if (hz == null || !Number.isFinite(Number(hz))) return "—";
+  const n = Number(hz) / 1e6;
+  return (Number.isInteger(n) ? String(n) : n.toFixed(3)) + " MS/s";
+}
+
+function measureText(row) {
   const tx = row.tx || {};
   const rx = row.rx || {};
   const m = row.measurement || {};
   const lim = row.limits || {};
-  const peak = m.peak_bb_hz;
+  const crc = rx.valid && rx.crc32 ? `OK ${rx.crc32}` : "FAIL";
+  const fft = m.fft_size
+    ? `${m.fft_size} ${m.window || "hann"}, resolution ${m.frequency_resolution_hz} Hz`
+    : "—";
+  return [
+    `direction: ${row.direction || "—"}`,
+    `verdict: ${row.verdict || "FAIL"}`,
+    "",
+    "TX",
+    `device: ${tx.device || "—"}`,
+    `rate: ${msps(tx.fs_hz)}`,
+    `waveform: ${tx.waveform || "IQ10 tone"}`,
+    `samples: ${tx.sample_count ?? "—"}`,
+    `amplitude: ${tx.amplitude_counts ?? "—"}`,
+    "",
+    "RX",
+    `device: ${rx.device || "—"}`,
+    "capture: CAP16",
+    `samples: ${rx.sample_count ?? "—"}`,
+    `Fs: ${msps(rx.fs_hz)}`,
+    `CRC: ${crc}`,
+    "",
+    "MEASUREMENT",
+    `peak: ${m.peak_bb_hz == null ? "—" : m.peak_bb_hz + " Hz"}`,
+    `peak bin: ${m.peak_bin ?? "—"}`,
+    `FFT: ${fft}`,
+    `absolute RF: ${lim.absolute_rf || "UNKNOWN"}`,
+    `power: ${lim.power_dbm || "UNKNOWN"}`,
+    `EIRP: ${lim.eirp || "UNKNOWN"}`,
+    `PHY: ${lim.phy || "NOT_PROVEN"}`,
+  ].join("\n");
+}
+
+function paintSpectrumCanvas(canvas, spec) {
+  const ctx = clearCanvas(canvas);
+  const xs = spec && spec.frequencies_bb_hz;
+  if (!xs || !xs.length || !spec.magnitude_dbfs || spec.magnitude_dbfs.length !== xs.length) {
+    return 0;
+  }
+  plotSpectrum(ctx, spec);
+  return xs.length;
+}
+
+function paintLoop(row) {
+  const spec = row.spectrum;
   paintClaim("lbResult", [
     `direction       ${row.direction || "—"}`,
     `verdict         ${row.verdict || "FAIL"}`,
     row.error ? `error           ${row.error}` : "",
-    `TX device       ${tx.device || "—"} · ${tx.usb_serial || "—"}`,
-    `TX channel      ${tx.channel_label ?? "—"}    Fs ${tx.fs_hz ?? "—"}`,
-    `TX waveform     ${tx.waveform || "—"}    n ${tx.sample_count ?? "—"}    amp counts ${tx.amplitude_counts ?? "—"}`,
-    `TX state        started ${tx.started === true}    after stop ${tx.state_after_stop || tx.stop || "—"}`,
-    `RX device       ${rx.device || "—"} · ${rx.usb_serial || "—"}`,
-    `RX Fs           ${rx.fs_hz ?? "—"}    samples ${rx.sample_count ?? "—"}`,
-    `RX CRC          ${rx.crc32 || "—"}`,
-    `capture         ${rx.capture_id || "—"}`,
-    `measured peak   ${peak == null ? "—" : peak + " Hz"}    relative ${m.peak_relative_db ?? "—"}`,
-    "peak is from the received samples",
-    `absolute RF     ${lim.absolute_rf || "UNKNOWN"}`,
-    `power dBm       ${lim.power_dbm || "UNKNOWN"}`,
-    `EIRP            ${lim.eirp || "UNKNOWN"}`,
-    `PHY             ${lim.phy || "NOT_PROVEN"}`,
+    "absolute RF     UNKNOWN",
+    "power dBm       UNKNOWN",
   ].filter(Boolean).join("\n"), row.verdict !== "PASS");
-  const spec = row.spectrum;
-  const specCtx = clearCanvas(document.getElementById("cLoopSpec"));
-  if (spec && spec.frequencies_bb_hz && spec.frequencies_bb_hz.length) plotSpectrum(specCtx, spec);
+  const measure = document.getElementById("lbMeasure");
+  measure.textContent = measureText(row);
+  measure.className = row.verdict === "PASS" ? "claim" : "claim bad";
+  const n = paintSpectrumCanvas(document.getElementById("cLoopSpec"), spec);
+  const axis = document.getElementById("lbAxis");
+  const state = document.getElementById("lbPlotState");
+  if (n) {
+    const xs = spec.frequencies_bb_hz;
+    axis.textContent = `Frequency: ${mhz(Math.min(...xs))} … ${mhz(Math.max(...xs))} MHz baseband. Not absolute RF.`;
+    state.textContent = `Filled from ${n} FFT bins of the CAP16 capture. Peak is a bin in that FFT.`;
+  } else {
+    axis.textContent = "Frequency axis is baseband. Absolute RF is UNKNOWN.";
+    state.textContent = "Spectrum not filled. No CAP16 FFT in this result.";
+  }
   const iq = row.iq || {};
   const iqCtx = clearCanvas(document.getElementById("cLoopIq"));
   if (iq.i && iq.i.length) plotScatter(iqCtx, iq.i, iq.q || []);
+}
+
+function paintEvidenceSpectra(rows) {
+  const host = document.getElementById("evSpectra");
+  host.innerHTML = "";
+  (rows || []).forEach((row) => {
+    const block = document.createElement("div");
+    block.className = "spec-layout";
+    const left = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = row.direction || "Loopback";
+    const canvas = document.createElement("canvas");
+    canvas.width = 900;
+    canvas.height = 320;
+    const note = document.createElement("p");
+    note.className = "hint";
+    left.append(title, canvas, note);
+    const pre = document.createElement("pre");
+    pre.className = "claim";
+    pre.textContent = measureText(row);
+    block.append(left, pre);
+    host.append(block);
+    const n = paintSpectrumCanvas(canvas, row.spectrum);
+    if (n) {
+      const xs = row.spectrum.frequencies_bb_hz;
+      note.textContent = `Frequency: ${mhz(Math.min(...xs))} … ${mhz(Math.max(...xs))} MHz baseband. Filled from ${n} FFT bins. Absolute RF UNKNOWN.`;
+    } else {
+      note.textContent = "No measured spectrum in this record.";
+    }
+  });
 }
 
 document.getElementById("btnLoop").onclick = async () => {

@@ -146,7 +146,16 @@ pre.claim {
 .modebtn.active { color: var(--ink); border-color: var(--accent); }
 .mode { display: none; }
 .mode.active { display: block; }
-.sheet { padding: 1rem 1.25rem 2rem; max-width: 960px; }
+.sheet { padding: 1rem 1.25rem 2rem; max-width: 1180px; }
+.spec-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 0.8rem;
+  align-items: start;
+  margin-top: 0.6rem;
+}
+.spec-layout canvas { max-width: none; height: auto; }
+.spec-layout pre.claim { margin-top: 1.6rem; }
 .sheet h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 
 .views { padding: 1rem 1.25rem 2rem; }
@@ -173,5 +182,5 @@ canvas {
 .axis, .sel { color: var(--muted); font-size: 0.8rem; margin-top: 0.45rem; }
 
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout, .spec-layout { grid-template-columns: 1fr; }
 }

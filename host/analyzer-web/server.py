@@ -314,6 +314,50 @@ def strongest_off_dc(freqs, magnitudes, min_hz: float = OFF_DC_HZ):
     return best
 
 
+def measured_spectrum(samples, sample_rate_hz: int) -> dict:
+    """FFT of received I/Q samples.
+
+    The peak is the strongest shifted bin with |f| >= 200 kHz. A transmitter
+    tone setting is not an input and is not written into the result.
+    """
+    rows = list(samples)
+    if len(rows) < 2:
+        raise ValueError("empty_fft")
+    try:
+        full = iq_spectrum(rows, int(sample_rate_hz))
+    except ZeroDivisionError as exc:
+        raise ValueError("flat_fft") from exc
+    freqs = [float(freq) for freq in full["freqs_hz"]]
+    mags = [float(mag) for mag in full["dbfs"]]
+    n = int(full["fft_size"])
+    if n < 2 or len(freqs) != n or len(mags) != n:
+        raise ValueError("empty_fft")
+    if max(mags) - min(mags) < 1e-3:
+        raise ValueError("flat_fft")
+    best_i = None
+    best = None
+    for index, (freq, mag) in enumerate(zip(freqs, mags)):
+        if abs(freq) < OFF_DC_HZ:
+            continue
+        if best is None or mag > best:
+            best = mag
+            best_i = index
+    if best_i is None or best is None:
+        raise ValueError("no_off_dc_bin")
+    return {
+        "frequencies_bb_hz": freqs,
+        "magnitude_dbfs": mags,
+        "peak_bb_hz": freqs[best_i],
+        "peak_relative_db": best,
+        "peak_bin": (best_i + n // 2) % n,
+        "peak_bin_shifted": best_i,
+        "fft_size": n,
+        "window": full["window"],
+        "frequency_resolution_hz": float(sample_rate_hz) / n,
+        "sample_rate_hz": int(sample_rate_hz),
+    }
+
+
 def loopback_verdict(*, started: bool, capture_ok: bool, crc_ok: bool, peak_hz: float | None) -> str:
     """One direction. TX start alone is not a pass."""
     if not started or not capture_ok or not crc_ok or peak_hz is None:
@@ -366,7 +410,22 @@ def evidence_view() -> dict:
 
 
 def _public_loop(row: dict) -> dict:
-    return {key: value for key, value in row.items() if key not in ("spectrum", "iq")}
+    """Evidence keeps the measured spectrum and drops the decimated IQ scatter."""
+    return {key: value for key, value in row.items() if key != "iq"}
+
+
+def _load_stored_loops() -> None:
+    if not LOOP_EVIDENCE.is_file():
+        return
+    try:
+        runs = json.loads(LOOP_EVIDENCE.read_text()).get("runs") or []
+    except (OSError, json.JSONDecodeError):
+        return
+    if isinstance(runs, list):
+        _link["loopbacks"] = [row for row in runs if isinstance(row, dict)]
+
+
+_load_stored_loops()
 
 
 def _lean_loop(row: dict) -> dict:
@@ -460,36 +519,74 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
                     stop_line = f"ERR stop {exc}"
             for port in (tx_port, rx_port):
                 _close_port_locked(port)
-    capture_ok = cap is not None and bool(getattr(cap, "valid", False)) and not error
-    crc_ok = bool(capture_ok and cap.payload_crc32)
+    capture_ok = (
+        cap is not None
+        and bool(getattr(cap, "valid", False))
+        and cap.sample_count == LOOP_SAMPLES
+        and int(cap.sample_rate_hz) == 16_000_000
+        and not error
+    )
+    crc_ok = bool(capture_ok and cap.payload_crc32 and len(str(cap.payload_crc32)) == 8)
     peak = None
     spectrum = None
+    measured = None
     iq = None
     if capture_ok:
         _remember_capture(cap)
-        full = iq_spectrum(cap.z, cap.sample_rate_hz)
-        peak = strongest_off_dc(full["freqs_hz"], full["dbfs"])
-        analysis = analyze_capture(cap)
-        spectrum = dict(analysis["spectrum"])
-        spectrum.pop("absolute_peak", None)
-        if peak is not None:
-            spectrum["peak_bb_hz"] = peak[0]
-            spectrum["peak_dbfs"] = peak[1]
-            overlays = [item for item in spectrum.get("overlays") or [] if item.get("kind") != "peak"]
-            overlays.append({"kind": "peak", "bb_start_hz": peak[0], "bb_stop_hz": peak[0]})
-            spectrum["overlays"] = overlays
-        scatter = analysis.get("constellation") or {}
-        iq = {
-            "i": scatter.get("i") or [],
-            "q": scatter.get("q") or [],
-            "view": "relative baseband IQ from the CAP16 samples",
-        }
         try:
-            LOOP_EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
-            stem = f"{tx_ident.get('name', 'tx')}-to-{rx_ident.get('name', 'rx')}".replace(".", "")
-            capture_to_iqcap(cap, LOOP_EVIDENCE.parent / f"{stem}.iqcap")
-        except Exception as exc:  # noqa: BLE001
-            sys.stderr.write(f"[analyzer-web] loopback evidence: {exc}\n")
+            measured = measured_spectrum(cap.z, cap.sample_rate_hz)
+        except ValueError as exc:
+            error = str(exc)
+            capture_ok = False
+            crc_ok = False
+        else:
+            peak = (measured["peak_bb_hz"], measured["peak_relative_db"])
+            analysis = analyze_capture(cap)
+            spectrum = dict(analysis["spectrum"])
+            spectrum.pop("absolute_peak", None)
+            spectrum.update(
+                {
+                    "frequencies_bb_hz": measured["frequencies_bb_hz"],
+                    "magnitude_dbfs": measured["magnitude_dbfs"],
+                    "peak_bb_hz": measured["peak_bb_hz"],
+                    "peak_dbfs": measured["peak_relative_db"],
+                    "peak_bin": measured["peak_bin"],
+                    "peak_bin_shifted": measured["peak_bin_shifted"],
+                    "fft_size": measured["fft_size"],
+                    "frequency_resolution_hz": measured["frequency_resolution_hz"],
+                    "window": measured["window"],
+                    "sample_rate_hz": measured["sample_rate_hz"],
+                    "axis_note": (
+                        "Baseband frequency. Absolute RF UNKNOWN. "
+                        "Relative dB is the normalized FFT, not dBm."
+                    ),
+                }
+            )
+            overlays = [item for item in spectrum.get("overlays") or [] if item.get("kind") != "peak"]
+            overlays.append(
+                {
+                    "kind": "peak",
+                    "bb_start_hz": measured["peak_bb_hz"],
+                    "bb_stop_hz": measured["peak_bb_hz"],
+                }
+            )
+            spectrum["overlays"] = overlays
+            axis = dict(spectrum.get("frequency_axis") or {})
+            axis["absolute_rf_hz"] = "UNKNOWN"
+            axis["display"] = "baseband MHz"
+            spectrum["frequency_axis"] = axis
+            scatter = analysis.get("constellation") or {}
+            iq = {
+                "i": scatter.get("i") or [],
+                "q": scatter.get("q") or [],
+                "view": "relative baseband IQ from the CAP16 samples",
+            }
+            try:
+                LOOP_EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
+                stem = f"{tx_ident.get('name', 'tx')}-to-{rx_ident.get('name', 'rx')}".replace(".", "")
+                capture_to_iqcap(cap, LOOP_EVIDENCE.parent / f"{stem}.iqcap")
+            except Exception as exc:  # noqa: BLE001
+                sys.stderr.write(f"[analyzer-web] loopback evidence: {exc}\n")
     peak_hz = None if peak is None else peak[0]
     verdict = loopback_verdict(
         started=started,
@@ -533,11 +630,14 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
         },
         "measurement": {
             "peak_bb_hz": peak_hz,
-            "peak_relative_db": None if peak is None else peak[1],
+            "peak_relative_db": None if measured is None else measured["peak_relative_db"],
+            "peak_bin": None if measured is None else measured["peak_bin"],
+            "peak_bin_shifted": None if measured is None else measured["peak_bin_shifted"],
             "peak_source": "strongest FFT bin with |f| >= 200 kHz, from the CAP16 samples",
             "tone_window_hz": TONE_TOL_HZ,
-            "fft_size": None if spectrum is None else spectrum.get("fft_size"),
-            "frequency_resolution_hz": None if spectrum is None else spectrum.get("frequency_resolution_hz"),
+            "fft_size": None if measured is None else measured["fft_size"],
+            "window": None if measured is None else measured["window"],
+            "frequency_resolution_hz": None if measured is None else measured["frequency_resolution_hz"],
         },
         "limits": dict(_LIMITS),
         "spectrum": spectrum,

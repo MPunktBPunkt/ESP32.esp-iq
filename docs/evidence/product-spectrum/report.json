@@ -1,0 +1,118 @@
+{
+  "limits": {
+    "baseband": "Trusted BB \u00b15 MHz on an analyzed window (A-2026-127)",
+    "absolute_rf": "UNKNOWN",
+    "power_dbm": "UNKNOWN",
+    "eirp": "UNKNOWN",
+    "phy": "NOT_PROVEN"
+  },
+  "browser": "NOT_TESTED",
+  "fft": {
+    "size": 8192,
+    "window": "hann",
+    "sample_rate_hz": 16000000,
+    "resolution_hz": 1953.125,
+    "span_hz": [
+      -8000000.0,
+      7998046.875
+    ],
+    "source": "iqviz.spectrum on the CAP16 I/Q samples"
+  },
+  "runs": [
+    {
+      "direction": ".89 TX \u2192 .88 RX",
+      "timestamp_utc": "2026-12-07T06:08:49Z",
+      "verdict": "PASS",
+      "tx": {
+        "device": ".89",
+        "usb_serial": "54CE025095",
+        "fs_hz": 40000000,
+        "waveform": "IQ10 host tone",
+        "sample_count": 2560,
+        "amplitude_counts": 400,
+        "nco_clear": "forced",
+        "tone_crc32": "96d8d611"
+      },
+      "rx": {
+        "device": ".88",
+        "usb_serial": "54CE026242",
+        "sample_count": 16380,
+        "fs_hz": 16000000,
+        "crc32": "b6fce15f",
+        "capture_id": "4fa54cb4-6231-4ac2-9a91-601a5882aa32",
+        "valid": true
+      },
+      "measurement": {
+        "peak_bb_hz": 1000000.0,
+        "peak_relative_db": 0.0,
+        "peak_bin": 512,
+        "peak_bin_shifted": 4608,
+        "peak_source": "strongest FFT bin with |f| >= 200 kHz, from the CAP16 samples",
+        "tone_window_hz": 50000.0,
+        "fft_size": 8192,
+        "window": "hann",
+        "frequency_resolution_hz": 1953.125
+      },
+      "plotted_bins": 8192,
+      "peak_equals_plotted_bin": true,
+      "neighbor_db": {
+        "left": -1.559445210851695,
+        "peak": 0.0,
+        "right": -10.84628090411317
+      },
+      "iqcap": "docs/evidence/product-spectrum/89-to-88.iqcap"
+    },
+    {
+      "direction": ".88 TX \u2192 .89 RX",
+      "timestamp_utc": "2026-12-07T06:10:02Z",
+      "verdict": "PASS",
+      "tx": {
+        "device": ".88",
+        "usb_serial": "54CE026242",
+        "fs_hz": 40000000,
+        "waveform": "IQ10 host tone",
+        "sample_count": 2560,
+        "amplitude_counts": 400,
+        "nco_clear": "forced",
+        "tone_crc32": "96d8d611"
+      },
+      "rx": {
+        "device": ".89",
+        "usb_serial": "54CE025095",
+        "sample_count": 16380,
+        "fs_hz": 16000000,
+        "crc32": "04688c4a",
+        "capture_id": "c0daf147-79ba-498c-b9a6-aeb2f8e760c8",
+        "valid": true
+      },
+      "measurement": {
+        "peak_bb_hz": 1003906.25,
+        "peak_relative_db": 0.0,
+        "peak_bin": 514,
+        "peak_bin_shifted": 4610,
+        "peak_source": "strongest FFT bin with |f| >= 200 kHz, from the CAP16 samples",
+        "tone_window_hz": 50000.0,
+        "fft_size": 8192,
+        "window": "hann",
+        "frequency_resolution_hz": 1953.125
+      },
+      "plotted_bins": 8192,
+      "peak_equals_plotted_bin": true,
+      "neighbor_db": {
+        "left": -2.266900043028999,
+        "peak": 0.0,
+        "right": -10.333820748648003
+      },
+      "iqcap": "docs/evidence/product-spectrum/88-to-89.iqcap"
+    }
+  ],
+  "missed_reply": {
+    "direction": ".88 TX \u2192 .89 RX",
+    "timestamp_utc": "2026-12-07T06:09:12Z",
+    "error": "no product reply",
+    "tx_started": true,
+    "tx_stop": "STOPPED running=0 radio_owner=tx state=stopped",
+    "capture_id": null,
+    "spectrum_points": 0
+  }
+}
