@@ -24,6 +24,22 @@ LIMITS = {
 }
 
 
+def off_dc_peak(freqs, values, min_hz: float = OFF_DC_HZ) -> tuple[int, float]:
+    """Strongest bin with |f| >= min_hz. The values are whatever the trace displays."""
+    best_i = None
+    best = None
+    for index, (freq, mag) in enumerate(zip(freqs, values)):
+        if abs(float(freq)) < min_hz:
+            continue
+        mag = float(mag)
+        if best is None or mag > best:
+            best = mag
+            best_i = index
+    if best_i is None or best is None:
+        raise ValueError("no_off_dc_bin")
+    return best_i, best
+
+
 def complex_spectrum(samples, sample_rate_hz: int, *, min_hz: float = OFF_DC_HZ) -> dict:
     """FFT of complex baseband samples. Same path as the product spectrum.
 
@@ -39,24 +55,17 @@ def complex_spectrum(samples, sample_rate_hz: int, *, min_hz: float = OFF_DC_HZ)
         raise ValueError("flat_fft") from exc
     freqs = [float(freq) for freq in full["freqs_hz"]]
     mags = [float(mag) for mag in full["dbfs"]]
+    power = [float(p) for p in full["power"]]
     n = int(full["fft_size"])
-    if n < 2 or len(freqs) != n or len(mags) != n:
+    if n < 2 or len(freqs) != n or len(mags) != n or len(power) != n:
         raise ValueError("empty_fft")
     if max(mags) - min(mags) < 1e-3:
         raise ValueError("flat_fft")
-    best_i = None
-    best = None
-    for index, (freq, mag) in enumerate(zip(freqs, mags)):
-        if abs(freq) < min_hz:
-            continue
-        if best is None or mag > best:
-            best = mag
-            best_i = index
-    if best_i is None or best is None:
-        raise ValueError("no_off_dc_bin")
+    best_i, best = off_dc_peak(freqs, mags, min_hz)
     return {
         "frequencies_bb_hz": freqs,
         "magnitude_dbfs": mags,
+        "power": power,
         "peak_bb_hz": freqs[best_i],
         "peak_relative_db": best,
         "peak_bin": (best_i + n // 2) % n,
@@ -265,6 +274,18 @@ def build_analysis(cap) -> dict:
         },
         "vsa": vsa_catalog(),
         "limits": dict(LIMITS),
+        "processing": {
+            "order": ["cap16", "iq", "iq_filter", "fft", "trace", "views"],
+            "iq_filter": {
+                "status": "NOT_IMPLEMENTED",
+                "future": True,
+                "because": (
+                    "A later step may sit between the I/Q samples and the FFT. "
+                    "No FIR, IIR, low pass, high pass, band pass, or notch is implemented."
+                ),
+            },
+            "trace": "Spectrum trace only. Constellation and I/Q stay the last capture.",
+        },
         "views": {
             "spectrum": "AVAILABLE_NOW",
             "constellation": "AVAILABLE_NOW",
@@ -273,6 +294,7 @@ def build_analysis(cap) -> dict:
             "q_spectrum": q_status,
             "symbols": "NOT_IMPLEMENTED",
             "result_summary": "NOT_IMPLEMENTED",
+            "iq_filter": "NOT_IMPLEMENTED",
         },
     }
 

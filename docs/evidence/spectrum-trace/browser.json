@@ -1,0 +1,55 @@
+{
+  "desktop_session": {
+    "client": "headless Chromium 1280x900",
+    "page": "http://127.0.0.1:8746/",
+    "usb_serial": "54CE026242",
+    "firmware": "0.4.0",
+    "rate": "16 MS/s",
+    "samples": 16380,
+    "fft": "8192 Hann",
+    "resolution_hz": 1953.125,
+    "normal": {
+      "capture_id": "112b5865-8f14-4576-97d1-77ab7d76d7b8",
+      "status": "NORMAL",
+      "trace_peak_hz": -7923828.125,
+      "trace_bin": 4135,
+      "capture_peak_matches_trace": true
+    },
+    "average": {
+      "status": "AVERAGE 8 / 8",
+      "capture_id": "6b983eeb-c13c-4dae-ae1a-e0e34b51ccb4",
+      "trace_peak_hz": -7921875,
+      "trace_bin": 4136,
+      "capture_peak_matches_trace": true
+    },
+    "max_hold": {
+      "status": "MAX HOLD 3",
+      "capture_id": "7d110dc7-15a3-4851-98e2-6dfdc51f0b60",
+      "trace_peak_hz": 1160156.25,
+      "trace_bin": 594,
+      "capture_peak_matches_trace": true
+    }
+  },
+  "tail_session": {
+    "source": "browser-tail.json",
+    "read": "USB · FW 0.4.0",
+    "min_hold": "MIN HOLD 3",
+    "min_hold_last_capture": "76ab0742-cb02-470c-9c01-397a713371e3",
+    "min_trace_peak_hz": -7921875,
+    "min_trace_bin": 4136,
+    "clear": "CLEARED without a spectrum acquire",
+    "view_capture_id": "29aa119b-3dc9-44e8-90ba-bd42a4464f5e",
+    "view_crc32": "ba67e154",
+    "view_trace_peak_hz": 7199218.75,
+    "view_trace_bin": 3686,
+    "view_capture_peak_matches_trace": true,
+    "constellation_and_iq": "same capture, trace does not change this view",
+    "acquires": 5,
+    "session_close": 0,
+    "mobile_390": "settings stacked under the plot"
+  },
+  "operator": {
+    "when": "2026-12-07",
+    "result": "Single Average 4 takes four captures. The button counts ACQUIRE 1/4 through ACQUIRE 4/4. View span 80 MHz only crops the drawing."
+  }
+}

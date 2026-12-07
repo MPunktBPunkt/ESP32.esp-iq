@@ -108,6 +108,8 @@ def spectrum(samples: list[complex], sample_rate_hz: int, fft_size: int | None =
     max_mag = max(mags) if mags else 1.0
     db = [20.0 * math.log10(max(m / max_mag, 1e-12)) for m in mags]
     db = fftshift(db)
+    # Linear bin power, same shift as dbfs. Trace averaging uses this, not the dB values.
+    power = fftshift([m * m for m in mags])
     freqs = [((k - n / 2) * sample_rate_hz / n) for k in range(n)]
     peak_idx = max(range(n), key=lambda idx: mags[idx])
     peak_freq_hz = (peak_idx if peak_idx < n / 2 else peak_idx - n) * sample_rate_hz / n
@@ -116,6 +118,7 @@ def spectrum(samples: list[complex], sample_rate_hz: int, fft_size: int | None =
         "window": "hann",
         "freqs_hz": freqs,
         "dbfs": db,
+        "power": power,
         "peak_bin_unshifted": peak_idx,
         "peak_freq_hz": peak_freq_hz,
         "peak_dbfs": max(db) if db else -120.0,

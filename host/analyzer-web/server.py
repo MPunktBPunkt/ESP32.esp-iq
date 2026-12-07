@@ -32,6 +32,7 @@ from events import SelectionRange  # noqa: E402
 from export_iqcap import capture_to_iqcap  # noqa: E402
 from iqcap_source import load_iqcap  # noqa: E402
 from product_analysis import build_analysis, complex_spectrum, no_capture  # noqa: E402
+from spectrum_trace import AVERAGE_COUNTS, SpectrumTrace  # noqa: E402
 from trigger.conditions import BandTrigger, IqTrigger, PeakTrigger, PowerTrigger  # noqa: E402
 from trigger.engine import PrePostConfig, TriggerEngine  # noqa: E402
 from trigger.forensics import export_event_iqcap  # noqa: E402
@@ -110,6 +111,7 @@ _LIMITS = {
     "phy": "NOT_PROVEN",
 }
 _engine = TriggerEngine()
+_trace = SpectrumTrace()
 _state: dict = {
     "capture": None,
     "analysis": None,
@@ -680,11 +682,22 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
     return summary
 
 
-def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
-    """One product CAP16, then one AnalysisResult for every view.
+def _public_fft(measured: dict) -> dict:
+    """The browser analysis keeps the dB FFT. Linear power stays on the trace."""
+    return {key: value for key, value in measured.items() if key != "power"}
 
-    Center and span are not arguments. The command label stays the existing
-    product label and is not a measured carrier. The views do not capture again.
+
+def spectrum_acquire(
+    port: str,
+    samples: int,
+    rate_code: int,
+    trace_mode: str = "normal",
+    averages: int = 8,
+) -> dict:
+    """One product CAP16, then one AnalysisResult. The spectrum curve is the trace.
+
+    Constellation and I/Q stay this capture. Center and span are not arguments.
+    The command label is not a measured carrier.
     """
     if rate_code not in SOT.sample_rates_hz:
         raise ValueError("rate")
@@ -703,29 +716,42 @@ def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
         raise RuntimeError("capture")
     analysis = build_analysis(cap)
     measured = analysis["fft"]
+    with _lock:
+        _trace.configure(trace_mode, averages)
+        traced = _trace.push(measured)
     ident = _identity_for(port)
     live = _link.get("identity") or {}
     if live.get("port") == port:
         ident.update(live)
-    peak_hz = measured["peak_bb_hz"]
+    peak_hz = traced["peak_bb_hz"]
     spectrum = {
-        "frequencies_bb_hz": measured["frequencies_bb_hz"],
-        "magnitude_dbfs": measured["magnitude_dbfs"],
+        "frequencies_bb_hz": traced["frequencies_bb_hz"],
+        "magnitude_dbfs": traced["magnitude_dbfs"],
         "peak_bb_hz": peak_hz,
-        "peak_dbfs": measured["peak_relative_db"],
-        "sample_rate_hz": measured["sample_rate_hz"],
-        "fft_size": measured["fft_size"],
-        "window": measured["window"],
-        "frequency_resolution_hz": measured["frequency_resolution_hz"],
+        "peak_dbfs": traced["peak_relative_db"],
+        "sample_rate_hz": traced["sample_rate_hz"],
+        "fft_size": traced["fft_size"],
+        "window": traced["window"],
+        "frequency_resolution_hz": traced["frequency_resolution_hz"],
         "overlays": [{"kind": "peak", "bb_start_hz": peak_hz, "bb_stop_hz": peak_hz}],
-        "axis_note": "Baseband frequency. Absolute RF UNKNOWN. Relative dB is the normalized FFT, not dBm.",
+        "axis_note": (
+            "Baseband frequency. Absolute RF UNKNOWN. "
+            "Relative dB is this spectrum trace, not dBm. " + traced["definition"]
+        ),
         "frequency_axis": {
-            "bb_lower_hz": -measured["sample_rate_hz"] / 2,
-            "bb_upper_hz": measured["sample_rate_hz"] / 2,
+            "bb_lower_hz": -traced["sample_rate_hz"] / 2,
+            "bb_upper_hz": traced["sample_rate_hz"] / 2,
             "absolute_rf_hz": "UNKNOWN",
             "display": "baseband MHz",
         },
     }
+    public = dict(analysis)
+    public_fft = _public_fft(measured)
+    public["fft"] = public_fft
+    public["magnitude_db"] = public_fft["magnitude_dbfs"]
+    public["i_spectrum"] = _public_fft(analysis["i_spectrum"]) if "power" in analysis["i_spectrum"] else analysis["i_spectrum"]
+    public["q_spectrum"] = _public_fft(analysis["q_spectrum"]) if "power" in analysis["q_spectrum"] else analysis["q_spectrum"]
+    analysis = public
     payload = {
         "state": "COMPLETE",
         "rx": {
@@ -743,13 +769,27 @@ def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
         },
         "measurement": {
             "peak_bb_hz": peak_hz,
+            "peak_relative_db": traced["peak_relative_db"],
+            "peak_bin": traced["peak_bin"],
+            "peak_bin_shifted": traced["peak_bin_shifted"],
+            "peak_source": "strongest off-DC bin of the displayed spectrum trace",
+            "fft_size": traced["fft_size"],
+            "window": traced["window"],
+            "frequency_resolution_hz": traced["frequency_resolution_hz"],
+        },
+        "capture_peak": {
+            "peak_bb_hz": measured["peak_bb_hz"],
             "peak_relative_db": measured["peak_relative_db"],
             "peak_bin": measured["peak_bin"],
-            "peak_bin_shifted": measured["peak_bin_shifted"],
-            "peak_source": "strongest FFT bin with |f| >= 200 kHz, from the CAP16 samples",
-            "fft_size": measured["fft_size"],
-            "window": measured["window"],
-            "frequency_resolution_hz": measured["frequency_resolution_hz"],
+            "peak_source": "strongest off-DC bin of this capture, before the spectrum trace",
+        },
+        "trace": {
+            "mode": traced["mode"],
+            "count": traced["count"],
+            "target": traced["target"],
+            "axis_reset": traced["axis_reset"],
+            "definition": traced["definition"],
+            "iq_filter": "NOT_IMPLEMENTED",
         },
         "spectrum": spectrum,
         "analysis": analysis,
@@ -1336,6 +1376,11 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(400, {"error": str(exc), "replied": False, "expected_firmware": EXPECTED_FW})
             except Exception as exc:  # noqa: BLE001
                 return self._json(500, {"error": str(exc), "replied": False, "expected_firmware": EXPECTED_FW})
+        if u.path == "/api/trace/clear":
+            with _lock:
+                _trace.clear()
+                row = _trace.status()
+            return self._json(200, {"ok": True, "trace": row})
         if u.path == "/api/spectrum/acquire":
             port = self._port(body)
             if not port:
@@ -1343,11 +1388,18 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 samples = int(body.get("samples") or 16380)
                 rate_code = int(body.get("rate_code") if body.get("rate_code") is not None else 6)
+                averages = int(body.get("averages") or 8)
             except (TypeError, ValueError):
                 return self._json(400, {"error": "points", "state": "ERROR"})
+            trace_mode = str(body.get("trace_mode") or "normal")
+            if averages not in AVERAGE_COUNTS:
+                return self._json(400, {"error": "averages", "state": "ERROR"})
             try:
-                return self._json(200, spectrum_acquire(port, samples, rate_code))
+                return self._json(200, spectrum_acquire(port, samples, rate_code, trace_mode, averages))
+            except ValueError as exc:
+                return self._json(400, {"error": str(exc), "state": "ERROR"})
             except Exception as exc:  # noqa: BLE001
+                sys.stderr.write(f"[analyzer-web] acquire failed: {exc}\n")
                 return self._json(500, {"error": str(exc), "state": "ERROR", "limits": dict(_LIMITS)})
         if u.path == "/api/loopback/run":
             return self._loopback_run(body)

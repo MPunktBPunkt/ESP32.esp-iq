@@ -322,13 +322,52 @@ function updateChannel() {
   document.getElementById("viewLimits").textContent =
     `Start ${mhz((center - half) * 1e6)} MHz · Stop ${mhz((center + half) * 1e6)} MHz. Baseband window of this capture. Not an RF carrier.`;
   const ms = points / fs * 1e3;
+  const averageNote = traceMode() === "average" && averageCount() > 1
+    ? ` Single Average takes ${averageCount()} captures.`
+    : "";
   document.getElementById("acqTime").textContent =
-    `Time ${ms.toFixed(3)} ms. One CAP16 window, repeated only while continuous is running.`;
+    `Time ${ms.toFixed(3)} ms per CAP16 window.${averageNote} Continuous keeps acquiring until STOP.`;
 }
 
 let lastAcquire = null;
 let continuous = false;
 let currentView = "spectrum";
+let traceCleared = false;
+
+function traceMode() {
+  return document.getElementById("traceMode").value || "normal";
+}
+
+function averageCount() {
+  return Number(document.getElementById("traceAverages").value) || 8;
+}
+
+function syncTraceControls() {
+  document.getElementById("traceAverages").disabled = traceMode() !== "average";
+}
+
+function traceLabel(trace) {
+  if (traceCleared && (!trace || trace.cleared)) return "CLEARED";
+  if (!trace) return "NORMAL";
+  if (trace.mode === "average") return `AVERAGE ${trace.count} / ${trace.target}`;
+  if (trace.mode === "max_hold") return `MAX HOLD ${trace.count}`;
+  if (trace.mode === "min_hold") return `MIN HOLD ${trace.count}`;
+  return "NORMAL";
+}
+
+function paintTrace(row) {
+  const trace = row && row.trace;
+  const label = traceLabel(traceCleared ? null : trace);
+  document.getElementById("chTrace").textContent = label;
+  const hint = document.getElementById("traceStatus");
+  if (traceCleared) {
+    hint.textContent = "Trace cleared. The next capture starts a new trace. Constellation and I/Q stay the last capture.";
+    return;
+  }
+  const reset = trace && trace.axis_reset ? " Trace reset because the FFT axis changed." : "";
+  hint.textContent =
+    `${label}. Average is the mean of linear FFT power, then dB. Not an I/Q filter. Constellation and I/Q stay the last capture.${reset}`;
+}
 
 const VIEW_CANVAS = {
   spectrum: "cSpectrum",
@@ -445,16 +484,20 @@ function paintAcquire(row) {
     mixDown = row.downconversion;
     paintMix();
   }
-  document.getElementById("peakRead").textContent =
-    `Peak ${mhz(m.peak_bb_hz)} MHz · ${m.peak_bb_hz} Hz · bin ${m.peak_bin} · ${rx.sample_count} samples · ${rx.fs_hz / 1e6} MS/s · CRC ${rx.crc} · ${analysis.capture_id}`;
+  paintTrace(row);
+  const capturePeak = row.capture_peak || analysis.peak || {};
+  const tracePeak = `${m.peak_bb_hz} Hz · bin ${m.peak_bin}`;
+  const captureLine = `Capture peak ${capturePeak.peak_bb_hz} Hz · bin ${capturePeak.peak_bin} · ${rx.sample_count} samples · ${rx.fs_hz / 1e6} MS/s · CRC ${rx.crc} · ${analysis.capture_id}`;
+  document.getElementById("peakRead").textContent = `Trace peak ${tracePeak} · ${captureLine}`;
   const same = `Capture ${analysis.capture_id}. Same samples. No new capture.`;
   if (currentView === "constellation") {
     const canvas = showPlot("constellation");
     const iq = analysis.constellation || {};
     plotScatter(clearCanvas(canvas), iq.i || [], iq.q || []);
     document.getElementById("yScale").textContent = "I/Q counts";
+    document.getElementById("peakRead").textContent = captureLine;
     document.getElementById("specAxis").textContent =
-      `I/Q Scatter / Constellation. ${same} No modulation is identified. Absolute RF UNKNOWN.`;
+      `I/Q Scatter / Constellation. ${same} The spectrum trace does not change this view. No modulation is identified. Absolute RF UNKNOWN.`;
     return;
   }
   if (currentView === "iq") {
@@ -463,8 +506,9 @@ function paintAcquire(row) {
     plotIq(clearCanvas(canvas), iq.i || [], iq.q || []);
     const stats = analysis.iq_statistics || {};
     document.getElementById("yScale").textContent = "counts";
+    document.getElementById("peakRead").textContent = captureLine;
     document.getElementById("specAxis").textContent =
-      `I and Q versus sample. ${same} I mean ${Number(stats.i_mean).toFixed(2)}, Q mean ${Number(stats.q_mean).toFixed(2)}, clips ${stats.clip_count}. Sample statistics, not dBm.`;
+      `I and Q versus sample. ${same} The spectrum trace does not change this view. I mean ${Number(stats.i_mean).toFixed(2)}, Q mean ${Number(stats.q_mean).toFixed(2)}, clips ${stats.clip_count}. Sample statistics, not dBm.`;
     return;
   }
   if (currentView === "summary") {
@@ -502,8 +546,12 @@ function paintAcquire(row) {
   document.getElementById("yScale").textContent =
     scale.ymax == null ? "Y —" : `Y ${scale.ymax.toFixed(1)} … ${scale.ymin.toFixed(1)} dB rel`;
   const kind = currentView === "i-spectrum" ? "I Spectrum" : currentView === "q-spectrum" ? "Q Spectrum" : "Spectrum";
+  if (component && component.peak_bb_hz != null) {
+    document.getElementById("peakRead").textContent =
+      `${kind} peak ${component.peak_bb_hz} Hz · bin ${component.peak_bin} · ${captureLine}`;
+  }
   document.getElementById("specAxis").textContent =
-    `${kind} ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${spec.fft_size || m.fft_size} FFT · Δf ${spec.frequency_resolution_hz || m.frequency_resolution_hz} Hz. ${same} Y is relative dB, not dBm. Absolute RF UNKNOWN.`;
+    `${kind} ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${spec.fft_size || m.fft_size} FFT · Δf ${spec.frequency_resolution_hz || m.frequency_resolution_hz} Hz. ${traceLabel(row.trace)}. ${same} Y is relative dB of the visible curve, not dBm. Absolute RF UNKNOWN.`;
 }
 
 function setView(name) {
@@ -531,8 +579,11 @@ async function acquireOnce() {
       port,
       samples: points,
       rate_code: Number(document.getElementById("rxRate").value),
+      trace_mode: traceMode(),
+      averages: averageCount(),
     }),
   });
+  traceCleared = false;
   lastAcquire = row;
   paintAcquire(row);
   return row;
@@ -569,12 +620,22 @@ document.getElementById("btnAcquire").onclick = async () => {
   btn.disabled = true;
   setRun("ACQUIRING");
   try {
-    await acquireOnce();
+    if (traceMode() === "average" && averageCount() > 1) {
+      const goal = averageCount();
+      await api("/api/trace/clear", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      for (let step = 0; step < goal; step += 1) {
+        btn.textContent = `ACQUIRE ${step + 1}/${goal}`;
+        await acquireOnce();
+      }
+    } else {
+      await acquireOnce();
+    }
     setRun("COMPLETE");
   } catch (e) {
     setRun("ERROR");
     document.getElementById("specAxis").textContent = String(e);
   } finally {
+    btn.textContent = "ACQUIRE";
     btn.disabled = false;
   }
 };
@@ -598,6 +659,24 @@ document.getElementById("rxRate").addEventListener("change", () => {
 document.getElementById("rxPoints").addEventListener("input", updateChannel);
 document.getElementById("rxDevice").addEventListener("change", updateChannel);
 document.querySelectorAll('input[name="sweep"]').forEach((el) => el.addEventListener("change", updateChannel));
+document.getElementById("traceMode").addEventListener("change", () => {
+  syncTraceControls();
+  updateChannel();
+});
+document.getElementById("traceAverages").addEventListener("change", updateChannel);
+document.getElementById("btnClearTrace").onclick = async () => {
+  const btn = document.getElementById("btnClearTrace");
+  btn.disabled = true;
+  try {
+    await api("/api/trace/clear", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    traceCleared = true;
+    paintTrace(null);
+  } catch (e) {
+    document.getElementById("traceStatus").textContent = String(e);
+  } finally {
+    btn.disabled = false;
+  }
+};
 
 document.getElementById("btnMore").addEventListener("click", (event) => {
   event.stopPropagation();

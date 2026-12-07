@@ -1,0 +1,42 @@
+[
+  {
+    "attempt": "89-to-88",
+    "repeat": false,
+    "direction": ".89 TX \u2192 .88 RX",
+    "verdict": "PASS",
+    "error": "",
+    "tx_usb": "54CE025095",
+    "rx_usb": "54CE026242",
+    "capture_id": "250b4d6d-24c5-474b-bdee-c7ab8cbe5cf7",
+    "crc32": "ff8a0975",
+    "sample_count": 16380,
+    "fs_hz": 16000000,
+    "peak_bb_hz": 1001953.125,
+    "peak_bin": 513,
+    "fft_size": 8192,
+    "window": "hann",
+    "resolution_hz": 1953.125,
+    "started": true,
+    "timestamp_utc": "2026-12-07T11:53:35Z"
+  },
+  {
+    "attempt": "88-to-89",
+    "repeat": false,
+    "direction": ".88 TX \u2192 .89 RX",
+    "verdict": "PASS",
+    "error": "",
+    "tx_usb": "54CE026242",
+    "rx_usb": "54CE025095",
+    "capture_id": "a1dcc827-a62d-45c7-8137-e4414c4ac648",
+    "crc32": "cd3bfcd6",
+    "sample_count": 16380,
+    "fs_hz": 16000000,
+    "peak_bb_hz": 1000000.0,
+    "peak_bin": 512,
+    "fft_size": 8192,
+    "window": "hann",
+    "resolution_hz": 1953.125,
+    "started": true,
+    "timestamp_utc": "2026-12-07T11:53:55Z"
+  }
+]

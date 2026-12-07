@@ -29,6 +29,7 @@
       <span id="chView">View 0.000 MHz · Span 16.000 MHz</span>
       <span id="chMix">CH —</span>
       <span id="chSweep">SINGLE</span>
+      <span id="chTrace">NORMAL</span>
       <span>FREE RUN</span>
     </div>
     <div class="instrument">
@@ -83,7 +84,7 @@
           <label class="choice"><input type="radio" name="sweep" value="single" checked /> Single</label>
           <label class="choice"><input type="radio" name="sweep" value="continuous" /> Continuous</label>
           <label>Points <input id="rxPoints" type="number" min="256" max="16380" step="1" value="16380" /></label>
-          <p class="hint" id="acqTime">Time 1.024 ms. One CAP16 window, repeated only while continuous is running.</p>
+          <p class="hint" id="acqTime">Time 1.024 ms per CAP16 window. Continuous keeps acquiring until STOP.</p>
         </fieldset>
         <fieldset>
           <legend>Trigger</legend>
@@ -99,6 +100,29 @@
               <option value="peak">Around peak</option>
             </select>
           </label>
+        </fieldset>
+        <fieldset>
+          <legend>Trace</legend>
+          <label>Mode
+            <select id="traceMode">
+              <option value="normal" selected>Normal</option>
+              <option value="average">Average</option>
+              <option value="max_hold">Max hold</option>
+              <option value="min_hold">Min hold</option>
+            </select>
+          </label>
+          <label>Averages
+            <select id="traceAverages" disabled>
+              <option value="1">1</option>
+              <option value="4">4</option>
+              <option value="8" selected>8</option>
+              <option value="16">16</option>
+              <option value="32">32</option>
+              <option value="64">64</option>
+            </select>
+          </label>
+          <button id="btnClearTrace" type="button">CLEAR TRACE</button>
+          <p class="hint" id="traceStatus">Normal shows this capture. Average, max hold, and min hold change the spectrum curve only.</p>
         </fieldset>
         <fieldset>
           <legend>RX</legend>
@@ -191,6 +215,6 @@ Power UNKNOWN</pre>
       <div id="evSpectra"></div>
     </div>
   </section>
-  <script src="/app.js?v=5"></script>
+  <script src="/app.js?v=7"></script>
 </body>
 </html>

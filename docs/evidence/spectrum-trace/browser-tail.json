@@ -1,0 +1,11 @@
+{
+  "read": "USB · FW 0.4.0",
+  "min": "MIN HOLD 3",
+  "minPeak": "Trace peak -7921875 Hz · bin 4136 · Capture peak -7921875 Hz · bin 4136 · 16380 samples · 16 MS/s · CRC OK · 76ab0742-cb02-470c-9c01-397a713371e3",
+  "cleared": "Trace cleared. The next capture starts a new trace. Constellation and I/Q stay the last capture.",
+  "normal": "NORMAL",
+  "constellation": "I/Q Scatter / Constellation. Capture 29aa119b-3dc9-44e8-90ba-bd42a4464f5e. Same samples. No new capture. The spectrum trace does not change this view. No modulation is identified. Absolute RF UNKNOWN.",
+  "iq": "I and Q versus sample. Capture 29aa119b-3dc9-44e8-90ba-bd42a4464f5e. Same samples. No new capture. The spectrum trace does not change this view. I mean -0.92, Q mean 0.06, clips 0. Sample statistics, not dBm.",
+  "acquires": 5,
+  "sessionClose": 0
+}
