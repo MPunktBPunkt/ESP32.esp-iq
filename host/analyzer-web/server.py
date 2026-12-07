@@ -31,7 +31,7 @@ from cap16_source import capture_cap16  # noqa: E402
 from events import SelectionRange  # noqa: E402
 from export_iqcap import capture_to_iqcap  # noqa: E402
 from iqcap_source import load_iqcap  # noqa: E402
-from iqviz import spectrum as iq_spectrum  # noqa: E402
+from product_analysis import build_analysis, complex_spectrum, no_capture  # noqa: E402
 from trigger.conditions import BandTrigger, IqTrigger, PeakTrigger, PowerTrigger  # noqa: E402
 from trigger.engine import PrePostConfig, TriggerEngine  # noqa: E402
 from trigger.forensics import export_event_iqcap  # noqa: E402
@@ -73,6 +73,7 @@ _link: dict = {
     "last_tx": None,
     "last_capture": None,
     "loopbacks": [],
+    "product_view": None,
 }
 _open_ports: dict[str, ProductSerial] = {}
 _loop_abort = threading.Event()
@@ -386,47 +387,8 @@ def strongest_off_dc(freqs, magnitudes, min_hz: float = OFF_DC_HZ):
 
 
 def measured_spectrum(samples, sample_rate_hz: int) -> dict:
-    """FFT of received I/Q samples.
-
-    The peak is the strongest shifted bin with |f| >= 200 kHz. A transmitter
-    tone setting is not an input and is not written into the result.
-    """
-    rows = list(samples)
-    if len(rows) < 2:
-        raise ValueError("empty_fft")
-    try:
-        full = iq_spectrum(rows, int(sample_rate_hz))
-    except ZeroDivisionError as exc:
-        raise ValueError("flat_fft") from exc
-    freqs = [float(freq) for freq in full["freqs_hz"]]
-    mags = [float(mag) for mag in full["dbfs"]]
-    n = int(full["fft_size"])
-    if n < 2 or len(freqs) != n or len(mags) != n:
-        raise ValueError("empty_fft")
-    if max(mags) - min(mags) < 1e-3:
-        raise ValueError("flat_fft")
-    best_i = None
-    best = None
-    for index, (freq, mag) in enumerate(zip(freqs, mags)):
-        if abs(freq) < OFF_DC_HZ:
-            continue
-        if best is None or mag > best:
-            best = mag
-            best_i = index
-    if best_i is None or best is None:
-        raise ValueError("no_off_dc_bin")
-    return {
-        "frequencies_bb_hz": freqs,
-        "magnitude_dbfs": mags,
-        "peak_bb_hz": freqs[best_i],
-        "peak_relative_db": best,
-        "peak_bin": (best_i + n // 2) % n,
-        "peak_bin_shifted": best_i,
-        "fft_size": n,
-        "window": full["window"],
-        "frequency_resolution_hz": float(sample_rate_hz) / n,
-        "sample_rate_hz": int(sample_rate_hz),
-    }
+    """FFT of received I/Q samples. One implementation, shared with the views."""
+    return complex_spectrum(samples, sample_rate_hz, min_hz=OFF_DC_HZ)
 
 
 def loopback_verdict(*, started: bool, capture_ok: bool, crc_ok: bool, peak_hz: float | None) -> str:
@@ -719,10 +681,10 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
 
 
 def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
-    """One product CAP16, then the FFT of those samples.
+    """One product CAP16, then one AnalysisResult for every view.
 
     Center and span are not arguments. The command label stays the existing
-    product label and is not a measured carrier.
+    product label and is not a measured carrier. The views do not capture again.
     """
     if rate_code not in SOT.sample_rates_hz:
         raise ValueError("rate")
@@ -739,7 +701,8 @@ def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
         _remember_capture(cap)
     if not cap.valid or cap.sample_count != samples or not cap.payload_crc32:
         raise RuntimeError("capture")
-    measured = measured_spectrum(cap.z, cap.sample_rate_hz)
+    analysis = build_analysis(cap)
+    measured = analysis["fft"]
     ident = _identity_for(port)
     live = _link.get("identity") or {}
     if live.get("port") == port:
@@ -763,7 +726,7 @@ def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
             "display": "baseband MHz",
         },
     }
-    return {
+    payload = {
         "state": "COMPLETE",
         "rx": {
             "device": ident.get("name"),
@@ -789,10 +752,13 @@ def spectrum_acquire(port: str, samples: int, rate_code: int) -> dict:
             "frequency_resolution_hz": measured["frequency_resolution_hz"],
         },
         "spectrum": spectrum,
+        "analysis": analysis,
         "limits": dict(_LIMITS),
         "command_label_mhz": cap.lo_programmed_mhz,
         "downconversion": downconversion_command(cap.lo_programmed_mhz),
     }
+    _link["product_view"] = payload
+    return payload
 
 
 def _configured_port() -> str:
@@ -1042,8 +1008,11 @@ class Handler(SimpleHTTPRequestHandler):
                     "trusted_bb_mhz": SOT.trusted_bb_hz / 1e6,
                     "saturation_rms": SOT.saturation_rms,
                     "trigger_state": _engine.state.value,
+                    "views": "one capture; spectrum, constellation, iq",
                 },
             )
+        if u.path == "/api/product/analysis":
+            return self._json(200, _link.get("product_view") or no_capture())
         if u.path == "/api/char/summary":
             p = ROOT / "docs/evidence/phase17b/live/RF-IQ-CHARACTERIZATION.json"
             if not p.exists():

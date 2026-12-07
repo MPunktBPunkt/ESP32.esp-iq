@@ -26,14 +26,41 @@
       <span id="chRate">16 MS/s</span>
       <span id="chPoints">16380 pts</span>
       <span id="chCrc">CRC —</span>
-      <span id="chView">Center 0 MHz · Span 16 MHz</span>
+      <span id="chView">View 0.000 MHz · Span 16.000 MHz</span>
       <span id="chMix">CH —</span>
       <span id="chSweep">SINGLE</span>
       <span>FREE RUN</span>
     </div>
     <div class="instrument">
       <div class="measure">
-        <canvas id="cSpectrum" width="960" height="440"></canvas>
+        <div class="views" role="tablist" aria-label="Analysis views">
+          <button class="viewtab active" type="button" data-view="spectrum" role="tab">Spectrum</button>
+          <button class="viewtab" type="button" data-view="constellation" role="tab">Constellation</button>
+          <button class="viewtab" type="button" data-view="iq" role="tab">I/Q</button>
+          <div class="more">
+            <button id="btnMore" type="button" aria-expanded="false" aria-haspopup="true">More</button>
+            <div id="moreMenu" class="more-menu" hidden>
+              <button class="viewtab" type="button" data-view="i-spectrum" role="tab">I Spectrum</button>
+              <button class="viewtab" type="button" data-view="q-spectrum" role="tab">Q Spectrum</button>
+              <button class="viewtab" type="button" data-view="summary" role="tab">Result summary</button>
+              <p class="hint">Symbols are NOT_IMPLEMENTED. Samples are not symbols.</p>
+            </div>
+          </div>
+        </div>
+        <div id="noCapture" class="empty">
+          <p class="empty-title">NO CAPTURE</p>
+          <p>Press ACQUIRE to start a measurement.</p>
+        </div>
+        <canvas id="cSpectrum" width="960" height="440" hidden></canvas>
+        <canvas id="cConst" width="960" height="440" hidden></canvas>
+        <canvas id="cIq" width="960" height="440" hidden></canvas>
+        <canvas id="cISpec" width="960" height="440" hidden></canvas>
+        <canvas id="cQSpec" width="960" height="440" hidden></canvas>
+        <div id="viewSummary" class="summary" hidden>
+          <h2>Result summary</h2>
+          <p class="hint" id="summaryNote"></p>
+          <table id="summaryTable"></table>
+        </div>
         <p class="axis" id="specAxis">Frequency axis is baseband. Absolute RF is UNKNOWN.</p>
         <div class="readout" id="specReadout">
           <span id="peakRead">Peak —</span>
@@ -46,10 +73,10 @@
       <aside class="rail">
         <fieldset>
           <legend>Frequency</legend>
-          <label>Center <input id="viewCenter" type="number" value="0" step="0.1" /> MHz</label>
+          <label>View center <input id="viewCenter" type="number" value="0" step="0.1" /> MHz</label>
           <label>Span <input id="viewSpan" type="number" value="16" min="0.2" step="0.1" /> MHz</label>
-          <p class="hint" id="viewLimits">Start −8.000 MHz · Stop +8.000 MHz. Drawn window of this capture. Not a radio tune.</p>
-          <p class="hint" id="mixDown">Center 0 is baseband. The mix-down command is the CAP16 label, not a measured carrier.</p>
+          <p class="hint" id="viewLimits">Start −8.000 MHz · Stop +8.000 MHz. Baseband window of this capture. Not an RF carrier.</p>
+          <p class="hint" id="mixDown">View center is the baseband window, not an RF carrier. The mix-down command is the CAP16 label.</p>
         </fieldset>
         <fieldset>
           <legend>Sweep</legend>
@@ -164,6 +191,6 @@ Power UNKNOWN</pre>
       <div id="evSpectra"></div>
     </div>
   </section>
-  <script src="/app.js?v=4"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>

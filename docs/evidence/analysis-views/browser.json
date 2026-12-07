@@ -1,0 +1,17 @@
+{
+  "desktop": {
+    "read": "USB · FW 0.4.0",
+    "capture_1": "004862ca-353b-43ff-bcf3-7998b6734285",
+    "capture_2": "e30633d4-bce1-48b8-8e29-21ab19603ae6",
+    "acquires": 2,
+    "readout": "Peak -7.922 MHz · -7921875 Hz · bin 4136 · 16380 samples · 16 MS/s · CRC OK · e30633d4-bce1-48b8-8e29-21ab19603ae6",
+    "channel": "RX 54CE026242\nFW 0.4.0\nCAP16\n16 MS/s\n16380 samples\nCRC OK\nView 0.000 MHz · Span 16.000 MHz\nCH 1 · 2412 MHz cmd\nSINGLE\nFREE RUN",
+    "spectrum_pixels": 24284
+  },
+  "mobile": {
+    "width": 390,
+    "capture": "e30633d4-bce1-48b8-8e29-21ab19603ae6",
+    "acquires": 2,
+    "stacked": true
+  }
+}

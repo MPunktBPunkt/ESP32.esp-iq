@@ -1,0 +1,97 @@
+{
+  "capture_id": "e30633d4-bce1-48b8-8e29-21ab19603ae6",
+  "sample_count": 16380,
+  "sample_rate_hz": 16000000,
+  "crc32": "d78fb3d2",
+  "views_share_capture": true,
+  "tab_switch_captures": false,
+  "constellation_same_iq": true,
+  "n_iq": 16380,
+  "modulation": null,
+  "peak_bb_hz": -7921875.0,
+  "peak_bin": 4136,
+  "peak_relative_db": -5.751440035218795,
+  "fft_size": 8192,
+  "window": "hann",
+  "frequency_resolution_hz": 1953.125,
+  "i_spectrum_status": "AVAILABLE_NOW",
+  "i_spectrum_capture": "e30633d4-bce1-48b8-8e29-21ab19603ae6",
+  "i_spectrum_peak_bb_hz": -7486328.125,
+  "q_spectrum_status": "AVAILABLE_NOW",
+  "q_spectrum_capture": "e30633d4-bce1-48b8-8e29-21ab19603ae6",
+  "q_spectrum_peak_bb_hz": -7921875.0,
+  "symbols": "NOT_IMPLEMENTED",
+  "symbol_rows": null,
+  "vsa": [
+    {
+      "name": "EVM",
+      "status": "REQUIRES_VSA_MODEL",
+      "value": null
+    },
+    {
+      "name": "MER",
+      "status": "REQUIRES_VSA_MODEL",
+      "value": null
+    },
+    {
+      "name": "Phase Error",
+      "status": "REQUIRES_REFERENCE",
+      "value": null
+    },
+    {
+      "name": "Magnitude Error",
+      "status": "REQUIRES_REFERENCE",
+      "value": null
+    },
+    {
+      "name": "Carrier Frequency Error",
+      "status": "REQUIRES_VSA_MODEL",
+      "value": null
+    },
+    {
+      "name": "I/Q Offset",
+      "status": "NOT_IMPLEMENTED",
+      "value": null
+    },
+    {
+      "name": "I/Q Imbalance",
+      "status": "REQUIRES_REFERENCE",
+      "value": null
+    },
+    {
+      "name": "Gain Imbalance",
+      "status": "REQUIRES_REFERENCE",
+      "value": null
+    },
+    {
+      "name": "Quadrature Error",
+      "status": "REQUIRES_REFERENCE",
+      "value": null
+    },
+    {
+      "name": "Power",
+      "status": "UNKNOWN",
+      "value": null
+    }
+  ],
+  "limits": {
+    "absolute_rf": "UNKNOWN",
+    "power_dbm": "UNKNOWN",
+    "eirp": "UNKNOWN",
+    "phy": "NOT_PROVEN"
+  },
+  "rx": {
+    "device": ".88",
+    "usb_serial": "54CE026242",
+    "port": "/dev/ttyACM0",
+    "capture": "CAP16",
+    "sample_count": 16380,
+    "fs_hz": 16000000,
+    "rate_code": 6,
+    "crc32": "d78fb3d2",
+    "crc": "OK",
+    "capture_id": "e30633d4-bce1-48b8-8e29-21ab19603ae6",
+    "valid": true
+  },
+  "command_label_mhz": 2412
+}

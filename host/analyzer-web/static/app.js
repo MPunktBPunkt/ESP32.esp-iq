@@ -1,4 +1,4 @@
-/* Instrument view. The plot is the CAP16 FFT. Center and span only crop that plot. */
+/* One ACQUIRE, one analysis. The view tabs only change how that capture is drawn. */
 
 const RATES = { 6: 16e6, 1: 40e6, 0: 80e6 };
 
@@ -119,12 +119,62 @@ function plotScatter(ctx, xs, ys) {
   ctx.moveTo(pad, h / 2); ctx.lineTo(w - pad, h / 2);
   ctx.moveTo(w / 2, pad); ctx.lineTo(w / 2, h - pad);
   ctx.stroke();
+  ctx.fillStyle = "#8a9bb0";
+  ctx.font = "12px sans-serif";
+  ctx.fillText("I", w - pad - 4, h / 2 - 8);
+  ctx.fillText("Q", w / 2 + 8, pad + 12);
   ctx.fillStyle = "#c4d4ff";
   xs.forEach((x, i) => {
     const px = w / 2 + (x / lim) * ((w - 2 * pad) / 2);
     const py = h / 2 - (ys[i] / lim) * ((h - 2 * pad) / 2);
     ctx.fillRect(px, py, 1.5, 1.5);
   });
+}
+
+function plotIq(ctx, ii, qq) {
+  const w = ctx.canvas.width, h = ctx.canvas.height;
+  const padL = 52, padR = 16, padT = 28, padB = 36;
+  const n = Math.min(ii.length, qq.length);
+  if (n < 2) return;
+  let ymin = ii[0], ymax = ii[0];
+  for (let i = 0; i < n; i++) {
+    if (ii[i] < ymin) ymin = ii[i];
+    if (qq[i] < ymin) ymin = qq[i];
+    if (ii[i] > ymax) ymax = ii[i];
+    if (qq[i] > ymax) ymax = qq[i];
+  }
+  if (ymin > 0) ymin = 0;
+  if (ymax < 0) ymax = 0;
+  const dy = ymax - ymin || 1;
+  const xOf = (i) => padL + (i / (n - 1)) * (w - padL - padR);
+  const yOf = (v) => h - padB - ((v - ymin) / dy) * (h - padT - padB);
+  ctx.strokeStyle = "#2a3544";
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB);
+  ctx.stroke();
+  const zero = yOf(0);
+  ctx.strokeStyle = "#1c2530";
+  ctx.beginPath(); ctx.moveTo(padL, zero); ctx.lineTo(w - padR, zero); ctx.stroke();
+  ctx.fillStyle = "#8a9bb0";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("counts", 8, 14);
+  ctx.fillText("sample", w / 2 - 18, h - 8);
+  const draw = (series, color) => {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.15;
+    for (let i = 0; i < n; i++) {
+      const x = xOf(i), y = yOf(series[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  };
+  draw(qq, "#f05d5d");
+  draw(ii, "#3d9cf0");
+  ctx.fillStyle = "#3d9cf0";
+  ctx.fillText("I", padL + 8, padT + 14);
+  ctx.fillStyle = "#f05d5d";
+  ctx.fillText("Q", padL + 24, padT + 14);
 }
 
 const IO_LINES = {
@@ -141,13 +191,13 @@ function paintMix() {
   const el = document.getElementById("mixDown");
   const ch = document.getElementById("chMix");
   if (!mixDown || mixDown.command_label_mhz == null) {
-    el.textContent = "Center 0 is baseband. The mix-down command is the CAP16 label, not a measured carrier.";
+    el.textContent = "View center is the baseband window, not an RF carrier. The mix-down command is the CAP16 label.";
     ch.textContent = "CH —";
     return;
   }
   const channel = mixDown.wifi_channel == null ? "no Wi-Fi channel" : `channel ${mixDown.wifi_channel}`;
   el.textContent =
-    `Center 0 is baseband. Mix-down command: ${channel}, ${mixDown.command_label_mhz} MHz label. Absolute RF UNKNOWN.`;
+    `View center is baseband, not an RF carrier. Mix-down command: ${channel}, ${mixDown.command_label_mhz} MHz label. Absolute RF UNKNOWN.`;
   ch.textContent = mixDown.wifi_channel == null
     ? `${mixDown.command_label_mhz} MHz cmd`
     : `CH ${mixDown.wifi_channel} · ${mixDown.command_label_mhz} MHz cmd`;
@@ -164,7 +214,7 @@ function fillDeviceSelect(sel, devices, prefer) {
     opt.dataset.usb = d.usb_serial;
     sel.appendChild(opt);
   });
-  const keep = [...sel.options].find((opt) => opt.value === current);
+  const keep = current && [...sel.options].some((opt) => opt.value === current);
   if (keep) sel.value = current;
   else if (prefer) {
     const hit = [...sel.options].find((opt) => opt.dataset.name === prefer);
@@ -266,11 +316,11 @@ function updateChannel() {
   document.getElementById("chDevice").textContent = "RX " + selectedUsb(document.getElementById("rxDevice"));
   paintFirmware();
   document.getElementById("chRate").textContent = (fs / 1e6) + " MS/s";
-  document.getElementById("chPoints").textContent = points + " pts";
-  document.getElementById("chView").textContent = `Center ${center.toFixed(3)} MHz · Span ${span.toFixed(3)} MHz`;
+  document.getElementById("chPoints").textContent = points + " samples";
+  document.getElementById("chView").textContent = `View ${center.toFixed(3)} MHz · Span ${span.toFixed(3)} MHz`;
   document.getElementById("chSweep").textContent = sweepMode() === "continuous" ? "CONTINUOUS" : "SINGLE";
   document.getElementById("viewLimits").textContent =
-    `Start ${mhz((center - half) * 1e6)} MHz · Stop ${mhz((center + half) * 1e6)} MHz. Drawn window of this capture. Not a radio tune.`;
+    `Start ${mhz((center - half) * 1e6)} MHz · Stop ${mhz((center + half) * 1e6)} MHz. Baseband window of this capture. Not an RF carrier.`;
   const ms = points / fs * 1e3;
   document.getElementById("acqTime").textContent =
     `Time ${ms.toFixed(3)} ms. One CAP16 window, repeated only while continuous is running.`;
@@ -278,6 +328,34 @@ function updateChannel() {
 
 let lastAcquire = null;
 let continuous = false;
+let currentView = "spectrum";
+
+const VIEW_CANVAS = {
+  spectrum: "cSpectrum",
+  constellation: "cConst",
+  iq: "cIq",
+  "i-spectrum": "cISpec",
+  "q-spectrum": "cQSpec",
+};
+
+function hidePlots() {
+  Object.values(VIEW_CANVAS).forEach((id) => {
+    document.getElementById(id).hidden = true;
+  });
+  document.getElementById("viewSummary").hidden = true;
+}
+
+function showPlot(name) {
+  hidePlots();
+  document.getElementById("noCapture").hidden = true;
+  if (name === "summary") {
+    document.getElementById("viewSummary").hidden = false;
+    return null;
+  }
+  const canvas = document.getElementById(VIEW_CANVAS[name]);
+  canvas.hidden = false;
+  return canvas;
+}
 
 function viewedSpectrum(row) {
   const spec = row.spectrum;
@@ -310,20 +388,112 @@ function viewedSpectrum(row) {
   return view;
 }
 
+function componentPlot(spec) {
+  return {
+    spectrum: {
+      frequencies_bb_hz: spec.frequencies_bb_hz,
+      magnitude_dbfs: spec.magnitude_dbfs,
+      sample_rate_hz: spec.sample_rate_hz,
+      frequency_resolution_hz: spec.frequency_resolution_hz,
+      fft_size: spec.fft_size,
+      peak_dbfs: spec.peak_relative_db,
+      overlays: [{ kind: "peak", bb_start_hz: spec.peak_bb_hz, bb_stop_hz: spec.peak_bb_hz }],
+    },
+  };
+}
+
+function paintSummary(analysis) {
+  document.getElementById("summaryNote").textContent =
+    "No EVM, MER, phase error, or power figure is calculated. Each line is why that figure is absent.";
+  const table = document.getElementById("summaryTable");
+  table.replaceChildren();
+  (analysis.vsa || []).forEach((metric) => {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    const status = document.createElement("td");
+    name.textContent = metric.name;
+    status.textContent = metric.status;
+    status.title = metric.because || "";
+    tr.append(name, status);
+    table.append(tr);
+  });
+}
+
 function paintAcquire(row) {
-  const spec = viewedSpectrum(row);
-  const canvas = document.getElementById("cSpectrum");
-  const ctx = clearCanvas(canvas);
-  const n = spec.frequencies_bb_hz.length;
+  const host = document.getElementById("mode-spectrum");
+  if (!row || row.state !== "COMPLETE" || !row.analysis) {
+    hidePlots();
+    document.getElementById("noCapture").hidden = false;
+    host.dataset.captureId = "";
+    host.dataset.view = currentView;
+    document.getElementById("chCrc").textContent = "CRC —";
+    document.getElementById("peakRead").textContent = "Peak —";
+    document.getElementById("yScale").textContent = "Y —";
+    document.getElementById("specAxis").textContent = "Frequency axis is baseband. Absolute RF is UNKNOWN.";
+    return;
+  }
+  const analysis = row.analysis;
   const rx = row.rx || {};
   const m = row.measurement || {};
+  host.dataset.captureId = analysis.capture_id || "";
+  host.dataset.view = currentView;
   document.getElementById("chCrc").textContent = rx.crc === "OK" ? "CRC OK" : "CRC —";
-  document.getElementById("chPoints").textContent = (rx.sample_count || "—") + " pts";
+  document.getElementById("chPoints").textContent = (rx.sample_count || analysis.sample_count || "—") + " samples";
   document.getElementById("chRate").textContent = rx.fs_hz ? (rx.fs_hz / 1e6) + " MS/s" : "—";
   document.getElementById("chDevice").textContent = "RX " + (rx.usb_serial || selectedUsb(document.getElementById("rxDevice")));
+  if (row.downconversion) {
+    mixDown = row.downconversion;
+    paintMix();
+  }
+  document.getElementById("peakRead").textContent =
+    `Peak ${mhz(m.peak_bb_hz)} MHz · ${m.peak_bb_hz} Hz · bin ${m.peak_bin} · ${rx.sample_count} samples · ${rx.fs_hz / 1e6} MS/s · CRC ${rx.crc} · ${analysis.capture_id}`;
+  const same = `Capture ${analysis.capture_id}. Same samples. No new capture.`;
+  if (currentView === "constellation") {
+    const canvas = showPlot("constellation");
+    const iq = analysis.constellation || {};
+    plotScatter(clearCanvas(canvas), iq.i || [], iq.q || []);
+    document.getElementById("yScale").textContent = "I/Q counts";
+    document.getElementById("specAxis").textContent =
+      `I/Q Scatter / Constellation. ${same} No modulation is identified. Absolute RF UNKNOWN.`;
+    return;
+  }
+  if (currentView === "iq") {
+    const canvas = showPlot("iq");
+    const iq = analysis.iq || {};
+    plotIq(clearCanvas(canvas), iq.i || [], iq.q || []);
+    const stats = analysis.iq_statistics || {};
+    document.getElementById("yScale").textContent = "counts";
+    document.getElementById("specAxis").textContent =
+      `I and Q versus sample. ${same} I mean ${Number(stats.i_mean).toFixed(2)}, Q mean ${Number(stats.q_mean).toFixed(2)}, clips ${stats.clip_count}. Sample statistics, not dBm.`;
+    return;
+  }
+  if (currentView === "summary") {
+    showPlot("summary");
+    paintSummary(analysis);
+    document.getElementById("yScale").textContent = "not measured";
+    document.getElementById("specAxis").textContent =
+      `${same} Result summary has no measured EVM, MER, or power.`;
+    return;
+  }
+  const component = currentView === "i-spectrum" ? analysis.i_spectrum : currentView === "q-spectrum" ? analysis.q_spectrum : null;
+  if (component && component.status !== "AVAILABLE_NOW") {
+    const canvas = showPlot(currentView);
+    const ctx = clearCanvas(canvas);
+    ctx.fillStyle = "#8a9bb0";
+    ctx.font = "16px sans-serif";
+    ctx.fillText(component.status || "NOT_AVAILABLE", 48, 80);
+    document.getElementById("yScale").textContent = "Y —";
+    document.getElementById("specAxis").textContent = component.note || "This spectrum is not available for the capture.";
+    return;
+  }
+  const source = component ? componentPlot(component) : row;
+  const spec = viewedSpectrum(source);
+  const canvas = showPlot(currentView === "spectrum" ? "spectrum" : currentView);
+  const ctx = clearCanvas(canvas);
+  const n = spec.frequencies_bb_hz.length;
   if (!n) {
     document.getElementById("yScale").textContent = "Y —";
-    document.getElementById("specAxis").textContent = "This center and span sit outside the capture. Absolute RF is UNKNOWN.";
+    document.getElementById("specAxis").textContent = "This view center and span sit outside the capture. Absolute RF is UNKNOWN.";
     return;
   }
   const scale = plotSpectrum(ctx, spec) || {};
@@ -331,14 +501,22 @@ function paintAcquire(row) {
   const hi = spec.frequencies_bb_hz[n - 1];
   document.getElementById("yScale").textContent =
     scale.ymax == null ? "Y —" : `Y ${scale.ymax.toFixed(1)} … ${scale.ymin.toFixed(1)} dB rel`;
+  const kind = currentView === "i-spectrum" ? "I Spectrum" : currentView === "q-spectrum" ? "Q Spectrum" : "Spectrum";
   document.getElementById("specAxis").textContent =
-    `Frequency ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${m.fft_size} FFT · Δf ${m.frequency_resolution_hz} Hz. Y is relative dB, not dBm. Absolute RF UNKNOWN.`;
-  if (row.downconversion) {
-    mixDown = row.downconversion;
-    paintMix();
-  }
-  document.getElementById("peakRead").textContent =
-    `Peak ${mhz(m.peak_bb_hz)} MHz · ${m.peak_bb_hz} Hz · bin ${m.peak_bin} · ${rx.sample_count} samples · ${rx.fs_hz / 1e6} MS/s · CRC ${rx.crc}`;
+    `${kind} ${mhz(lo)} … ${mhz(hi)} MHz baseband · ${n} bins shown · ${spec.fft_size || m.fft_size} FFT · Δf ${spec.frequency_resolution_hz || m.frequency_resolution_hz} Hz. ${same} Y is relative dB, not dBm. Absolute RF UNKNOWN.`;
+}
+
+function setView(name) {
+  if (!name || name === "symbols") return;
+  currentView = name;
+  document.querySelectorAll(".viewtab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === name);
+  });
+  const more = name === "i-spectrum" || name === "q-spectrum" || name === "summary";
+  document.getElementById("btnMore").classList.toggle("active", more);
+  document.getElementById("moreMenu").hidden = true;
+  document.getElementById("btnMore").setAttribute("aria-expanded", "false");
+  paintAcquire(lastAcquire);
 }
 
 async function acquireOnce() {
@@ -420,6 +598,24 @@ document.getElementById("rxRate").addEventListener("change", () => {
 document.getElementById("rxPoints").addEventListener("input", updateChannel);
 document.getElementById("rxDevice").addEventListener("change", updateChannel);
 document.querySelectorAll('input[name="sweep"]').forEach((el) => el.addEventListener("change", updateChannel));
+
+document.getElementById("btnMore").addEventListener("click", (event) => {
+  event.stopPropagation();
+  const menu = document.getElementById("moreMenu");
+  menu.hidden = !menu.hidden;
+  document.getElementById("btnMore").setAttribute("aria-expanded", String(!menu.hidden));
+});
+document.getElementById("moreMenu").addEventListener("click", (event) => event.stopPropagation());
+document.querySelectorAll(".viewtab").forEach((btn) => {
+  btn.addEventListener("click", () => setView(btn.dataset.view));
+});
+document.addEventListener("click", () => {
+  const menu = document.getElementById("moreMenu");
+  if (!menu.hidden) {
+    menu.hidden = true;
+    document.getElementById("btnMore").setAttribute("aria-expanded", "false");
+  }
+});
 
 let transmitting = false;
 
@@ -712,7 +908,16 @@ bindRead("btnTxRead", "txDevice");
 bindRead("btnLbTxRead", "lbTx");
 bindRead("btnLbRxRead", "lbRx");
 
-loadDevices().catch((e) => {
+async function restoreProduct() {
+  const saved = await api("/api/product/analysis");
+  if (saved && saved.state === "COMPLETE" && saved.analysis) {
+    lastAcquire = saved;
+    paintAcquire(saved);
+    if (!continuous) setRun("COMPLETE");
+  }
+}
+
+loadDevices().then(restoreProduct).catch((e) => {
   setRun("ERROR");
   document.getElementById("specAxis").textContent = String(e);
 });
