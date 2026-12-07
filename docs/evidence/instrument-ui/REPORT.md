@@ -1,6 +1,6 @@
 # Instrument UI on the existing CAP16 chain
 
-Host page after esp-iq `a139b8a`, exercised on 2026-12-07. Firmware stayed 0.4.0 and was not flashed. esp-capability stayed `ae7d2cb`.
+Host page at esp-iq `e3ddc5d`, exercised on 2026-12-07. Firmware stayed 0.4.0 and was not flashed. esp-capability stayed `ae7d2cb`.
 
 The spectrum page calls `POST /api/spectrum/acquire`. That is one CAP16, then `iqviz.spectrum` of those samples: 8192 bins, Hann, resolution 1953.125 Hz, from -8000000 Hz to 7998046.875 Hz. Center and span only crop that drawing. The command label 2412 is still sent and is not the axis.
 
