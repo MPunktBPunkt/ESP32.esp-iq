@@ -3,6 +3,9 @@
  * Preserve vendor RF bring-up; the three explicit NCO clears are essential.
  */
 #include "backend.h"
+
+#include <stdbool.h>
+
 #include "esp_check.h"
 #include "esp_phy_cert_test.h"
 #include "esp_phy_init.h"
@@ -37,6 +40,7 @@ static const uint32_t rates[] = {40000000, 80000000};
 static iq_tx_caps_t caps = {"ESP32-S3", 40000000, 16128, 256, false, rates, 2};
 /* Phase-9 lab: when 0, skip NCO bit18 clear (A/B discrimination). Default 1 = research path. */
 static int s_nco_clear = 1;
+static bool phy_held;
 void iq_backend_set_nco_clear(int enable)
 {
     s_nco_clear = enable ? 1 : 0;
@@ -125,12 +129,28 @@ esp_err_t iq_backend_init(const iq_tx_config_t *config)
     esp_wifi_power_domain_on();
     periph_module_enable(PERIPH_WIFI_MODULE);
     esp_phy_enable(PHY_MODEM_WIFI);
+    phy_held = true;
     esp_phy_rftest_config(1);
     esp_phy_rftest_init();
     esp_phy_tx_contin_en(false);
     esp_phy_cbw40m_en(false);
     owner_idle = REG_READ(OWNER) & ~15u;
     return iq_backend_stop();
+}
+
+esp_err_t iq_backend_shutdown(void)
+{
+    iq_backend_stop();
+    if (!phy_held) {
+        return ESP_OK;
+    }
+    esp_phy_tx_contin_en(false);
+    esp_phy_rftest_config(0);
+    esp_phy_disable(PHY_MODEM_WIFI);
+    esp_wifi_power_domain_off();
+    periph_module_disable(PERIPH_WIFI_MODULE);
+    phy_held = false;
+    return ESP_OK;
 }
 
 esp_err_t iq_backend_load(const uint32_t *samples, size_t count)

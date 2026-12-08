@@ -19,6 +19,15 @@ class OtaService;
 class ModuleManager;
 class NetworkWifi;
 
+/** WebServer whose socket writes give up instead of holding the loop. */
+class BoundedWebServer : public WebServer {
+public:
+    explicit BoundedWebServer(int port);
+protected:
+    size_t _currentClientWrite(const char* b, size_t l) override;
+    size_t _currentClientWrite_P(PGM_P b, size_t l) override;
+};
+
 /**
  * @brief Status/OTA SPA (gzip PROGMEM from web/index.html), SSE, APIs.
  */
@@ -39,6 +48,11 @@ public:
     /** @brief Pump the active instance (used as OTA yield). */
     static void pumpActiveClient();
 
+    /** Drop port 80 before the station driver is destroyed. */
+    static void suspend();
+    /** Bind port 80 again. Does not register routes a second time. */
+    static void listenAgain();
+
     WebServer& server() { return webServer_; }
 
     String buildStatusJson() const;
@@ -56,7 +70,7 @@ private:
     void handleNotFound();
     void sseSend(const String& data);
 
-    WebServer webServer_{80};
+    BoundedWebServer webServer_{80};
     WiFiClient sseClient_;
     const HardwareInfo* hw_ = nullptr;
     OtaService* ota_ = nullptr;

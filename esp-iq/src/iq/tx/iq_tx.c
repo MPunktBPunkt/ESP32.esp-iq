@@ -29,6 +29,22 @@ esp_err_t iq_tx_init(const iq_tx_config_t *config)
     return err;
 }
 
+esp_err_t iq_tx_deinit(void)
+{
+    if (!initialized) {
+        return ESP_OK;
+    }
+    if (running) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    esp_err_t err = iq_backend_shutdown();
+    if (err == ESP_OK) {
+        initialized = false;
+        loaded = 0;
+    }
+    return err;
+}
+
 esp_err_t iq_tx_load(const uint32_t *samples, size_t count)
 {
     if (!initialized || running) {

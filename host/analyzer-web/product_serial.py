@@ -1,4 +1,4 @@
-"""One serial session for the esp-iq 0.4.0 product commands.
+"""One serial session for the esp-iq 0.4.2 product commands.
 
 Opening the port resets the board, so Load, Start and Stop must share the
 session. This module sends IQ/RX and TX only. It does not read or write

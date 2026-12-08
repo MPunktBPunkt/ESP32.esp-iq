@@ -243,7 +243,7 @@ def direction(tx: Board, rx: Board, tx_name: str, rx_name: str) -> dict:
     record["start"] = tx.command("TX START", 15.0)
     time.sleep(0.2)
     record["on"] = capture_window(rx)
-    record["stop"] = tx.command("TX STOP")
+    record["stop"] = tx.command("TX STOP", 25.0)
     record["tx_status_after"] = tx.command("TX STATUS")
 
     require("bad_rate", record["bad_rate"].startswith("ERR bad_rate"), record["bad_rate"], failures)
@@ -288,7 +288,11 @@ def main() -> int:
             results["directions"].append(direction(tx, rx, tx_name, rx_name))
         finally:
             try:
-                tx.command("TX STOP", 3.0)
+                tx.command("TX STOP", 25.0)
+            except Exception:
+                pass
+            try:
+                tx.command("TX RADIO restore", 25.0)
             except Exception:
                 pass
             tx.close()

@@ -30,11 +30,28 @@ bool iqTxPlaybackRunning();
 bool iqTxConfig(unsigned channel, unsigned rateMsps, const char** err);
 
 /**
- * Stops the hub from taking the radio back. Does not start playback.
- * Required before the first start. A start while the hub still holds
- * the radio returns radio_busy.
+ * keep: leave the station up. IQ playback cannot share the PHY, so a later
+ * start answers wifi_shared.
+ * free: suspend the station so playback can take the PHY. The WebUI may drop.
  */
-bool iqTxRelease(const char** err);
+enum IqWifiPolicy {
+    IQ_WIFI_FREE = 0,
+    IQ_WIFI_KEEP = 1,
+};
+
+/**
+ * Takes the radio for a measurement. Does not start playback.
+ * A start while the hub still holds the radio returns radio_busy.
+ * Repeating the same policy is a success. Playback in progress is busy.
+ */
+bool iqTxRelease(IqWifiPolicy policy, const char** err);
+
+/**
+ * Stops playback if it is running, returns the PHY, and brings the station
+ * and WebUI back when the free policy had suspended them.
+ * Idempotent when the station is already up. Does not reboot.
+ */
+bool iqTxRestore(const char** err);
 
 /** Copies a validated IQ10 buffer. Rejects a bad word instead of masking it. */
 bool iqTxStore(const uint32_t* words, size_t count, const char** err);

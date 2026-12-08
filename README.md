@@ -2,22 +2,22 @@
 
 **RX-Capture und IQ10-Playback auf esp-hub-base. Kein WLAN-, BLE-, 802.15.4- oder Zigbee-Sender.**
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.2-blue)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 `MPunktBPunkt ESP32 · PLATFORM`
 
-Referenz-Firmware: **0.4.0** auf **esp-hub-base** 1.12.0. Commit der Produktfirmware: `333e114`. Die Weboberfläche ist ein Spectrum-Analyzer mit Kanal-Label CH1–CH13, Signalgenerator und Zwei-Board-Loopback. Absolute RF bleibt unbekannt.
+Referenz-Firmware: **0.4.2** auf **esp-hub-base** 1.12.0. Der Playback-Kern von 0.4.0 bleibt Commit `333e114`. 0.4.2 gibt nach `TX STOP` und `TX RADIO restore` die Station und die WebUI ohne Reboot zurück. Die Weboberfläche ist ein Spectrum-Analyzer mit Kanal-Label CH1–CH13, Signalgenerator und Zwei-Board-Loopback. Absolute RF bleibt unbekannt.
 
 Technische Aussagen stehen in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). Dieses Repo hat kein zweites Registerhandbuch. Die Phasenberichte unter `docs/PHASE*.md` und [`docs/ESP32-IQ-MODULE-ARCHITECTURE.md`](docs/ESP32-IQ-MODULE-ARCHITECTURE.md) sind der Stand von Ende November 2026, nicht der Produktvertrag von 0.4.0.
 
-## Stand 0.4.0
+## Stand 0.4.2
 
 | Bereich | Status |
 |---------|--------|
 | RX `IQ`/`RX` Status, Config, Capture, Dump, Trigger | Produkt, A-2026-174. `freq_abs=UNKNOWN`, `hardware_pretrigger=NOT_PROVEN` |
 | CAP16 und IQTX auf Port 8745 | Produkt. IQTX ist der RX-Transport, kein Sender |
-| IQ10-Playback `TX STATUS/CONFIG/LOAD/RADIO release/START/STOP` | Produkt, A-2026-175 und A-2026-176. Rate nur 40. Kanal ist ein Label 1..13 |
+| IQ10-Playback `TX STATUS/CONFIG/LOAD/RADIO release [free|keep]/RADIO restore/START/STOP` | Produkt, A-2026-175 und A-2026-176. Rate nur 40. Kanal ist ein Label 1..13. `free` legt die Station ab. `keep` lässt sie an; `TX START` antwortet dann `ERR wifi_shared`. `TX STOP` und `TX RADIO restore` bringen Station und WebUI ohne Reboot zurück |
 | Relativer 1-MHz-Ton, beide Richtungen, dasselbe Image | Gemessen, A-2026-176. Abstand im Basisband, keine absolute Frequenz |
 | Absolute RF, TX-Leistung, EIRP | UNKNOWN |
 | WLAN-, BLE-, 802.15.4-, Zigbee-PHY, 16-QAM als Funktion | keine Produktfunktion |
@@ -35,9 +35,9 @@ Laborgeräte, nur nach USB-Seriennummer, nicht nach `/dev/ttyACM*`: `.88` ist `5
 technology-audit          ESP32.esp-capability
 claims, UNKNOWN,          RX-Gain, CSI, regi2c reads
 REJECTED                        │
-     │                          │ eigenes Image, nicht 0.4.0
+     │                          │ eigenes Image, nicht das Produktimage
      ▼                          ▼
-ESP32.esp-iq 0.4.0
+ESP32.esp-iq 0.4.2
 RX CAP16 + IQ10 playback
      │
      ├── Serial 115200  IQ/RX und TX
@@ -86,9 +86,9 @@ Ein Register- und ROM-Katalog liegt nicht in diesem Repo. Die belegten Gain- und
 
 Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
 
-Current version: **0.4.0**
+Current version: **0.4.1**
 
-Seriell, 115200, Produktbild: `IQ HELP` und `TX HELP`. `RX` ist der Alias von `IQ`. TX startet erst nach `TX RADIO release`. Antworten nennen `freq_abs=UNKNOWN` und, auf TX, `power_dbm=UNKNOWN`.
+Seriell, 115200, Produktbild: `IQ HELP` und `TX HELP`. `RX` ist der Alias von `IQ`. TX startet erst nach `TX RADIO release`. `TX STOP` stoppt die Wiedergabe. `TX RADIO restore` gibt die Station und die Geräte-Seite zurück, ohne den USB-Port zu schließen. Antworten nennen `freq_abs=UNKNOWN` und, auf TX, `power_dbm=UNKNOWN`.
 
 Web: `python3 host/analyzer-web/server.py --host 0.0.0.0 --port 8746`. Das Gerät wird in der Seite gewählt. Ein ACM-Default gibt es nicht.
 

@@ -1,0 +1,74 @@
+{
+  "when": "2026-12-08T09:51:27Z",
+  "port": "/dev/ttyACM0",
+  "usb_serial": "54CE026242",
+  "failures": [
+    "http_before: 192.168.178.88 page=200 api=0",
+    "http_after_stop: 192.168.178.88 0",
+    "policy_keep: OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN | ['READY 10240', 'LOADED n=2560 crc=96d8d611 format=IQ10'] | OK radio_owner=hub wifi=up policy=keep freq_abs=UNKNOWN power_dbm=UNKNOWN | http=0/0 | ERR wifi_shared | STOPPED running=0 radio_owner=hub state=idle",
+    "cycle_1: {\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"ERR init_wifi_init_101\", \"stop\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"stop2\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"status\": \"TXSTATUS enabled=1 state=released radio_owner=released configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"wifich\": \"WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0\", \"http\": 0, \"api\": 0}",
+    "cycle_2: {\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"ERR init_wifi_init_101\", \"stop\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"stop2\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"status\": \"TXSTATUS enabled=1 state=released radio_owner=released configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"wifich\": \"WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0\", \"http\": 0, \"api\": 0}",
+    "restore_when_up: ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+    "cap16_after_restore: {\"error\": \"ERR not_ready\"}",
+    "http_after_cap16: WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0 http=0"
+  ],
+  "boot": {
+    "firmware": "0.4.2",
+    "ip": "192.168.178.88",
+    "mdns": "esphub--68B6B329339C.local",
+    "image_sha256": "not reported by the device",
+    "mac": "not reported by serial status"
+  },
+  "http_before": "192.168.178.88 page=200 api=0",
+  "stop_x3": "['STOPPED running=0 radio_owner=hub state=idle', 'STOPPED running=0 radio_owner=hub state=idle', 'STOPPED running=0 radio_owner=hub state=idle']",
+  "http_after_stop": "192.168.178.88 0",
+  "wifich_before": "WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1",
+  "policy_keep": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN | ['READY 10240', 'LOADED n=2560 crc=96d8d611 format=IQ10'] | OK radio_owner=hub wifi=up policy=keep freq_abs=UNKNOWN power_dbm=UNKNOWN | http=0/0 | ERR wifi_shared | STOPPED running=0 radio_owner=hub state=idle",
+  "release_then_stop": "OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN | STOPPED running=0 radio_owner=hub state=idle | http=200/200",
+  "stop_again": "STOPPED running=0 radio_owner=hub state=idle",
+  "release_stop_twice": "[{\"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=idle\", \"http\": 200}, {\"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=idle\", \"http\": 200}]",
+  "cycle_1": "{\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"ERR init_wifi_init_101\", \"stop\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"stop2\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"status\": \"TXSTATUS enabled=1 state=released radio_owner=released configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"wifich\": \"WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0\", \"http\": 0, \"api\": 0}",
+  "cycle_2": "{\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"ERR init_wifi_init_101\", \"stop\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"stop2\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"status\": \"TXSTATUS enabled=1 state=released radio_owner=released configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16\", \"wifich\": \"WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0\", \"http\": 0, \"api\": 0}",
+  "cycles": [
+    {
+      "config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "release": "OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "ERR init_wifi_init_101",
+      "stop": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+      "stop2": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+      "status": "TXSTATUS enabled=1 state=released radio_owner=released configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "restore": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+      "wifich": "WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0",
+      "http": 0,
+      "api": 0
+    },
+    {
+      "config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "release": "OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "ERR init_wifi_init_101",
+      "stop": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+      "stop2": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+      "status": "TXSTATUS enabled=1 state=released radio_owner=released configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "restore": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+      "wifich": "WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0",
+      "http": 0,
+      "api": 0
+    }
+  ],
+  "restore_when_up": "ERR wifi_restore sta=254 mode=0 ap=0 dhcp=0 ip=0.0.0.0 lip=0.0.0.0 ssid=16",
+  "cap16": {
+    "error": "ERR not_ready"
+  },
+  "cap16_after_restore": "{\"error\": \"ERR not_ready\"}",
+  "http_after_cap16": "WIFICH ok=0 chan=0 mhz=0 sec=0 mode=0 http=0",
+  "http_before_close": 0,
+  "pass": false
+}

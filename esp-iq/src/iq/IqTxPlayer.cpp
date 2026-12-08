@@ -3,7 +3,10 @@
 #include "tx/iq_tx.h"
 
 #include "../core/NetworkWifi.h"
+#include "../core/WebUi.h"
+#include "IqRemoteTcp.h"
 
+#include <ESPmDNS.h>
 #include <WiFi.h>
 
 #include <esp_heap_caps.h>
@@ -12,11 +15,19 @@
 #include <stdio.h>
 #include <string.h>
 
+enum IqRadioMode {
+    IQ_RADIO_HUB = 0,
+    IQ_RADIO_OWNED_KEEP,
+    IQ_RADIO_OWNED_FREE,
+    IQ_RADIO_PLAYING,
+};
+
 static char s_err[48];
 static bool s_configured;
 static bool s_released;
 static bool s_inited;
 static bool s_everStarted;
+static IqRadioMode s_mode = IQ_RADIO_HUB;
 static unsigned s_channel;
 static uint32_t* s_words;
 static size_t s_count;
@@ -78,20 +89,45 @@ bool iqTxConfig(unsigned channel, unsigned rateMsps, const char** err) {
     return true;
 }
 
-bool iqTxRelease(const char** err) {
-    if (iqTxPlaybackRunning()) {
+bool iqTxRelease(IqWifiPolicy policy, const char** err) {
+    if (iqTxPlaybackRunning() || s_mode == IQ_RADIO_PLAYING) {
         *err = "busy";
         return false;
     }
-    networkWifiHoldReconnect(true);
-    WiFi.disconnect(true, false);
-    WiFi.mode(WIFI_OFF);
-    (void)esp_wifi_stop();
-    esp_err_t rc = esp_wifi_deinit();
-    if (rc != ESP_OK && rc != ESP_ERR_WIFI_NOT_INIT) {
-        *err = "radio_busy";
-        return false;
+    if (policy == IQ_WIFI_KEEP) {
+        if (s_mode == IQ_RADIO_OWNED_FREE || networkWifiReconnectHeld()) {
+            *err = "wifi_down";
+            return false;
+        }
+        s_mode = IQ_RADIO_OWNED_KEEP;
+        s_released = false;
+        *err = "ok";
+        return true;
     }
+    if (s_mode == IQ_RADIO_OWNED_FREE && networkWifiReconnectHeld()) {
+        s_released = true;
+        *err = "ok";
+        return true;
+    }
+    /* Listening sockets do not survive esp_wifi_deinit(). Close them first
+     * or the next station start reboots while DHCP runs. */
+    WebUi::suspend();
+    IqRemoteTcp::suspendLive();
+    MDNS.end();
+    networkWifiHoldReconnect(true);
+    WiFi.disconnect(false, false);
+    if (!WiFi.mode(WIFI_OFF)) {
+        (void)esp_wifi_stop();
+        esp_err_t rc = esp_wifi_deinit();
+        if (rc != ESP_OK && rc != ESP_ERR_WIFI_NOT_INIT) {
+            if (WiFi.status() == WL_CONNECTED) {
+                networkWifiHoldReconnect(false);
+            }
+            *err = "radio_busy";
+            return false;
+        }
+    }
+    s_mode = IQ_RADIO_OWNED_FREE;
     s_released = true;
     *err = "ok";
     return true;
@@ -143,7 +179,11 @@ bool iqTxStart(bool captureBusy, const char** err) {
         *err = "load";
         return false;
     }
-    if (!s_released && !s_inited) {
+    if (s_mode == IQ_RADIO_OWNED_KEEP) {
+        *err = "wifi_shared";
+        return false;
+    }
+    if (s_mode != IQ_RADIO_OWNED_FREE && !s_inited) {
         *err = "radio_busy";
         return false;
     }
@@ -182,17 +222,52 @@ bool iqTxStart(bool captureBusy, const char** err) {
         return false;
     }
     s_everStarted = true;
+    s_mode = IQ_RADIO_PLAYING;
     *err = "ok";
     return true;
 }
 
-bool iqTxStop(const char** err) {
-    if (s_inited) {
+bool iqTxRestore(const char** err) {
+    if (iqTxPlaybackRunning()) {
         if (iq_tx_stop() != ESP_OK) {
             *err = "stop";
             return false;
         }
     }
+    if (s_inited) {
+        if (iq_tx_deinit() != ESP_OK) {
+            s_mode = IQ_RADIO_OWNED_FREE;
+            s_released = true;
+            *err = "wifi_restore";
+            return false;
+        }
+        s_inited = false;
+    }
+    if (s_mode == IQ_RADIO_OWNED_KEEP && !networkWifiReconnectHeld()) {
+        s_mode = IQ_RADIO_HUB;
+        s_released = false;
+        *err = "ok";
+        return true;
+    }
+    if (!networkWifiRestoreSta(err)) {
+        s_mode = IQ_RADIO_OWNED_FREE;
+        s_released = true;
+        return false;
+    }
+    s_mode = IQ_RADIO_HUB;
+    s_released = false;
     *err = "ok";
     return true;
+}
+
+bool iqTxStop(const char** err) {
+    const bool suspended = s_mode == IQ_RADIO_OWNED_FREE || s_mode == IQ_RADIO_PLAYING || s_inited ||
+                           networkWifiReconnectHeld();
+    if (!suspended) {
+        s_mode = IQ_RADIO_HUB;
+        s_released = false;
+        *err = "ok";
+        return true;
+    }
+    return iqTxRestore(err);
 }

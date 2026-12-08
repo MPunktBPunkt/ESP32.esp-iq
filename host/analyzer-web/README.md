@@ -1,6 +1,6 @@
 # ESP32-S3 analyzer
 
-A bench page for firmware 0.4.0. One board captures CAP16. Another can play a loaded IQ10 block. The drawing is baseband. Absolute RF, dBm, and EIRP stay unknown.
+A bench page for firmware 0.4.2. One board captures CAP16. Another can play a loaded IQ10 block. The drawing is baseband. Absolute RF, dBm, and EIRP stay unknown. The device checkbox chooses whether a measurement may suspend station Wi-Fi. Stopping a transmission sends `TX STOP` and then `TX RADIO restore`. The serial session stays open.
 
 ```bash
 cd /home/martin/projects/esp-iq

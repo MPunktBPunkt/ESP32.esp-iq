@@ -182,6 +182,11 @@
       </label>
       <p class="io" id="txIo">USB —</p>
       <fieldset>
+        <legend>Radio</legend>
+        <label class="choice"><input id="wifiFreeTx" type="checkbox" /> Release Wi-Fi during RF/TX measurement</label>
+        <p class="hint">Off: the station and its WebUI stay up, and IQ playback is refused. On: the station may drop while this device owns the radio. STOP returns the WebUI without a reboot.</p>
+      </fieldset>
+      <fieldset>
         <legend>Channel</legend>
         <label>Channel label
           <select id="txChannel">
@@ -233,6 +238,8 @@
         </span>
       </label>
       <p class="io" id="lbTxIo">USB —</p>
+      <label class="choice"><input id="wifiFreeLb" type="checkbox" /> Release Wi-Fi during RF/TX measurement</label>
+      <p class="hint">Same choice as the signal generator. Loopback playback needs it. The station comes back when the run stops.</p>
       <label>RX device
         <span class="device-row">
           <select id="lbRx"><option value="">choose</option></select>
@@ -265,6 +272,6 @@ Power UNKNOWN</pre>
       <div id="evSpectra"></div>
     </div>
   </section>
-  <script src="/app.js?v=8"></script>
+  <script src="/app.js?v=10"></script>
 </body>
 </html>

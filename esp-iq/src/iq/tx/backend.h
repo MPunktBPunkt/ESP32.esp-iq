@@ -5,6 +5,9 @@ const iq_tx_caps_t *iq_backend_caps(void);
 /* Empty, or the prelude call that made iq_backend_init return non-OK. */
 extern const char *iq_backend_init_step;
 esp_err_t iq_backend_init(const iq_tx_config_t *config);
+/* Pair of a successful init. Stops playback registers and drops the PHY
+ * the prelude took. Idempotent when the PHY was not taken. */
+esp_err_t iq_backend_shutdown(void);
 /* Lab: update carrier while stopped. channel 1..13; rf_mhz_override 0 = Wi-Fi grid. */
 esp_err_t iq_backend_set_channel(unsigned channel);
 esp_err_t iq_backend_set_rf_mhz(unsigned rf_mhz);

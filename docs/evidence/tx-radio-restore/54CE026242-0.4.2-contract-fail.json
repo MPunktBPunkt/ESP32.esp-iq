@@ -1,0 +1,73 @@
+{
+  "when": "2026-12-08T09:29:58Z",
+  "port": "/dev/ttyACM0",
+  "usb_serial": "54CE026242",
+  "failures": [
+    "http_after_stop: 192.168.178.88 0",
+    "policy_keep: OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN | ['READY 10240', 'LOADED n=2560 crc=96d8d611 format=IQ10'] | OK radio_owner=hub wifi=up policy=keep freq_abs=UNKNOWN power_dbm=UNKNOWN | http=0/200 | ERR cfg | STOPPED running=0 radio_owner=hub state=idle",
+    "release_stop_twice: [{\"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=idle\", \"http\": 0}, {\"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=idle\", \"http\": 200}]",
+    "cycle_1: {\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"stop2\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=hub configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"wifich\": \"WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1\", \"http\": 0, \"api\": 0}",
+    "cycle_2: {\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"stop2\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=hub configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"wifich\": \"WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1\", \"http\": 0, \"api\": 0}",
+    "http_after_cap16: WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1 http=0"
+  ],
+  "boot": {
+    "firmware": "0.4.2",
+    "ip": "192.168.178.88",
+    "mdns": "esphub--68B6B329339C.local",
+    "image_sha256": "not reported by the device",
+    "mac": "not reported by serial status"
+  },
+  "http_before": "192.168.178.88 page=200 api=200",
+  "stop_x3": "['STOPPED running=0 radio_owner=hub state=idle', 'STOPPED running=0 radio_owner=hub state=idle', 'STOPPED running=0 radio_owner=hub state=idle']",
+  "http_after_stop": "192.168.178.88 0",
+  "wifich_before": "WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1",
+  "policy_keep": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN | ['READY 10240', 'LOADED n=2560 crc=96d8d611 format=IQ10'] | OK radio_owner=hub wifi=up policy=keep freq_abs=UNKNOWN power_dbm=UNKNOWN | http=0/200 | ERR cfg | STOPPED running=0 radio_owner=hub state=idle",
+  "release_then_stop": "OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN | STOPPED running=0 radio_owner=hub state=idle | http=200/200",
+  "stop_again": "STOPPED running=0 radio_owner=hub state=idle",
+  "release_stop_twice": "[{\"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=idle\", \"http\": 0}, {\"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=idle\", \"http\": 200}]",
+  "cycle_1": "{\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"stop2\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=hub configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"wifich\": \"WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1\", \"http\": 0, \"api\": 0}",
+  "cycle_2": "{\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"stop2\": \"STOPPED running=0 radio_owner=hub state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=hub configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"wifich\": \"WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1\", \"http\": 0, \"api\": 0}",
+  "cycles": [
+    {
+      "config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "release": "OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "stop": "STOPPED running=0 radio_owner=hub state=stopped",
+      "stop2": "STOPPED running=0 radio_owner=hub state=stopped",
+      "status": "TXSTATUS enabled=1 state=stopped radio_owner=hub configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "restore": "OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "wifich": "WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1",
+      "http": 0,
+      "api": 0
+    },
+    {
+      "config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "release": "OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "stop": "STOPPED running=0 radio_owner=hub state=stopped",
+      "stop2": "STOPPED running=0 radio_owner=hub state=stopped",
+      "status": "TXSTATUS enabled=1 state=stopped radio_owner=hub configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "restore": "OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "wifich": "WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1",
+      "http": 0,
+      "api": 0
+    }
+  ],
+  "restore_when_up": "OK radio_owner=hub wifi=up ip=192.168.178.88 state=stopped freq_abs=UNKNOWN power_dbm=UNKNOWN",
+  "cap16": {
+    "header": "DATA 16380 28d2f521 1029",
+    "nbytes": 32760
+  },
+  "cap16_after_restore": "{\"header\": \"DATA 16380 28d2f521 1029\", \"nbytes\": 32760}",
+  "http_after_cap16": "WIFICH ok=1 chan=1 mhz=2412 sec=0 mode=1 http=0",
+  "http_before_close": 0,
+  "pass": false
+}

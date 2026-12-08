@@ -12,6 +12,12 @@
 #include "PanicTail.h"
 #include "Recovery.h"
 
+#include <ESPmDNS.h>
+#include <WiFi.h>
+
+#include <esp_netif.h>
+#include <esp_wifi.h>
+
 void NetworkWifi::checkResetButton() {
     pinMode(RESET_BUTTON_PIN, INPUT_PULLUP);
     if (digitalRead(RESET_BUTTON_PIN) == HIGH) return;
@@ -75,7 +81,102 @@ bool NetworkWifi::setExtraNetwork(const String& ssid, const String& password) {
     return true;
 }
 
+static NetworkWifi* s_live;
+static bool s_holdReconnect;
+static char s_restoreErr[144];
+
+static const char* restoreFail(unsigned ssidLen) {
+    wifi_ap_record_t ap = {};
+    const int haveAp = esp_wifi_sta_get_ap_info(&ap) == ESP_OK;
+    esp_netif_ip_info_t info = {};
+    esp_netif_t* netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    uint32_t addr = 0;
+    esp_netif_dhcp_status_t dhcp = ESP_NETIF_DHCP_INIT;
+    if (netif) {
+        if (esp_netif_get_ip_info(netif, &info) == ESP_OK) addr = info.ip.addr;
+        (void)esp_netif_dhcpc_get_status(netif, &dhcp);
+    }
+    const IPAddress lip = WiFi.localIP();
+    snprintf(s_restoreErr, sizeof(s_restoreErr),
+             "wifi_restore sta=%d mode=%d ap=%d dhcp=%d ip=%u.%u.%u.%u lip=%u.%u.%u.%u ssid=%u",
+             (int)WiFi.status(), (int)WiFi.getMode(), haveAp, (int)dhcp, (unsigned)(addr & 255u),
+             (unsigned)((addr >> 8) & 255u), (unsigned)((addr >> 16) & 255u),
+             (unsigned)((addr >> 24) & 255u), (unsigned)lip[0], (unsigned)lip[1],
+             (unsigned)lip[2], (unsigned)lip[3], ssidLen);
+    return s_restoreErr;
+}
+
+void NetworkWifi::announceMdns() {
+    String mdns = "esphub-" + WiFi.macAddress();
+    mdns.replace(":", "");
+    mdns.toUpperCase();
+    if (mdns.length() <= 6) return;
+    mdns = "esphub-" + mdns.substring(6);
+    MDNS.end();
+    if (MDNS.begin(mdns.c_str())) {
+        Serial.println("[mDNS] " + mdns + ".local");
+    }
+}
+
+bool NetworkWifi::restoreSta(const char** err) {
+    if (WiFi.status() == WL_CONNECTED && WiFi.localIP() != IPAddress(0, 0, 0, 0)) {
+        (void)WiFi.setSleep(false);
+        s_holdReconnect = false;
+        announceMdns();
+        *err = "ok";
+        return true;
+    }
+    /* WiFi.mode(WIFI_OFF) deinits the driver and destroys the STA netif.
+     * WiFi.begin() with no arguments only calls esp_wifi_connect() on the
+     * driver config, which is empty after that deinit, so status stays IDLE.
+     * Boot connects with the SSID and password WiFiManager stored. */
+    if (!savedSsid_.length()) {
+        *err = restoreFail(0);
+        return false;
+    }
+    if (!WiFi.mode(WIFI_STA)) {
+        *err = restoreFail(savedSsid_.length());
+        return false;
+    }
+    delay(500);
+    /* Default modem sleep drops the first data frames while the heap is tight. */
+    (void)WiFi.setSleep(false);
+    WiFi.persistent(true);
+    WiFi.begin(savedSsid_.c_str(), savedPass_.c_str());
+    WiFi.persistent(false);
+    (void)WiFi.setSleep(false);
+    esp_netif_t* netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    if (netif) {
+        esp_netif_dhcp_status_t dhcp = ESP_NETIF_DHCP_INIT;
+        if (esp_netif_dhcpc_get_status(netif, &dhcp) != ESP_OK || dhcp != ESP_NETIF_DHCP_STARTED) {
+            (void)esp_netif_dhcpc_start(netif);
+        }
+    }
+    const uint32_t t0 = millis();
+    while ((WiFi.status() != WL_CONNECTED || WiFi.localIP() == IPAddress(0, 0, 0, 0)) &&
+           (millis() - t0) < 15000UL) {
+        delay(50);
+    }
+    if (WiFi.status() != WL_CONNECTED || WiFi.localIP() == IPAddress(0, 0, 0, 0)) {
+        *err = restoreFail(savedSsid_.length());
+        return false;
+    }
+    s_holdReconnect = false;
+    announceMdns();
+    *err = "ok";
+    return true;
+}
+
+bool networkWifiRestoreSta(const char** err) {
+    if (!s_live) {
+        *err = "wifi_restore";
+        return false;
+    }
+    return s_live->restoreSta(err);
+}
+
 void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
+    s_live = this;
     prefs_.begin("esphub", false);
     String sName = prefs_.getString("name", deviceName);
     String sHost = prefs_.getString("hub_host", hubHost);
@@ -99,6 +200,7 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
     if (!wifiManager_.autoConnect(WIFI_AP_NAME)) {
         Recovery::requestRestart(Recovery::WifiPortalTimeout, "autoConnect_fail");
     }
+    (void)WiFi.setSleep(false);
 
     prefs_.begin("esphub", false);
     prefs_.putString("name", String(pName.getValue()));
@@ -111,12 +213,12 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
 
     loadExtraNetwork();
     rebuildMulti();
+    savedSsid_ = wifiManager_.getWiFiSSID(true);
+    savedPass_ = wifiManager_.getWiFiPass(true);
 
     Serial.println("[WiFi] IP: " + WiFi.localIP().toString() +
                    " Name: " + deviceName + " Hub: " + hubHost + ":" + String(hubPort));
 }
-
-static bool s_holdReconnect;
 
 void networkWifiHoldReconnect(bool hold) {
     s_holdReconnect = hold;

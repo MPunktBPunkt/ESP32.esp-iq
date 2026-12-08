@@ -36,6 +36,9 @@ typedef struct {
  * Factory RF preparation briefly enables a CW before NCO is disabled. */
 const iq_tx_caps_t *iq_tx_capabilities(void);
 esp_err_t iq_tx_init(const iq_tx_config_t *config);
+/* Drops the once-per-boot init so a later iq_tx_init can run.
+ * Refuses while playback is running. Idempotent if not initialized. */
+esp_err_t iq_tx_deinit(void);
 /* Empty, or the prelude call that made the last iq_tx_init fail. */
 const char *iq_tx_last_init_step(void);
 /* Stopped only. Selects native SRAM playback rate, without resampling IQ.

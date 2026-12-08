@@ -1,0 +1,73 @@
+{
+  "when": "2026-12-08T06:31:08Z",
+  "port": "/dev/ttyACM1",
+  "usb_serial": "54CE025095",
+  "failures": [
+    "http_before: 0",
+    "http_after_stop: 0",
+    "restore_idle: ERR wifi_restore sta=0 mode=1",
+    "http_after_idle_restore: 192.168.178.89 0",
+    "restore_repeat: OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN | ERR wifi_restore sta=0 mode=1",
+    "cycle_1: {\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=tx state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=0 mode=1\", \"wifich\": \"WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1\", \"http\": 0}",
+    "cycle_2: {\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=tx state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=0 mode=1\", \"wifich\": \"WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1\", \"http\": 0}",
+    "restore_when_up: ERR wifi_restore sta=6 mode=1",
+    "cap16_after_restore: {\"error\": \"ERR incomplete\"}",
+    "http_after_cap16: WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1 http=0"
+  ],
+  "boot": {
+    "firmware": "0.4.1",
+    "ip": "192.168.178.89",
+    "mdns": "esphub--68B6B32BC568.local",
+    "image_sha256": "not reported by the device",
+    "mac": "not reported by serial status"
+  },
+  "http_before": "0",
+  "stop_x3": "['STOPPED running=0 radio_owner=hub state=idle', 'STOPPED running=0 radio_owner=hub state=idle', 'STOPPED running=0 radio_owner=hub state=idle']",
+  "http_after_stop": "0",
+  "wifich_before": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+  "release_idle": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN",
+  "restore_idle": "ERR wifi_restore sta=0 mode=1",
+  "wifich_after_idle_restore": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+  "http_after_idle_restore": "192.168.178.89 0",
+  "restore_repeat": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN | ERR wifi_restore sta=0 mode=1",
+  "cycle_1": "{\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=tx state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=0 mode=1\", \"wifich\": \"WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1\", \"http\": 0}",
+  "cycle_2": "{\"config\": \"OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"load\": [\"READY 10240\", \"LOADED n=2560 crc=96d8d611 format=IQ10\"], \"release\": \"OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"start\": \"STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"stop\": \"STOPPED running=0 radio_owner=tx state=stopped\", \"status\": \"TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN\", \"restore\": \"ERR wifi_restore sta=0 mode=1\", \"wifich\": \"WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1\", \"http\": 0}",
+  "cycles": [
+    {
+      "config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "release": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "stop": "STOPPED running=0 radio_owner=tx state=stopped",
+      "status": "TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "restore": "ERR wifi_restore sta=0 mode=1",
+      "wifich": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+      "http": 0
+    },
+    {
+      "config": "OK channel=1 rate_msps=40 fs_hz=40000000 freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "load": [
+        "READY 10240",
+        "LOADED n=2560 crc=96d8d611 format=IQ10"
+      ],
+      "release": "OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "start": "STARTED n=2560 channel=1 rate_msps=40 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "stop": "STOPPED running=0 radio_owner=tx state=stopped",
+      "status": "TXSTATUS enabled=1 state=stopped radio_owner=tx configured=1 channel=1 rate_msps=40 fs_hz=40000000 n=2560 loaded=1 running=0 nco_clear=forced freq_abs=UNKNOWN power_dbm=UNKNOWN",
+      "restore": "ERR wifi_restore sta=0 mode=1",
+      "wifich": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1",
+      "http": 0
+    }
+  ],
+  "restore_when_up": "ERR wifi_restore sta=6 mode=1",
+  "cap16": {
+    "error": "ERR incomplete"
+  },
+  "cap16_after_restore": "{\"error\": \"ERR incomplete\"}",
+  "http_after_cap16": "WIFICH ok=1 chan=6 mhz=2437 sec=0 mode=1 http=0",
+  "http_before_close": 0,
+  "pass": false
+}

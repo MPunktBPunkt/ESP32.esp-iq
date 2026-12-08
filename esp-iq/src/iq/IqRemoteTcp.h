@@ -19,6 +19,9 @@ public:
 
     void begin(IqCaptureController* ctrl, uint16_t port = kDefaultPort);
     void loop();
+    /** Close the listen socket before the station driver is destroyed. */
+    void suspend();
+    static void suspendLive();
 
     uint16_t port() const { return port_; }
     bool listening() const { return listening_; }

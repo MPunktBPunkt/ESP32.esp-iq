@@ -39,6 +39,8 @@ fi
 # rftest entry points called by the vendored S3 playback file. Arduino's
 # libesp_phy does not ship them. The archive is the ESP-IDF v5.5.5 pin.
 EXTRA_FLAGS+=(--build-property "build.extra_libs=${SKETCH}/src/iq/tx/librftest.a ${SKETCH}/src/iq/tx/libbttestmode.a")
+# WifiBudget.c clamps the station buffer pool. See that file.
+EXTRA_FLAGS+=(--build-property "compiler.c.elf.extra_flags=-Wl,--wrap=esp_wifi_init")
 
 build_one() {
   local fqbn="$1" outname="$2" buildpath="$3"

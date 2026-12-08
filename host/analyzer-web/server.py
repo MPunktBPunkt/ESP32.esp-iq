@@ -8,6 +8,8 @@ import re
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 import zlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -491,12 +493,26 @@ def _store_loop(summary: dict) -> None:
     LOOP_EVIDENCE.write_text(json.dumps({"runs": runs, "limits": dict(_LIMITS)}, indent=2) + "\n")
 
 
+def _sta_http(ip: str) -> int:
+    """HTTP status of the device page. 0 means no response. Does not open USB."""
+    if not ip or ip == "not reported":
+        return 0
+    try:
+        with urllib.request.urlopen(f"http://{ip}/", timeout=5) as resp:
+            resp.read(64)
+            return int(resp.status)
+    except urllib.error.HTTPError as exc:
+        return int(exc.code)
+    except Exception:
+        return 0
+
+
 def run_loopback(tx_port: str, rx_port: str) -> dict:
     """One direction. Caller does not hold the serial lock.
 
-    Both ports stay open until the capture returns. TX STOP runs even when
-    the capture or the client abort fails. A started transmitter without a
-    CRC-valid capture is FAIL.
+    Both ports stay open. TX STOP runs even when the capture fails, and
+    TX RADIO restore follows it. Closing USB is not the recovery path.
+    A started transmitter without a CRC-valid capture is FAIL.
     """
     _loop_abort.clear()
     tx_ident = _identity_for(tx_port)
@@ -504,6 +520,8 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
     started = False
     start_line = ""
     stop_line = ""
+    restore_line = ""
+    wifich_line = ""
     cap = None
     error = ""
     tone_crc = 0
@@ -528,7 +546,7 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
             loaded = tx.load_iq10(raw)
             if not any(str(line).startswith("LOADED") for line in loaded):
                 raise RuntimeError(loaded[-1] if loaded else "load failed")
-            released = tx.command("TX RADIO release", 12.0)
+            released = tx.command("TX RADIO release free", 12.0)
             if str(released).startswith("ERR"):
                 raise RuntimeError(released)
             if _loop_abort.is_set():
@@ -551,11 +569,17 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
         finally:
             if tx is not None:
                 try:
-                    stop_line = tx.command("TX STOP", 15.0)
+                    stop_line = tx.command("TX STOP", 25.0)
                 except Exception as exc:  # noqa: BLE001
                     stop_line = f"ERR stop {exc}"
-            for port in (tx_port, rx_port):
-                _close_port_locked(port)
+                try:
+                    restore_line = tx.command("TX RADIO restore", 25.0)
+                except Exception as exc:  # noqa: BLE001
+                    restore_line = f"ERR restore {exc}"
+                try:
+                    wifich_line = tx.command("WIFICH", 8.0)
+                except Exception as exc:  # noqa: BLE001
+                    wifich_line = f"ERR wifich {exc}"
     capture_ok = (
         cap is not None
         and bool(getattr(cap, "valid", False))
@@ -624,6 +648,17 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
                 capture_to_iqcap(cap, LOOP_EVIDENCE.parent / f"{stem}.iqcap")
             except Exception as exc:  # noqa: BLE001
                 sys.stderr.write(f"[analyzer-web] loopback evidence: {exc}\n")
+    restore_kv = parse_kv(restore_line)
+    sta_ip = restore_kv.get("ip") or ""
+    http_status = _sta_http(sta_ip)
+    radio_restore = (
+        restore_line.startswith("OK ")
+        and restore_kv.get("radio_owner") == "hub"
+        and restore_kv.get("wifi") == "up"
+        and wifich_line.startswith("WIFICH ")
+        and parse_kv(wifich_line).get("ok") == "1"
+        and http_status == 200
+    )
     peak_hz = None if peak is None else peak[0]
     verdict = loopback_verdict(
         started=started,
@@ -652,6 +687,11 @@ def run_loopback(tx_port: str, rx_port: str) -> dict:
             "start": start_line,
             "stop": stop_line,
             "state_after_stop": parse_kv(stop_line).get("state"),
+            "restore": restore_line,
+            "wifich": wifich_line,
+            "sta_ip": sta_ip,
+            "http_status": http_status,
+            "radio_restore": "PASS" if radio_restore else "FAIL",
         },
         "rx": {
             "device": rx_ident.get("name"),
@@ -1003,6 +1043,16 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"error": "tx_equals_rx", "verdict": "FAIL", "limits": dict(_LIMITS)})
         if waveform != "tone":
             return self._json(400, {"error": "invalid_waveform", "verdict": "FAIL", "limits": dict(_LIMITS)})
+        if body.get("wifi_free") is not True:
+            return self._json(
+                400,
+                {
+                    "error": "wifi_policy",
+                    "verdict": "FAIL",
+                    "detail": "IQ playback needs the station released. The checkbox stays off, so Wi-Fi was not touched.",
+                    "limits": dict(_LIMITS),
+                },
+            )
         return self._json(200, run_loopback(tx_port, rx_port))
 
     def _tx_simple(self, body: dict, command: str, timeout_s: float):
@@ -1370,11 +1420,14 @@ class Handler(SimpleHTTPRequestHandler):
         if u.path == "/api/tx/load":
             return self._tx_load(body)
         if u.path == "/api/tx/release":
-            return self._tx_simple(body, "TX RADIO release", 12.0)
+            command = "TX RADIO release free" if body.get("wifi_free") is True else "TX RADIO release keep"
+            return self._tx_simple(body, command, 12.0)
         if u.path == "/api/tx/start":
             return self._tx_simple(body, "TX START", 45.0)
         if u.path == "/api/tx/stop":
-            return self._tx_simple(body, "TX STOP", 15.0)
+            return self._tx_simple(body, "TX STOP", 25.0)
+        if u.path == "/api/tx/restore":
+            return self._tx_simple(body, "TX RADIO restore", 25.0)
         if u.path == "/api/session/close":
             return self._close_session(self._port(body))
         if u.path == "/api/device/check":

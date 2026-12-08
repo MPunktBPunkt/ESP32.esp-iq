@@ -10,6 +10,10 @@
 
 #include "IqTxPlayer.h"
 #include "../core/DiagLog.h"
+#include "../core/NetworkWifi.h"
+#include "../core/WebUi.h"
+
+#include <WiFi.h>
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -296,13 +300,39 @@ static void replyTxStart() {
     reply(buf);
 }
 
-static void replyTxStop() {
+static void replyTxRestore() {
+    if (ctrl_ && ctrl_->busy()) {
+        reply("ERR busy\n");
+        return;
+    }
     const char* err = "ok";
-    if (!iqTxStop(&err)) {
-        char buf[40];
+    if (!iqTxRestore(&err)) {
+        char buf[160];
         snprintf(buf, sizeof(buf), "ERR %s\n", err);
         reply(buf);
         return;
+    }
+    WebUi::listenAgain();
+    IqTxView v;
+    iqTxView(&v);
+    char buf[160];
+    snprintf(buf, sizeof(buf),
+             "OK radio_owner=%s wifi=up ip=%s state=%s freq_abs=UNKNOWN power_dbm=UNKNOWN\n",
+             v.radioOwner, WiFi.localIP().toString().c_str(), v.state);
+    reply(buf);
+}
+
+static void replyTxStop() {
+    const bool suspended = networkWifiReconnectHeld();
+    const char* err = "ok";
+    if (!iqTxStop(&err)) {
+        char buf[160];
+        snprintf(buf, sizeof(buf), "ERR %s\n", err);
+        reply(buf);
+        return;
+    }
+    if (suspended) {
+        WebUi::listenAgain();
     }
     IqTxView v;
     iqTxView(&v);
@@ -325,7 +355,7 @@ static void handleLine(const String& raw) {
               "IQ TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|RX TRIGGER <POWER|PEAK|IQ|OFF> [threshold]|"
               "freq_abs=UNKNOWN|trigger_eval=host|hardware_pretrigger=NOT_PROVEN\n");
         reply("TX HELP product|TX STATUS|TX CONFIG <channel 1..13> <rate_msps>|"
-              "TX LOAD <n> <crc32>|TX RADIO release|TX START|TX STOP|"
+              "TX LOAD <n> <crc32>|TX RADIO release [free|keep]|TX RADIO restore|TX START|TX STOP|"
               "rate_msps=40|freq_abs=UNKNOWN|power_dbm=UNKNOWN|nco_clear=forced\n");
 #if ESPHUB_IQ_LAB
         reply("IQ LAB CAP16NW|CADENCE|SENTINEL|PLLPROBE|PLLCAP|PLLHOLD|PLLTRACE\n");
@@ -343,10 +373,9 @@ static void handleLine(const String& raw) {
         if (ok) {
             mhz = (pri == 14) ? 2484 : (uint16_t)(2407 + 5 * pri);
         }
-        char buf[128];
-        snprintf(buf, sizeof(buf),
-                 "WIFICH ok=%d chan=%u mhz=%u sec=%d mode=%d\n", ok ? 1 : 0, (unsigned)pri,
-                 (unsigned)mhz, (int)sec, (int)mode);
+        char buf[96];
+        snprintf(buf, sizeof(buf), "WIFICH ok=%d chan=%u mhz=%u sec=%d mode=%d\n", ok ? 1 : 0,
+                 (unsigned)pri, (unsigned)mhz, (int)sec, (int)mode);
         reply(buf);
         return;
     }
@@ -405,7 +434,7 @@ static void handleLine(const String& raw) {
     if (s.equalsIgnoreCase("TX HELP") || s.equalsIgnoreCase("TX STATUS")) {
         if (s.equalsIgnoreCase("TX HELP")) {
             reply("TX HELP product|TX STATUS|TX CONFIG <channel 1..13> <rate_msps>|"
-                  "TX LOAD <n> <crc32>|TX RADIO release|TX START|TX STOP|"
+                  "TX LOAD <n> <crc32>|TX RADIO release [free|keep]|TX RADIO restore|TX START|TX STOP|"
                   "rate_msps=40|freq_abs=UNKNOWN|power_dbm=UNKNOWN|nco_clear=forced\n");
         } else {
             replyTxStatus();
@@ -428,19 +457,29 @@ static void handleLine(const String& raw) {
         reply("ERR load\n");
         return;
     }
-    if (s.equalsIgnoreCase("TX RADIO release")) {
+    if (s.equalsIgnoreCase("TX RADIO release") || s.equalsIgnoreCase("TX RADIO release free") ||
+        s.equalsIgnoreCase("TX RADIO release keep")) {
         if (ctrl_ && ctrl_->busy()) {
             reply("ERR busy\n");
             return;
         }
+        const bool keep = s.equalsIgnoreCase("TX RADIO release keep");
         const char* err = "ok";
-        if (!iqTxRelease(&err)) {
-            char buf[40];
+        if (!iqTxRelease(keep ? IQ_WIFI_KEEP : IQ_WIFI_FREE, &err)) {
+            char buf[48];
             snprintf(buf, sizeof(buf), "ERR %s\n", err);
             reply(buf);
             return;
         }
-        reply("OK radio_owner=released freq_abs=UNKNOWN power_dbm=UNKNOWN\n");
+        if (keep) {
+            reply("OK radio_owner=hub wifi=up policy=keep freq_abs=UNKNOWN power_dbm=UNKNOWN\n");
+        } else {
+            reply("OK radio_owner=released wifi=down policy=free freq_abs=UNKNOWN power_dbm=UNKNOWN\n");
+        }
+        return;
+    }
+    if (s.equalsIgnoreCase("TX RADIO restore")) {
+        replyTxRestore();
         return;
     }
     if (upperPrefix(s, "TX RADIO")) {

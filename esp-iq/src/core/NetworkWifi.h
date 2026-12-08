@@ -24,11 +24,19 @@
 void networkWifiHoldReconnect(bool hold);
 bool networkWifiReconnectHeld();
 
+/**
+ * Bring the station back after a radio handoff.
+ * Clears the hold only after the STA is associated.
+ * A second call while already associated is a no-op success.
+ */
+bool networkWifiRestoreSta(const char** err);
+
 class NetworkWifi {
 public:
     void checkResetButton();
     void begin(String& deviceName, String& hubHost, int& hubPort);
     void maintain();  // reconnect helper (WiFiMulti when extra network set)
+    bool restoreSta(const char** err);
 
     WiFiManager& manager() { return wifiManager_; }
 
@@ -40,12 +48,15 @@ public:
 private:
     void loadExtraNetwork();
     void rebuildMulti();
+    void announceMdns();
 
     Preferences prefs_;
     WiFiManager wifiManager_;
     WiFiMulti wifiMulti_;
     String extraSsid_;
     String extraPass_;
+    String savedSsid_;
+    String savedPass_;
     bool multiReady_ = false;
     uint32_t lastMultiAttemptMs_ = 0;
 };

@@ -25,6 +25,67 @@
 #include <Update.h>
 #include <WiFi.h>
 
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/socket.h>
+
+namespace {
+
+/* Arduino's client write retries for a second at a time and, on any
+ * progress, starts that budget over. A browser or test that closes
+ * after the headers keeps the one server client inside that loop, so
+ * the next request never starts. Bound the wait and drop the socket. */
+size_t writeBounded(NetworkClient& client, const uint8_t* data, size_t size) {
+    const int sock = client.fd();
+    if (sock < 0 || data == nullptr) {
+        return 0;
+    }
+    const int flags = fcntl(sock, F_GETFL, 0);
+    if (flags >= 0) fcntl(sock, F_SETFL, flags | O_NONBLOCK);
+    timeval snd;
+    snd.tv_sec = 0;
+    snd.tv_usec = 200000;
+    (void)setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &snd, sizeof(snd));
+    size_t sent = 0;
+    const uint32_t deadline = millis() + 2000;
+    while (sent < size && (int32_t)(deadline - millis()) > 0 && client.connected()) {
+        const size_t chunk = size - sent > 512 ? 512 : size - sent;
+        const int n = ::send(sock, data + sent, chunk, MSG_DONTWAIT);
+        if (n > 0) {
+            sent += static_cast<size_t>(n);
+            continue;
+        }
+        if (n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == ENOMEM)) {
+            delay(20);
+            continue;
+        }
+        break;
+    }
+    if (sent != size) client.stop();
+    return sent;
+}
+
+}  // namespace
+
+BoundedWebServer::BoundedWebServer(int port) : WebServer(port) {}
+
+size_t BoundedWebServer::_currentClientWrite(const char* b, size_t l) {
+    return writeBounded(_currentClient, reinterpret_cast<const uint8_t*>(b), l);
+}
+
+size_t BoundedWebServer::_currentClientWrite_P(PGM_P b, size_t l) {
+    size_t sent = 0;
+    while (sent < l) {
+        uint8_t tmp[512];
+        const size_t n = l - sent > sizeof(tmp) ? sizeof(tmp) : l - sent;
+        memcpy_P(tmp, b + sent, n);
+        const size_t wrote = writeBounded(_currentClient, tmp, n);
+        sent += wrote;
+        if (wrote != n) break;
+    }
+    return sent;
+}
+
 WebUi* WebUi::active_ = nullptr;
 
 // ── helpers ──────────────────────────────────────────────────────
@@ -54,6 +115,19 @@ void WebUi::begin(const String& deviceName, const String& hubHost, int hubPort,
 
 void WebUi::pumpActiveClient() {
     if (active_) active_->handleClient();
+}
+
+void WebUi::suspend() {
+    if (!active_) return;
+    active_->sseClient_.stop();
+    active_->webServer_.stop();
+}
+
+void WebUi::listenAgain() {
+    if (!active_) return;
+    active_->sseClient_.stop();
+    active_->webServer_.stop();
+    active_->webServer_.begin();
 }
 
 void WebUi::updateConfig(const String& deviceName, const String& hubHost, int hubPort,

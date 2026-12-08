@@ -777,6 +777,17 @@ document.addEventListener("click", () => {
 
 let transmitting = false;
 
+function syncWifiPolicy(source) {
+  const tx = document.getElementById("wifiFreeTx");
+  const lb = document.getElementById("wifiFreeLb");
+  const on = source.checked;
+  tx.checked = on;
+  lb.checked = on;
+}
+
+document.getElementById("wifiFreeTx").addEventListener("change", () => syncWifiPolicy(document.getElementById("wifiFreeTx")));
+document.getElementById("wifiFreeLb").addEventListener("change", () => syncWifiPolicy(document.getElementById("wifiFreeLb")));
+
 function setTx(name, detail) {
   const el = document.getElementById("txState");
   el.textContent = name;
@@ -813,10 +824,19 @@ document.getElementById("btnTransmit").onclick = async () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ port }),
       });
+      if (String(row.last || "").startsWith("ERR")) throw new Error(row.last);
+      const restored = await api("/api/tx/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ port }),
+      });
+      if (!String(restored.last || "").includes("wifi=up")) {
+        throw new Error(restored.last || restored.error || "restore");
+      }
       transmitting = false;
       btn.textContent = "TRANSMIT";
       btn.classList.remove("stop");
-      setTx("STOPPED", row.last || "");
+      setTx("STOPPED", restored.last || "");
     } catch (e) {
       setTx("ERROR", String(e));
     } finally {
@@ -825,6 +845,10 @@ document.getElementById("btnTransmit").onclick = async () => {
     return;
   }
   if (!port) { setTx("ERROR", "choose a device"); return; }
+  if (!document.getElementById("wifiFreeTx").checked) {
+    setTx("ERROR", "IQ playback on this image needs the Wi-Fi release. The station stays up.");
+    return;
+  }
   btn.disabled = true;
   setTx("READY", "Loading the block.");
   try {
@@ -847,7 +871,7 @@ document.getElementById("btnTransmit").onclick = async () => {
     const released = await api("/api/tx/release", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ port }),
+      body: JSON.stringify({ port, wifi_free: true }),
     });
     if (String(released.last || "").startsWith("ERR")) throw new Error(released.last);
     const started = await api("/api/tx/start", {
@@ -892,6 +916,8 @@ function measureText(row) {
     `waveform: ${tx.waveform || "IQ10 tone"}`,
     `samples: ${tx.sample_count ?? "—"}`,
     `amplitude: ${tx.amplitude_counts ?? "—"}`,
+    `radio restore: ${tx.radio_restore || "—"}`,
+    `station http: ${tx.http_status ?? "—"}`,
     "",
     "RX",
     `usb: ${rx.usb_serial || "—"}`,
@@ -941,13 +967,17 @@ document.getElementById("btnLoop").onclick = async () => {
   const btn = document.getElementById("btnLoop");
   if (!tx || !rx) { paintLoop({ verdict: "FAIL", error: "choose both devices", limits: {} }); return; }
   if (tx === rx) { paintLoop({ verdict: "FAIL", error: "TX and RX are the same device", limits: {} }); return; }
+  if (!document.getElementById("wifiFreeLb").checked) {
+    paintLoop({ verdict: "FAIL", error: "IQ playback needs the Wi-Fi release. The station stays up.", limits: {} });
+    return;
+  }
   btn.disabled = true;
   setRun("ACQUIRING");
   try {
     const row = await api("/api/loopback/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tx_port: tx, rx_port: rx, waveform: "tone" }),
+      body: JSON.stringify({ tx_port: tx, rx_port: rx, waveform: "tone", wifi_free: true }),
     });
     paintLoop(row);
     setRun(row.verdict === "PASS" ? "COMPLETE" : "ERROR");

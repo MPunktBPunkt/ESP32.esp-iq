@@ -49,13 +49,26 @@ static void put_u32(uint8_t* p, uint32_t v) {
     p[3] = (uint8_t)((v >> 24) & 0xff);
 }
 
+static IqRemoteTcp* s_live = nullptr;
+
 void IqRemoteTcp::begin(IqCaptureController* ctrl, uint16_t port) {
     ctrl_ = ctrl;
     port_ = port ? port : kDefaultPort;
     server_ = WiFiServer(port_);
     begun_ = true;
+    s_live = this;
     DiagLog::printf("[IQ] IqRemoteTcp begin port=%u\n", (unsigned)port_);
     ensureListening();
+}
+
+void IqRemoteTcp::suspend() {
+    if (listening_) server_.stop();
+    listening_ = false;
+    lastWifi_ = WL_IDLE_STATUS;
+}
+
+void IqRemoteTcp::suspendLive() {
+    if (s_live) s_live->suspend();
 }
 
 void IqRemoteTcp::ensureListening() {
@@ -69,6 +82,7 @@ void IqRemoteTcp::ensureListening() {
                             (unsigned)port_);
         }
     } else {
+        if (listening_) server_.stop();
         listening_ = false;
     }
     lastWifi_ = st;
