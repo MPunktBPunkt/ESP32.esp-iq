@@ -11,10 +11,21 @@
 static constexpr uint16_t IQ_CAP16_MAX_SAMPLES = 16380;
 /** One tune, then this many dumps, with no set_chanfreq between them. */
 static constexpr uint16_t IQ_HOLD_MAX_DUMPS = 8;
-/** Calls logged through the PHY function table while set_rf_freq_offset runs. */
+/** Calls logged through the PHY function table while a hooked tune runs. */
 static constexpr uint16_t IQ_TRACE_MAX_WRITES = 8192;
 static constexpr uint8_t IQ_TRACE_TAIL = 32;
 static constexpr uint8_t IQ_TRACE_SNAPS = 11;
+/** PLLSTATE snapshots: before, optional grid prep, after the hooked call, after the RX tail, after CAP16. */
+static constexpr uint8_t IQ_STATE_SNAPS = 5;
+/** Printed as abi= on PLLMETA. 2 is the full rom_i2c_*_Mask signature. */
+static constexpr uint8_t IQ_TRACE_ABI = 2;
+static constexpr uint8_t IQ_OP_READ = 1;
+static constexpr uint8_t IQ_OP_WRITE = 2;
+static constexpr uint8_t IQ_OP_READ_MASK = 3;
+static constexpr uint8_t IQ_OP_WRITE_MASK = 4;
+/** IqTraceWrite::hasField bits. Absent fields are printed as "-", never as 0xFF. */
+static constexpr uint8_t IQ_FIELD_MASK = 1;
+static constexpr uint8_t IQ_FIELD_DATA = 2;
 /** Default first lab gate (A-2026-121). */
 static constexpr uint16_t IQ_CAP16_DEFAULT_SAMPLES = 4096;
 
@@ -155,25 +166,67 @@ struct IqTraceSnap {
     uint8_t r67_5_h1 = 0;
 };
 
-/** One call through the PHY function table during set_rf_freq_offset. */
+/**
+ * One hooked regi2c call.
+ * op selects which of msb, lsb, and data are meaningful (see IQ_FIELD_*).
+ * ret is the original function's return value. data is the written argument
+ * of a write, never a reconstructed field.
+ */
 struct IqTraceWrite {
     uint32_t tUs = 0;
     uint16_t slot = 0;
-    uint8_t isRead = 0;
+    uint8_t op = 0;
+    uint8_t phase = 0;
     uint8_t blk = 0;
     uint8_t host = 0;
     uint8_t reg = 0;
-    uint32_t val = 0;
+    uint8_t msb = 0;
+    uint8_t lsb = 0;
+    uint8_t hasField = 0;
+    uint32_t data = 0;
+    uint32_t ret = 0;
     uint32_t retAddr = 0;
 };
 
 /**
- * Bookkeeping for one PLLTRACE run. Addresses are the function pointers that
- * were installed, not an identification of what those functions do.
+ * Read-only regi2c and MMIO sample around one PLLSTATE tune.
+ * MMIO words are the addresses set_chan_freq_sw_start touches. This struct
+ * only stores reads.
+ */
+struct IqStateSnap {
+    char id[8];
+    uint32_t tUs = 0;
+    uint8_t r62[13] = {};
+    uint8_t r63[6] = {};
+    uint8_t r65_0 = 0;
+    uint8_t r66_2 = 0;
+    uint8_t r66_3 = 0;
+    uint8_t r66_4 = 0;
+    uint8_t r66_8 = 0;
+    uint8_t r67_4_h0 = 0;
+    uint8_t r67_5_h0 = 0;
+    uint8_t r67_4_h1 = 0;
+    uint8_t r67_5_h1 = 0;
+    uint32_t mmioE0c4 = 0;
+    uint32_t mmioE150 = 0;
+    uint32_t mmioE170 = 0;
+    uint32_t mmioC130 = 0;
+};
+
+/**
+ * Bookkeeping for one PLLTRACE or PLLSTATE run. fn* are the function
+ * pointers that were in the PHY table. abiMatch is 1 only when those
+ * pointers are the rev0 ROM bodies this image's hooks were built for.
  */
 struct IqTraceMeta {
     uint8_t hookOk = 0;
+    uint8_t tailHooked = 0;
     uint8_t ckgenWrote = 0;
+    uint8_t abi = 0;
+    uint8_t abiMatch = 0;
+    uint8_t stateMode = 0;
+    uint8_t snapCount = 0;
+    uint16_t stateMhz = 0;
     uint32_t writeTotal = 0;
     uint16_t writeStored = 0;
     uint8_t tailCount = 0;

@@ -70,6 +70,16 @@ public:
                              IqTraceWrite* writes, IqTraceWrite* tail, IqHoldDump* caps,
                              IqTraceMeta* meta);
 
+    /**
+     * Lab trace with the full rom_i2c_*_Mask ABI. mode 1 hooks set_chanfreq(mhz).
+     * mode 2 does an unhooked set_chanfreq(2412) and then hooks set_rf_freq_offset.
+     * Neither mode clears CKGEN or writes MMIO. The CAP16 product path is not used.
+     * If the PHY table pointers are not the rev0 ROM bodies, nothing is tuned.
+     */
+    IqCaptureError tuneState(uint16_t mhz, uint8_t mode, const IqCaptureConfig& cfg,
+                             uint8_t* outPayload, IqStateSnap* snaps, IqTraceWrite* writes,
+                             IqTraceWrite* tail, IqHoldDump* cap, IqTraceMeta* meta);
+
     /** Last product-path register sample. Invalid until capture() tunes. */
     const IqFreqBaseline& freqBaseline() const { return baseline_; }
 

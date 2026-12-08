@@ -112,7 +112,9 @@ Ein grüner Hardware-Lauf steht aus. Absolute HF-Hertz, dBm und EIRP bleiben `[U
 
 ### 5.1 PLLTRACE-Hooks schneiden die Maskenfunktionen ab
 
-`esp-iq/src/iq/EspSdrCaptureAdapter.cpp` deklariert `hook194` und `hook198` mit vier Argumenten. `hook198` loggt das vierte Argument vor dem Weiterruf. `hook194` loggt den Rückgabewert, nicht das vierte Argument.
+Nachtrag 2026-12-08: der Labor-Quelltext loggt `rom_i2c_readReg_Mask` und `rom_i2c_writeReg_Mask` inzwischen mit der vollen Argumentliste. `plltrace.json` ist der Lauf davor und bleibt methodisch eingeschränkt. Neue Primärevidenz: `docs/evidence/pllstate-abi-2026-12/` und technology-audit A-2026-185. Die folgende Beschreibung gilt für den Quelltext und den Log, die diese Prüfung vorgefunden hat.
+
+`esp-iq/src/iq/EspSdrCaptureAdapter.cpp` deklarierte `hook194` und `hook198` mit vier Argumenten. `hook198` loggte das vierte Argument vor dem Weiterruf. `hook194` loggte den Rückgabewert, nicht das vierte Argument.
 
 Die PHY-Tabelle des Laufs zeigt auf die ROM-Symbole in `esp32s3_rev0_rom.elf`:
 

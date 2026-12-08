@@ -4,6 +4,8 @@
 
 Patch. `TX RADIO release` is the acquire. `free` (also the bare command) suspends the station so IQ playback can take the PHY. `keep` leaves the station up, and `TX START` then answers `ERR wifi_shared` because this image cannot play IQ while the station owns the PHY. `TX STOP` and `TX RADIO restore` both return the product state: playback stopped, PHY handed back, station associated with the saved credentials, and the existing web server listening again. Neither reboots the board. A second stop or restore while the station is already up is a success. A failed reconnect leaves the hold set and answers `ERR wifi_restore`. The station driver is asked for fewer DMA buffers than Arduino's defaults, and modem sleep stays off. Beside the RX dump reservation that leaves a DMA block large enough for CCMP, so the web server can answer. Listeners are closed before the station driver is destroyed and opened again after the station has an address. A web response that the peer stops reading is abandoned within two seconds, so that one client cannot keep port 80 from accepting the next request.
 
+- A lab image (`ESPHUB_IQ_LAB=1`) logs `rom_i2c_readReg_Mask` and `rom_i2c_writeReg_Mask` with every argument and prints `PLLI2C`. `PLLSTATE` is that lab tune. The product image still leaves `ESPHUB_IQ_LAB` at 0. This does not state an absolute RF frequency.
+
 ## 0.4.1 — 2026-12-08
 
 Local trial of `TX RADIO restore`. `WiFi.begin()` with no arguments did not associate after `WiFi.mode(WIFI_OFF)`, so the station stayed down. Not a released image.

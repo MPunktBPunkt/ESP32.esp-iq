@@ -475,6 +475,14 @@ namespace {
 
 using Phy3 = uint32_t (*)(uint32_t, uint32_t, uint32_t);
 using Phy4 = uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t);
+using Phy5 = uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+using Phy6 = uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+
+/* rev0 ROM bodies (esp32s3_rev0_rom.elf, 20240305). Not the linker stubs. */
+static constexpr uint32_t kRomRead = 0x400357f8u;
+static constexpr uint32_t kRomWrite = 0x40035880u;
+static constexpr uint32_t kRomReadMask = 0x4003589cu;
+static constexpr uint32_t kRomWriteMask = 0x400358d8u;
 
 static IqTraceWrite* g_tw = nullptr;
 static uint16_t g_tstored = 0;
@@ -482,12 +490,13 @@ static uint32_t g_ttotal = 0;
 static IqTraceWrite g_tail[IQ_TRACE_TAIL];
 static uint8_t g_tail_i = 0;
 static uint8_t g_tail_n = 0;
+static uint8_t g_phase = 1;
 static int64_t g_t0 = 0;
 
 static Phy3 g_orig188 = nullptr;
 static Phy4 g_orig190 = nullptr;
-static Phy4 g_orig194 = nullptr;
-static Phy4 g_orig198 = nullptr;
+static Phy5 g_orig194 = nullptr;
+static Phy6 g_orig198 = nullptr;
 static volatile uint32_t* g_cell188 = nullptr;
 static volatile uint32_t* g_cell190 = nullptr;
 static volatile uint32_t* g_cell194 = nullptr;
@@ -498,17 +507,23 @@ static bool looks_code(uint32_t p) {
            (p >= 0x42000000u && p < 0x44000000u);
 }
 
-static void log_call(uint16_t slot, uint8_t isRead, uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+static void log_op(uint16_t slot, uint8_t op, uint32_t block, uint32_t host, uint32_t reg, uint32_t msb,
+                  uint32_t lsb, uint32_t data, uint32_t ret, uint8_t hasField, uint32_t from) {
     int64_t dt = esp_timer_get_time() - g_t0;
     IqTraceWrite rec{};
     rec.tUs = dt > 0 ? (uint32_t)dt : 0;
     rec.slot = slot;
-    rec.isRead = isRead;
-    rec.blk = (uint8_t)a;
-    rec.host = (uint8_t)b;
-    rec.reg = (uint8_t)c;
-    rec.val = d;
-    rec.retAddr = (uint32_t)__builtin_return_address(0);
+    rec.op = op;
+    rec.phase = g_phase;
+    rec.blk = (uint8_t)block;
+    rec.host = (uint8_t)host;
+    rec.reg = (uint8_t)reg;
+    rec.msb = (uint8_t)msb;
+    rec.lsb = (uint8_t)lsb;
+    rec.hasField = hasField;
+    rec.data = data;
+    rec.ret = ret;
+    rec.retAddr = from;
     g_ttotal++;
     if (g_tw && g_tstored < IQ_TRACE_MAX_WRITES) {
         g_tw[g_tstored++] = rec;
@@ -518,26 +533,38 @@ static void log_call(uint16_t slot, uint8_t isRead, uint32_t a, uint32_t b, uint
     if (g_tail_n < IQ_TRACE_TAIL) g_tail_n++;
 }
 
-static uint32_t hook188(uint32_t a, uint32_t b, uint32_t c) {
-    uint32_t v = g_orig188 ? g_orig188(a, b, c) : 0;
-    log_call(0x188, 1, a, b, c, v);
+/* The original call is first, so every argument is live across it and the
+ * compiler has to pass the full signature. Logging runs after the RF access. */
+
+static uint32_t __attribute__((noinline)) hook188(uint32_t block, uint32_t host, uint32_t reg) {
+    uint32_t from = (uint32_t)__builtin_return_address(0);
+    uint32_t v = g_orig188 ? g_orig188(block, host, reg) : 0;
+    log_op(0x188, IQ_OP_READ, block, host, reg, 0, 0, 0, v, 0, from);
     return v;
 }
 
-static uint32_t hook190(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
-    log_call(0x190, 0, a, b, c, d);
-    return g_orig190 ? g_orig190(a, b, c, d) : 0;
-}
-
-static uint32_t hook194(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
-    uint32_t v = g_orig194 ? g_orig194(a, b, c, d) : 0;
-    log_call(0x194, 1, a, b, c, v);
+static uint32_t __attribute__((noinline)) hook190(uint32_t block, uint32_t host, uint32_t reg, uint32_t data) {
+    uint32_t from = (uint32_t)__builtin_return_address(0);
+    uint32_t v = g_orig190 ? g_orig190(block, host, reg, data) : 0;
+    log_op(0x190, IQ_OP_WRITE, block, host, reg, 0, 0, data, v, IQ_FIELD_DATA, from);
     return v;
 }
 
-static uint32_t hook198(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
-    log_call(0x198, 0, a, b, c, d);
-    return g_orig198 ? g_orig198(a, b, c, d) : 0;
+static uint32_t __attribute__((noinline)) hook194(uint32_t block, uint32_t host, uint32_t reg, uint32_t msb,
+                                                  uint32_t lsb) {
+    uint32_t from = (uint32_t)__builtin_return_address(0);
+    uint32_t v = g_orig194 ? g_orig194(block, host, reg, msb, lsb) : 0;
+    log_op(0x194, IQ_OP_READ_MASK, block, host, reg, msb, lsb, 0, v, IQ_FIELD_MASK, from);
+    return v;
+}
+
+static uint32_t __attribute__((noinline)) hook198(uint32_t block, uint32_t host, uint32_t reg, uint32_t msb,
+                                                  uint32_t lsb, uint32_t data) {
+    uint32_t from = (uint32_t)__builtin_return_address(0);
+    uint32_t v = g_orig198 ? g_orig198(block, host, reg, msb, lsb, data) : 0;
+    log_op(0x198, IQ_OP_WRITE_MASK, block, host, reg, msb, lsb, data, v,
+           (uint8_t)(IQ_FIELD_MASK | IQ_FIELD_DATA), from);
+    return v;
 }
 
 static void trace_restore() {
@@ -549,10 +576,17 @@ static void trace_restore() {
     __asm__ __volatile__("memw" ::: "memory");
 }
 
-static bool trace_install(IqTraceMeta* meta) {
+static bool trace_bind(IqTraceMeta* meta) {
+    g_cell188 = g_cell190 = g_cell194 = g_cell198 = nullptr;
+    g_orig188 = nullptr;
+    g_orig190 = nullptr;
+    g_orig194 = nullptr;
+    g_orig198 = nullptr;
+    meta->abi = IQ_TRACE_ABI;
     uint32_t table = g_phyFuns;
     meta->table = table;
     if ((table & 3u) != 0 || table < 0x3c000000u || table >= 0x3fd00000u) {
+        meta->abiMatch = 0;
         return false;
     }
     volatile uint32_t* base = (volatile uint32_t*)table;
@@ -564,22 +598,33 @@ static bool trace_install(IqTraceMeta* meta) {
     meta->fn190 = f190;
     meta->fn194 = f194;
     meta->fn198 = f198;
-    if (!looks_code(f188) || !looks_code(f190) || !looks_code(f194) || !looks_code(f198)) {
+    meta->abiMatch = (f188 == kRomRead && f190 == kRomWrite && f194 == kRomReadMask && f198 == kRomWriteMask) ? 1 : 0;
+    if (!meta->abiMatch || !looks_code(f188) || !looks_code(f190) || !looks_code(f194) || !looks_code(f198)) {
         return false;
     }
     g_orig188 = (Phy3)f188;
     g_orig190 = (Phy4)f190;
-    g_orig194 = (Phy4)f194;
-    g_orig198 = (Phy4)f198;
+    g_orig194 = (Phy5)f194;
+    g_orig198 = (Phy6)f198;
     g_cell188 = &base[0x188 / 4];
     g_cell190 = &base[0x190 / 4];
     g_cell194 = &base[0x194 / 4];
     g_cell198 = &base[0x198 / 4];
+    return true;
+}
+
+static void trace_arm() {
+    if (!g_cell188 || !g_cell190 || !g_cell194 || !g_cell198) return;
     *g_cell188 = (uint32_t)hook188;
     *g_cell190 = (uint32_t)hook190;
     *g_cell194 = (uint32_t)hook194;
     *g_cell198 = (uint32_t)hook198;
     __asm__ __volatile__("memw" ::: "memory");
+}
+
+static bool trace_install(IqTraceMeta* meta) {
+    if (!trace_bind(meta)) return false;
+    trace_arm();
     return true;
 }
 
@@ -597,6 +642,31 @@ static void snap_into(IqTraceSnap* s, const char* id, int64_t t0) {
     s->r67_5_h0 = i2c_read(0x67, 0, 5);
     s->r67_4_h1 = i2c_read(0x67, 1, 4);
     s->r67_5_h1 = i2c_read(0x67, 1, 5);
+}
+
+static void snap_state(IqStateSnap* s, const char* id, int64_t t0) {
+    memset(s, 0, sizeof(*s));
+    size_t n = strlen(id);
+    if (n > 7) n = 7;
+    memcpy(s->id, id, n);
+    int64_t dt = esp_timer_get_time() - t0;
+    s->tUs = dt > 0 ? (uint32_t)dt : 0;
+    for (unsigned i = 0; i < 13; i++) s->r62[i] = i2c_read(0x62, 1, i);
+    for (unsigned i = 0; i < 6; i++) s->r63[i] = i2c_read(0x63, 1, i);
+    s->r65_0 = i2c_read(0x65, 1, 0);
+    /* Host 1 matches the associated-station reads of the digital BBPLL. */
+    s->r66_2 = i2c_read(0x66, 1, 2);
+    s->r66_3 = i2c_read(0x66, 1, 3);
+    s->r66_4 = i2c_read(0x66, 1, 4);
+    s->r66_8 = i2c_read(0x66, 1, 8);
+    s->r67_4_h0 = i2c_read(0x67, 0, 4);
+    s->r67_5_h0 = i2c_read(0x67, 0, 5);
+    s->r67_4_h1 = i2c_read(0x67, 1, 4);
+    s->r67_5_h1 = i2c_read(0x67, 1, 5);
+    s->mmioE0c4 = REG_READ(0x6000e0c4);
+    s->mmioE150 = REG_READ(0x6000e150);
+    s->mmioE170 = REG_READ(0x6000e170);
+    s->mmioC130 = REG_READ(0x6001c130);
 }
 
 static void wait_until(int64_t absUs) {
@@ -659,6 +729,7 @@ IqCaptureError EspSdrCaptureAdapter::tuneTrace(const IqCaptureConfig& cfg, uint8
     snap_into(&snaps[2], "S2", t0);
 
     /* S3. Hooks cover only this call, then the table is restored. */
+    g_phase = 1;
     bool hooked = trace_install(meta);
     meta->hookOk = hooked ? 1 : 0;
     const int64_t t3 = esp_timer_get_time();
@@ -712,6 +783,129 @@ IqCaptureError EspSdrCaptureAdapter::tuneTrace(const IqCaptureConfig& cfg, uint8
         snap_into(&snaps[8 + (i == 0 ? 0 : 2)], i == 0 ? "S9" : "S12", t0);
     }
 
+    meta->writeTotal = g_ttotal;
+    meta->writeStored = g_tstored;
+    copy_tail(tail, &meta->tailCount);
+    g_tw = nullptr;
+
+    _lock_release(&phyLock);
+    if (cfg.restoreWifi) {
+        wifi_cycle_restore(pri, sec, haveChan);
+    }
+    return IQ_OK;
+}
+
+IqCaptureError EspSdrCaptureAdapter::tuneState(uint16_t mhz, uint8_t mode, const IqCaptureConfig& cfg,
+                                                uint8_t* outPayload, IqStateSnap* snaps, IqTraceWrite* writes,
+                                                IqTraceWrite* tail, IqHoldDump* cap, IqTraceMeta* meta) {
+    if (!begun_ || !outPayload || !snaps || !writes || !tail || !cap || !meta) return IQ_ERR_NO_MEM;
+    if (cfg.samples < 256 || cfg.samples > IQ_CAP16_MAX_SAMPLES) return IQ_ERR_BAD_SAMPLES;
+    if (cfg.rateCode != 0 && cfg.rateCode != 1 && cfg.rateCode != 6) return IQ_ERR_BAD_RATE;
+    if ((mode != 1 && mode != 2) || mhz < 2400 || mhz > 2484) return IQ_ERR_BAD_RATE;
+
+    wait_sta_assoc(2500);
+    uint8_t pri = 0;
+    wifi_second_chan_t sec = WIFI_SECOND_CHAN_NONE;
+    bool haveChan = esp_wifi_get_channel(&pri, &sec) == ESP_OK && pri >= 1;
+
+    _lock_t phyLock = phy_get_lock();
+    _lock_acquire(&phyLock);
+
+    *meta = IqTraceMeta{};
+    meta->stateMode = mode;
+    meta->stateMhz = mhz;
+    g_tw = writes;
+    g_tstored = 0;
+    g_ttotal = 0;
+    g_tail_i = 0;
+    g_tail_n = 0;
+    g_phase = 1;
+    memset(writes, 0, sizeof(IqTraceWrite) * IQ_TRACE_MAX_WRITES);
+    memset(tail, 0, sizeof(IqTraceWrite) * IQ_TRACE_TAIL);
+    memset(snaps, 0, sizeof(IqStateSnap) * IQ_STATE_SNAPS);
+
+    const int64_t t0 = esp_timer_get_time();
+    g_t0 = t0;
+    meta->t0AbsUs = (uint32_t)t0;
+    uint8_t nsnap = 0;
+    snap_state(&snaps[nsnap++], "BEFORE", t0);
+
+    /* Refuse the tune when the table is not the rev0 ROM. No RF write. */
+    if (!trace_bind(meta)) {
+        meta->hookOk = 0;
+        meta->snapCount = nsnap;
+        meta->writeTotal = g_ttotal;
+        meta->writeStored = g_tstored;
+        g_tw = nullptr;
+        _lock_release(&phyLock);
+        return IQ_OK;
+    }
+    meta->hookOk = 1;
+
+    if (mode == 2) {
+        /* Not hooked. This prep call is absent from the i2c trace. */
+        set_chanfreq(2412, 0);
+        snap_state(&snaps[nsnap++], "GRID", t0);
+    }
+
+    g_phase = 1;
+    trace_arm();
+    meta->s1Us = (uint32_t)(esp_timer_get_time() - t0);
+    if (mode == 1) {
+        set_chanfreq(mhz, 0);
+    } else {
+        set_rf_freq_offset(0, mhz, 0);
+    }
+    meta->s1DoneUs = (uint32_t)(esp_timer_get_time() - t0);
+    trace_restore();
+    snap_state(&snaps[nsnap++], mode == 1 ? "TUNE" : "OFF", t0);
+
+    /* Tail is a second hooked window. Re-bind so a restored table is patched again.
+     * A failed re-bind must not wipe the ABI result of the tune window. */
+    const uint8_t abiMatch = meta->abiMatch;
+    const uint8_t hookOk = meta->hookOk;
+    const uint32_t fn188 = meta->fn188;
+    const uint32_t fn190 = meta->fn190;
+    const uint32_t fn194 = meta->fn194;
+    const uint32_t fn198 = meta->fn198;
+    if (trace_bind(meta)) {
+        meta->tailHooked = 1;
+        g_phase = 2;
+        trace_arm();
+    }
+    meta->abiMatch = abiMatch;
+    meta->hookOk = hookOk;
+    meta->fn188 = fn188;
+    meta->fn190 = fn190;
+    meta->fn194 = fn194;
+    meta->fn198 = fn198;
+    meta->s3Us = (uint32_t)(esp_timer_get_time() - t0);
+    stop_tx_tone(1);
+    rom_pbus_workmode();
+    rom_pbus_xpd_tx_off();
+    rom_pbus_xpd_rx_on(1);
+    rom_set_rxclk_en(1);
+    esp_rom_delay_us(3000);
+    rom_rx_gain_force(0, 0);
+    meta->s3DoneUs = (uint32_t)(esp_timer_get_time() - t0);
+    if (meta->tailHooked) trace_restore();
+    snap_state(&snaps[nsnap++], "TAIL", t0);
+
+    *cap = IqHoldDump{};
+    uint32_t elapsed = 0;
+    IqCaptureError err = dump_once(cfg.samples, cfg.rateCode, &elapsed, &meta->ownerBefore[0], &meta->doneBit[0]);
+    cap->durationUs = elapsed;
+    cap->error = err;
+    if (err == IQ_OK) {
+        pack_iq8_to(IQ_BUFFER, cfg.samples, outPayload);
+        cap->rail = packed_iq_is_constant(outPayload, cfg.samples) ? 1 : 0;
+        cap->crc32 = esp_rom_crc32_le(0, outPayload, (size_t)cfg.samples * 2u);
+    } else {
+        memset(outPayload, 0, (size_t)cfg.samples * 2u);
+    }
+    snap_state(&snaps[nsnap++], "CAP", t0);
+
+    meta->snapCount = nsnap;
     meta->writeTotal = g_ttotal;
     meta->writeStored = g_tstored;
     copy_tail(tail, &meta->tailCount);

@@ -36,6 +36,88 @@ static void reply(const char* s) {
     Serial.print(s);
 }
 
+static const char* trace_op_name(uint8_t op) {
+    switch (op) {
+    case IQ_OP_READ:
+        return "READ";
+    case IQ_OP_WRITE:
+        return "WRITE";
+    case IQ_OP_READ_MASK:
+        return "READ_MASK";
+    case IQ_OP_WRITE_MASK:
+        return "WRITE_MASK";
+    default:
+        return "OTHER";
+    }
+}
+
+static const char* trace_fn_name(uint16_t slot) {
+    switch (slot) {
+    case 0x188:
+        return "rom_i2c_readReg";
+    case 0x190:
+        return "rom_i2c_writeReg";
+    case 0x194:
+        return "rom_i2c_readReg_Mask";
+    case 0x198:
+        return "rom_i2c_writeReg_Mask";
+    default:
+        return "unknown";
+    }
+}
+
+static bool state_mhz_ok(unsigned mhz) {
+    switch (mhz) {
+    case 2400:
+    case 2405:
+    case 2410:
+    case 2412:
+    case 2437:
+    case 2452:
+    case 2457:
+    case 2467:
+    case 2472:
+        return true;
+    default:
+        return false;
+    }
+}
+
+static void print_plli2c(const IqTraceWrite& w, uint8_t mode) {
+    char msb[8];
+    char lsb[8];
+    char data[12];
+    char value[12];
+    if (w.hasField & IQ_FIELD_MASK) {
+        snprintf(msb, sizeof(msb), "%u", (unsigned)w.msb);
+        snprintf(lsb, sizeof(lsb), "%u", (unsigned)w.lsb);
+    } else {
+        snprintf(msb, sizeof(msb), "-");
+        snprintf(lsb, sizeof(lsb), "-");
+    }
+    if (w.hasField & IQ_FIELD_DATA) {
+        snprintf(data, sizeof(data), "%lx", (unsigned long)w.data);
+        snprintf(value, sizeof(value), "-");
+    } else {
+        snprintf(data, sizeof(data), "-");
+        snprintf(value, sizeof(value), "%lx", (unsigned long)w.ret);
+    }
+    const char* phase = "tune";
+    if (w.phase == 2) {
+        phase = "tail";
+    } else if (mode == 0 || mode == 2) {
+        phase = "offset";
+    }
+    char line[360];
+    snprintf(line, sizeof(line),
+             "PLLI2C t_us=%lu phase=%s op=%s fn=%s slot=%03x blk=%02x host=%u reg=%02x "
+             "msb=%s lsb=%s value=%s data=%s ret=%08lx from=%08lx\n",
+             (unsigned long)w.tUs, phase, trace_op_name(w.op), trace_fn_name(w.slot), (unsigned)w.slot,
+             (unsigned)w.blk, (unsigned)w.host, (unsigned)w.reg, msb, lsb, value, data,
+             (unsigned long)w.ret, (unsigned long)w.retAddr);
+    reply(line);
+}
+
 static bool upperPrefix(const String& s, const char* prefix) {
     const size_t n = strlen(prefix);
     if ((size_t)s.length() < n) return false;
@@ -358,7 +440,7 @@ static void handleLine(const String& raw) {
               "TX LOAD <n> <crc32>|TX RADIO release [free|keep]|TX RADIO restore|TX START|TX STOP|"
               "rate_msps=40|freq_abs=UNKNOWN|power_dbm=UNKNOWN|nco_clear=forced\n");
 #if ESPHUB_IQ_LAB
-        reply("IQ LAB CAP16NW|CADENCE|SENTINEL|PLLPROBE|PLLCAP|PLLHOLD|PLLTRACE\n");
+        reply("IQ LAB CAP16NW|CADENCE|SENTINEL|PLLPROBE|PLLCAP|PLLHOLD|PLLTRACE|PLLSTATE\n");
 #endif
         return;
     }
@@ -864,14 +946,14 @@ static void handleLine(const String& raw) {
         }
         char line[480];
         snprintf(line, sizeof(line),
-                 "PLLMETA t0_us=%lu hook=%u table=%08lx fn188=%08lx fn190=%08lx fn194=%08lx "
-                 "fn198=%08lx writes=%lu stored=%u ckgen_wrote=%u s1=%lu s1_done=%lu s3=%lu "
-                 "s3_done=%lu\n",
-                 (unsigned long)meta.t0AbsUs, (unsigned)meta.hookOk, (unsigned long)meta.table,
-                 (unsigned long)meta.fn188, (unsigned long)meta.fn190, (unsigned long)meta.fn194,
-                 (unsigned long)meta.fn198, (unsigned long)meta.writeTotal,
-                 (unsigned)meta.writeStored, (unsigned)meta.ckgenWrote, (unsigned long)meta.s1Us,
-                 (unsigned long)meta.s1DoneUs, (unsigned long)meta.s3Us,
+                 "PLLMETA t0_us=%lu hook=%u abi=%u abi_match=%u table=%08lx fn188=%08lx fn190=%08lx "
+                 "fn194=%08lx fn198=%08lx writes=%lu stored=%u ckgen_wrote=%u s1=%lu s1_done=%lu "
+                 "s3=%lu s3_done=%lu\n",
+                 (unsigned long)meta.t0AbsUs, (unsigned)meta.hookOk, (unsigned)meta.abi,
+                 (unsigned)meta.abiMatch, (unsigned long)meta.table, (unsigned long)meta.fn188,
+                 (unsigned long)meta.fn190, (unsigned long)meta.fn194, (unsigned long)meta.fn198,
+                 (unsigned long)meta.writeTotal, (unsigned)meta.writeStored, (unsigned)meta.ckgenWrote,
+                 (unsigned long)meta.s1Us, (unsigned long)meta.s1DoneUs, (unsigned long)meta.s3Us,
                  (unsigned long)meta.s3DoneUs);
         reply(line);
         reply("PLLDIG nco_word=UNKNOWN nco_en=UNKNOWN nco_phase=UNKNOWN nco_reset=UNKNOWN "
@@ -911,12 +993,7 @@ static void handleLine(const String& raw) {
         reply(line);
         for (int i = 3; i <= 7; i++) print_snap(snaps[i]);
         auto print_wr = [&](const IqTraceWrite& w) {
-            snprintf(line, sizeof(line),
-                     "PLLWR t_us=%lu slot=%u rw=%c blk=%u host=%u reg=%u val=%lx ret=%08lx\n",
-                     (unsigned long)w.tUs, (unsigned)w.slot, w.isRead ? 'R' : 'W', (unsigned)w.blk,
-                     (unsigned)w.host, (unsigned)w.reg, (unsigned long)w.val,
-                     (unsigned long)w.retAddr);
-            reply(line);
+            print_plli2c(w, 0);
             yield();
         };
         for (uint16_t i = 0; i < meta.writeStored; i++) {
@@ -956,6 +1033,160 @@ static void handleLine(const String& raw) {
             print_snap(i == 0 ? snaps[8] : snaps[10]);
         }
         reply("PLLTRACEEND\n");
+        heap_caps_free(buf);
+        heap_caps_free(writes);
+        return;
+    }
+    /* One hooked tune. CHAN logs set_chanfreq. OFF logs only set_rf_freq_offset
+     * after an unhooked set_chanfreq(2412). No CKGEN write. */
+    if (upperPrefix(s, "PLLSTATE ")) {
+        if (!ctrl_) {
+            reply("ERR not_ready\n");
+            return;
+        }
+        char kind[8] = {0};
+        unsigned mhz = 0;
+        unsigned rate = 6;
+        if (sscanf(s.c_str() + 9, "%7s %u %u", kind, &mhz, &rate) < 2) {
+            reply("ERR parse\n");
+            return;
+        }
+        for (char* p = kind; *p; ++p) *p = (char)toupper((unsigned char)*p);
+        uint8_t mode = 0;
+        if (strcmp(kind, "CHAN") == 0) {
+            mode = 1;
+        } else if (strcmp(kind, "OFF") == 0) {
+            mode = 2;
+        } else {
+            reply("ERR parse\n");
+            return;
+        }
+        if (!state_mhz_ok(mhz) || (rate != 0 && rate != 1 && rate != 6)) {
+            reply("ERR parse\n");
+            return;
+        }
+        constexpr uint16_t kN = 16380;
+        const size_t frame = (size_t)kN * 2u;
+        uint8_t* buf = (uint8_t*)heap_caps_malloc(frame, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (!buf) buf = (uint8_t*)heap_caps_malloc(frame, MALLOC_CAP_8BIT);
+        IqTraceWrite* writes = (IqTraceWrite*)heap_caps_malloc(
+            sizeof(IqTraceWrite) * IQ_TRACE_MAX_WRITES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (!writes) {
+            writes = (IqTraceWrite*)heap_caps_malloc(sizeof(IqTraceWrite) * IQ_TRACE_MAX_WRITES,
+                                                     MALLOC_CAP_8BIT);
+        }
+        if (!buf || !writes) {
+            if (buf) heap_caps_free(buf);
+            if (writes) heap_caps_free(writes);
+            reply("ERR no_mem\n");
+            return;
+        }
+        IqCaptureConfig cfg = ctrl_->config();
+        cfg.samples = kN;
+        cfg.rateCode = (uint8_t)rate;
+        cfg.freqMhz = (uint16_t)mhz;
+        cfg.restoreWifi = true;
+        IqStateSnap snaps[IQ_STATE_SNAPS];
+        IqTraceWrite tail[IQ_TRACE_TAIL];
+        IqHoldDump cap{};
+        IqTraceMeta meta{};
+        IqCaptureError e = ctrl_->adapter().tuneState((uint16_t)mhz, mode, cfg, buf, snaps, writes, tail, &cap, &meta);
+        if (e != IQ_OK) {
+            heap_caps_free(buf);
+            heap_caps_free(writes);
+            char err[64];
+            snprintf(err, sizeof(err), "ERR %s\n", iqErrorName(e));
+            reply(err);
+            return;
+        }
+        char line[640];
+        snprintf(line, sizeof(line),
+                 "PLLMETA t0_us=%lu hook=%u tail_hook=%u abi=%u abi_match=%u mode=%s mhz=%u "
+                 "table=%08lx fn188=%08lx fn190=%08lx fn194=%08lx fn198=%08lx writes=%lu stored=%u "
+                 "s1=%lu s1_done=%lu s3=%lu s3_done=%lu snaps=%u\n",
+                 (unsigned long)meta.t0AbsUs, (unsigned)meta.hookOk, (unsigned)meta.tailHooked,
+                 (unsigned)meta.abi, (unsigned)meta.abiMatch, mode == 1 ? "CHAN" : "OFF", mhz,
+                 (unsigned long)meta.table, (unsigned long)meta.fn188, (unsigned long)meta.fn190,
+                 (unsigned long)meta.fn194, (unsigned long)meta.fn198, (unsigned long)meta.writeTotal,
+                 (unsigned)meta.writeStored, (unsigned long)meta.s1Us, (unsigned long)meta.s1DoneUs,
+                 (unsigned long)meta.s3Us, (unsigned long)meta.s3DoneUs, (unsigned)meta.snapCount);
+        reply(line);
+        auto print_state = [&](const IqStateSnap& sn) {
+            char r62[80];
+            char r63[40];
+            int p = 0;
+            r62[0] = 0;
+            for (int i = 0; i < 13; i++) {
+                p += snprintf(r62 + p, (size_t)(sizeof(r62) - p), "%s%02x", i ? "," : "", sn.r62[i]);
+            }
+            p = 0;
+            r63[0] = 0;
+            for (int i = 0; i < 6; i++) {
+                p += snprintf(r63 + p, (size_t)(sizeof(r63) - p), "%s%02x", i ? "," : "", sn.r63[i]);
+            }
+            const unsigned w = ((unsigned)sn.r63[3] << 16) | ((unsigned)sn.r63[4] << 8) | (unsigned)sn.r63[5];
+            snprintf(line, sizeof(line),
+                     "PLLSTATESNAP id=%s t_us=%lu r62=%s r63=%s r65=%02x "
+                     "r66=%02x,%02x,%02x,%02x r67h0=%02x,%02x r67h1=%02x,%02x "
+                     "r62_05=%02x r62_07=%02x r62_12=%02x w=%06x\n",
+                     sn.id, (unsigned long)sn.tUs, r62, r63, sn.r65_0, sn.r66_2, sn.r66_3, sn.r66_4,
+                     sn.r66_8, sn.r67_4_h0, sn.r67_5_h0, sn.r67_4_h1, sn.r67_5_h1, sn.r62[5], sn.r62[7],
+                     sn.r62[12], w);
+            reply(line);
+            snprintf(line, sizeof(line),
+                     "PLLMMIO id=%s e0c4=%08lx e150=%08lx e170=%08lx c130=%08lx\n",
+                     sn.id, (unsigned long)sn.mmioE0c4, (unsigned long)sn.mmioE150,
+                     (unsigned long)sn.mmioE170, (unsigned long)sn.mmioC130);
+            reply(line);
+        };
+        for (uint8_t i = 0; i < meta.snapCount && i < IQ_STATE_SNAPS; i++) print_state(snaps[i]);
+        if (!meta.hookOk) {
+            reply("PLLSTATEEND hook=0\n");
+            heap_caps_free(buf);
+            heap_caps_free(writes);
+            return;
+        }
+        snprintf(line, sizeof(line),
+                 "PLLSTEP id=TUNE t_us=%lu t_done_us=%lu op=%s mhz=%u prep_in_trace=0\n",
+                 (unsigned long)meta.s1Us, (unsigned long)meta.s1DoneUs,
+                 mode == 1 ? "set_chanfreq" : "set_rf_freq_offset", mhz);
+        reply(line);
+        snprintf(line, sizeof(line), "PLLSTEP id=TAIL t_us=%lu t_done_us=%lu hooked=%u\n",
+                 (unsigned long)meta.s3Us, (unsigned long)meta.s3DoneUs, (unsigned)meta.tailHooked);
+        reply(line);
+        for (uint16_t i = 0; i < meta.writeStored; i++) {
+            print_plli2c(writes[i], mode);
+            yield();
+        }
+        if (meta.writeTotal > meta.writeStored) {
+            uint32_t lastUs = meta.writeStored ? writes[meta.writeStored - 1].tUs : 0;
+            uint16_t extra = 0;
+            for (uint8_t i = 0; i < meta.tailCount; i++) {
+                if (tail[i].tUs > lastUs || meta.writeStored == 0) extra++;
+            }
+            snprintf(line, sizeof(line), "PLLGAP dropped=%lu tail=%u\n",
+                     (unsigned long)(meta.writeTotal - meta.writeStored - extra), extra);
+            reply(line);
+            for (uint8_t i = 0; i < meta.tailCount; i++) {
+                if (tail[i].tUs > lastUs || meta.writeStored == 0) print_plli2c(tail[i], mode);
+            }
+        }
+        const uint32_t fs = iqRateCodeToHz((uint8_t)rate);
+        snprintf(line, sizeof(line),
+                 "PLLCAP i=0 step=CAP format=CAP16 n=%u rate=%u fs_hz=%lu err=%s rail=%u "
+                 "done=%u crc=%08lx us=%lu owner=%08lx\n",
+                 (unsigned)kN, rate, (unsigned long)fs, iqErrorName(cap.error), (unsigned)cap.rail,
+                 (unsigned)meta.doneBit[0], (unsigned long)cap.crc32, (unsigned long)cap.durationUs,
+                 (unsigned long)meta.ownerBefore[0]);
+        reply(line);
+        if (cap.error == IQ_OK) {
+            char h[96];
+            snprintf(h, sizeof(h), "DATA %u %08lx %lu\n", (unsigned)kN, (unsigned long)cap.crc32,
+                     (unsigned long)cap.durationUs);
+            Serial.print(h);
+            Serial.write(buf, frame);
+        }
+        reply("PLLSTATEEND hook=1\n");
         heap_caps_free(buf);
         heap_caps_free(writes);
         return;

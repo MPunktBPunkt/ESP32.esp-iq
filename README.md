@@ -22,7 +22,7 @@ Technische Aussagen stehen in [technology-audit](https://github.com/MPunktBPunkt
 | Absolute RF, TX-Leistung, EIRP | UNKNOWN |
 | WLAN-, BLE-, 802.15.4-, Zigbee-PHY, 16-QAM als Funktion | keine Produktfunktion |
 | Debian-Weboberfläche `host/analyzer-web` | Spectrum, Signalgenerator und Loopback. Wi-Fi-Label CH1–CH13, Trace und Anzeige-Glättung. Gerät über USB-Seriennummer. Peak aus der gezeichneten Kurve, nicht aus der TX-Konfiguration |
-| `ESPHUB_IQ_LAB` | 0 im Produktimage. `PLLPROBE`, `PLLCAP`, `PLLHOLD`, `PLLTRACE`, `CAP16NW`, `CADENCE`, `SENTINEL` sind damit nicht auf der seriellen Fläche |
+| `ESPHUB_IQ_LAB` | 0 im Produktimage. `PLLPROBE`, `PLLCAP`, `PLLHOLD`, `PLLTRACE`, `PLLSTATE`, `CAP16NW`, `CADENCE`, `SENTINEL` sind damit nicht auf der seriellen Fläche |
 | RX-Gain, CSI, regi2c als Forensic-API | nicht hier. Das bleibt `ESP32.esp-capability` 0.17.4 |
 
 Laborgeräte, nur nach USB-Seriennummer, nicht nach `/dev/ttyACM*`: `.88` ist `54CE026242`, `.89` ist `54CE025095`. Der ACM-Index kann sich ändern.
