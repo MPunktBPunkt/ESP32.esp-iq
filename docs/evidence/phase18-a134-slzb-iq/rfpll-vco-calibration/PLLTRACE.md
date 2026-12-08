@@ -1,5 +1,7 @@
 # Ein Tune-Trace, Firmware 0.3.8 auf .89
 
+> **Methodisch eingeschränkt.** Die Hooks dieses Laufs hatten vier Argumente. Beim Mask-Write ist das vierte geloggte Wort `msb`; `lsb` und `data` stehen nicht im Log. Die Cap-Folge, die hier bei 220 beginnt, und der 100-Poll über etwa 3 ms sind deshalb keine Primärevidenz für die detaillierte PLL-Rekonstruktion. Der JSON-Log bleibt als historischer Lauf erhalten. Nachfolger: `docs/evidence/pllstate-abi-2026-12/` und technology-audit A-2026-185.
+
 Empfänger `.89`, `/dev/ttyACM1`, Serial `54CE025095`, MAC `68:b6:b3:2b:c5:68`. Firmware `0.3.8`. ELF SHA-256 `7ce3dd3ede0a731be50c9eecb10ef8bac93dbf4e24b6f14be9f9384a8d80ec39`. Bin SHA-256 `b4cab3cc81c0202357b3b218e4ebd0a6cf675f5707af380f3658fe888c9d6997`. Hostfenster `2026-12-04T12:10:29Z` bis `2026-12-04T12:10:41Z`. SoftAP auf `/dev/ttyUSB0`, Serial `0258691B`, Kanal 1, Beacon an. `.88` wurde nicht geöffnet.
 
 `PLLTRACE` macht einmal `set_chanfreq(2412, 0)` und einmal `set_rf_freq_offset(0, 2405, 0)`. Danach kein zweiter Aufruf und kein WLAN-Neustart zwischen den zwei CAP16. N=16380, Rate 6. Der Produktpfad `CAP16` ist unverändert.

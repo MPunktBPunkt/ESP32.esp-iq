@@ -84,9 +84,9 @@ Ein Register- und ROM-Katalog liegt nicht in diesem Repo. Die belegten Gain- und
 
 ## Releases
 
-Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases) (nach erstem Release).
+Version history: [GitHub Releases](https://github.com/MPunktBPunkt/ESP32.esp-iq/releases).
 
-Current version: **0.4.1**
+Current version: **0.4.2**
 
 Seriell, 115200, Produktbild: `IQ HELP` und `TX HELP`. `RX` ist der Alias von `IQ`. TX startet erst nach `TX RADIO release`. `TX STOP` stoppt die Wiedergabe. `TX RADIO restore` gibt die Station und die Geräte-Seite zurück, ohne den USB-Port zu schließen. Antworten nennen `freq_abs=UNKNOWN` und, auf TX, `power_dbm=UNKNOWN`.
 

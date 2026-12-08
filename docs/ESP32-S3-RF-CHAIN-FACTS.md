@@ -6,18 +6,19 @@ target_chip: ESP32-S3 (Silicon Rev. v0.1, N8R2, 40 MHz XTAL)
 scope: RX and TX RF signal chain, registers, formulas, and open gaps
 created: 2026-12-08
 reviewed: 2026-12-08
-tree: esp-iq af7dfcc (FW_VERSION 0.4.2 in ProjectConfig.h)
+tree: measurement esp-iq 0d18db8 (FW_VERSION 0.4.2); section 7 is the later documentation close
+phase: frozen after A-2026-185
 sources:
-  - technology-audit A-2026-121 .. A-2026-184
+  - technology-audit A-2026-121 .. A-2026-185
   - esp-capability Gate 0 .. Gate 16, evidence 2026-12-04 .. 2026-12-06
   - esp-iq Phase 0 .. Phase 18, FW 0.3.2 .. 0.4.2
   - esp32s3_rev0_rom.elf (20240305) and libphy.a from Arduino-ESP32 3.3.11
   - cited Espressif datasheet v2.2, TRM v1.8, Hardware Design Guidelines v1.9
 review_limit: >
-  This pass re-read the PLLTRACE hooks, plltrace.json, the ROM i2c
-  functions, libphy wait_rfpll_cal_end and read_pll_cap, the truncating
-  word formula, AIR-HOLD.md, A-2026-162/164 claim text, the 0x66
-  association note, and the four tx-radio-restore JSON files.
+  Sections 0-6 are the review that stopped at A-2026-184 and the
+  four-argument plltrace.json. Section 7 is the close after A-2026-185
+  and does not add a measurement. The four-argument log is method-limited
+  and is not primary evidence for the detailed PLL reconstruction.
   The harmonic bin census and the Espressif PDF figures were not
   remeasured or re-read from the PDFs.
 ```
@@ -36,6 +37,8 @@ Jede Aussage trägt eines dieser Tags:
 - `[REJECTED]` — durch Messung, Arithmetik oder Code widerlegt.
 
 ## 0. Was diese Prüfung geändert hat
+
+Der aktuelle Abschluss steht in Abschnitt 7. Dieser Abschnitt ist die Prüfung, die bei A-2026-184 und dem Vier-Argument-Log stehen geblieben ist.
 
 Die Rohfassung der neuen Befunde stimmt im Kern. Drei Formulierungen waren schärfer als der Log.
 
@@ -181,7 +184,7 @@ Zwischen dem Vollschreiben von `0x62:02` (`0x88`) und der nächsten Lesung von `
 
 ## 6. Offene Lücken
 
-Was die zitierten Espressif-Dokumente nach der Rohfassung nicht hergeben, und was ein Laborlauf schließen kann. Die PDF-Zahlen (Empfindlichkeit, Pegel, CLC-π `35 + j0 Ω`, PA-dBm) sind hier nicht gegen die PDFs gehalten.
+Was die zitierten Espressif-Dokumente nach der Rohfassung nicht hergeben. Die PDF-Zahlen (Empfindlichkeit, Pegel, CLC-π `35 + j0 Ω`, PA-dBm) sind hier nicht gegen die PDFs gehalten. Die Zeile zu den Masken-Hooks ist durch A-2026-185 geschlossen. Die übrigen Zeilen sind die Lückenliste dieser Prüfung und kein neuer Arbeitsauftrag. Der Abschluss und die stehenbleibenden Fragen stehen in Abschnitt 7.
 
 | Lücke | Nächster Lauf |
 |---|---|
@@ -195,3 +198,38 @@ Was die zitierten Espressif-Dokumente nach der Rohfassung nicht hergeben, und wa
 | `rf_backoff_qdb` in dBm, DAC-ENOB | Leitungsgebundene Leistungsmessung. Danach ein grüner `tx-radio-restore`-Lauf |
 
 LNA-Register (`rfrx_*`), Mischer-Topologie, Injection-Side, Quadratur-Teiler (÷2 oder Polyphase) und die Aufteilung LNA gegen PGA bleiben `[NOT PUBLISHED]` und `[UNKNOWN]`.
+
+## 7. Stand nach A-2026-185
+
+Diese Forschungsphase endet hier. Primärevidenz des korrigierten Laufs ist `docs/evidence/pllstate-abi-2026-12/` und technology-audit A-2026-185, auf `.89` (`54CE025095`), ohne SoftAP und ohne externen CW. `docs/evidence/phase18-a134-slzb-iq/rfpll-vco-calibration/plltrace.json` (FW 0.3.8, vier Argumente) bleibt methodisch eingeschränkt und ist nicht die Primärevidenz der detaillierten PLL-Rekonstruktion. Wo Abschnitt 5 eine Cap-Folge ab 220, einen 3-ms-Poll oder eine belegte 40-MHz-/480-MHz- oder 5/6-Deutung beschreibt, gilt dieser Abschnitt.
+
+`FW_VERSION` bleibt `0.4.2`. Das Produktimage lässt `ESPHUB_IQ_LAB` auf 0. esp-capability bleibt unverändert. Weitere RF-Codeänderungen gehören nicht zu diesem Abschluss.
+
+### 7.1 Gesichert
+
+- `hook194` hat 5 Argumente, `hook198` hat 6. `abi_match=1` auf `.89` bestätigt die ROM-ABI. Ein Mask-Write auf `0x62:00` Bit 6 läuft als `0xa8` → `0xe8` → `0xa8` durch. `[FACT]`
+- Der 100-Poll über etwa 3 ms ist ein Artefakt der Vier-Argument-Instrumentierung. Im korrigierten Offset-Lauf liest `0x62:07` Bit 1 zweimal, 31 µs auseinander, und die zweite Lesung liefert 1. Der Cap-Walk dauert etwa 968 µs. `[MEASURED]`
+- Die Cap-Suche in `set_rf_freq_offset(0, 2405, 0)` läuft 224 abwärts bis 219 (`0x62:12 = 0x04`), dann 225 aufwärts bis 230 (`0x62:12 = 0x08`), und endet bei 224 / `0xe0`. Die ältere Startbeschreibung 220 gehört zum eingeschränkten Log. Grenzen 219/230 und Ende 224 sind in diesem Lauf reproduziert. Ein Lauf ist keine VCO-Kurve. `[OBSERVED]`
+- `set_chanfreq` auf einem bereits assoziierten Radio schreibt sieben regi2c-Zugriffe und keinen Cap-Walk. Der neue Cap-Wert steht beim ersten Read von `0x62:05`. Kanal-Tuning und Cap-Suche sind zwei Vorgänge. `[MEASURED]`
+- `0x63:03..05` trägt das Kanalwort. 2405, 2410 und 2412 lesen `306666`. 2400 ist der Sonderfall `301111`. Die beobachteten MMIO-Wörter an `0x6000e0c4`, `0x6000e150` und `0x6000e170` ändern sich mit `f − 2400`; Label 2400 programmiert Delta 2. `0x6b` wird beim Channel-Tuning beschrieben. Auf den drei gleichen Wörtern ist der beobachtete Cap `0xdc`. `[MEASURED]`
+- 2405, 2410 und 2412 sind in diesem Lauf auf `0x62`, `0x63`, `0x65`, `0x66`, `0x67`, `0x6b` und den vier gelesenen MMIO-Wörtern bytegleich. CAP16 unterscheidet sie: 2405/2410 etwa RMS 72–97 mit breiter Energie um 520–540 kHz, 2412 etwa RMS 9–12. `[MEASURED]`
+
+### 7.2 In diesem Lauf nicht belegt
+
+- `0x65:00` Bit 4 bleibt 0 und wird nicht geschrieben. Ein 5/6-Teiler ist damit nicht belegt. `[UNKNOWN]`
+- `0x66` bewegt sich nicht. Die früher erwarteten schmalen Linien bei −5 MHz und −7,922 MHz treten unter diesem Stimulus nicht auf. 40-MHz- und 480-MHz-Harmonische sind damit keine nachgewiesenen internen PLL-Produkte. Die ältere Korrelation bleibt eine historische Beobachtung. `[OBSERVED]` für das Ausbleiben, `[HYPOTHESIS]` für die ältere Deutung.
+- Die Ursache des lauteren CAP16 bei 2405/2410 liegt außerhalb der gelesenen Register- und MMIO-Menge: ungelesenes Register, interner Zustand, Sequenz oder ein Signalpfad, den diese Instrumentierung nicht sieht. `[UNKNOWN]`
+
+### 7.3 Open Questions / Future Research
+
+Diese sieben Punkte bleiben offen. Sie sind keine Blocker und kein Auftrag für eine weitere Experimentreihe. Den 2405/2410-Effekt weiter nur mit denselben Registerlesungen zu verfolgen, erzeugt weitere Daten und wenig zusätzliche Gewissheit. Ein späterer Lauf braucht externe HF-Messtechnik oder eine neue interne Beobachtung.
+
+1. Absolute LO-Frequenz. `[UNKNOWN]`
+2. Genaue PLL-Teilerstruktur, einschließlich VCO-Frequenz, PFD-Frequenz, Referenzteiler und Divider-Konfiguration. `[UNKNOWN]`
+3. Mixer-Injection-Seite. `[UNKNOWN]`
+4. Hertz-Bedeutung eines einzelnen VCO-Cap-Schritts. `[UNKNOWN]`
+5. Der nicht beobachtete Zustand hinter dem 2405/2410-Effekt. `[UNKNOWN]`
+6. Vollständige Bedeutung von `0x6b`. `[UNKNOWN]`
+7. Weitere interne Analog- und PHY-Zustände. `[UNKNOWN]`
+
+Absolute HF-Hertz, dBm und EIRP bleiben `[UNKNOWN]`.
